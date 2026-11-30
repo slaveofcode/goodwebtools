@@ -3332,6 +3332,40 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I use the GoodWebTools Chrome extension instead?", a: "Yes. Its “Save images & media” action saves HLS streams from the page you're on as MP4." },
     ],
   },
+  'video-merge': {
+    title: "Merge Videos Online — Join Clips Into One, Free & Private",
+    description: "Free online tool to join video clips into one in any order. Clips from the same camera are joined instantly without quality loss. In your browser — nothing uploaded.",
+    intro: "Merge Videos joins several clips into one video, in the order you choose. When the clips share a format — for example several recordings from the same phone — they're joined instantly by copying, with no quality loss. Mixed clips (different sizes, cameras or formats) are re-encoded into one MP4 the size of the first clip, with the others fitted inside, and their sound is kept in sync; a silent clip simply stays silent. Everything happens in your browser.",
+    howTo: [
+      "Drop two or more videos onto the box (you can add more later).",
+      "Put them in order with the arrow buttons, or remove one with ×.",
+      "Check the note: same-format clips are joined without re-encoding.",
+      "Press Join videos, then Download.",
+    ],
+    faqs: [
+      { q: "Are my videos uploaded?", a: "No. The clips are joined in your browser and never leave your device." },
+      { q: "Does merging lower the quality?", a: "Not when the clips share a format: they're copied as they are. Mixed clips are re-encoded at high quality to one MP4." },
+      { q: "What if the clips have different sizes?", a: "The result takes the first clip's size; the others are fitted inside it with black bars, so nothing is stretched or cut off." },
+      { q: "Can I join clips from different phones?", a: "Yes. They're re-encoded to one MP4 so they play together smoothly." },
+    ],
+  },
+  'video-crop': {
+    title: "Crop Video Online — 9:16 for TikTok, Reels & Shorts, 1:1, 4:5",
+    description: "Free online video cropper: crop to any area or to 9:16 for TikTok, Reels and Shorts, 1:1 or 4:5. Uses your device's hardware encoder. Nothing uploaded.",
+    intro: "Crop Video cuts a video down to the part you want. Pick a shape — 9:16 for TikTok, Instagram Reels and YouTube Shorts, 1:1 or 4:5 for feeds, 16:9, or free — then drag the box over what should stay and resize it from the corner. The cropped video is saved as an MP4, using your device's hardware encoder when the browser supports it, with the sound kept. Everything happens in your browser.",
+    howTo: [
+      "Drop a video onto the box, or click to choose one.",
+      "Pick a shape: 9:16, 1:1, 4:5, 16:9 or free.",
+      "Drag the box to the part you want to keep, and drag its corner to resize.",
+      "Press Crop video, then Download the MP4.",
+    ],
+    faqs: [
+      { q: "Is my video uploaded?", a: "No. The video is cropped in your browser and never leaves your device." },
+      { q: "How do I make a landscape video vertical for TikTok or Reels?", a: "Choose 9:16, drag the box over the subject, and crop. The result is a vertical MP4 ready to post." },
+      { q: "Does cropping lower the quality?", a: "The cropped picture is re-encoded at high quality; it keeps the original resolution of the area you chose." },
+      { q: "Is the sound kept?", a: "Yes. The audio is kept as it is whenever possible." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -6954,6 +6988,40 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah videonya di-encode ulang?", a: "Tidak. Video dan audio disalin ke MP4 apa adanya, jadi kualitasnya tidak turun dan prosesnya cepat." },
       { q: "Kenapa link stream saya tidak berhasil?", a: "Stream-nya mungkin terenkripsi, masih live, atau berada di situs yang tidak mengizinkan halaman lain mengunduhnya. Yang seperti itu tidak bisa disimpan di sini." },
       { q: "Bisakah memakai ekstensi Chrome GoodWebTools?", a: "Bisa. Aksi “Simpan gambar & media” menyimpan stream HLS dari halaman yang Anda buka sebagai MP4." },
+    ],
+  },
+  'video-merge': {
+    title: "Gabung Video Online — Satukan Klip Jadi Satu, Gratis & Privat",
+    description: "Tool online gratis untuk menggabungkan klip video menjadi satu dengan urutan apa pun. Klip dari kamera yang sama digabung instan tanpa turun kualitas. Di browser — tidak ada yang diunggah.",
+    intro: "Gabung Video menyatukan beberapa klip menjadi satu video, dengan urutan pilihan Anda. Bila klipnya berformat sama — misalnya beberapa rekaman dari ponsel yang sama — klip digabung instan dengan cara disalin, tanpa turun kualitas. Klip campuran (ukuran, kamera, atau format berbeda) di-encode ulang menjadi satu MP4 seukuran klip pertama, dengan klip lain disesuaikan di dalamnya, dan suaranya tetap sinkron; klip tanpa suara tetap hening. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan dua video atau lebih di kotak (Anda bisa menambah lagi nanti).",
+      "Atur urutannya dengan tombol panah, atau hapus satu dengan ×.",
+      "Perhatikan catatannya: klip berformat sama digabung tanpa encode ulang.",
+      "Tekan Gabungkan video, lalu Unduh.",
+    ],
+    faqs: [
+      { q: "Apakah video saya diunggah?", a: "Tidak. Klip digabung di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Apakah menggabungkan menurunkan kualitas?", a: "Tidak bila klipnya berformat sama: klip disalin apa adanya. Klip campuran di-encode ulang dengan kualitas tinggi menjadi satu MP4." },
+      { q: "Bagaimana jika ukuran klipnya berbeda?", a: "Hasilnya mengikuti ukuran klip pertama; klip lain disesuaikan di dalamnya dengan bingkai hitam, jadi tidak ada yang tertarik atau terpotong." },
+      { q: "Bisakah menggabungkan klip dari ponsel berbeda?", a: "Bisa. Klip di-encode ulang menjadi satu MP4 agar diputar mulus bersama." },
+    ],
+  },
+  'video-crop': {
+    title: "Crop Video Online — 9:16 untuk TikTok, Reels & Shorts, 1:1, 4:5",
+    description: "Tool crop video online gratis: potong ke area mana pun atau ke 9:16 untuk TikTok, Reels, dan Shorts, 1:1, atau 4:5. Memakai encoder perangkat keras. Tidak ada yang diunggah.",
+    intro: "Crop Video memotong video ke bagian yang Anda inginkan. Pilih bentuknya — 9:16 untuk TikTok, Instagram Reels, dan YouTube Shorts, 1:1 atau 4:5 untuk feed, 16:9, atau bebas — lalu geser kotak ke bagian yang ingin disimpan dan ubah ukurannya dari sudut. Video hasil potongan disimpan sebagai MP4, memakai encoder perangkat keras perangkat Anda bila browser mendukung, dengan suara tetap ada. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan video di kotak, atau klik untuk memilihnya.",
+      "Pilih bentuk: 9:16, 1:1, 4:5, 16:9, atau bebas.",
+      "Geser kotak ke bagian yang ingin disimpan, dan geser sudutnya untuk mengubah ukuran.",
+      "Tekan Potong video, lalu Unduh MP4-nya.",
+    ],
+    faqs: [
+      { q: "Apakah video saya diunggah?", a: "Tidak. Video dipotong di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Bagaimana membuat video landscape jadi vertikal untuk TikTok atau Reels?", a: "Pilih 9:16, geser kotak ke objek utama, lalu potong. Hasilnya MP4 vertikal yang siap diunggah." },
+      { q: "Apakah kualitasnya turun?", a: "Gambar hasil potongan di-encode ulang dengan kualitas tinggi dan tetap memakai resolusi asli area yang Anda pilih." },
+      { q: "Apakah suaranya tetap ada?", a: "Ya. Audio dipertahankan apa adanya bila memungkinkan." },
     ],
   },
   'video-compress': {
