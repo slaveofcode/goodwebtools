@@ -1233,6 +1233,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it work offline?", a: "Yes. Once the page has loaded it calculates everything without a connection, like every GoodWebTools tool." },
     ],
   },
+  'kalender-indonesia': {
+    title: "Indonesian Calendar 2027 — Public Holidays & Collective Leave",
+    description: "Free 2027 Indonesian calendar with every public holiday and cuti bersama from the official decree, long weekends, Javanese pasaran and Hijri dates. Print or add to your calendar.",
+    intro: "The Indonesian Calendar 2027 shows the whole year with every national holiday and collective leave day (cuti bersama) from the official joint ministerial decree (SKB 3 Menteri), plus Javanese market days (pasaran) and Hijri dates. It lists the long weekends so you can plan trips and time off, prints neatly on A4, and exports the holidays as an .ics file for Google Calendar, Apple Calendar or Outlook. Everything runs in your browser.",
+    howTo: [
+      "Pick the year (2027 is shown by default).",
+      "Read the year at a glance — national holidays in red, collective leave in amber — or switch to the month view for pasaran and Hijri dates on every day.",
+      "Tap a date to see its weekday, pasaran, Hijri date and holiday.",
+      "Press Print for an A4 calendar, or Add to calendar to download the holidays as an .ics file.",
+    ],
+    faqs: [
+      { q: "Where do the 2027 holidays come from?", a: "From the official joint decree of the Ministers of Religious Affairs, Manpower and Administrative Reform (SKB No. 1205, 3 and 2 of 2026), signed on 15 September 2026: 18 national holidays and 8 collective leave days." },
+      { q: "Why is Isra Mi'raj in the list twice?", a: "The Islamic year is about 11 days shorter than the calendar year, so in 2027 Isra Mi'raj falls twice: on 5 January (1448 H) and on 26 December (1449 H)." },
+      { q: "Are the Hijri dates exact?", a: "They are calculated and can differ by a day from the dates the Ministry of Religious Affairs sets after moon sighting." },
+      { q: "Is anything uploaded?", a: "No. The calendar is built in your browser, and the .ics file is made on your device." },
+    ],
+  },
   'thr-calculator': {
     title: 'THR Calculator — Tunjangan Hari Raya (Full & Prorated)',
     description: 'Calculate an employee’s THR under Indonesian rules: one month’s pay at 12+ months of service, prorated below that. Free and private, in your browser.',
@@ -4838,6 +4855,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah lokasi saya dikirim ke mana-mana?", a: "Tidak. Dengan Pakai lokasi saya, posisi Anda dibaca oleh browser dan jadwal dihitung di perangkat Anda. Tidak ada yang diunggah." },
       { q: "Kenapa waktunya bisa sedikit berbeda dengan masjid saya?", a: "Masjid kadang membulatkan berbeda atau memakai koreksi setempat. Selisih satu-dua menit itu wajar." },
       { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, semuanya dihitung tanpa koneksi, seperti semua tool GoodWebTools." },
+    ],
+  },
+  'kalender-indonesia': {
+    title: "Kalender 2027 Lengkap — Libur Nasional & Cuti Bersama",
+    description: "Kalender 2027 gratis dengan semua libur nasional dan cuti bersama dari SKB resmi, libur panjang, pasaran Jawa, dan tanggal Hijriah. Bisa dicetak atau dimasukkan ke kalender HP.",
+    intro: "Kalender 2027 menampilkan setahun penuh dengan semua hari libur nasional dan cuti bersama dari SKB 3 Menteri resmi, ditambah pasaran Jawa dan tanggal Hijriah. Tool ini juga mendaftar libur panjang agar Anda bisa merencanakan liburan dan cuti, rapi saat dicetak di kertas A4, dan bisa mengekspor hari libur sebagai file .ics untuk Google Calendar, Apple Calendar, atau Outlook. Semuanya berjalan di browser Anda.",
+    howTo: [
+      "Pilih tahunnya (2027 tampil secara bawaan).",
+      "Lihat setahun sekaligus — libur nasional berwarna merah, cuti bersama berwarna kuning — atau pindah ke tampilan sebulan untuk melihat pasaran dan tanggal Hijriah setiap hari.",
+      "Ketuk sebuah tanggal untuk melihat hari, pasaran, tanggal Hijriah, dan hari liburnya.",
+      "Tekan Cetak untuk kalender A4, atau Tambah ke kalender untuk mengunduh hari libur sebagai file .ics.",
+    ],
+    faqs: [
+      { q: "Dari mana daftar libur 2027?", a: "Dari SKB Menteri Agama, Menteri Ketenagakerjaan, dan Menteri PANRB Nomor 1205, 3, dan 2 Tahun 2026 yang ditandatangani 15 September 2026: 18 hari libur nasional dan 8 hari cuti bersama." },
+      { q: "Kenapa Isra Mikraj ada dua kali?", a: "Tahun Hijriah sekitar 11 hari lebih pendek dari tahun Masehi, jadi pada 2027 Isra Mikraj jatuh dua kali: 5 Januari (1448 H) dan 26 Desember (1449 H)." },
+      { q: "Apakah tanggal Hijriahnya pasti?", a: "Tanggal Hijriah dihitung dan bisa berbeda satu hari dari tanggal yang ditetapkan Kementerian Agama setelah rukyat." },
+      { q: "Apakah ada yang diunggah?", a: "Tidak. Kalender dibuat di browser Anda, dan file .ics dibuat di perangkat Anda." },
     ],
   },
   'thr-calculator': {

@@ -75,7 +75,8 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
   useEffect(() => { const id = window.setInterval(() => setTick(x => x + 1), 30_000); return () => window.clearInterval(id); }, []);
 
   const opts = { ihtiyat: ihtiyat ? 2 : 0 };
-  const now = useMemo(() => nowIn(place.tz), [place.tz, tick]);
+  // `tick` re-reads the clock every 30 s.
+  const now = useMemo(() => nowIn(place.tz), [place.tz, tick]); // eslint-disable-line react-hooks/exhaustive-deps
   const today = useMemo(() => prayerTimes(now.date, place.lat, place.lng, place.tz, opts), [now.date.getTime(), place, ihtiyat]); // eslint-disable-line react-hooks/exhaustive-deps
   const next = nextPrayer(today, now.min);
   const nextAt = next.tomorrow ? prayerTimes(new Date(now.date.getTime() + 86_400_000), place.lat, place.lng, place.tz, opts).subuh + 1440 : next.at;
