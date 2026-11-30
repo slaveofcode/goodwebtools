@@ -1216,6 +1216,40 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
+  'jadwal-sholat': {
+    title: "Prayer Times Indonesia & Qibla Direction — Kemenag Method",
+    description: "Free prayer times for every Indonesian city (Kemenag RI method), a monthly schedule to print, and the Qibla direction with a compass. Works offline, on your device.",
+    intro: "Prayer Times & Qibla Direction shows today's Imsak, Subuh, sunrise, Dhuha, Dzuhur, Ashar, Maghrib and Isya for any city in Indonesia — or for your current location — with a countdown to the next prayer. It uses the Kemenag RI method (Subuh 20°, Isya 18°, Ashar Shafi'i, 2-minute ihtiyat), gives a full monthly schedule you can print or download, and shows the Qibla direction, with a live compass on phones that have one. Everything is calculated on your device; your location is never sent anywhere.",
+    howTo: [
+      "Pick your city, or press Use my location.",
+      "Read today's times and the countdown to the next prayer.",
+      "Scroll to the monthly schedule — print it or download it as CSV.",
+      "For the Qibla, face the angle shown from north, or press Use compass on a phone and turn until the arrow points up.",
+    ],
+    faqs: [
+      { q: "Which calculation method is used?", a: "The Kemenag RI method used for official Indonesian schedules: Subuh at 20°, Isya at 18°, Ashar Shafi'i, Imsak 10 minutes before Subuh, and a 2-minute ihtiyat (safety margin), which you can switch off." },
+      { q: "Is my location sent anywhere?", a: "No. With Use my location, your position is read by your browser and the times are calculated on your device. Nothing is uploaded." },
+      { q: "Why can the times differ slightly from my mosque?", a: "Mosques sometimes round differently or use local corrections. Differences of a minute or two are normal." },
+      { q: "Does it work offline?", a: "Yes. Once the page has loaded it calculates everything without a connection, like every GoodWebTools tool." },
+    ],
+  },
+  'kalender-indonesia': {
+    title: "Indonesian Calendar 2027 — Public Holidays & Collective Leave",
+    description: "Free 2027 Indonesian calendar with every public holiday and cuti bersama from the official decree, long weekends, Javanese pasaran and Hijri dates. Print or add to your calendar.",
+    intro: "The Indonesian Calendar 2027 shows the whole year with every national holiday and collective leave day (cuti bersama) from the official joint ministerial decree (SKB 3 Menteri), plus Javanese market days (pasaran) and Hijri dates. It lists the long weekends so you can plan trips and time off, prints neatly on A4, and exports the holidays as an .ics file for Google Calendar, Apple Calendar or Outlook. Everything runs in your browser.",
+    howTo: [
+      "Pick the year (2027 is shown by default).",
+      "Read the year at a glance — national holidays in red, collective leave in amber — or switch to the month view for pasaran and Hijri dates on every day.",
+      "Tap a date to see its weekday, pasaran, Hijri date and holiday.",
+      "Press Print for an A4 calendar, or Add to calendar to download the holidays as an .ics file.",
+    ],
+    faqs: [
+      { q: "Where do the 2027 holidays come from?", a: "From the official joint decree of the Ministers of Religious Affairs, Manpower and Administrative Reform (SKB No. 1205, 3 and 2 of 2026), signed on 15 September 2026: 18 national holidays and 8 collective leave days." },
+      { q: "Why is Isra Mi'raj in the list twice?", a: "The Islamic year is about 11 days shorter than the calendar year, so in 2027 Isra Mi'raj falls twice: on 5 January (1448 H) and on 26 December (1449 H)." },
+      { q: "Are the Hijri dates exact?", a: "They are calculated and can differ by a day from the dates the Ministry of Religious Affairs sets after moon sighting." },
+      { q: "Is anything uploaded?", a: "No. The calendar is built in your browser, and the .ics file is made on your device." },
+    ],
+  },
   'thr-calculator': {
     title: 'THR Calculator — Tunjangan Hari Raya (Full & Prorated)',
     description: 'Calculate an employee’s THR under Indonesian rules: one month’s pay at 12+ months of service, prorated below that. Free and private, in your browser.',
@@ -4804,6 +4838,40 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data keuangan saya diunggah?', a: 'Tidak. Semua perhitungan berjalan di browser Anda; angka Anda tidak pernah meninggalkan perangkat.' },
       { q: 'Apa saja yang termasuk harta untuk zakat maal?', a: 'Umumnya kas, tabungan, emas dan perak, serta investasi yang dimiliki selama setahun — dikurangi utang jangka pendek. Masukkan nilai bersih Anda; konsultasikan ke ustadz untuk kasus khusus.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'jadwal-sholat': {
+    title: "Jadwal Sholat Hari Ini & Arah Kiblat — Metode Kemenag",
+    description: "Jadwal sholat gratis untuk semua kota di Indonesia (metode Kemenag RI), jadwal sebulan untuk dicetak, dan arah kiblat dengan kompas. Bekerja offline, di perangkat Anda.",
+    intro: "Jadwal Sholat & Arah Kiblat menampilkan waktu Imsak, Subuh, Terbit, Dhuha, Dzuhur, Ashar, Maghrib, dan Isya hari ini untuk kota mana pun di Indonesia — atau lokasi Anda sekarang — lengkap dengan hitung mundur ke sholat berikutnya. Tool ini memakai metode Kemenag RI (Subuh 20°, Isya 18°, Ashar Syafi'i, ihtiyat 2 menit), menyediakan jadwal sebulan penuh yang bisa dicetak atau diunduh, dan menunjukkan arah kiblat, dengan kompas langsung di ponsel yang punya sensor kompas. Semuanya dihitung di perangkat Anda; lokasi Anda tidak pernah dikirim ke mana pun.",
+    howTo: [
+      "Pilih kota Anda, atau tekan Pakai lokasi saya.",
+      "Lihat jadwal hari ini dan hitung mundur ke sholat berikutnya.",
+      "Gulir ke jadwal sebulan — cetak atau unduh sebagai CSV.",
+      "Untuk kiblat, hadap ke sudut yang ditampilkan dari arah utara, atau tekan Pakai kompas di ponsel lalu putar sampai panah menunjuk ke atas.",
+    ],
+    faqs: [
+      { q: "Metode perhitungan apa yang dipakai?", a: "Metode Kemenag RI yang dipakai untuk jadwal resmi di Indonesia: Subuh 20°, Isya 18°, Ashar Syafi'i, Imsak 10 menit sebelum Subuh, dan ihtiyat 2 menit, yang bisa Anda matikan." },
+      { q: "Apakah lokasi saya dikirim ke mana-mana?", a: "Tidak. Dengan Pakai lokasi saya, posisi Anda dibaca oleh browser dan jadwal dihitung di perangkat Anda. Tidak ada yang diunggah." },
+      { q: "Kenapa waktunya bisa sedikit berbeda dengan masjid saya?", a: "Masjid kadang membulatkan berbeda atau memakai koreksi setempat. Selisih satu-dua menit itu wajar." },
+      { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, semuanya dihitung tanpa koneksi, seperti semua tool GoodWebTools." },
+    ],
+  },
+  'kalender-indonesia': {
+    title: "Kalender 2027 Lengkap — Libur Nasional & Cuti Bersama",
+    description: "Kalender 2027 gratis dengan semua libur nasional dan cuti bersama dari SKB resmi, libur panjang, pasaran Jawa, dan tanggal Hijriah. Bisa dicetak atau dimasukkan ke kalender HP.",
+    intro: "Kalender 2027 menampilkan setahun penuh dengan semua hari libur nasional dan cuti bersama dari SKB 3 Menteri resmi, ditambah pasaran Jawa dan tanggal Hijriah. Tool ini juga mendaftar libur panjang agar Anda bisa merencanakan liburan dan cuti, rapi saat dicetak di kertas A4, dan bisa mengekspor hari libur sebagai file .ics untuk Google Calendar, Apple Calendar, atau Outlook. Semuanya berjalan di browser Anda.",
+    howTo: [
+      "Pilih tahunnya (2027 tampil secara bawaan).",
+      "Lihat setahun sekaligus — libur nasional berwarna merah, cuti bersama berwarna kuning — atau pindah ke tampilan sebulan untuk melihat pasaran dan tanggal Hijriah setiap hari.",
+      "Ketuk sebuah tanggal untuk melihat hari, pasaran, tanggal Hijriah, dan hari liburnya.",
+      "Tekan Cetak untuk kalender A4, atau Tambah ke kalender untuk mengunduh hari libur sebagai file .ics.",
+    ],
+    faqs: [
+      { q: "Dari mana daftar libur 2027?", a: "Dari SKB Menteri Agama, Menteri Ketenagakerjaan, dan Menteri PANRB Nomor 1205, 3, dan 2 Tahun 2026 yang ditandatangani 15 September 2026: 18 hari libur nasional dan 8 hari cuti bersama." },
+      { q: "Kenapa Isra Mikraj ada dua kali?", a: "Tahun Hijriah sekitar 11 hari lebih pendek dari tahun Masehi, jadi pada 2027 Isra Mikraj jatuh dua kali: 5 Januari (1448 H) dan 26 Desember (1449 H)." },
+      { q: "Apakah tanggal Hijriahnya pasti?", a: "Tanggal Hijriah dihitung dan bisa berbeda satu hari dari tanggal yang ditetapkan Kementerian Agama setelah rukyat." },
+      { q: "Apakah ada yang diunggah?", a: "Tidak. Kalender dibuat di browser Anda, dan file .ics dibuat di perangkat Anda." },
     ],
   },
   'thr-calculator': {

@@ -8,6 +8,8 @@ All notable changes to GoodWebTools are documented here.
 - **GoodWebTools Companion for Chrome:** right-click an image, selected text or a page to open it in the right tool, a toolbar launcher that searches every tool, tools in the side panel, tab and screen recording (download as video or GIF), full-page screenshots, saving a page's images, video and audio, and opening JSON, YAML, TOML and Markdown files in their viewers. Available on the Chrome Web Store.
 - **JSON, YAML and TOML Viewers** with a collapsible tree, search and copy-path. The JSON Viewer also reads JSON Lines, JSONC and JSON5.
 - **Guides:** step-by-step articles for everyday file tasks, each linked to the tool that does it.
+- **Kalender 2027 & Hari Libur Nasional:** the 2027 calendar with every national holiday and collective leave day from the official decree (SKB 3 Menteri), long weekends, Javanese pasaran and Hijri dates; prints on A4 and exports the holidays as an .ics file.
+- **Jadwal Sholat & Arah Kiblat:** prayer times for every Indonesian city or your location (Kemenag RI method), a monthly schedule to print or download, and the Qibla direction with a live compass on phones.
 - **Five new media tools:** **Media Info** (codecs, resolution, frame rate, bitrate, rotation and tags of any video or audio file), **Video Frame Grabber** (save the exact frame as PNG, JPG or WebP, or one every N seconds as a zip), **Rotate Video** (90°, 180° or 270° and mirror, without re-encoding), **Remove or Replace Audio** (mute a video or swap its sound, with the picture copied as is) and **HLS / TS to MP4** (join .ts segments or an unencrypted .m3u8 stream into one MP4).
 - **Contact** and **Terms of use** pages, a site footer, and this public changelog.
 
