@@ -2149,6 +2149,28 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'video-merge',
+    name: "Merge Videos",
+    category: 'Media',
+    route: '/tools/video-merge',
+    keywords: ["merge videos", "join videos", "combine videos", "video joiner", "video merger", "concatenate video", "gabung video", "menggabungkan video", "satukan video"],
+    icon: Combine,
+    summary: "Join video clips into one \u2014 lossless when they share a format",
+    load: () => import('@/islands/media/VideoMerge'),
+    status: 'beta'
+  },
+  {
+    id: 'video-crop',
+    name: "Crop Video",
+    category: 'Media',
+    route: '/tools/video-crop',
+    keywords: ["crop video", "video cropper", "9:16", "vertical video", "tiktok", "reels", "shorts", "instagram", "square video", "1:1", "4:5", "potong video", "crop video online"],
+    icon: Crop,
+    summary: "Crop a video to any area, or to 9:16, 1:1 or 4:5 for social media",
+    load: () => import('@/islands/media/VideoCrop'),
+    status: 'beta'
+  },
+  {
     id: 'video-compress',
     name: 'Video Compressor',
     category: 'Media',
