@@ -37,3 +37,52 @@ test('runs the quick test and shows results and connection details, logging noth
   await expect(page.getByTestId('verdict')).toBeVisible();
   expect(logged).toEqual([]);
 });
+
+test('a request blocked mid-test (like a bot check) is retried and the test still finishes', async ({ page }) => {
+  test.setTimeout(150_000);
+  let blocked = 0;
+  await page.route('https://speed.cloudflare.com/**', async route => {
+    const url = new URL(route.request().url());
+    const cors = { 'access-control-allow-origin': '*', 'timing-allow-origin': '*', 'server-timing': 'cfRequestDuration;dur=1' };
+    if (url.pathname === '/__down') {
+      const bytes = Number(url.searchParams.get('bytes') ?? 0);
+      // The first 100 kB download is refused without CORS headers, as Cloudflare's bot check does.
+      if (bytes === 100_000 && blocked === 0) { blocked++; return route.fulfill({ status: 403, body: 'Forbidden' }); }
+      return route.fulfill({ status: 200, body: Buffer.alloc(bytes), headers: cors });
+    }
+    return route.fulfill({ status: 200, body: '', headers: cors });
+  });
+  await page.goto('/tools/speed-test/');
+  await page.waitForFunction(() => {
+    const b = [...document.querySelectorAll('button')].find(x => x.textContent?.includes('Start test'));
+    return !!b && Object.keys(b).some(k => k.startsWith('__reactProps'));
+  });
+  await page.getByRole('button', { name: 'Quick test' }).click();
+  await page.getByRole('button', { name: 'Start test' }).click();
+  await expect(page.getByRole('button', { name: 'Test again' })).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByTestId('speed-download')).toHaveText(/^\d/);
+  await expect(page.getByText('couldn’t reach the test server', { exact: false })).toBeHidden();
+  expect(blocked).toBe(1);
+});
+
+test('when the server keeps refusing, it gives up after the retries and says so', async ({ page }) => {
+  test.setTimeout(150_000);
+  let refused = 0;
+  await page.route('https://speed.cloudflare.com/**', async route => {
+    const url = new URL(route.request().url());
+    const cors = { 'access-control-allow-origin': '*', 'timing-allow-origin': '*', 'server-timing': 'cfRequestDuration;dur=1' };
+    const bytes = Number(url.searchParams.get('bytes') ?? 0);
+    if (url.pathname === '/__down' && bytes === 100_000) { refused++; return route.fulfill({ status: 403, body: 'Forbidden' }); }
+    return route.fulfill({ status: 200, body: Buffer.alloc(bytes), headers: cors });
+  });
+  await page.goto('/tools/speed-test/');
+  await page.waitForFunction(() => {
+    const b = [...document.querySelectorAll('button')].find(x => x.textContent?.includes('Start test'));
+    return !!b && Object.keys(b).some(k => k.startsWith('__reactProps'));
+  });
+  await page.getByRole('button', { name: 'Quick test' }).click();
+  await page.getByRole('button', { name: 'Start test' }).click();
+  await expect(page.getByText('couldn’t reach the test server', { exact: false })).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByRole('button', { name: 'Start test' })).toBeVisible();
+  expect(refused).toBe(3); // first try + 2 retries
+});
