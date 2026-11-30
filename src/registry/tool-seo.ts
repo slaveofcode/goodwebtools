@@ -1216,6 +1216,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
+  'jadwal-sholat': {
+    title: "Prayer Times Indonesia & Qibla Direction — Kemenag Method",
+    description: "Free prayer times for every Indonesian city (Kemenag RI method), a monthly schedule to print, and the Qibla direction with a compass. Works offline, on your device.",
+    intro: "Prayer Times & Qibla Direction shows today's Imsak, Subuh, sunrise, Dhuha, Dzuhur, Ashar, Maghrib and Isya for any city in Indonesia — or for your current location — with a countdown to the next prayer. It uses the Kemenag RI method (Subuh 20°, Isya 18°, Ashar Shafi'i, 2-minute ihtiyat), gives a full monthly schedule you can print or download, and shows the Qibla direction, with a live compass on phones that have one. Everything is calculated on your device; your location is never sent anywhere.",
+    howTo: [
+      "Pick your city, or press Use my location.",
+      "Read today's times and the countdown to the next prayer.",
+      "Scroll to the monthly schedule — print it or download it as CSV.",
+      "For the Qibla, face the angle shown from north, or press Use compass on a phone and turn until the arrow points up.",
+    ],
+    faqs: [
+      { q: "Which calculation method is used?", a: "The Kemenag RI method used for official Indonesian schedules: Subuh at 20°, Isya at 18°, Ashar Shafi'i, Imsak 10 minutes before Subuh, and a 2-minute ihtiyat (safety margin), which you can switch off." },
+      { q: "Is my location sent anywhere?", a: "No. With Use my location, your position is read by your browser and the times are calculated on your device. Nothing is uploaded." },
+      { q: "Why can the times differ slightly from my mosque?", a: "Mosques sometimes round differently or use local corrections. Differences of a minute or two are normal." },
+      { q: "Does it work offline?", a: "Yes. Once the page has loaded it calculates everything without a connection, like every GoodWebTools tool." },
+    ],
+  },
   'thr-calculator': {
     title: 'THR Calculator — Tunjangan Hari Raya (Full & Prorated)',
     description: 'Calculate an employee’s THR under Indonesian rules: one month’s pay at 12+ months of service, prorated below that. Free and private, in your browser.',
@@ -4804,6 +4821,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data keuangan saya diunggah?', a: 'Tidak. Semua perhitungan berjalan di browser Anda; angka Anda tidak pernah meninggalkan perangkat.' },
       { q: 'Apa saja yang termasuk harta untuk zakat maal?', a: 'Umumnya kas, tabungan, emas dan perak, serta investasi yang dimiliki selama setahun — dikurangi utang jangka pendek. Masukkan nilai bersih Anda; konsultasikan ke ustadz untuk kasus khusus.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'jadwal-sholat': {
+    title: "Jadwal Sholat Hari Ini & Arah Kiblat — Metode Kemenag",
+    description: "Jadwal sholat gratis untuk semua kota di Indonesia (metode Kemenag RI), jadwal sebulan untuk dicetak, dan arah kiblat dengan kompas. Bekerja offline, di perangkat Anda.",
+    intro: "Jadwal Sholat & Arah Kiblat menampilkan waktu Imsak, Subuh, Terbit, Dhuha, Dzuhur, Ashar, Maghrib, dan Isya hari ini untuk kota mana pun di Indonesia — atau lokasi Anda sekarang — lengkap dengan hitung mundur ke sholat berikutnya. Tool ini memakai metode Kemenag RI (Subuh 20°, Isya 18°, Ashar Syafi'i, ihtiyat 2 menit), menyediakan jadwal sebulan penuh yang bisa dicetak atau diunduh, dan menunjukkan arah kiblat, dengan kompas langsung di ponsel yang punya sensor kompas. Semuanya dihitung di perangkat Anda; lokasi Anda tidak pernah dikirim ke mana pun.",
+    howTo: [
+      "Pilih kota Anda, atau tekan Pakai lokasi saya.",
+      "Lihat jadwal hari ini dan hitung mundur ke sholat berikutnya.",
+      "Gulir ke jadwal sebulan — cetak atau unduh sebagai CSV.",
+      "Untuk kiblat, hadap ke sudut yang ditampilkan dari arah utara, atau tekan Pakai kompas di ponsel lalu putar sampai panah menunjuk ke atas.",
+    ],
+    faqs: [
+      { q: "Metode perhitungan apa yang dipakai?", a: "Metode Kemenag RI yang dipakai untuk jadwal resmi di Indonesia: Subuh 20°, Isya 18°, Ashar Syafi'i, Imsak 10 menit sebelum Subuh, dan ihtiyat 2 menit, yang bisa Anda matikan." },
+      { q: "Apakah lokasi saya dikirim ke mana-mana?", a: "Tidak. Dengan Pakai lokasi saya, posisi Anda dibaca oleh browser dan jadwal dihitung di perangkat Anda. Tidak ada yang diunggah." },
+      { q: "Kenapa waktunya bisa sedikit berbeda dengan masjid saya?", a: "Masjid kadang membulatkan berbeda atau memakai koreksi setempat. Selisih satu-dua menit itu wajar." },
+      { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, semuanya dihitung tanpa koneksi, seperti semua tool GoodWebTools." },
     ],
   },
   'thr-calculator': {

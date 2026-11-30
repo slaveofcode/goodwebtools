@@ -1005,6 +1005,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'jadwal-sholat',
+    name: "Prayer Times & Qibla Direction",
+    category: 'Calculators',
+    route: '/tools/jadwal-sholat',
+    keywords: ["jadwal sholat", "jadwal shalat", "waktu sholat", "prayer times", "salah times", "imsak", "subuh", "maghrib", "arah kiblat", "qibla", "kiblat", "kemenag", "jadwal imsakiyah"],
+    icon: Compass,
+    summary: "Prayer times for any Indonesian city (Kemenag method) and the Qibla direction",
+    load: () => import('@/islands/calculators/JadwalSholat'),
+    status: 'beta'
+  },
+  {
     id: 'thr-calculator',
     name: 'THR Calculator',
     category: 'Calculators',
