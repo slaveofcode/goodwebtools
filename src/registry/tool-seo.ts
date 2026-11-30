@@ -1624,6 +1624,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the tool works with no internet connection.' },
     ],
   },
+  'excel-to-pdf': {
+    title: "Excel to PDF Converter — XLSX, XLS, CSV to PDF Online, Free",
+    description: "Free Excel to PDF converter: turn XLSX, XLS, ODS or CSV into a PDF with selectable text, fitted to the page, with gridlines and a repeated header. Nothing uploaded.",
+    intro: "Excel to PDF turns a spreadsheet into a clean PDF you can send or print. Choose which sheets to include, the paper size and orientation; wide sheets are scaled to fit the page and very wide ones are split across pages, and the first row can repeat at the top of every page. The PDF contains real text, so it stays sharp and searchable. Everything happens in your browser — your spreadsheet is never uploaded.",
+    howTo: [
+      "Drop an XLSX, XLS, ODS or CSV file onto the box.",
+      "Tick the sheets you want in the PDF.",
+      "Pick the paper size and orientation (Automatic turns wide sheets sideways), and choose gridlines and a repeated header row.",
+      "Press Convert to PDF, then Download PDF.",
+    ],
+    faqs: [
+      { q: "Is my spreadsheet uploaded?", a: "No. It's read and converted in your browser and never leaves your device." },
+      { q: "What happens to very wide sheets?", a: "Columns are shrunk to fit the page width; if that would make the text too small, the sheet is split into groups of columns on separate pages." },
+      { q: "Are formulas, colours and charts kept?", a: "The PDF shows each cell's value as Excel displays it. Formulas show their results; cell colours, images and charts aren't included." },
+      { q: "Why do some characters show as “?”", a: "The PDF uses a standard font that covers Western languages such as English and Indonesian. Characters from other scripts (e.g. Chinese or Arabic) appear as “?”, and the tool tells you when that happens." },
+    ],
+  },
   'pdf-to-excel': {
     title: 'PDF to Excel — Extract PDF Tables to CSV (Free, Private)',
     description: 'Extract tables and text from a PDF into a CSV you can open in Excel or Google Sheets. Best-effort, runs in your browser — your PDF is never uploaded.',
@@ -5280,6 +5297,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah?', a: 'Tidak. Imposisi dilakukan di browser Anda dengan pustaka PDF di perangkat, jadi berkas tidak pernah meninggalkan perangkat.' },
       { q: 'Apakah menangani jumlah halaman apa pun?', a: 'Ya. Jika dokumen bukan kelipatan empat, halaman kosong ditambahkan agar lipatan pas.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'excel-to-pdf': {
+    title: "Excel ke PDF — Ubah XLSX, XLS, CSV ke PDF Online, Gratis",
+    description: "Konverter Excel ke PDF gratis: ubah XLSX, XLS, ODS, atau CSV menjadi PDF dengan teks yang bisa dipilih, pas di halaman, dengan garis tabel dan header berulang. Tidak ada yang diunggah.",
+    intro: "Excel ke PDF mengubah spreadsheet menjadi PDF rapi yang siap dikirim atau dicetak. Pilih sheet yang ingin disertakan, ukuran kertas, dan orientasinya; sheet yang lebar dikecilkan agar pas di halaman dan yang sangat lebar dibagi ke beberapa halaman, serta baris pertama bisa diulang di atas setiap halaman. PDF-nya berisi teks asli, jadi tetap tajam dan bisa dicari. Semuanya terjadi di browser Anda — spreadsheet Anda tidak pernah diunggah.",
+    howTo: [
+      "Letakkan file XLSX, XLS, ODS, atau CSV di kotak.",
+      "Centang sheet yang ingin dimasukkan ke PDF.",
+      "Pilih ukuran kertas dan orientasi (Otomatis membuat sheet lebar menjadi mendatar), lalu pilih garis tabel dan header berulang.",
+      "Tekan Ubah ke PDF, lalu Unduh PDF.",
+    ],
+    faqs: [
+      { q: "Apakah spreadsheet saya diunggah?", a: "Tidak. File dibaca dan dikonversi di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Bagaimana dengan sheet yang sangat lebar?", a: "Kolom dikecilkan agar pas dengan lebar halaman; bila teks jadi terlalu kecil, sheet dibagi menjadi beberapa kelompok kolom di halaman terpisah." },
+      { q: "Apakah rumus, warna, dan grafik ikut?", a: "PDF menampilkan nilai setiap sel seperti yang ditampilkan Excel. Rumus ditampilkan hasilnya; warna sel, gambar, dan grafik tidak disertakan." },
+      { q: "Kenapa ada karakter yang tampil sebagai “?”", a: "PDF memakai font standar yang mencakup bahasa seperti Inggris dan Indonesia. Karakter dari aksara lain (mis. Tionghoa atau Arab) tampil sebagai “?”, dan tool ini memberi tahu bila hal itu terjadi." },
     ],
   },
   'pdf-to-excel': {

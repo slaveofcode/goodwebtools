@@ -1203,6 +1203,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'excel-to-pdf',
+    name: "Excel to PDF",
+    category: 'PDF',
+    route: '/tools/excel-to-pdf',
+    keywords: ["excel to pdf", "xlsx to pdf", "xls to pdf", "spreadsheet to pdf", "csv to pdf", "ods to pdf", "convert excel", "excel ke pdf", "ubah excel ke pdf"],
+    icon: FileSpreadsheet,
+    summary: "Convert XLSX, XLS, ODS or CSV spreadsheets to PDF with real text",
+    load: () => import('@/islands/pdf/ExcelToPdf'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-to-excel',
     name: 'PDF to Excel (CSV)',
     category: 'PDF',

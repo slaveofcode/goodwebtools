@@ -114,6 +114,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "pdf-fill": { name: "Isi PDF (Tambah Teks)", summary: "Ketik teks, centang, dan tanggal ke formulir PDF" },
   "pdf-redact": { name: "Redaksi PDF", summary: "Hapus permanen teks dan gambar sensitif dari PDF" },
   "pdf-scrub-metadata": { name: "Pembersih Metadata PDF", summary: "Hapus metadata penulis, tanggal, dan XMP tersembunyi dari PDF" },
+  "excel-to-pdf": { name: "Excel ke PDF", summary: "Ubah spreadsheet XLSX, XLS, ODS, atau CSV menjadi PDF dengan teks asli" },
   "pdf-to-excel": { name: "PDF ke Excel (CSV)", summary: "Ekstrak tabel dan teks PDF ke CSV untuk Excel (sebisa mungkin)" },
   "pdf-booklet": { name: "Imposisi Buklet PDF", summary: "Susun ulang halaman PDF untuk dicetak dan dilipat menjadi buklet" },
   "cron-expression": { name: "Ekspresi Cron", summary: "Uraikan dan jelaskan ekspresi cron beserta waktu jalan berikutnya" },
