@@ -7,13 +7,13 @@ import { isMobileDevice } from '@/tools/media/run-media.lib';
 import type { Lang } from '@/i18n/config';
 
 const TR: Record<Lang, {
-  intro: string; start: string; again: string; stop: string; running: string; quick: string; full: string; dataNote: (mb: number) => string;
+  intro: string; start: string; again: string; stop: string; running: string; retrying: string; quick: string; full: string; dataNote: (mb: number) => string;
   download: string; upload: string; latency: string; jitter: string; you: string; ip: string; network: string; server: string;
   goodFor: string; video4k: string; calls: string; gaming: string; failed: string; privacy: string;
 }> = {
   en: {
     intro: 'Test your internet speed — download, upload, latency (ping) and jitter — against Cloudflare’s worldwide network. Results stay on this page; they aren’t saved or sent anywhere.',
-    start: 'Start test', again: 'Test again', stop: 'Stop', running: 'Testing…', quick: 'Quick test', full: 'Full test',
+    start: 'Start test', again: 'Test again', stop: 'Stop', running: 'Testing…', retrying: 'A request was blocked — retrying…', quick: 'Quick test', full: 'Full test',
     dataNote: mb => `Uses about ${Math.round(mb)} MB of data.`, download: 'Download', upload: 'Upload', latency: 'Latency (ping)', jitter: 'Jitter',
     you: 'Your connection', ip: 'IP address', network: 'Network', server: 'Test server', goodFor: 'Good enough for',
     video4k: '4K video streaming', calls: 'Video calls', gaming: 'Online gaming', failed: 'The test couldn’t reach the test server. Check your connection and try again.',
@@ -21,7 +21,7 @@ const TR: Record<Lang, {
   },
   id: {
     intro: 'Tes kecepatan internet Anda — unduh, unggah, latensi (ping), dan jitter — ke jaringan global Cloudflare. Hasilnya hanya ada di halaman ini; tidak disimpan atau dikirim ke mana pun.',
-    start: 'Mulai tes', again: 'Tes lagi', stop: 'Berhenti', running: 'Mengetes…', quick: 'Tes cepat', full: 'Tes lengkap',
+    start: 'Mulai tes', again: 'Tes lagi', stop: 'Berhenti', running: 'Mengetes…', retrying: 'Ada permintaan yang diblokir — mencoba lagi…', quick: 'Tes cepat', full: 'Tes lengkap',
     dataNote: mb => `Memakai sekitar ${Math.round(mb)} MB kuota.`, download: 'Unduh', upload: 'Unggah', latency: 'Latensi (ping)', jitter: 'Jitter',
     you: 'Koneksi Anda', ip: 'Alamat IP', network: 'Jaringan', server: 'Server tes', goodFor: 'Cukup untuk',
     video4k: 'Streaming video 4K', calls: 'Panggilan video', gaming: 'Game online', failed: 'Tes tidak bisa menjangkau server. Periksa koneksi Anda lalu coba lagi.',
@@ -39,33 +39,54 @@ export default function SpeedTest({ lang = 'en' }: { lang?: Lang }) {
   const [summary, setSummary] = useState<Summary>({});
   const [meta, setMeta] = useState<ConnMeta | null>(null);
   const [error, setError] = useState('');
+  const [retrying, setRetrying] = useState(false);
   const engineRef = useRef<Engine | null>(null);
 
   useEffect(() => { if (isMobileDevice()) setPlan('quick'); }, []);
   useEffect(() => () => engineRef.current?.pause(), []);
 
+  // A request can be refused mid-test (e.g. a network or bot check blocking one
+  // download); the whole test then restarts, up to MAX_RETRIES times.
+  const MAX_RETRIES = 2;
+  const runEngine = async (attempt: number) => {
+    const { default: SpeedTestEngine } = await import('@cloudflare/speedtest');
+    const engine = new SpeedTestEngine({
+      autoStart: false,
+      measurements: MEASUREMENTS[plan] as never,
+      logMeasurementApiUrl: null,
+      logAimApiUrl: null,
+    }) as unknown as Engine;
+    engineRef.current = engine;
+    let failed = false;
+    engine.onResultsChange = () => { if (!failed) setSummary({ ...engine.results.getSummary() }); };
+    engine.onFinish = results => { if (!failed) { setSummary({ ...results.getSummary() }); setRetrying(false); setState('done'); } };
+    engine.onError = (m: string) => {
+      if (failed) return;
+      failed = true;
+      console.warn('[speed-test]', m);
+      engine.pause();
+      if (attempt < MAX_RETRIES && engineRef.current === engine) {
+        setRetrying(true);
+        setSummary({});
+        window.setTimeout(() => { if (engineRef.current === engine) void runEngine(attempt + 1); }, 1000);
+      } else {
+        setRetrying(false); setError(t.failed); setState('idle');
+      }
+    };
+    engine.play();
+  };
+
   const start = async () => {
-    setError(''); setSummary({}); setState('running');
+    setError(''); setSummary({}); setRetrying(false); setState('running');
     try {
       // Connection details come back as headers on a tiny test request.
       fetch('https://speed.cloudflare.com/__down?bytes=0', { cache: 'no-store' }).then(r => setMeta(parseMeta(r.headers))).catch(() => {});
-      const { default: SpeedTestEngine } = await import('@cloudflare/speedtest');
-      const engine = new SpeedTestEngine({
-        autoStart: false,
-        measurements: MEASUREMENTS[plan] as never,
-        logMeasurementApiUrl: null,
-        logAimApiUrl: null,
-      }) as unknown as Engine;
-      engineRef.current = engine;
-      engine.onResultsChange = () => setSummary({ ...engine.results.getSummary() });
-      engine.onFinish = results => { setSummary({ ...results.getSummary() }); setState('done'); };
-      engine.onError = (m: string) => { console.warn('[speed-test]', m); setError(t.failed); setState('idle'); engine.pause(); };
-      engine.play();
+      await runEngine(0);
     } catch {
       setError(t.failed); setState('idle');
     }
   };
-  const stop = () => { engineRef.current?.pause(); setState('done'); };
+  const stop = () => { const e = engineRef.current; engineRef.current = null; e?.pause(); setRetrying(false); setState('done'); };
 
   const ok = verdict(summary);
   const ms = (v?: number) => (v === undefined ? '—' : String(Math.round(v)));
@@ -91,7 +112,7 @@ export default function SpeedTest({ lang = 'en' }: { lang?: Lang }) {
         {state === 'running'
           ? <Button variant="secondary" onClick={stop}><Square className="h-4 w-4" />{t.stop}</Button>
           : <Button onClick={() => void start()}><Gauge className="h-4 w-4" />{state === 'done' ? t.again : t.start}</Button>}
-        {state === 'running' && <span className="self-center text-sm font-bold">{t.running}</span>}
+        {state === 'running' && <span className="self-center text-sm font-bold">{retrying ? t.retrying : t.running}</span>}
       </div>
       {error && <Alert variant="error">{error}</Alert>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
