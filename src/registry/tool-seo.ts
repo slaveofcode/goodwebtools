@@ -626,6 +626,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the generator works with no internet connection.' },
     ],
   },
+  'translator': {
+    title: "English to Indonesian Translator — Private & Offline, Free",
+    description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and after a one-time model download it works offline.",
+    intro: "The Offline Translator translates between English and Indonesian with an AI translation model that runs entirely on your device. Your text is never sent to a server, which makes it suitable for private messages, documents and work text. The first time you translate in a direction, the model (about 120 MB) is downloaded once and cached; after that it works even without a connection. Paste up to 20,000 characters, swap direction with one tap, and copy the result.",
+    howTo: [
+      "Type or paste your text into the left box.",
+      "Check the direction (English → Indonesian or Indonesian → English); tap the swap button to change it.",
+      "Press Translate — the first time, wait for the one-time model download.",
+      "Copy the translation from the right box.",
+    ],
+    faqs: [
+      { q: "Is my text sent anywhere?", a: "No. Translation runs on your device; only the model itself is downloaded the first time, and your text never leaves the browser." },
+      { q: "Does it work offline?", a: "Yes, after the first translation in each direction. The model is cached by your browser." },
+      { q: "How good are the translations?", a: "It uses OPUS-MT, an open translation model trained for English ⇄ Indonesian. It handles everyday and business text well; check important or legal text with a person." },
+      { q: "Which languages are supported?", a: "English and Indonesian, in both directions. More languages may follow." },
+    ],
+  },
   'word-counter': {
     title: 'Free Word Counter — Count Words, Characters & Reading Time',
     description: 'A free online word counter: count words, characters (with and without spaces), sentences, paragraphs, lines and reading time as you type. Runs in your browser — nothing is uploaded.',
@@ -1622,6 +1639,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded?', a: 'No. The imposition is done in your browser with an on-device PDF library, so your file never leaves your device.' },
       { q: 'Does it handle any page count?', a: 'Yes. If your document is not a multiple of four, blank pages are added so the fold works out correctly.' },
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the tool works with no internet connection.' },
+    ],
+  },
+  'excel-to-pdf': {
+    title: "Excel to PDF Converter — XLSX, XLS, CSV to PDF Online, Free",
+    description: "Free Excel to PDF converter: turn XLSX, XLS, ODS or CSV into a PDF with selectable text, fitted to the page, with gridlines and a repeated header. Nothing uploaded.",
+    intro: "Excel to PDF turns a spreadsheet into a clean PDF you can send or print. Choose which sheets to include, the paper size and orientation; wide sheets are scaled to fit the page and very wide ones are split across pages, and the first row can repeat at the top of every page. The PDF contains real text, so it stays sharp and searchable. Everything happens in your browser — your spreadsheet is never uploaded.",
+    howTo: [
+      "Drop an XLSX, XLS, ODS or CSV file onto the box.",
+      "Tick the sheets you want in the PDF.",
+      "Pick the paper size and orientation (Automatic turns wide sheets sideways), and choose gridlines and a repeated header row.",
+      "Press Convert to PDF, then Download PDF.",
+    ],
+    faqs: [
+      { q: "Is my spreadsheet uploaded?", a: "No. It's read and converted in your browser and never leaves your device." },
+      { q: "What happens to very wide sheets?", a: "Columns are shrunk to fit the page width; if that would make the text too small, the sheet is split into groups of columns on separate pages." },
+      { q: "Are formulas, colours and charts kept?", a: "The PDF shows each cell's value as Excel displays it. Formulas show their results; cell colours, images and charts aren't included." },
+      { q: "Why do some characters show as “?”", a: "The PDF uses a standard font that covers Western languages such as English and Indonesian. Characters from other scripts (e.g. Chinese or Arabic) appear as “?”, and the tool tells you when that happens." },
     ],
   },
   'pdf-to-excel': {
@@ -2948,6 +2982,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What\'s the difference between automatic and manual mode?', a: 'Automatic mode gives you a link to share and uses a tiny signaling server just to connect the devices. Manual mode uses no server — you copy-paste an offer code and an answer code between the two people yourself.' },
       { q: 'Why won\'t the connection complete?', a: 'Peer-to-peer connections are best-effort and can fail on strict or corporate networks. Adding your own TURN server under Advanced settings makes connections work in those cases.' },
       { q: 'Is there a file size limit?', a: 'There\'s no fixed cap — because the file streams directly between devices rather than through a server, large files are practical as long as both devices stay connected.' },
+    ],
+  },
+  'speed-test': {
+    title: "Internet Speed Test — Download, Upload, Ping & Jitter, Free",
+    description: "Free internet speed test: download and upload speed, ping (latency) and jitter, measured against Cloudflare's global network. Quick mode for mobile data. No ads, no logging.",
+    intro: "Internet Speed Test measures your connection: download and upload speed in Mbps, latency (ping) and jitter, plus whether it's good enough for 4K streaming, video calls and online gaming. It uses Cloudflare's open speed-test method against their nearest server, shows your IP address and network, and keeps the results on this page — nothing is saved or logged. A quick mode uses only about 12 MB, handy on mobile data.",
+    howTo: [
+      "Choose Quick test (about 12 MB, good for mobile data) or Full test (more accurate on fast lines).",
+      "Press Start test and wait about 20–40 seconds.",
+      "Read your download, upload, ping and jitter, and what the connection is good enough for.",
+      "Press Test again to compare — for example near and far from your Wi-Fi router.",
+    ],
+    faqs: [
+      { q: "Where is my speed measured?", a: "Against Cloudflare's public speed-test servers (speed.cloudflare.com), usually in a city near you. The page sends and receives test data only; your results aren't logged." },
+      { q: "Why is my result lower than my plan?", a: "Wi-Fi signal, other devices using the connection, and the time of day all affect it. Testing over a cable, close to the router, shows the line's real speed." },
+      { q: "How much data does it use?", a: "About 12 MB for the quick test and about 116 MB for the full test — keep that in mind on mobile data." },
+      { q: "What are ping and jitter?", a: "Ping (latency) is how long a message takes to the server and back; jitter is how much that time varies. Low values matter most for video calls and games." },
     ],
   },
   'video-call': {
@@ -4284,6 +4335,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat invoice bekerja tanpa koneksi internet.' },
     ],
   },
+  'translator': {
+    title: "Terjemahan Inggris ke Indonesia — Privat & Offline, Gratis",
+    description: "Penerjemah Inggris ⇄ Indonesia gratis yang berjalan di perangkat Anda: teks tidak pernah keluar dari browser, dan setelah unduhan model sekali, bisa dipakai offline.",
+    intro: "Penerjemah Offline menerjemahkan antara bahasa Inggris dan Indonesia dengan model terjemahan AI yang berjalan sepenuhnya di perangkat Anda. Teks Anda tidak pernah dikirim ke server, jadi cocok untuk pesan pribadi, dokumen, dan teks pekerjaan. Pertama kali menerjemahkan ke suatu arah, model (sekitar 120 MB) diunduh sekali lalu disimpan; setelah itu tetap bisa dipakai tanpa koneksi. Tempel hingga 20.000 karakter, tukar arah dengan sekali ketuk, lalu salin hasilnya.",
+    howTo: [
+      "Ketik atau tempel teks di kotak kiri.",
+      "Periksa arahnya (Inggris → Indonesia atau Indonesia → Inggris); ketuk tombol tukar untuk mengubahnya.",
+      "Tekan Terjemahkan — pertama kali, tunggu unduhan model yang hanya sekali.",
+      "Salin terjemahan dari kotak kanan.",
+    ],
+    faqs: [
+      { q: "Apakah teks saya dikirim ke mana-mana?", a: "Tidak. Terjemahan berjalan di perangkat Anda; hanya modelnya yang diunduh pertama kali, dan teks Anda tidak pernah keluar dari browser." },
+      { q: "Apakah bisa offline?", a: "Bisa, setelah terjemahan pertama untuk setiap arah. Modelnya disimpan oleh browser Anda." },
+      { q: "Seberapa bagus hasil terjemahannya?", a: "Tool ini memakai OPUS-MT, model terjemahan terbuka yang dilatih untuk Inggris ⇄ Indonesia. Hasilnya baik untuk teks sehari-hari dan bisnis; periksa teks penting atau hukum dengan penerjemah manusia." },
+      { q: "Bahasa apa saja yang didukung?", a: "Inggris dan Indonesia, dua arah. Bahasa lain mungkin menyusul." },
+    ],
+  },
   'word-counter': {
     title: 'Penghitung Kata Gratis — Hitung Kata, Karakter & Waktu Baca',
     description: 'Penghitung kata online gratis: hitung kata, karakter (dengan dan tanpa spasi), kalimat, paragraf, baris, dan waktu baca saat Anda mengetik. Berjalan di browser Anda — tidak ada yang diunggah.',
@@ -5280,6 +5348,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah?', a: 'Tidak. Imposisi dilakukan di browser Anda dengan pustaka PDF di perangkat, jadi berkas tidak pernah meninggalkan perangkat.' },
       { q: 'Apakah menangani jumlah halaman apa pun?', a: 'Ya. Jika dokumen bukan kelipatan empat, halaman kosong ditambahkan agar lipatan pas.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'excel-to-pdf': {
+    title: "Excel ke PDF — Ubah XLSX, XLS, CSV ke PDF Online, Gratis",
+    description: "Konverter Excel ke PDF gratis: ubah XLSX, XLS, ODS, atau CSV menjadi PDF dengan teks yang bisa dipilih, pas di halaman, dengan garis tabel dan header berulang. Tidak ada yang diunggah.",
+    intro: "Excel ke PDF mengubah spreadsheet menjadi PDF rapi yang siap dikirim atau dicetak. Pilih sheet yang ingin disertakan, ukuran kertas, dan orientasinya; sheet yang lebar dikecilkan agar pas di halaman dan yang sangat lebar dibagi ke beberapa halaman, serta baris pertama bisa diulang di atas setiap halaman. PDF-nya berisi teks asli, jadi tetap tajam dan bisa dicari. Semuanya terjadi di browser Anda — spreadsheet Anda tidak pernah diunggah.",
+    howTo: [
+      "Letakkan file XLSX, XLS, ODS, atau CSV di kotak.",
+      "Centang sheet yang ingin dimasukkan ke PDF.",
+      "Pilih ukuran kertas dan orientasi (Otomatis membuat sheet lebar menjadi mendatar), lalu pilih garis tabel dan header berulang.",
+      "Tekan Ubah ke PDF, lalu Unduh PDF.",
+    ],
+    faqs: [
+      { q: "Apakah spreadsheet saya diunggah?", a: "Tidak. File dibaca dan dikonversi di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Bagaimana dengan sheet yang sangat lebar?", a: "Kolom dikecilkan agar pas dengan lebar halaman; bila teks jadi terlalu kecil, sheet dibagi menjadi beberapa kelompok kolom di halaman terpisah." },
+      { q: "Apakah rumus, warna, dan grafik ikut?", a: "PDF menampilkan nilai setiap sel seperti yang ditampilkan Excel. Rumus ditampilkan hasilnya; warna sel, gambar, dan grafik tidak disertakan." },
+      { q: "Kenapa ada karakter yang tampil sebagai “?”", a: "PDF memakai font standar yang mencakup bahasa seperti Inggris dan Indonesia. Karakter dari aksara lain (mis. Tionghoa atau Arab) tampil sebagai “?”, dan tool ini memberi tahu bila hal itu terjadi." },
     ],
   },
   'pdf-to-excel': {
@@ -6606,6 +6691,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa perbedaan antara mode otomatis dan manual?', a: 'Mode otomatis memberi Anda tautan untuk dibagikan dan menggunakan server sinyal kecil hanya untuk menghubungkan perangkat. Mode manual tidak menggunakan server — Anda sendiri yang menyalin-tempel kode offer dan kode answer antara kedua orang.' },
       { q: 'Mengapa koneksi tidak selesai?', a: 'Koneksi peer-to-peer bersifat best-effort dan bisa gagal pada jaringan yang ketat atau korporat. Menambahkan server TURN Anda sendiri di bawah Advanced settings membuat koneksi berhasil dalam kasus tersebut.' },
       { q: 'Apakah ada batasan ukuran berkas?', a: 'Tidak ada batas tetap — karena berkas dialirkan langsung antar perangkat alih-alih melalui server, berkas besar tetap praktis selama kedua perangkat tetap terhubung.' },
+    ],
+  },
+  'speed-test': {
+    title: "Tes Kecepatan Internet — Unduh, Unggah, Ping & Jitter, Gratis",
+    description: "Tes kecepatan internet gratis: kecepatan unduh dan unggah, ping (latensi), dan jitter, diukur ke jaringan global Cloudflare. Mode cepat untuk kuota seluler. Tanpa iklan, tanpa pencatatan.",
+    intro: "Tes Kecepatan Internet mengukur koneksi Anda: kecepatan unduh dan unggah dalam Mbps, latensi (ping), dan jitter, serta apakah cukup untuk streaming 4K, panggilan video, dan game online. Tool ini memakai metode tes kecepatan terbuka Cloudflare ke server terdekat mereka, menampilkan alamat IP dan jaringan Anda, dan hasilnya hanya ada di halaman ini — tidak disimpan atau dicatat. Mode cepat hanya memakai sekitar 12 MB, cocok untuk kuota seluler.",
+    howTo: [
+      "Pilih Tes cepat (sekitar 12 MB, cocok untuk kuota seluler) atau Tes lengkap (lebih akurat untuk koneksi cepat).",
+      "Tekan Mulai tes dan tunggu sekitar 20–40 detik.",
+      "Lihat kecepatan unduh, unggah, ping, dan jitter, serta koneksi Anda cukup untuk apa.",
+      "Tekan Tes lagi untuk membandingkan — misalnya dekat dan jauh dari router Wi-Fi.",
+    ],
+    faqs: [
+      { q: "Kecepatan saya diukur ke mana?", a: "Ke server tes kecepatan publik Cloudflare (speed.cloudflare.com), biasanya di kota terdekat. Halaman ini hanya mengirim dan menerima data tes; hasilnya tidak dicatat." },
+      { q: "Kenapa hasilnya lebih rendah dari paket saya?", a: "Sinyal Wi-Fi, perangkat lain yang memakai koneksi, dan jam pemakaian memengaruhinya. Tes lewat kabel atau dekat router menunjukkan kecepatan jalur yang sebenarnya." },
+      { q: "Berapa kuota yang terpakai?", a: "Sekitar 12 MB untuk tes cepat dan sekitar 116 MB untuk tes lengkap — perhatikan bila memakai kuota seluler." },
+      { q: "Apa itu ping dan jitter?", a: "Ping (latensi) adalah waktu pesan ke server dan kembali; jitter adalah seberapa besar waktu itu berubah-ubah. Nilai yang rendah paling penting untuk panggilan video dan game." },
     ],
   },
   'video-call': {

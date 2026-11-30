@@ -9,6 +9,9 @@ All notable changes to GoodWebTools are documented here.
 - **JSON, YAML and TOML Viewers** with a collapsible tree, search and copy-path. The JSON Viewer also reads JSON Lines, JSONC and JSON5.
 - **Guides:** step-by-step articles for everyday file tasks, each linked to the tool that does it.
 - **Kalender 2027 & Hari Libur Nasional:** the 2027 calendar with every national holiday and collective leave day from the official decree (SKB 3 Menteri), long weekends, Javanese pasaran and Hijri dates; prints on A4 and exports the holidays as an .ics file.
+- **Excel to PDF:** XLSX, XLS, ODS or CSV to a PDF with real, selectable text — sheets fitted to the page or split across pages, gridlines and a repeated header row.
+- **Internet Speed Test:** download, upload, ping and jitter against Cloudflare's network, with a quick mode for mobile data; results aren't logged.
+- **Offline Translator (English ⇄ Indonesian):** translation that runs on your device after a one-time model download; your text never leaves the browser.
 - **Merge Videos:** join clips into one in any order — instantly and without quality loss when they share a format, otherwise re-encoded to one MP4 with the sound kept in sync.
 - **Crop Video:** crop to any area or to 9:16 (TikTok, Reels, Shorts), 1:1 or 4:5 with a box you drag and resize, using the hardware encoder.
 - **Jadwal Sholat & Arah Kiblat:** prayer times for every Indonesian city or your location (Kemenag RI method), a monthly schedule to print or download, and the Qibla direction with a live compass on phones.
