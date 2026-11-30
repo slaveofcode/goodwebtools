@@ -99,6 +99,8 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "scientific-calculator": { name: "Kalkulator Ilmiah", summary: "Kalkulator ilmiah dengan fungsi, pangkat & konstanta" },
   "kpr-calculator": { name: "Kalkulator KPR / Cicilan Rumah", summary: "Hitung cicilan bulanan KPR dan amortisasi" },
   "zakat-calculator": { name: "Kalkulator Zakat", summary: "Hitung zakat maal dan zakat penghasilan (2,5%)" },
+  "jadwal-sholat": { name: "Jadwal Sholat & Arah Kiblat", summary: "Jadwal sholat kota mana pun di Indonesia (metode Kemenag) dan arah kiblat" },
+  "kalender-indonesia": { name: "Kalender 2027 & Hari Libur Nasional", summary: "Kalender 2027 dengan libur nasional, cuti bersama, pasaran Jawa, dan tanggal Hijriah" },
   "thr-calculator": { name: "Kalkulator THR", summary: "Hitung THR (tunjangan hari raya), penuh atau prorata" },
   "wheel-spinner": { name: "Roda Putar / Pemilih Acak", summary: "Putar roda untuk memilih nama atau opsi secara acak" },
   "2048": { name: "Game 2048", summary: "Mainkan 2048 dengan undo dan cheat auto-play" },
