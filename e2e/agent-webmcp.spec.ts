@@ -79,9 +79,11 @@ test('page tool runs on the files the user added and saves the result', async ({
   await expect(call(page, 'run_pdf_merge')).rejects.toThrow(/Ask the user/);
   const input = page.locator('input[type=file]');
   // Added one at a time, as people often do; wait for each to be listed.
-  // The tool's island may still be hydrating, so re-add until the page lists the file.
+  // The tool's island may still be hydrating, so re-add until the page lists the
+  // file. Clear first: re-setting the same file fires no change event.
   for (const name of ['a.pdf', 'b.pdf']) {
     await expect(async () => {
+      await input.setInputFiles([]);
       await input.setInputFiles(path.join(__dirname, 'fixtures', name));
       await expect(page.getByText(name)).toBeVisible({ timeout: 1000 });
     }).toPass(COLD);
