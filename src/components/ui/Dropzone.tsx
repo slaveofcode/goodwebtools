@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useUi } from '@/i18n/shared';
+import { setPageFiles } from '@/services/agent/page-files';
 
 export interface DropzoneProps {
   onDrop: (files: File[]) => void | Promise<void>;
@@ -26,11 +27,13 @@ export function Dropzone({ onDrop, accept, multiple = true, children }: Dropzone
     e.preventDefault();
     setIsDragging(false);
     const files = Array.from(e.dataTransfer.files);
+    setPageFiles(files);
     await onDrop(files);
   }, [onDrop]);
 
   const handleFileInput = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files ? Array.from(e.target.files) : [];
+    setPageFiles(files);
     await onDrop(files);
   }, [onDrop]);
 

@@ -1,3 +1,5 @@
+import { announceDownload } from '@/services/agent/agent-status';
+
 export interface BlobFile {
   blob: Blob;
   filename: string;
@@ -14,6 +16,7 @@ export class DownloadService {
         const writable = await handle.createWritable();
         await writable.write(blob);
         await writable.close();
+        announceDownload(blob, filename);
         return;
       } catch (error) {
         // User cancelled or API not available, fall through to blob URL
@@ -34,6 +37,7 @@ export class DownloadService {
     // download on mobile browsers and Firefox — a detached <a>.click() is ignored.
     document.body.appendChild(link);
     link.click();
+    announceDownload(blob, filename);
 
     // Keep the object URL alive well past the click. Mobile browsers and large
     // blobs (e.g. a compressed video) hand off to the download manager

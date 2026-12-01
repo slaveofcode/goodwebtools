@@ -31,6 +31,13 @@ describe('toolMarkdown', () => {
 
 describe('llmsIndex (llms.txt)', () => {
   const txt = llmsIndex({ tools, categories, guides, origin: ORIGIN });
+  it('tells browser agents about fill-in links, the status signal and WebMCP', () => {
+    expect(txt).toContain('## For agents');
+    expect(txt).toContain('?text2=');
+    expect(txt).toContain('#gwt-agent-status');
+    expect(txt).toContain('run_<tool_id>');
+    expect(txt.indexOf('## For agents')).toBeLessThan(txt.indexOf('## Optional'));
+  });
   it('follows the llms.txt layout: title, summary, then link sections', () => {
     expect(txt.startsWith('# GoodWebTools\n\n> ')).toBe(true);
     expect(txt).toContain('## PDF\n\nPDF tools.\n\n- [Merge PDFs](https://goodwebtools.com/tools/merge-pdf.md): Combine PDFs into one');

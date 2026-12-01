@@ -6,6 +6,10 @@ import ReportDialog from '@/islands/report/ReportDialog';
 import { installGlobalCapture } from '@/services/report/breadcrumbs';
 import { openReportDialog } from '@/services/report/reporter';
 import { runHandoff } from '@/services/companion-handoff';
+import { runUrlPrefill } from '@/services/agent/url-prefill';
+import { ensureStatusElement } from '@/services/agent/agent-status';
+import { registerPageTools } from '@/services/agent/webmcp';
+import { clearPageFiles } from '@/services/agent/page-files';
 import ExtensionPromo from '@/islands/ExtensionPromo';
 
 interface ToolHostProps {
@@ -67,6 +71,13 @@ export default function ToolHost({ toolId, lang }: ToolHostProps) {
   useEffect(() => { installGlobalCapture(); }, []);
   // Data handed over by the Companion extension (right-click menu / launcher).
   useEffect(() => { void runHandoff(); }, []);
+  // Agents: fill-in links (?text=…) and a status signal they can read.
+  useEffect(() => { ensureStatusElement(); void runUrlPrefill(); }, []);
+  // WebMCP: this tool's actions for browser AI agents (no-op where unsupported).
+  useEffect(() => {
+    const off = registerPageTools(toolId);
+    return () => { off(); clearPageFiles(); };
+  }, [toolId]);
 
   // `tool` is a stable registry reference derived from `toolId`, so keying on
   // both is equivalent to keying on `toolId` alone — and satisfies the linter.
