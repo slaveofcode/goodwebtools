@@ -20,8 +20,10 @@ describe('agent status — a signal agents can read when a tool is done', () => 
   });
   it('creates the element when needed and reports errors and work in progress', () => {
     announce('working', 'Compressing… 40%');
-    expect(document.getElementById(STATUS_ID)!.textContent).toBe('Working: Compressing… 40%');
+    expect(document.getElementById(STATUS_ID)!.textContent).toBe('Working 40%');
+    expect(document.getElementById(STATUS_ID)!.dataset.message).toBe('Compressing… 40%');
     announce('error', 'This video has no audio track.');
-    expect(document.getElementById(STATUS_ID)!.textContent).toBe('Error: This video has no audio track.');
+    expect(document.getElementById(STATUS_ID)!.textContent).toBe('Error — see the message on the page');
+    expect(document.getElementById(STATUS_ID)!.dataset.message).toBe('This video has no audio track.');
   });
 });

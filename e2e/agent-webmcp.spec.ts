@@ -73,8 +73,11 @@ test('page tool runs on the files the user added and saves the result', async ({
   // Without files the agent is told to ask the user.
   await expect(call(page, 'run_pdf_merge')).rejects.toThrow(/Ask the user/);
   const input = page.locator('input[type=file]');
+  // Added one at a time, as people often do; wait for each to be listed.
   await input.setInputFiles(path.join(__dirname, 'fixtures/a.pdf'));
+  await expect(page.getByText('a.pdf')).toBeVisible();
   await input.setInputFiles(path.join(__dirname, 'fixtures/b.pdf'));
+  await expect(page.getByText('b.pdf')).toBeVisible();
   const [dl, out] = await Promise.all([page.waitForEvent('download'), call(page, 'run_pdf_merge')]);
   expect(dl.suggestedFilename()).toMatch(/\.pdf$/);
   expect(out).toMatch(/Saved .*\.pdf/);

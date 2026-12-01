@@ -38,7 +38,13 @@ export function announce(state: AgentState, message: string, detail?: Record<str
   const el = ensureStatusElement();
   if (el) {
     el.dataset.state = state;
-    el.textContent = `${LABEL[state]}: ${message}`;
+    el.dataset.message = message;
+    // Errors and progress are already on the page (the alert, the progress
+    // bar); repeating their words here would make screen readers say them
+    // twice. The full message is in data-message, get_status and the event.
+    el.textContent = state === 'error' ? 'Error — see the message on the page'
+      : state === 'working' ? `Working${/\d+%$/.test(message) ? ` ${message.match(/\d+%$/)![0]}` : ''}`
+      : `${LABEL[state]}: ${message}`;
   }
   document.documentElement.dataset.gwtStatus = state;
   window.dispatchEvent(new CustomEvent('gwt:status', { detail: last }));

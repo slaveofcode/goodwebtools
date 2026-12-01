@@ -38,7 +38,7 @@ const AGENTS = (origin: string) => `## For agents
 Agents that use a browser can work a tool page directly; everything still runs in the user's tab.
 
 - Fill-in links: add \`?text=\` to a text tool's URL to fill its main box, and \`?text2=\` for a second box (e.g. ${origin}/tools/text-diff/?text=a&text2=b). Some tools also read \`?n=\`, \`?size=\` or \`?url=\`.
-- Status: the page reports progress in an element \`#gwt-agent-status\` (and \`<html data-gwt-status>\`): \`idle\`, \`working\`, \`done\` (e.g. "Done: Downloaded merged.pdf (1.2 MB)") or \`error\` with the message. It also fires a \`gwt:status\` event.
+- Status: the page reports progress in an element \`#gwt-agent-status\` (and \`<html data-gwt-status>\`): \`idle\`, \`working\`, \`done\` (e.g. "Done: Downloaded merged.pdf (1.2 MB)") or \`error\`; its \`data-state\` and \`data-message\` attributes hold the state and the full message (an error's text is also shown on the page). It also fires a \`gwt:status\` event.
 - Files: the user picks or drops files on the page; agents can't upload them for the user.
 - WebMCP: in browsers with WebMCP (\`document.modelContext\`), every page registers \`search_tools\`, \`get_tool_instructions\`, \`open_tool\` and \`get_status\`, and tool pages register their actions as \`run_<tool_id>\` (e.g. \`run_json_format\`, \`run_pdf_merge\`), which use the files the user added on the page.`;
 
