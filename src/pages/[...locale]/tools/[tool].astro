@@ -96,6 +96,7 @@ if (seo?.faqs && seo.faqs.length > 0) {
   localized
   manifestHref={`/manifests/${tool.id}.webmanifest`}
   appleTouchIcon={`/manifests/icons/${tool.id}-180.png`}
+  markdownHref={tool.desktopOnly ? undefined : `/tools/${tool.id}.md`}
 >
   <main class="page-container py-8">
     <nav aria-label={t(lang, 'a11y.breadcrumb')} class="mb-4" data-embed-hide>
