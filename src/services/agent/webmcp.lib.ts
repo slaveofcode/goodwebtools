@@ -48,12 +48,23 @@ export function resultText(r: ExecResult, saved = false): string {
 export interface ToolHit { id: string; name: string; category: string; summary: string; url: string }
 
 /** Tools matching a request, best first, with their page URLs. */
+/** How many of the query's words appear in a tool's name or id (tie-break for equally confident matches). */
+function nameScore(query: string, id: string, name: string): number {
+  const hay = `${id.replace(/-/g, ' ')} ${name}`.toLowerCase();
+  return query.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && hay.includes(w)).length;
+}
+
 export function searchToolsResult(query: string, limit: number, origin: string): ToolHit[] {
-  return routeQuery(query, Math.max(1, Math.min(10, limit))).candidates.map(c => ({
-    id: c.id,
-    name: c.name,
-    category: c.category,
-    summary: getToolById(c.id)?.summary ?? '',
-    url: `${origin}${c.route.replace(/\/?$/, '/')}`,
-  }));
+  const n = Math.max(1, Math.min(10, limit));
+  return routeQuery(query, 10).candidates
+    .map((c, i) => ({ c, i, s: nameScore(query, c.id, c.name) }))
+    .sort((a, b) => b.c.confidence - a.c.confidence || b.s - a.s || a.i - b.i)
+    .slice(0, n)
+    .map(({ c }) => ({
+      id: c.id,
+      name: c.name,
+      category: c.category,
+      summary: getToolById(c.id)?.summary ?? '',
+      url: `${origin}${c.route.replace(/\/?$/, '/')}`,
+    }));
 }

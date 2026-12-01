@@ -53,4 +53,8 @@ describe('searchToolsResult', () => {
     expect(r.length).toBeLessThanOrEqual(3);
     expect(r[0].summary).toBeTruthy();
   });
+  it('search_tools prefers the tool named for the task when matches tie', () => {
+    expect(searchToolsResult('compress pdf', 3, '')[0].id).toBe('pdf-compress');
+    expect(searchToolsResult('merge pdf files', 3, '')[0].id).toBe('pdf-merge');
+  });
 });
