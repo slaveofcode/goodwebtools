@@ -203,6 +203,8 @@ export default defineConfig({
         // instead of precaching them into the service worker. The DB Diagram tool's
         // chunk (~16 MB, bundles @dbml/core + react-flow) is the same case.
         globIgnores: [
+          // Files for AI agents (llms.txt, llms-full.txt) — fetched by crawlers, not needed offline.
+          '**/llms*.txt',
           '**/mediabunny*.js',
           '**/ts.worker-*.js',
           '**/editor.worker-*.js',
