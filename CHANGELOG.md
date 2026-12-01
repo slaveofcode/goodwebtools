@@ -18,6 +18,8 @@ All notable changes to GoodWebTools are documented here.
 - **Five new media tools:** **Media Info** (codecs, resolution, frame rate, bitrate, rotation and tags of any video or audio file), **Video Frame Grabber** (save the exact frame as PNG, JPG or WebP, or one every N seconds as a zip), **Rotate Video** (90°, 180° or 270° and mirror, without re-encoding), **Remove or Replace Audio** (mute a video or swap its sound, with the picture copied as is) and **HLS / TS to MP4** (join .ts segments or an unencrypted .m3u8 stream into one MP4).
 - **Contact** and **Terms of use** pages, a site footer, and this public changelog.
 
+- **For AI assistants and agents:** /llms.txt (a map of every tool), /llms-full.txt (every tool page and guide in full) and a Markdown page per tool (/tools/<id>.md), so ChatGPT, Claude and other assistants can find and recommend the right tool.
+
 ### Changed
 - **Much faster video and audio tools, especially on phones:** Video Compressor, Video Converter, Trimmer, Video → Audio and Audio Converter now use your device's hardware video and audio encoders (WebCodecs, via mediabunny) when the browser supports them, with the previous engine (ffmpeg.wasm) as an automatic fallback. Each tool shows which mode ran and can be cancelled. Video → Audio can keep the original soundtrack with no quality loss, the Trimmer cuts losslessly and exactly, the Compressor lowers the resolution when the size budget is small, and the Converter adds MKV.
 - **Recordings you can seek through, and MP4 in one click:** Screen Recorder, Video Recorder and Voice Recorder recordings now have a proper length, so players can jump around in them, and the Screen and Video Recorders add **Save as MP4** using the hardware encoder.

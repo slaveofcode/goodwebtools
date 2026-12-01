@@ -26,6 +26,8 @@ export interface Props {
   appleTouchIcon?: string;
   /** Replace the "<title> | GoodWebTools" pattern entirely. */
   fullTitle?: string;
+  /** A Markdown version of this page for AI agents (tool pages: /tools/<id>.md). */
+  markdownHref?: string;
   /** JSON-LD structured data object(s) to embed. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Current locale (sets <html lang> + og:locale). */
@@ -42,6 +44,7 @@ const {
   canonical,
   noindex = false,
   ads = true,
+  markdownHref,
   fullTitle,
   jsonLd,
   lang = DEFAULT_LOCALE,
@@ -89,6 +92,8 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
     <link rel="canonical" href={canonicalURL} />
     {alternates.map(a => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+    {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <meta name="robots" content={noindex || NOINDEX ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="generator" content={Astro.generator} />
 
