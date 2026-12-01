@@ -1,6 +1,7 @@
 // src/services/download/index.ts
 import { isTauri } from '../platform';
 import type { DownloadService, BlobFile } from './types';
+import { announce, announceDownload } from '@/services/agent/agent-status';
 
 let instance: DownloadService | null = null;
 
@@ -21,12 +22,16 @@ async function getInstance(): Promise<DownloadService> {
 export const downloadService = {
   async download(blob: Blob, filename: string) {
     const service = await getInstance();
-    return service.download(blob, filename);
+    const r = await service.download(blob, filename);
+    announceDownload(blob, filename);
+    return r;
   },
 
   async downloadZip(files: BlobFile[], zipName: string) {
     const service = await getInstance();
-    return service.downloadZip(files, zipName);
+    const r = await service.downloadZip(files, zipName);
+    announce('done', `Downloaded ${zipName} (${files.length} files)`, { filename: zipName, files: files.length });
+    return r;
   },
 
   getCapabilities() {

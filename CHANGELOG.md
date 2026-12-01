@@ -19,6 +19,7 @@ All notable changes to GoodWebTools are documented here.
 - **Contact** and **Terms of use** pages, a site footer, and this public changelog.
 
 - **For AI assistants and agents:** /llms.txt (a map of every tool), /llms-full.txt (every tool page and guide in full) and a Markdown page per tool (/tools/<id>.md), so ChatGPT, Claude and other assistants can find and recommend the right tool.
+- **Browser agents can run the tools:** fill-in links (`?text=`, `?text2=`) for any text tool, a status signal that says when a tool is working, done (with the file it saved) or hit an error, and WebMCP support: in browsers with it, an AI assistant can search the tools, open one and run its action on the files you added, all on your device.
 
 ### Changed
 - **Much faster video and audio tools, especially on phones:** Video Compressor, Video Converter, Trimmer, Video → Audio and Audio Converter now use your device's hardware video and audio encoders (WebCodecs, via mediabunny) when the browser supports them, with the previous engine (ffmpeg.wasm) as an automatic fallback. Each tool shows which mode ran and can be cancelled. Video → Audio can keep the original soundtrack with no quality loss, the Trimmer cuts losslessly and exactly, the Compressor lowers the resolution when the size budget is small, and the Converter adds MKV.

@@ -6,6 +6,7 @@ import { CommandPalette } from './CommandPalette';
 import { Modal } from '@/components/ui/Modal';
 import { initTheme } from '@/stores/theme.store';
 import { isTauri } from '@/services/platform';
+import { registerSiteTools } from '@/services/agent/webmcp';
 import { REPO_URL } from '@/config';
 import type { Lang } from '@/i18n/config';
 
@@ -79,6 +80,9 @@ export function ShellIsland() {
     document.addEventListener('astro:page-load', syncLang);
     return () => document.removeEventListener('astro:page-load', syncLang);
   }, []);
+
+  // WebMCP: site-wide actions for browser AI agents (no-op where unsupported).
+  useEffect(() => registerSiteTools(), []);
 
   // Close the mobile overflow menu on outside click, Escape, or navigation.
   useEffect(() => {

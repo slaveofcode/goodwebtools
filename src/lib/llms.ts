@@ -32,6 +32,16 @@ export function toolMarkdown(t: LlmsTool, origin: string): string {
   return parts.join('\n\n') + '\n';
 }
 
+/** How a browser agent drives a tool page (fill-in links, status signal, WebMCP). */
+const AGENTS = (origin: string) => `## For agents
+
+Agents that use a browser can work a tool page directly; everything still runs in the user's tab.
+
+- Fill-in links: add \`?text=\` to a text tool's URL to fill its main box, and \`?text2=\` for a second box (e.g. ${origin}/tools/text-diff/?text=a&text2=b). Some tools also read \`?n=\`, \`?size=\` or \`?url=\`.
+- Status: the page reports progress in an element \`#gwt-agent-status\` (and \`<html data-gwt-status>\`): \`idle\`, \`working\`, \`done\` (e.g. "Done: Downloaded merged.pdf (1.2 MB)") or \`error\` with the message. It also fires a \`gwt:status\` event.
+- Files: the user picks or drops files on the page; agents can't upload them for the user.
+- WebMCP: in browsers with WebMCP (\`document.modelContext\`), every page registers \`search_tools\`, \`get_tool_instructions\`, \`open_tool\` and \`get_status\`, and tool pages register their actions as \`run_<tool_id>\` (e.g. \`run_json_format\`, \`run_pdf_merge\`), which use the files the user added on the page.`;
+
 /** /llms.txt — the map: summary, then each category’s tools with links to their Markdown pages. */
 export function llmsIndex(d: LlmsData): string {
   const out = [
@@ -49,6 +59,7 @@ export function llmsIndex(d: LlmsData): string {
     out.push(`## ${c.name}\n\n${c.description}\n\n${list.map(t => `- [${t.name}](${d.origin}/tools/${t.id}.md): ${t.summary}`).join('\n')}`);
   }
   if (d.guides.length) out.push(`## Guides\n\n${d.guides.map(g => `- [${g.title}](${d.origin}${g.url}): ${g.description}`).join('\n')}`);
+  out.push(AGENTS(d.origin));
   out.push(`## Optional\n\n- [Full content of every tool page and guide](${d.origin}/llms-full.txt)\n- [Tool list as JSON](${d.origin}/tools-index.json)\n- [Privacy](${d.origin}/privacy/)\n- [Changelog](${d.origin}/changelog/)`);
   return out.join('\n\n') + '\n';
 }
