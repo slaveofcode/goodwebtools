@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { announce } from '@/services/agent/agent-status';
 
 interface AlertProps {
   variant: 'error' | 'success';
@@ -7,8 +9,17 @@ interface AlertProps {
 
 export function Alert({ variant, children }: AlertProps) {
   const isError = variant === 'error';
+  const ref = useRef<HTMLDivElement>(null);
+  const said = useRef('');
+  // Tell agents driving the page that something went wrong (and what) — once per message.
+  useEffect(() => {
+    const text = ref.current?.textContent?.trim() ?? '';
+    if (isError && text && text !== said.current) { said.current = text; announce('error', text); }
+  });
   return (
     <div
+      ref={ref}
+      role={isError ? 'alert' : undefined}
       className={`flex items-start gap-2 border-2 border-border p-3 text-sm font-medium shadow-brutal-sm ${
         isError
           ? 'bg-red-400 text-black'
