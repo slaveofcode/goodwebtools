@@ -69,6 +69,64 @@ export const CLOUD_PRESETS: Record<string, CloudPreset> = {
   anthropic: { label: 'Anthropic (Claude)', baseUrl: 'https://api.anthropic.com', model: 'claude-3-5-haiku-latest', kind: 'anthropic' },
 };
 
+/**
+ * "Free" cloud: a free OpenRouter key first (the openrouter/free router picks a
+ * free model that is up and supports tools), then a free Groq key once
+ * OpenRouter's free limit is reached. Either key alone also works.
+ */
+export const FREE_CLOUD = {
+  openrouter: { label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: 'openrouter/free', keyUrl: 'https://openrouter.ai/settings/keys', storage: 'gwt-agent-key-openrouter' },
+  groq: { label: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', keyUrl: 'https://console.groq.com/keys', storage: 'gwt-agent-key-groq' },
+} as const;
+
+/** Worth trying the next provider: rate limit / quota (429, 402) or the provider is down (5xx, network). Not a bad key. */
+export function isLimitError(e: unknown): boolean {
+  if (e instanceof ProviderError) return e.status === 429 || e.status === 402 || e.status >= 500;
+  return e instanceof TypeError; // fetch network failure
+}
+
+/**
+ * Try providers in order; when one hits a limit, use the next (and skip the
+ * limited one for `cooldownMs`). `onSwitch` reports which one is answering.
+ */
+export function createFallbackProvider(
+  list: { name: string; provider: AgentProvider }[],
+  onSwitch?: (name: string, reason: string) => void,
+  cooldownMs = 10 * 60_000,
+  now: () => number = Date.now,
+): AgentProvider {
+  const limitedUntil = new Map<string, number>();
+  let current = '';
+  async function run<T>(call: (p: AgentProvider) => Promise<T> | undefined): Promise<T> {
+    let lastErr: unknown = new Error('No provider available');
+    const ready = list.filter(x => (limitedUntil.get(x.name) ?? 0) <= now());
+    for (const x of ready.length ? ready : list) {
+      try {
+        const out = call(x.provider);
+        if (out === undefined) continue;
+        const v = await out;
+        if (current !== x.name) {
+          // Tell the user when a fallback answers (and clear it when the first is back).
+          if (x.name !== list[0].name) onSwitch?.(x.name, `${list[0].name} hit its free limit`);
+          else if (current) onSwitch?.(x.name, '');
+          current = x.name;
+        }
+        return v;
+      } catch (e) {
+        lastErr = e;
+        if (!isLimitError(e)) throw e;
+        limitedUntil.set(x.name, now() + cooldownMs);
+      }
+    }
+    throw lastErr;
+  }
+  return {
+    capable: list.every(x => x.provider.capable),
+    chat: messages => run(p => p.chat(messages)),
+    chatTools: (messages, tools) => run(p => p.chatTools?.(messages, tools)),
+  };
+}
+
 export const ONDEVICE_MODELS: { id: string; label: string }[] = [
   { id: 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC', label: 'Qwen2.5 0.5B — ~350 MB, fast (default)' },
   { id: 'Llama-3.2-1B-Instruct-q4f16_1-MLC', label: 'Llama 3.2 1B — ~750 MB' },
@@ -149,6 +207,17 @@ function providerFetch(proxy: boolean | undefined, target: string, headers: Reco
   return fetch(target, { method: 'POST', headers, body: JSON.stringify(body) });
 }
 
+/** An API error with the HTTP status, so callers can tell a rate limit from a bad key. */
+export class ProviderError extends Error {
+  constructor(message: string, public status: number) { super(message); this.name = 'ProviderError'; }
+}
+
+async function readJson(r: Response) {
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new ProviderError(j.error?.message || j.message || `API error (${r.status})`, r.status);
+  return j;
+}
+
 /** A provider that calls a cloud chat API with the user's key, from the browser. */
 export function createCloudProvider(cfg: CloudConfig): AgentProvider {
   return {
@@ -165,15 +234,13 @@ export function createCloudProvider(cfg: CloudConfig): AgentProvider {
           'anthropic-version': '2023-06-01',
           'anthropic-dangerous-direct-browser-access': 'true',
         }, { model: cfg.model, max_tokens: 500, system, messages: conv });
-        const j = await r.json();
-        if (!r.ok) throw new Error(j.error?.message || 'API error');
+        const j = await readJson(r);
         return j.content?.[0]?.text ?? '';
       }
       const r = await providerFetch(cfg.proxy, cfg.baseUrl + '/chat/completions', {
         'content-type': 'application/json', authorization: `Bearer ${cfg.apiKey}`,
       }, { model: cfg.model, messages, temperature: 0.2, max_tokens: 500 });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error?.message || 'API error');
+      const j = await readJson(r);
       return j.choices?.[0]?.message?.content ?? '';
     },
 
@@ -194,8 +261,7 @@ export function createCloudProvider(cfg: CloudConfig): AgentProvider {
           'content-type': 'application/json', 'x-api-key': cfg.apiKey,
           'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true',
         }, { model: cfg.model, max_tokens: 1500, system, tools: tools.map(t => ({ name: t.name, description: t.description, input_schema: t.parameters })), messages: conv });
-        const j = await r.json();
-        if (!r.ok) throw new Error(j.error?.message || 'API error');
+        const j = await readJson(r);
         let text = ''; const calls: ToolCall[] = [];
         for (const b of j.content ?? []) {
           if (b.type === 'text') text += b.text;
@@ -214,8 +280,7 @@ export function createCloudProvider(cfg: CloudConfig): AgentProvider {
       const r = await providerFetch(cfg.proxy, cfg.baseUrl + '/chat/completions', {
         'content-type': 'application/json', authorization: `Bearer ${cfg.apiKey}`,
       }, { model: cfg.model, temperature: 0.2, max_tokens: 1500, tool_choice: 'auto', tools: tools.map(t => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.parameters } })), messages: msgs });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error?.message || 'API error');
+      const j = await readJson(r);
       const msg = j.choices?.[0]?.message ?? {};
       const calls: ToolCall[] = (msg.tool_calls ?? []).map((tc: { id: string; function?: { name: string; arguments?: string } }) => {
         let parsed: unknown = {};

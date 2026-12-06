@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAgentChat } from '@/hooks/useAgentChat';
 import {
-  hasWebGPU, CLOUD_PRESETS, ONDEVICE_MODELS,
-  createCloudProvider, createOnDeviceProvider, deleteModelCache,
+  hasWebGPU, CLOUD_PRESETS, ONDEVICE_MODELS, FREE_CLOUD,
+  createCloudProvider, createOnDeviceProvider, createFallbackProvider, deleteModelCache,
   type AgentProvider, type OnDeviceProvider,
 } from '@/services/agent/provider';
+import { chromeAiState, createChromeProvider, type ChromeAiState } from '@/services/agent/chrome-ai';
+
+type Source = 'chrome' | 'ondevice' | 'cloud';
+const FREE = 'free'; // the "Free (OpenRouter → Groq)" cloud choice
 
 // Persist the last-used cloud settings so reopening the panel returns to the
 // provider/model/proxy the user picked (the API key already persists) instead of
@@ -15,24 +19,51 @@ const save = (k: string, v: string) => { if (typeof localStorage !== 'undefined'
 const TR = {
   en: {
     h1: 'Ask Agent',
-    intro: 'Tell the agent what you want — it runs the right tools in your browser. On-device (private) or your own API key.',
+    intro: 'Tell the agent what you want — it runs the right tools in your browser. Chrome’s built-in AI or a downloaded model (private), or a free or paid API key.',
     hint: 'Try: "encode base64 of hello", "make a qr for my site", "compress this image to 100kb", or just say hi.',
+    builtin: 'Built-in (Chrome)',
+    builtinReady: 'Using Chrome’s built-in AI — free, and your conversation stays on this device.',
+    builtinDownload: 'Chrome can download its built-in AI model once (shared by every site, may take a few minutes). Free, and your conversation stays on this device.',
+    builtinUse: 'Use Chrome’s built-in AI',
+    builtinFailed: 'Chrome’s built-in AI couldn’t start on this device',
+    freeLabel: 'Free (OpenRouter → Groq)',
+    freeNote: 'Free API keys: OpenRouter first, then Groq when OpenRouter’s free daily limit is reached. Either one alone works. Your conversation goes to that provider; files stay on your device.',
+    getKey: 'Get a free key',
+    groqOptional: 'Groq key (used when OpenRouter hits its limit)',
+    needKey: 'Enter an OpenRouter or Groq key.',
+    switched: (n: string, why: string) => `${why} — now answering with ${n}.`,
   },
   id: {
     h1: 'Tanya Agen',
-    intro: 'Beritahu agen apa yang Anda mau — ia menjalankan tool yang tepat di browser Anda. On-device (privat) atau dengan API key Anda sendiri.',
+    intro: 'Beritahu agen apa yang Anda mau — ia menjalankan tool yang tepat di browser Anda. AI bawaan Chrome atau model yang diunduh (privat), atau API key gratis maupun berbayar.',
     hint: 'Coba: "encode base64 dari hello", "buat qr untuk situs saya", "kompres gambar ini ke 100kb", atau cukup sapa saja.',
+    builtin: 'Bawaan (Chrome)',
+    builtinReady: 'Memakai AI bawaan Chrome — gratis, dan percakapan Anda tetap di perangkat ini.',
+    builtinDownload: 'Chrome bisa mengunduh model AI bawaannya sekali (dipakai bersama semua situs, bisa beberapa menit). Gratis, dan percakapan Anda tetap di perangkat ini.',
+    builtinUse: 'Pakai AI bawaan Chrome',
+    builtinFailed: 'AI bawaan Chrome tidak bisa berjalan di perangkat ini',
+    freeLabel: 'Gratis (OpenRouter → Groq)',
+    freeNote: 'API key gratis: OpenRouter dulu, lalu Groq saat batas harian gratis OpenRouter habis. Salah satu saja juga bisa. Percakapan Anda dikirim ke penyedia tersebut; file tetap di perangkat Anda.',
+    getKey: 'Dapatkan key gratis',
+    groqOptional: 'Key Groq (dipakai saat OpenRouter mencapai batas)',
+    needKey: 'Masukkan key OpenRouter atau Groq.',
+    switched: (n: string, why: string) => `${why} — sekarang dijawab oleh ${n}.`,
   },
 } as const;
 
 export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
   const tr = TR[lang] ?? TR.en;
-  const [source, setSource] = useState<'ondevice' | 'cloud'>(() => (ls('gwt-agent-source') === 'cloud' ? 'cloud' : 'ondevice'));
+  // No saved choice: Chrome's built-in model when the browser has it (decided
+  // after detection below), otherwise the free cloud keys — no download first.
+  const [source, setSource] = useState<Source>(() => { const v = ls('gwt-agent-source'); return v === 'chrome' || v === 'ondevice' || v === 'cloud' ? v : 'cloud'; });
+  const [chromeState, setChromeState] = useState<ChromeAiState>('unsupported');
+  const [freeKeys, setFreeKeys] = useState(() => ({ openrouter: ls(FREE_CLOUD.openrouter.storage) || '', groq: ls(FREE_CLOUD.groq.storage) || '' }));
+  const [note, setNote] = useState('');
   const [ondeviceModel, setOndeviceModel] = useState(ONDEVICE_MODELS[0].id);
-  const initPreset = (() => { const s = ls('gwt-agent-cloud-preset'); return s && CLOUD_PRESETS[s] ? s : 'openai'; })();
+  const initPreset = (() => { const s = ls('gwt-agent-cloud-preset'); return s && (s === FREE || CLOUD_PRESETS[s]) ? s : FREE; })();
   const [cloudPreset, setCloudPreset] = useState(initPreset);
-  const [cloudModel, setCloudModel] = useState(() => ls('gwt-agent-cloud-model') || CLOUD_PRESETS[initPreset].model);
-  const [useProxy, setUseProxy] = useState(() => { const v = ls('gwt-agent-cloud-proxy'); return v == null ? !!CLOUD_PRESETS[initPreset].proxied : v === '1'; });
+  const [cloudModel, setCloudModel] = useState(() => ls('gwt-agent-cloud-model') || CLOUD_PRESETS[initPreset]?.model || '');
+  const [useProxy, setUseProxy] = useState(() => { const v = ls('gwt-agent-cloud-proxy'); return v == null ? !!CLOUD_PRESETS[initPreset]?.proxied : v === '1'; });
   const [apiKey, setApiKey] = useState(() => (typeof localStorage !== 'undefined' ? localStorage.getItem('gwt-agent-key') || '' : ''));
   const [provider, setProvider] = useState<AgentProvider | null>(null);
   const [loading, setLoading] = useState(false);
@@ -56,6 +87,47 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
     import('@/services/agent/e2e-provider').then(({ createScriptedProvider }) =>
       setProvider(createScriptedProvider(cfg.steps as never, { capable: cfg.capable })));
   }, []);
+
+  const connectChrome = async (auto = false) => {
+    setLoading(true); setProgress(0); setProgressText('');
+    try {
+      const p = await createChromeProvider(x => setProgress(x));
+      // An automatic connect never replaces a provider that is already set.
+      setProvider(prev => (auto && prev ? prev : p));
+      setChromeState('available');
+    } catch (e) {
+      setProgressText(`${tr.builtinFailed}: ${(e as Error).message}`);
+    } finally { setLoading(false); }
+  };
+
+  // Detect Chrome's built-in model; with no saved choice, make it the default.
+  // When it's already on the device, connect straight away (no click, no download).
+  useEffect(() => {
+    let live = true;
+    void chromeAiState().then(st => {
+      if (!live) return;
+      setChromeState(st);
+      const usable = st === 'available' || st === 'downloadable' || st === 'downloading';
+      if (usable && !ls('gwt-agent-source')) setSource('chrome');
+    });
+    return () => { live = false; };
+  }, []);
+  useEffect(() => {
+    if (source === 'chrome' && chromeState === 'available' && !provider && !loading) void connectChrome(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [source, chromeState]);
+
+  const connectFree = () => {
+    const list = (['openrouter', 'groq'] as const).filter(k => freeKeys[k].trim()).map(k => {
+      const c = FREE_CLOUD[k];
+      save(c.storage, freeKeys[k].trim());
+      return { name: c.label, provider: createCloudProvider({ kind: 'openai', baseUrl: c.baseUrl, model: c.model, apiKey: freeKeys[k].trim() }) };
+    });
+    if (!list.length) { setProgressText(tr.needKey); return; }
+    setNote('');
+    setProvider(createFallbackProvider(list, (n, why) => setNote(why ? tr.switched(n, why) : '')));
+    setProgressText('');
+  };
 
   const loadOndevice = async () => {
     setLoading(true); setProgressText('');
@@ -87,6 +159,7 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
   };
 
   const useCloud = () => {
+    if (cloudPreset === FREE) { connectFree(); return; }
     if (!apiKey.trim()) { setProgressText('Enter an API key.'); return; }
     localStorage.setItem('gwt-agent-key', apiKey);
     const p = CLOUD_PRESETS[cloudPreset];
@@ -106,15 +179,32 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
 
       <div className="space-y-3 border-2 border-border bg-muted p-4">
         <div className="flex gap-1 text-sm">
-          {(['ondevice', 'cloud'] as const).map(s => (
-            <button key={s} onClick={() => { setSource(s); save('gwt-agent-source', s); setProvider(null); }} aria-pressed={source === s}
+          {(chromeState === 'unsupported' ? ['ondevice', 'cloud'] as const : ['chrome', 'ondevice', 'cloud'] as const).map(s => (
+            <button key={s} onClick={() => { setSource(s); save('gwt-agent-source', s); setProvider(null); setProgressText(''); setNote(''); }} aria-pressed={source === s}
               className={`border-2 px-3 py-1 font-bold uppercase ${source === s ? 'border-border bg-accent text-accent-foreground' : 'border-border'}`}>
-              {s === 'ondevice' ? 'On-device' : 'Cloud (API key)'}
+              {s === 'chrome' ? tr.builtin : s === 'ondevice' ? 'On-device' : 'Cloud (API key)'}
             </button>
           ))}
         </div>
 
-        {source === 'ondevice' ? (
+        {source === 'chrome' ? (
+          <div data-testid="chrome-ai-panel" className="space-y-2 text-sm">
+            {chromeState === 'unavailable' ? (
+              <p className="text-xs text-amber-700 dark:text-amber-400">{tr.builtinFailed}. Use On-device or Cloud.</p>
+            ) : loaded ? (
+              <p className="text-xs text-muted-foreground">{tr.builtinReady}</p>
+            ) : (
+              <>
+                {chromeState !== 'available' && <p className="text-xs text-muted-foreground">{tr.builtinDownload}</p>}
+                <button onClick={() => void connectChrome()} disabled={loading} className="border-2 border-border bg-accent px-3 py-1.5 text-sm font-bold uppercase text-accent-foreground press-brutal disabled:opacity-50">
+                  {loading ? 'Loading…' : tr.builtinUse}
+                </button>
+                {loading && progress > 0 && <span className="ml-2 font-mono text-xs text-muted-foreground">{Math.round(progress * 100)}%</span>}
+              </>
+            )}
+            {progressText && <span className="font-mono text-xs text-red-600">{progressText}</span>}
+          </div>
+        ) : source === 'ondevice' ? (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <select value={ondeviceModel} onChange={e => { setOndeviceModel(e.target.value); setProvider(null); }} className={inputCls}>
               {ONDEVICE_MODELS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
@@ -131,22 +221,39 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
         ) : (
           <div className="space-y-2 text-sm">
             <p className="text-xs text-amber-700 dark:text-amber-400">
-              {useProxy
+              {cloudPreset === FREE ? tr.freeNote : useProxy
                 ? '⚠ This provider blocks direct browser calls, so the request is routed through GoodWebTools’ edge (your key + conversation are forwarded to the provider, never stored). On-device keeps everything fully private.'
                 : '⚠ Cloud mode sends your conversation to the provider using your key (direct from your browser, no GoodWebTools server). On-device keeps everything private.'}
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <select data-testid="cloud-preset" value={cloudPreset} onChange={e => { const k = e.target.value; setCloudPreset(k); setCloudModel(CLOUD_PRESETS[k].model); setUseProxy(!!CLOUD_PRESETS[k].proxied); save('gwt-agent-cloud-preset', k); save('gwt-agent-cloud-model', CLOUD_PRESETS[k].model); save('gwt-agent-cloud-proxy', CLOUD_PRESETS[k].proxied ? '1' : '0'); setProvider(null); }} className={inputCls}>
+              <select data-testid="cloud-preset" value={cloudPreset} onChange={e => { const k = e.target.value; const pr = CLOUD_PRESETS[k]; setCloudPreset(k); setCloudModel(pr?.model ?? ''); setUseProxy(!!pr?.proxied); save('gwt-agent-cloud-preset', k); save('gwt-agent-cloud-model', pr?.model ?? ''); save('gwt-agent-cloud-proxy', pr?.proxied ? '1' : '0'); setProvider(null); setNote(''); }} className={inputCls}>
+                <option value={FREE}>{tr.freeLabel}</option>
                 {Object.entries(CLOUD_PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
               </select>
-              <input value={cloudModel} onChange={e => { setCloudModel(e.target.value); save('gwt-agent-cloud-model', e.target.value); }} placeholder="model" className={`${inputCls} w-48`} />
-              <input value={apiKey} onChange={e => setApiKey(e.target.value)} type="password" placeholder="API key" className={`${inputCls} w-56`} />
+              {cloudPreset !== FREE && (
+                <>
+                  <input value={cloudModel} onChange={e => { setCloudModel(e.target.value); save('gwt-agent-cloud-model', e.target.value); }} placeholder="model" className={`${inputCls} w-48`} />
+                  <input value={apiKey} onChange={e => setApiKey(e.target.value)} type="password" placeholder="API key" className={`${inputCls} w-56`} />
+                </>
+              )}
               <button onClick={useCloud} className="border-2 border-border bg-accent px-3 py-1.5 text-sm font-bold uppercase text-accent-foreground press-brutal">Use</button>
             </div>
-            <label className="flex items-center gap-2 text-xs text-muted-foreground">
+            {cloudPreset === FREE && (
+              <div className="space-y-1.5">
+                {(['openrouter', 'groq'] as const).map(k => (
+                  <div key={k} className="flex flex-wrap items-center gap-2">
+                    <input data-testid={`free-key-${k}`} value={freeKeys[k]} onChange={e => setFreeKeys(v => ({ ...v, [k]: e.target.value }))} type="password"
+                      placeholder={k === 'openrouter' ? 'OpenRouter key' : tr.groqOptional} className={`${inputCls} w-72`} />
+                    <a href={FREE_CLOUD[k].keyUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold underline">{tr.getKey} ({FREE_CLOUD[k].label})</a>
+                  </div>
+                ))}
+              </div>
+            )}
+            {cloudPreset !== FREE && <label className="flex items-center gap-2 text-xs text-muted-foreground">
               <input type="checkbox" checked={useProxy} onChange={e => { setUseProxy(e.target.checked); save('gwt-agent-cloud-proxy', e.target.checked ? '1' : '0'); setProvider(null); }} className="h-3.5 w-3.5" />
               Route through GoodWebTools (needed for providers that block direct browser calls, e.g. OpenCode)
-            </label>
+            </label>}
+            {note && <p data-testid="agent-provider-note" className="text-xs text-muted-foreground">{note}</p>}
             {progressText && <span className="font-mono text-xs text-red-600">{progressText}</span>}
           </div>
         )}
