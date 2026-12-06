@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createCloudProvider } from './provider';
+import { createCloudProvider, createFallbackProvider, isLimitError, ProviderError } from './provider';
 
 afterEach(() => { vi.restoreAllMocks(); });
 
@@ -67,5 +67,52 @@ describe('createCloudProvider', () => {
     const headers = (init as RequestInit).headers as Record<string, string>;
     expect(headers['x-llm-target']).toBe('https://api.anthropic.com/v1/messages');
     expect(headers['x-api-key']).toBe('sk-3');
+  });
+});
+
+describe('free cloud fallback', () => {
+  const ok = (name: string) => ({ chat: async () => name, chatTools: async () => ({ text: name, calls: [] }), capable: true });
+  const failing = (status: number) => ({ chat: async () => { throw new ProviderError('limit', status); }, capable: true });
+
+  it('uses the first provider while it works', async () => {
+    const p = createFallbackProvider([{ name: 'OpenRouter', provider: ok('or') }, { name: 'Groq', provider: ok('groq') }]);
+    expect(await p.chat([])).toBe('or');
+  });
+
+  it('moves to the next on a rate limit, says so, and skips the limited one for a while', async () => {
+    let t = 0;
+    const calls: string[] = [];
+    const or = { chat: async () => { calls.push('or'); throw new ProviderError('Rate limit exceeded: free-models-per-day', 429); }, capable: true };
+    const switches: string[] = [];
+    const p = createFallbackProvider([{ name: 'OpenRouter', provider: or }, { name: 'Groq', provider: ok('groq') }], (n, why) => switches.push(`${n}: ${why}`), 1000, () => t);
+    expect(await p.chat([])).toBe('groq');
+    expect(await p.chat([])).toBe('groq');
+    expect(calls).toEqual(['or']);
+    expect(switches).toEqual(['Groq: OpenRouter hit its free limit']); // said once, not per message
+    t = 2000;
+    expect(await p.chat([])).toBe('groq');
+    expect(calls).toEqual(['or', 'or']);
+  });
+
+  it('reports a switch after a provider that had been answering hits its limit', async () => {
+    let limited = false;
+    const or = { chat: async () => { if (limited) throw new ProviderError('limit', 429); return 'or'; }, capable: true };
+    const switches: string[] = [];
+    const p = createFallbackProvider([{ name: 'OpenRouter', provider: or }, { name: 'Groq', provider: ok('groq') }], (n, why) => switches.push(`${n}: ${why}`));
+    expect(await p.chat([])).toBe('or');
+    limited = true;
+    expect(await p.chat([])).toBe('groq');
+    expect(switches).toEqual(['Groq: OpenRouter hit its free limit']);
+  });
+
+  it('does not hide a bad key', async () => {
+    const p = createFallbackProvider([{ name: 'OpenRouter', provider: failing(401) }, { name: 'Groq', provider: ok('groq') }]);
+    await expect(p.chat([])).rejects.toThrow('limit');
+  });
+
+  it('isLimitError: 429/402/5xx/network yes, 400/401 no', () => {
+    expect([429, 402, 503].map(s => isLimitError(new ProviderError('x', s)))).toEqual([true, true, true]);
+    expect([400, 401].map(s => isLimitError(new ProviderError('x', s)))).toEqual([false, false]);
+    expect(isLimitError(new TypeError('Failed to fetch'))).toBe(true);
   });
 });

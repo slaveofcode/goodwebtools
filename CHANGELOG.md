@@ -19,6 +19,7 @@ All notable changes to GoodWebTools are documented here.
 - **Contact** and **Terms of use** pages, a site footer, and this public changelog.
 
 - **For AI assistants and agents:** /llms.txt (a map of every tool), /llms-full.txt (every tool page and guide in full) and a Markdown page per tool (/tools/<id>.md), so ChatGPT, Claude and other assistants can find and recommend the right tool.
+- **Ask Agent works without downloading a model first:** in Chrome with built-in AI (desktop, Chrome 148+) it uses Chrome's own model — free, and your conversation stays on your device. Otherwise a new **Free** cloud option takes free OpenRouter and Groq keys (OpenRouter first, Groq once OpenRouter's free daily limit is reached).
 - **Browser agents can run the tools:** fill-in links (`?text=`, `?text2=`) for any text tool, a status signal that says when a tool is working, done (with the file it saved) or hit an error, and WebMCP support: in browsers with it, an AI assistant can search the tools, open one and run its action on the files you added, all on your device.
 
 ### Changed
