@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// Ask Agent defaults: Chrome's built-in model when the browser has it (no
-// download, no key); otherwise the free cloud keys, OpenRouter first and Groq
-// once OpenRouter hits its limit. Model and APIs are faked.
+// Ask Agent defaults to the free cloud keys: OpenRouter first, Groq once
+// OpenRouter hits its limit. Chrome's built-in model is its own tab (no
+// download, no key). Model and APIs are faked.
 
 // The first visit to a page on a fresh dev server compiles it, which on CI can
 // take well over the default waits.
@@ -28,19 +28,30 @@ const noChromeAi = (page: Page) => page.addInitScript(() => { delete (globalThis
 
 const reply = (text: string) => ({ id: 'x', choices: [{ index: 0, message: { role: 'assistant', content: text }, finish_reason: 'stop' }] });
 
-test('Chrome’s built-in model is the default and connects without a click', async ({ page }) => {
+test('the free cloud keys are the default even where Chrome has its own model', async ({ page }) => {
   await fakeChromeAi(page, 'available');
   await page.goto('/ask-agent');
-  await expect(page.getByRole('button', { name: 'Built-in (Chrome)' })).toHaveAttribute('aria-pressed', 'true', COLD);
+  await expect(page.getByRole('button', { name: 'Built-in (Chrome)' })).toHaveAttribute('aria-pressed', 'false', COLD);
+  await expect(page.getByRole('button', { name: 'Cloud (API key)' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('cloud-preset')).toHaveValue('free');
+});
+
+test('Chrome’s built-in model, once picked, connects without a click (and on later visits)', async ({ page }) => {
+  await fakeChromeAi(page, 'available');
+  await page.goto('/ask-agent');
+  await page.getByRole('button', { name: 'Built-in (Chrome)' }).click({ timeout: 60_000 });
   await expect(page.getByText(/Using Chrome’s built-in AI/)).toBeVisible();
   await page.getByTestId('agent-input').fill('hi');
   await page.getByTestId('agent-send').click();
   await expect(page.getByTestId('agent-messages')).toContainText('Hello from the built-in model');
+  await page.reload();
+  await expect(page.getByText(/Using Chrome’s built-in AI/)).toBeVisible(COLD);
 });
 
 test('when Chrome still has to download its model, one click starts it', async ({ page }) => {
   await fakeChromeAi(page, 'downloadable');
   await page.goto('/ask-agent');
+  await page.getByRole('button', { name: 'Built-in (Chrome)' }).click({ timeout: 60_000 });
   await expect(page.getByText(/Chrome can download its built-in AI model once/)).toBeVisible(COLD);
   await page.getByRole('button', { name: 'Use Chrome’s built-in AI' }).click();
   await expect(page.getByTestId('agent-input')).toBeVisible();

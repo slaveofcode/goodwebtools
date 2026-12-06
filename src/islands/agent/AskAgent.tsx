@@ -53,8 +53,8 @@ const TR = {
 
 export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
   const tr = TR[lang] ?? TR.en;
-  // No saved choice: Chrome's built-in model when the browser has it (decided
-  // after detection below), otherwise the free cloud keys — no download first.
+  // No saved choice: the free cloud keys (OpenRouter first) — no download first.
+  // Chrome's built-in model is offered as its own tab where the browser has it.
   const [source, setSource] = useState<Source>(() => { const v = ls('gwt-agent-source'); return v === 'chrome' || v === 'ondevice' || v === 'cloud' ? v : 'cloud'; });
   const [chromeState, setChromeState] = useState<ChromeAiState>('unsupported');
   const [freeKeys, setFreeKeys] = useState(() => ({ openrouter: ls(FREE_CLOUD.openrouter.storage) || '', groq: ls(FREE_CLOUD.groq.storage) || '' }));
@@ -100,16 +100,11 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
     } finally { setLoading(false); }
   };
 
-  // Detect Chrome's built-in model; with no saved choice, make it the default.
-  // When it's already on the device, connect straight away (no click, no download).
+  // Detect Chrome's built-in model (shows its tab). When the user picked it and
+  // the model is already on the device, connect straight away (no click).
   useEffect(() => {
     let live = true;
-    void chromeAiState().then(st => {
-      if (!live) return;
-      setChromeState(st);
-      const usable = st === 'available' || st === 'downloadable' || st === 'downloading';
-      if (usable && !ls('gwt-agent-source')) setSource('chrome');
-    });
+    void chromeAiState().then(st => { if (live) setChromeState(st); });
     return () => { live = false; };
   }, []);
   useEffect(() => {
