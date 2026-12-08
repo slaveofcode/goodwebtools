@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { waitForHydration } from '../hydration';
 
 // Image Converter with RAW support (hybrid), DEV-only scripted engine (window.__E2E_UNKERNEL__).
 test.describe.configure({ timeout: 120_000 });
@@ -14,6 +15,8 @@ async function open(page: Page, rules: Rule[], on: boolean, path = '/tools/image
     try { localStorage.setItem('gwt-unkernel', enabled ? '1' : '0'); } catch { /* ignore */ }
   }, [rules, on] as const);
   await page.goto(path);
+  // The dropzone is server-rendered; a file set before hydration is never seen.
+  await waitForHydration(page.locator('input[type=file]'));
 }
 
 const ppm = [...Buffer.concat([Buffer.from('P6\n2 1\n255\n'), Buffer.from([255, 0, 0, 0, 0, 255])])];

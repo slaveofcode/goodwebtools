@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { waitForHydration } from '../hydration';
 
 // Camera RAW to JPG/PNG UI with the DEV-only scripted engine (window.__E2E_UNKERNEL__).
 // Real dcraw_emu on the real kernel is covered by scripts/unkernel/check-image.mjs.
@@ -15,6 +16,8 @@ async function open(page: Page, rules: Rule[], path = '/tools/raw-to-image/') {
   }, rules);
   await page.goto(path);
   await expect(page.getByTestId('unkernel-info')).toBeVisible();
+  // unkernel-info is server-rendered: it shows before React can see a file pick.
+  await waitForHydration(page.locator('input[type=file]'));
 }
 
 // A 2x1 binary P6 PPM, as dcraw_emu writes it.

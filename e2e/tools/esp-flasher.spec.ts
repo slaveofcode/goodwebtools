@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { waitForHydration } from '../hydration';
 
 // ESP32 / ESP8266 Flasher UI with the DEV-only scripted engine (window.__E2E_UNKERNEL__)
 // and a stubbed navigator.serial. Real esptool on the real kernel is out of CI's reach
@@ -27,6 +28,8 @@ async function open(page: Page, rules: Rule[], opts: { serial?: boolean; cancelP
   }, { r: rules, serial, cancelPicker });
   await page.goto(path);
   await expect(page.getByTestId('unkernel-info')).toBeVisible();
+  // Server-rendered: a click on Connect before hydration does nothing.
+  await waitForHydration(page.getByRole('button', { name: /Connect board|Hubungkan board/ }));
 }
 
 const bin = (name: string, n = 8) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.alloc(n, 1) });

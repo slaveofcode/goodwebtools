@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { waitForHydration } from '../hydration';
 
 // Compress PDF hybrid mode with the DEV-only scripted engine (window.__E2E_UNKERNEL__).
 // Real Ghostscript on the real kernel is covered by scripts/unkernel/check-image.mjs.
@@ -15,6 +16,8 @@ async function open(page: Page, rules: Rule[], on: boolean, path = '/tools/pdf-c
     try { localStorage.setItem('gwt-unkernel', enabled ? '1' : '0'); } catch { /* ignore */ }
   }, [rules, on] as const);
   await page.goto(path);
+  // The dropzone is server-rendered; a file set before hydration is never seen.
+  await waitForHydration(page.locator('input[type=file]'));
 }
 
 const bytes = (s: string) => [...Buffer.from(s)];

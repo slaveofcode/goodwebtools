@@ -32,7 +32,11 @@ test('a client-router visit from a normal page ends cross-origin isolated after 
   await link.scrollIntoViewIfNeeded();
   await link.click();
   await expect(page).toHaveURL(/\/tools\/linux-terminal\/$/);
-  await expect.poll(() => page.evaluate(() => self.crossOriginIsolated), { timeout: 30_000 }).toBe(true);
+  // The island reloads the page to gain isolation, so an evaluate can land in the
+  // swapped document just as it is torn down; treat that as "not isolated yet".
+  // Only the reloaded document is isolated, so true means the reload happened.
+  await expect.poll(() => page.evaluate(() => self.crossOriginIsolated).catch(() => false), { timeout: 30_000 }).toBe(true);
+  await page.waitForLoadState('load');
   await expect(page.getByRole('button', { name: 'Start Linux', exact: true })).toBeVisible();
   const seen = await page.evaluate(() => ({
     docs: sessionStorage.getItem('e2e-docs'),

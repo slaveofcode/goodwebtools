@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { waitForHydration } from '../hydration';
 
 // Document Converter UI with the DEV-only scripted engine (window.__E2E_UNKERNEL__).
 // Real pandoc on the real kernel is covered by scripts/unkernel/check-image.mjs.
@@ -15,6 +16,8 @@ async function open(page: Page, rules: Rule[], path = '/tools/document-convert/'
   }, rules);
   await page.goto(path);
   await expect(page.getByTestId('unkernel-info')).toBeVisible();
+  // unkernel-info is server-rendered: it shows before React can see a file pick.
+  await waitForHydration(page.locator('input[type=file]'));
 }
 
 const bytes = (s: string) => [...Buffer.from(s)];
