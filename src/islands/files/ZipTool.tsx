@@ -6,7 +6,9 @@ import { Alert } from '@/components/ui/Alert';
 import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
 import { useUnkernelSupport } from '@/components/unkernel/useSupport';
 import { useUnkernelEnabled } from '@/stores/unkernel.store';
+import { UnkernelBootProgress } from '@/components/unkernel/UnkernelBootProgress';
 import { checkInputSize, stderrTail, uniqueNames } from '@/services/unkernel/engine.lib';
+import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { sevenCreateArgs } from '@/tools/files/sevenzip.lib';
 import { downloadService } from '@/services/download';
@@ -43,6 +45,7 @@ const TR: Record<Lang, {
   create7z: (n: number) => string;
   sevenFailed: string;
   noOutput: string;
+  cancel: string;
 }> = {
   en: {
     createZip: 'Create ZIP',
@@ -71,6 +74,7 @@ const TR: Record<Lang, {
     create7z: (n) => `Create 7z (${n} file${n === 1 ? '' : 's'})`,
     sevenFailed: 'Could not create the .7z archive.',
     noOutput: 'The Linux engine produced no archive.',
+    cancel: 'Cancel',
   },
   id: {
     createZip: 'Buat ZIP',
@@ -99,6 +103,7 @@ const TR: Record<Lang, {
     create7z: (n) => `Buat 7z (${n} file)`,
     sevenFailed: 'Tidak dapat membuat arsip .7z.',
     noOutput: 'Mesin Linux tidak menghasilkan arsip.',
+    cancel: 'Batal',
   },
 };
 
@@ -117,6 +122,8 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
   const [format, setFormat] = useState<'zip' | '7z'>('zip');
   const [level, setLevel] = useState<1 | 5 | 9>(5);
   const [password, setPassword] = useState('');
+  const [progress, setProgress] = useState<EngineProgress | null>(null);
+  const [sevenRunning, setSevenRunning] = useState(false);
   const abort = useRef<AbortController | null>(null);
   // .7z is offered only while the global switch is on AND this browser supports the Linux engine.
   const [unkernelOn] = useUnkernelEnabled();
@@ -127,34 +134,44 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
   useEffect(() => () => abort.current?.abort(), []);
 
   useEffect(() => {
+    // Leaving the mode cancels a .7z still being built from the old list.
+    abort.current?.abort();
     setItems([]);
     setEntries([]);
     setArchiveName('');
     setError('');
   }, [mode]);
 
+  // Changing the list cancels a .7z still being built from the old one, so the download
+  // never misses files the list now shows.
   const addFiles = (files: File[]) => {
+    abort.current?.abort();
     setError('');
     setItems(prev => [...prev, ...files.map(file => ({ id: `f${counter++}`, file }))]);
   };
 
-  const removeItem = (id: string) => setItems(prev => prev.filter(i => i.id !== id));
+  const removeItem = (id: string) => { abort.current?.abort(); setItems(prev => prev.filter(i => i.id !== id)); };
+
+  const clearItems = () => { abort.current?.abort(); setItems([]); };
 
   const make7z = async () => {
     const ac = new AbortController();
     abort.current = ac;
+    setSevenRunning(true);
     try {
       const total = items.reduce((sum, i) => sum + i.file.size, 0);
-      const tooBig = checkInputSize(total, isMobileDevice());
+      const tooBig = checkInputSize(total, isMobileDevice(), lang);
       if (tooBig) { setError(tooBig); return; }
       const names = uniqueNames(items.map(i => i.file.name));
       const files: Record<string, Uint8Array> = {};
       for (let i = 0; i < items.length; i++) files[names[i]] = new Uint8Array(await items[i].file.arrayBuffer());
       const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-      const engine = await getEngine();
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) return;
+      setProgress(null);
       const out = 'archive.7z';
       const r = await runOrThrow(engine, '7zz', sevenCreateArgs(out, names, { password: password || undefined, level }), { files, outputs: [out], signal: ac.signal });
+      if (ac.signal.aborted) return;
       const bytes = r.files[out];
       if (!bytes || bytes.length === 0) { setError(`${t.noOutput} ${stderrTail(r.stderr)}`.trim()); return; }
       await downloadService.download(new Blob([bytes as BlobPart], { type: 'application/x-7z-compressed' }), out);
@@ -163,6 +180,8 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
       setError(`${t.sevenFailed} ${(e as { stderrTail?: string }).stderrTail ?? ''}`.trim());
     } finally {
       if (abort.current === ac) abort.current = null;
+      setProgress(null);
+      setSevenRunning(false);
     }
   };
 
@@ -299,10 +318,12 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
             {items.length > 0 && (
               <>
                 <span className="text-sm text-muted-foreground">{t.total(formatBytes(totalSize))}</span>
-                <Button variant="ghost" onClick={() => setItems([])}>{t.clear}</Button>
+                <Button variant="ghost" onClick={clearItems}>{t.clear}</Button>
               </>
             )}
+            {sevenRunning && <Button variant="secondary" onClick={() => abort.current?.abort()}><X className="h-4 w-4" aria-hidden="true" /> {t.cancel}</Button>}
           </div>
+          <UnkernelBootProgress lang={lang} progress={progress} />
         </>
       ) : (
         <>

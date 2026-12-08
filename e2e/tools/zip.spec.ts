@@ -5,7 +5,7 @@ import { waitForHydration } from '../hydration';
 // Zip's .7z option (unkernel beta) with the DEV-only scripted engine (window.__E2E_UNKERNEL__).
 test.describe.configure({ timeout: 120_000 });
 
-type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]> };
+type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]>; delayMs?: number };
 
 async function open(page: Page, rules: Rule[], on: boolean) {
   await page.addInitScript(([r, enabled]) => {
@@ -51,4 +51,17 @@ test('the .7z option is hidden when the Linux engine is off', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Create ZIP (1 file)' })).toBeVisible();
   await expect(page.getByLabel('Format')).toHaveCount(0);
   await expect(page.getByText('.7z (beta)')).toHaveCount(0);
+});
+
+test('Cancel stops a .7z being created; no download', async ({ page }) => {
+  await open(page, [{ match: '^7zz a ', files: { 'archive.7z': sevenZ }, delayMs: 60_000 }], true);
+  await page.locator('input[type=file]').setInputFiles(note);
+  await page.getByLabel('Format').selectOption('7z');
+  let downloaded = false;
+  page.on('download', () => { downloaded = true; });
+  await page.getByRole('button', { name: 'Create 7z (1 file)' }).click();
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Create 7z (1 file)' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toHaveCount(0);
+  expect(downloaded).toBe(false);
 });

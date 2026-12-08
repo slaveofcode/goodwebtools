@@ -10,9 +10,10 @@ import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
 import { useUnkernelSupport } from '@/components/unkernel/useSupport';
 import { useUnkernelEnabled } from '@/stores/unkernel.store';
 import { ImageDecodeError } from '@/tools/image/decode.lib';
-import { RAW_ACCEPT, dcrawArgs, decodePpm, encodeImageData, isRawName } from '@/tools/image/raw.lib';
-import { checkInputSize, safeName } from '@/services/unkernel/engine.lib';
-import { unkernelSupport } from '@/services/unkernel/engine';
+import { RAW_ACCEPT, RawTooLargeError, developRaw as developRawImage, encodeImageData, isRawName, megapixels, rawCopy } from '@/tools/image/raw.lib';
+import { UnkernelBootProgress } from '@/components/unkernel/UnkernelBootProgress';
+import { checkInputSize, quickSupport, safeName } from '@/services/unkernel/engine.lib';
+import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { localizePath, type Lang } from '@/i18n/config';
 
@@ -137,7 +138,12 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
   const [rawBusy, setRawBusy] = useState(false);
   const [stderr, setStderr] = useState('');
   const [status, setStatus] = useState('');
+  const [progress, setProgress] = useState<EngineProgress | null>(null);
   const abort = useRef<AbortController | null>(null);
+  // Bumped when a new image is dropped or pasted, or the tool is cleared, so a conversion
+  // still in flight for the previous image drops its result instead of showing it under
+  // the new image's name.
+  const gen = useRef(0);
   // RAW files are read through the Linux engine only while the global switch is on AND this
   // browser supports it. Read at run time, so flipping the switch applies to the next run.
   const [unkernelOn] = useUnkernelEnabled();
@@ -154,7 +160,14 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
   const fmt = available.find(f => f.key === key) ?? available[0];
   const outName = file ? file.name.replace(/\.[^.]+$/, '') + '.' + fmt.ext : `image.${fmt.ext}`;
 
+  /** A new image or a clear supersedes any conversion in flight: abort it and drop its result. */
+  const supersede = () => {
+    gen.current++;
+    abort.current?.abort();
+  };
+
   const onDrop = (files: File[]) => {
+    supersede();
     setFile(files.find(f => f.type.startsWith('image/') || isRawName(f.name)) ?? null);
     setResult(null);
     setError('');
@@ -164,27 +177,30 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
   };
 
   /** Develop a RAW photo with dcraw_emu in the Linux engine; returns it as a lossless PNG file. */
-  const developRaw = async (f: File, signal: AbortSignal): Promise<File> => {
-    const tooBig = checkInputSize(f.size, isMobileDevice());
+  const developRaw = async (f: File, signal: AbortSignal): Promise<{ file: File; note: string }> => {
+    const tooBig = checkInputSize(f.size, isMobileDevice(), lang);
     if (tooBig) throw new Error(tooBig);
     const inName = safeName(f.name);
-    const { args, outName } = dcrawArgs(inName, { wb: 'camera' });
     const bytes = new Uint8Array(await f.arrayBuffer());
     const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-    const engine = await getEngine();
+    const engine = await getEngine({ signal, onProgress: p => { if (!signal.aborted) setProgress(p); } });
     if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-    const r = await runOrThrow(engine, 'dcraw_emu', args, { files: { [inName]: bytes }, outputs: [outName], signal });
+    setProgress(null);
+    const r = await developRawImage((cmd, args, io) => runOrThrow(engine, cmd, args, io), inName, bytes,
+      { half: false, wb: 'camera', mobile: isMobileDevice(), signal });
     if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-    const ppm = r.files[outName];
-    if (!ppm || ppm.length === 0) throw new Error(t.raw.failed);
-    const png = await encodeImageData(decodePpm(ppm), 'png');
-    return new File([png], f.name.replace(/\.[^.]+$/, '') + '.png', { type: 'image/png' });
+    if (!r.image) throw new Error(t.raw.failed);
+    const png = await encodeImageData(r.image, 'png');
+    const note = r.autoHalf !== null ? (rawCopy[lang] ?? rawCopy.en).autoHalf(f.name, r.autoHalf) : '';
+    return { file: new File([png], f.name.replace(/\.[^.]+$/, '') + '.png', { type: 'image/png' }), note };
   };
 
   usePasteImage(f => onDrop([f]));
 
   const run = async () => {
     if (!file) return;
+    const my = gen.current;
+    const stale = () => my !== gen.current;
     setError('');
     setRawBlocked(false);
     setStderr('');
@@ -192,19 +208,25 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
     setResult(null);
     const isRaw = isRawName(file.name);
     if (isRaw) {
-      // The hook may not have resolved yet (fast drop-and-convert on first load): wait for the cached check.
+      // The SDK's full support check (loads the SDK, cached) runs only here, when a RAW is converted.
       setBusy(true);
-      const ok = unkernelOn && (support ?? await unkernelSupport()).ok;
+      let ok = false;
+      if (unkernelOn && (support ?? quickSupport()).ok) {
+        const { unkernelSupport } = await import('@/services/unkernel/engine');
+        ok = (await unkernelSupport()).ok;
+      }
+      if (stale()) { setBusy(false); return; }
       if (!ok) { setBusy(false); setRawBlocked(true); return; }
     }
     setBusy(true);
     const ac = new AbortController();
     try {
       let src = file;
+      let note = '';
       if (isRaw) {
         abort.current = ac;
         setRawBusy(true);
-        src = await developRaw(file, ac.signal);
+        ({ file: src, note } = await developRaw(file, ac.signal));
       }
       let blob: Blob;
       if (fmt.kind === 'ico') blob = await imageToIco(src);
@@ -217,14 +239,19 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
         });
         blob = out.blob;
       }
+      if (stale()) return;
       setResult(blob);
+      if (note) setStatus(note);
     } catch (e) {
-      if (ac.signal.aborted || (e as Error)?.name === 'AbortError') setStatus(t.raw.cancelled);
+      if (stale()) return;
+      if (e instanceof RawTooLargeError) setError((rawCopy[lang] ?? rawCopy.en).tooManyPixels(file.name, megapixels(e.size)));
+      else if (ac.signal.aborted || (e as Error)?.name === 'AbortError') setStatus(t.raw.cancelled);
       else if (e instanceof ImageDecodeError && e.kind === 'raw') setRawBlocked(true);
       else if ((e as { stderrTail?: string }).stderrTail !== undefined) { setError(t.raw.failed); setStderr((e as { stderrTail: string }).stderrTail); }
       else setError(e instanceof Error ? e.message : t.conversionFailed);
     } finally {
       if (abort.current === ac) abort.current = null;
+      setProgress(null);
       setRawBusy(false);
       setBusy(false);
     }
@@ -285,12 +312,14 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
           {busy ? t.converting : t.convertTo(fmt.label)}
         </Button>
         {rawBusy && <Button variant="secondary" onClick={() => abort.current?.abort()}>{t.raw.cancel}</Button>}
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); setRawBlocked(false); setStderr(''); setStatus(''); }}>
+        <Button variant="ghost" onClick={() => { supersede(); setFile(null); setResult(null); setError(''); setRawBlocked(false); setStderr(''); setStatus(''); }}>
           {t.clear}
         </Button>
       </div>
 
-      {rawBusy && <p role="status" className="text-sm font-bold uppercase tracking-wide" data-testid="imgconv-raw-busy">{t.raw.developing}</p>}
+      {rawBusy && (progress
+        ? <UnkernelBootProgress lang={lang} progress={progress} />
+        : <p role="status" className="text-sm font-bold uppercase tracking-wide" data-testid="imgconv-raw-busy">{t.raw.developing}</p>)}
       {status && <p role="status" className="text-sm" data-testid="imgconv-status">{status}</p>}
 
       {rawBlocked && (
