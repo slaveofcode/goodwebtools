@@ -80,4 +80,14 @@ describe('fake shell', () => {
     await detach();
     expect(e.usbDevices).toEqual([]);
   });
+
+  it('records the commands it runs, in order, and honours an abort during a delay', async () => {
+    const e = createFakeEngine([{ match: '^slow', delayMs: 5000 }, { match: '^a' }]);
+    await e.run('a', ['1']);
+    const ac = new AbortController();
+    const p = e.run('slow', [], { signal: ac.signal });
+    ac.abort();
+    await expect(p).rejects.toMatchObject({ name: 'AbortError' });
+    expect(e.calls).toEqual(['a 1', 'slow']);
+  });
 });

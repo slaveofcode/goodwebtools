@@ -11,6 +11,8 @@ export interface FakeRule {
   stderr?: string;
   exitCode?: number;
   files?: Record<string, Uint8Array>;
+  /** Wait this long before answering (aborts with AbortError when io.signal fires). */
+  delayMs?: number;
 }
 
 /** What the scripted shell prints before each command line. */
@@ -19,16 +21,25 @@ export const FAKE_PROMPT = '/mnt/io # ';
 const enc = new TextEncoder();
 const crlf = (s: string) => s.replace(/\r?\n/g, '\r\n');
 
-export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPorts: unknown[]; usbDevices: unknown[] } {
+export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPorts: unknown[]; usbDevices: unknown[]; calls: string[] } {
   const find = (line: string) => rules.find((r) => new RegExp(r.match).test(line));
   const share = new Map<string, Uint8Array>();
   const serialPorts: unknown[] = [];
   const usbDevices: unknown[] = [];
+  /** Every `run`, as `cmd args`, in order. */
+  const calls: string[] = [];
 
   const run = async (cmd: string, args: string[], io?: RunIO): Promise<RunResult> => {
     if (io?.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     const line = [cmd, ...args].join(' ');
+    calls.push(line);
     const rule = find(line);
+    if (rule?.delayMs) {
+      await new Promise<void>((resolve, reject) => {
+        const t = setTimeout(resolve, rule.delayMs);
+        io?.signal?.addEventListener('abort', () => { clearTimeout(t); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
+      });
+    }
     if (!rule) return { stdout: '', stderr: `fake engine: no rule for "${line}"`, exitCode: 127, files: {} };
     const files: Record<string, Uint8Array> = {};
     if (io?.onOutput) {
@@ -111,6 +122,7 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
     attachUsb,
     serialPorts,
     usbDevices,
+    calls,
     putFile: (name, bytes) => { share.set(name, bytes); },
     readFile: (path) => {
       const b = share.get(path);

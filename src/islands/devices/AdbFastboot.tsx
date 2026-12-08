@@ -25,6 +25,8 @@ export default function AdbFastboot({ lang = 'en' }: { lang?: Lang }) {
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
   const logRef = useRef<HTMLPreElement>(null);
+  /** The session whose adb server was last restarted; a new attach may leave stale USB state in it. */
+  const resetFor = useRef<object | null>(null);
   const { usbOk, conn, progress, connect, disconnect, session, abort } = useUsbEngine(
     t,
     { onError: setError, onStatus: setStatus },
@@ -62,14 +64,30 @@ export default function AdbFastboot({ lang = 'en' }: { lang?: Lang }) {
       const { cmd, args } = adbCommand(action, name);
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       const { runOrThrow } = await import('@/services/unkernel/engine');
+      if (cmd === 'adb' && resetFor.current !== s) {
+        // First adb call after an attach: restart the guest's adb server (ignore the outcome).
+        resetFor.current = s;
+        await s.engine.run('adb', ['kill-server'], { signal: ac.signal }).catch(() => {});
+        if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      }
       await runOrThrow(s.engine, cmd, args, {
         files, signal: ac.signal,
         onOutput: c => { acc += c; setLog(prev => (prev + c).slice(-MAX_LOG)); },
       });
+      if (REBOOTS.has(action)) {
+        // The phone is about to re-enumerate as a new USB device: drop the session now, not on the event.
+        await disconnect();
+        setStatus(t.rebooting);
+        return;
+      }
       const hint = action === 'devices' ? deviceHint(acc) : null;
-      setStatus(REBOOTS.has(action) ? t.rebooting : hint === 'unauthorized' ? t.hintUnauthorized : hint === 'none' ? t.hintNone : t.done);
+      setStatus(hint === 'unauthorized' ? t.hintUnauthorized : hint === 'none' ? t.hintNone : t.done);
     } catch (e) {
-      if (ac.signal.aborted || (e as Error)?.name === 'AbortError') { setStatus(t.cancelled); return; }
+      if (ac.signal.aborted || (e as Error)?.name === 'AbortError') {
+        // The phone vanishing mid-command aborts the run too; its reconnect message wins over "Cancelled.".
+        if (session.current === s) setStatus(t.cancelled);
+        return;
+      }
       setError(t.failed);
       const detail = (e as { stderrTail?: string }).stderrTail ?? ((e as Error).message || String(e));
       setLog(prev => prev || detail);

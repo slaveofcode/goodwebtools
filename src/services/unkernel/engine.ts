@@ -120,6 +120,8 @@ function hookPageHide() {
 
 interface E2EWindow {
   __E2E_UNKERNEL__?: import('./fake').FakeRule[];
+  /** The commands the scripted engine ran, in order (latest engine). */
+  __E2E_UNKERNEL_CALLS__?: string[];
   __gwtUnkernelSelfTest?: (opts?: { base?: boolean }) => Promise<{ stdout: string; exitCode: number | null; isolated: boolean }>;
 }
 
@@ -128,7 +130,11 @@ export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
   // it is tree-shaken from production.
   if (import.meta.env.DEV) {
     const rules = (window as unknown as E2EWindow).__E2E_UNKERNEL__;
-    if (rules) return import('./fake').then(({ createFakeEngine }) => createFakeEngine(rules));
+    if (rules) return import('./fake').then(({ createFakeEngine }) => {
+      const e = createFakeEngine(rules);
+      (window as unknown as E2EWindow).__E2E_UNKERNEL_CALLS__ = e.calls;
+      return e;
+    });
   }
   const key = `${opts.serial ? 's' : ''}${opts.usb ? 'u' : ''}`;
   let p = engines.get(key);

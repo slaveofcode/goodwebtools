@@ -65,22 +65,66 @@ test('installs an APK from /mnt/io with a safe name', async ({ page }) => {
   await expect(page.getByTestId('adb-log')).toContainText('Success');
 });
 
-test('runs the model, bootloader and fastboot quick actions', async ({ page }) => {
+test('runs the model and fastboot devices quick actions', async ({ page }) => {
   await open(page, [
     { match: '^adb shell getprop ro\\.product\\.model$', stdout: 'Pixel 7\n' },
-    { match: '^adb reboot bootloader$' },
     { match: '^fastboot devices$', stdout: '1A2B3C\tfastboot\n' },
-    { match: '^fastboot reboot$', stderr: 'Rebooting\n' },
   ]);
   await connect(page);
   await page.getByRole('button', { name: 'Read phone model' }).click();
   await expect(page.getByTestId('adb-log')).toContainText('Pixel 7');
   await page.getByRole('button', { name: 'fastboot devices' }).click();
   await expect(page.getByTestId('adb-log')).toContainText('1A2B3C');
+});
+
+for (const [label, rule, out] of [
+  ['Reboot to bootloader', '^adb reboot bootloader$', ''],
+  ['fastboot reboot', '^fastboot reboot$', 'Rebooting\n'],
+] as const) {
+  test(`${label} resets to Connect with the reconnect message`, async ({ page }) => {
+    await open(page, [{ match: rule, stderr: out }]);
+    await connect(page);
+    await page.getByRole('button', { name: label }).click();
+    await expect(page.getByRole('button', { name: 'Connect phone' })).toBeEnabled();
+    await expect(page.getByTestId('adb-status')).toContainText('press Connect phone again');
+    await expect(page.getByTestId('adb-conn')).toHaveText('');
+    await connect(page);
+  });
+}
+
+test('a disconnect while a command runs shows the reconnect hint, not Cancelled', async ({ page }) => {
+  await open(page, [{ match: '^adb reboot bootloader$', delayMs: 10_000 }]);
+  await connect(page);
   await page.getByRole('button', { name: 'Reboot to bootloader' }).click();
+  await expect(page.getByText('Running…')).toBeVisible();
+  await page.evaluate(() => {
+    const ev = Object.assign(new Event('disconnect'), { device: (window as unknown as { __usbDevice: unknown }).__usbDevice });
+    (navigator as unknown as { usb: EventTarget }).usb.dispatchEvent(ev);
+  });
+  await expect(page.getByRole('button', { name: 'Connect phone' })).toBeEnabled();
+  await expect(page.getByText('Running…')).toHaveCount(0);
   await expect(page.getByTestId('adb-status')).toContainText('press Connect phone again');
-  await page.getByRole('button', { name: 'fastboot reboot' }).click();
-  await expect(page.getByTestId('adb-log')).toContainText('Rebooting');
+  await expect(page.getByTestId('adb-status')).not.toContainText('Cancelled');
+});
+
+test('restarts the adb server once before the first adb command after each attach, never for fastboot', async ({ page }) => {
+  const calls = () => page.evaluate(() => (window as unknown as { __E2E_UNKERNEL_CALLS__: string[] }).__E2E_UNKERNEL_CALLS__);
+  await open(page, [{ match: '^adb kill-server$' }, { match: '^adb devices$', stdout: 'List of devices attached\nABC\tdevice\n' }, { match: '^fastboot devices$', stdout: 'X\tfastboot\n' }, { match: '^adb shell ' , stdout: 'm\n' }]);
+  await connect(page);
+  await page.getByRole('button', { name: 'fastboot devices' }).click();
+  await expect(page.getByTestId('adb-log')).toContainText('fastboot');
+  expect(await calls()).toEqual(['fastboot devices']);
+  await page.getByRole('button', { name: 'adb devices' }).click();
+  await expect(page.getByTestId('adb-status')).toHaveText('Done.');
+  await page.getByRole('button', { name: 'Read phone model' }).click();
+  await expect(page.getByTestId('adb-log')).toContainText('m');
+  expect(await calls()).toEqual(['fastboot devices', 'adb kill-server', 'adb devices', 'adb shell getprop ro.product.model']);
+  // Disconnect then Connect again: a new attach, so the server is restarted again.
+  await page.getByRole('button', { name: 'Disconnect' }).click();
+  await connect(page);
+  await page.getByRole('button', { name: 'adb devices' }).click();
+  await expect(page.getByTestId('adb-status')).toHaveText('Done.');
+  expect(await calls()).toContain('adb kill-server');
 });
 
 test('shows an error and the adb output when a command fails', async ({ page }) => {
