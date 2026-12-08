@@ -12,9 +12,9 @@
   "scripts": {
     "copy:wasm": "node scripts/copy-wasm.mjs",
     "og": "node scripts/generate-og.mjs",
-    "predev": "npm run copy:wasm",
+    "predev": "npm run copy:wasm && node scripts/stage-isolated-routes.mjs",
     "dev": "astro dev",
-    "prebuild": "npm run copy:wasm && npm run og && npm run icons:tools",
+    "prebuild": "npm run copy:wasm && npm run og && npm run icons:tools && node scripts/stage-isolated-routes.mjs",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 astro build",
     "preview": "astro preview",
     "test": "vitest",

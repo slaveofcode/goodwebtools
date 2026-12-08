@@ -4,6 +4,7 @@ import tailwind from '@astrojs/tailwind';
 import AstroPWA from '@vite-pwa/astro';
 import sitemap from '@astrojs/sitemap';
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 // --- Build SHA ----------------------------------------------------------------
 // Short commit SHA identifying the deployed build, surfaced in tool error
@@ -52,6 +53,27 @@ export default defineConfig({
   trailingSlash: 'ignore',
   vite: {
     plugins: [
+      // Dev-only: COOP/COEP for tools that run a Linux engine (SharedArrayBuffer),
+      // mirroring worker/index.js. Routes come from worker/isolated-routes.json
+      // (written by scripts/stage-isolated-routes.mjs); re-read per request so a
+      // missing/changed file never crashes the dev server.
+      {
+        name: 'gwt-isolation-dev',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            try {
+              const list = JSON.parse(readFileSync(new URL('./worker/isolated-routes.json', import.meta.url), 'utf8'));
+              const p = (req.url || '').split('?')[0];
+              const page = p.endsWith('/') ? p : p + '/';
+              if (list.includes(page)) {
+                res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+                res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
+              }
+            } catch { /* no list yet: no isolation */ }
+            next();
+          });
+        },
+      },
       // Dev-only shim for the worker's /api/llm-proxy route (see worker/index.js).
       // Astro dev serves via Vite, not the Cloudflare Worker, so the CORS-blocked
       // cloud LLM providers (OpenCode Go/Zen) would 404 in `npm run dev` without
