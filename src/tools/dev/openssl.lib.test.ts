@@ -24,8 +24,13 @@ describe('validateRequest', () => {
   it('rejects bad org', () => {
     for (const org of ['a/b', 'a=b', 'a+b', 'a\\b', 'a\nb', 'a\0b', '-Org']) reject({ org }, 'org');
   });
-  it('accepts plain and unicode-free org text', () => {
+  it('accepts plain org text with a comma and a period', () => {
     expect(validateRequest({ ...base, org: 'Example Corp, Inc.' }).ok).toBe(true);
+  });
+  it('passes non-ASCII org text through with -utf8 so it is not double-encoded', () => {
+    const a = csrArgs({ ...base, org: 'Café Ünï' });
+    expect(a).toContain('-utf8');
+    expect(a[a.indexOf('-subj') + 1]).toBe('/CN=example.com/O=Café Ünï');
   });
   it('requires a 2-letter country or empty', () => {
     for (const country of ['I', 'IDN', 'I1', '1D', 'é', '-D']) reject({ country }, 'country');
@@ -44,7 +49,7 @@ describe('validateRequest', () => {
 describe('csrArgs', () => {
   it('builds a CSR with an EC key and the CN as the first SAN', () => {
     expect(csrArgs(base)).toEqual([
-      'req', '-new', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:P-256', '-noenc',
+      'req', '-new', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:P-256', '-noenc', '-utf8',
       '-keyout', 'key.pem', '-out', 'req.csr', '-subj', '/CN=example.com',
       '-addext', 'subjectAltName=DNS:example.com',
     ]);
@@ -78,6 +83,16 @@ describe('selfSignedArgs', () => {
     expect(a[a.indexOf('-days') + 1]).toBe('90');
     expect(a).toContain('-out'); expect(a[a.indexOf('-out') + 1]).toBe('cert.pem');
     expect(a).not.toContain('req.csr');
+  });
+  it('issues a server leaf, not a CA, with key usage that fits the key type', () => {
+    const ext = (k: RequestOpts['key']) => selfSignedArgs({ ...base, key: k }).flatMap((a, i, all) => (all[i - 1] === '-addext' ? [a] : []));
+    expect(ext('ec-p256')).toEqual(['subjectAltName=DNS:example.com', 'basicConstraints=critical,CA:FALSE', 'extendedKeyUsage=serverAuth', 'keyUsage=critical,digitalSignature']);
+    for (const k of ['rsa-2048', 'rsa-4096'] as const) expect(ext(k)).toContain('keyUsage=critical,digitalSignature,keyEncipherment');
+    expect(JSON.stringify(selfSignedArgs(base))).not.toContain('CA:TRUE');
+  });
+  it('the CSR path carries no leaf extensions', () => {
+    const a = csrArgs(base).join(' ');
+    expect(a).not.toMatch(/basicConstraints|extendedKeyUsage|keyUsage/);
   });
   it('defaults to 365 days and rejects out of range', () => {
     expect(selfSignedArgs(base)).toContain('365');

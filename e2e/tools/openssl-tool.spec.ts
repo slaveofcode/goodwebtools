@@ -39,7 +39,7 @@ test('creates a CSR and key, with SANs, and downloads the CSR', async ({ page })
   await expect(page.getByTestId('ossl-csr-out')).toHaveValue(CSR);
   await expect(page.getByTestId('ossl-key-out')).toHaveValue(KEY);
   await expect(page.getByText('Keep the private key secret.')).toBeVisible();
-  expect((await calls(page))[0]).toBe('openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -keyout key.pem -out req.csr -subj /CN=example.com/O=Example Corp/C=ID -addext subjectAltName=DNS:example.com,DNS:www.example.com,IP:192.0.2.10');
+  expect((await calls(page))[0]).toBe('openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -utf8 -keyout key.pem -out req.csr -subj /CN=example.com/O=Example Corp/C=ID -addext subjectAltName=DNS:example.com,DNS:www.example.com,IP:192.0.2.10');
   const dl = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download request.csr' }).click();
   const file = await dl;
@@ -75,7 +75,7 @@ test('creates a self-signed certificate and clears the key when leaving the tab'
   await expect(page.getByTestId('ossl-status')).toHaveText('Certificate and private key created.');
   await expect(page.getByTestId('ossl-cert-out')).toHaveValue(CERT);
   await expect(page.getByTestId('ossl-key-out')).toHaveValue(KEY);
-  expect((await calls(page))[0]).toContain('-newkey rsa:4096 -noenc -keyout key.pem -days 90 -out cert.pem -subj /CN=*.example.com -addext subjectAltName=DNS:*.example.com');
+  expect((await calls(page))[0]).toContain('-newkey rsa:4096 -noenc -utf8 -keyout key.pem -days 90 -out cert.pem -subj /CN=*.example.com -addext subjectAltName=DNS:*.example.com');
   const dl = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download private.key' }).click();
   expect(readFileSync(await (await dl).path()).toString()).toBe(KEY);

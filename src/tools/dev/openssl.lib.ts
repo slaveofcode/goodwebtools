@@ -82,6 +82,19 @@ const KEY_ARGS: Record<KeyType, string[]> = {
   'rsa-4096': ['-newkey', 'rsa:4096'],
 };
 
+/**
+ * A self-signed certificate is issued as a TLS server leaf, not a CA: OpenSSL's default would
+ * add CA:TRUE (rustls/webpki reject a CA as an end entity, and trusting it would let it sign any
+ * name) and no extended key usage (Apple requires serverAuth). -addext replaces the default.
+ * keyEncipherment is only for RSA key exchange, so EC keys get digitalSignature alone.
+ * Verified on the real image: one CA:FALSE, serverAuth, and the usages below, for all key types.
+ */
+const LEAF_EXTENSIONS: Record<KeyType, string[]> = {
+  'ec-p256': ['basicConstraints=critical,CA:FALSE', 'extendedKeyUsage=serverAuth', 'keyUsage=critical,digitalSignature'],
+  'rsa-2048': ['basicConstraints=critical,CA:FALSE', 'extendedKeyUsage=serverAuth', 'keyUsage=critical,digitalSignature,keyEncipherment'],
+  'rsa-4096': ['basicConstraints=critical,CA:FALSE', 'extendedKeyUsage=serverAuth', 'keyUsage=critical,digitalSignature,keyEncipherment'],
+};
+
 function build(o: RequestOpts, selfSigned: boolean): string[] {
   const c = validateRequest(o);
   if (!c.ok) throw new Error(`invalid ${c.field}`);
@@ -89,9 +102,10 @@ function build(o: RequestOpts, selfSigned: boolean): string[] {
   if (c.org) subj += `/O=${c.org}`;
   if (c.country) subj += `/C=${c.country}`;
   return [
-    'req', ...(selfSigned ? ['-x509'] : []), '-new', ...KEY_ARGS[o.key], '-noenc', '-keyout', KEY_FILE,
+    'req', ...(selfSigned ? ['-x509'] : []), '-new', ...KEY_ARGS[o.key], '-noenc', '-utf8', '-keyout', KEY_FILE,
     ...(selfSigned ? ['-days', String(c.days), '-out', CERT_FILE] : ['-out', CSR_FILE]),
     '-subj', subj, '-addext', `subjectAltName=${c.sans.join(',')}`,
+    ...(selfSigned ? LEAF_EXTENSIONS[o.key].flatMap(e => ['-addext', e]) : []),
   ];
 }
 
@@ -151,7 +165,7 @@ export const OPENSSL_COPY: Record<Lang, OpensslCopy> = {
     sans: 'Extra alternative names (optional)', sansHelp: 'One per line or separated by commas: domains, wildcards such as *.example.com, or IP addresses.',
     org: 'Organization (optional)', country: 'Country (optional)', countryHelp: 'Two-letter code, for example ID or US.',
     keyType: 'Key type', keyEc: 'ECDSA P-256 (fast, modern)', keyRsa2048: 'RSA 2048', keyRsa4096: 'RSA 4096 (may take a while)',
-    slowKey: 'An RSA 4096 key can take 10 seconds or more on a slower device.', days: 'Valid for (days)', daysHelp: '1 to 3650. A browser will not trust a self-signed certificate unless you add it to your trust store.',
+    slowKey: 'An RSA 4096 key can take 10 seconds or more on a slower device.', days: 'Valid for (days)', daysHelp: '1 to 3650. A browser will not trust a self-signed certificate unless you add it to your trust store. It is issued as a server certificate, not a CA.',
     makeCsr: 'Create CSR and key', makeSelf: 'Create certificate and key', decode: 'Decode',
     privateKey: 'Private key', privateKeyWarning: 'Keep the private key secret. It never left this device and is not kept anywhere: download it now, because it is gone when you switch tabs or close the page.',
     csr: 'Certificate signing request (CSR)', certificate: 'Certificate',
@@ -175,7 +189,7 @@ export const OPENSSL_COPY: Record<Lang, OpensslCopy> = {
     sans: 'Nama alternatif tambahan (opsional)', sansHelp: 'Satu per baris atau dipisah koma: domain, wildcard seperti *.example.com, atau alamat IP.',
     org: 'Organisasi (opsional)', country: 'Negara (opsional)', countryHelp: 'Kode dua huruf, misalnya ID atau US.',
     keyType: 'Jenis kunci', keyEc: 'ECDSA P-256 (cepat, modern)', keyRsa2048: 'RSA 2048', keyRsa4096: 'RSA 4096 (bisa lama)',
-    slowKey: 'Kunci RSA 4096 bisa memakan 10 detik atau lebih di perangkat yang lebih lambat.', days: 'Berlaku (hari)', daysHelp: '1 sampai 3650. Browser tidak akan memercayai sertifikat tertanda tangan sendiri kecuali Anda menambahkannya ke penyimpanan kepercayaan.',
+    slowKey: 'Kunci RSA 4096 bisa memakan 10 detik atau lebih di perangkat yang lebih lambat.', days: 'Berlaku (hari)', daysHelp: '1 sampai 3650. Browser tidak akan memercayai sertifikat tertanda tangan sendiri kecuali Anda menambahkannya ke penyimpanan kepercayaan. Sertifikat ini diterbitkan sebagai sertifikat server, bukan CA.',
     makeCsr: 'Buat CSR dan kunci', makeSelf: 'Buat sertifikat dan kunci', decode: 'Baca isi',
     privateKey: 'Kunci privat', privateKeyWarning: 'Jaga kunci privat tetap rahasia. Kunci ini tidak pernah keluar dari perangkat ini dan tidak disimpan di mana pun: unduh sekarang, karena akan hilang saat Anda berpindah tab atau menutup halaman.',
     csr: 'Permintaan penandatanganan sertifikat (CSR)', certificate: 'Sertifikat',
