@@ -45,7 +45,7 @@ main() {
   case "$op" in
     gen)
       uid=$(cat uid.txt)
-      gpg "$@" --quick-gen-key "$uid" ed25519 sign,cert never || return 1
+      gpg "$@" --quick-gen-key -- "$uid" ed25519 sign,cert never || return 1
       fpr=$(gpg "$@" --list-keys --with-colons | awk -F: '$1=="fpr"{print $10;exit}')
       gpg "$@" --quick-add-key "$fpr" cv25519 encr never || return 1
       gpg "$@" --armor --export "$fpr" > pub.asc || return 1
@@ -67,19 +67,22 @@ main() {
     *) echo "unknown operation: $op" >&2; return 2 ;;
   esac
 }
+cleanup() {
+  gpgconf --homedir /tmp/gnupg --kill all 2>/dev/null
+  rm -rf /tmp/gnupg
+}
+trap cleanup EXIT
+trap 'exit 143' INT TERM HUP
 main "$@"
-rc=$?
-gpgconf --homedir /tmp/gnupg --kill all 2>/dev/null
-rm -rf /tmp/gnupg
-exit $rc
+exit $?
 `;
 
 /** "Name <email>" for --quick-gen-key, or why the inputs are not usable. */
 export function gpgUid(name: string, email: string): { ok: true; uid: string } | { ok: false; reason: 'name' | 'email' } {
   const n = name.trim();
   const e = email.trim();
-  if (!n || /[<>\r\n\0]/.test(n)) return { ok: false, reason: 'name' };
-  if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(e)) return { ok: false, reason: 'email' };
+  if (!n || n.startsWith('-') || /[<>\r\n\0]/.test(n)) return { ok: false, reason: 'name' };
+  if (e.startsWith('-') || !/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(e)) return { ok: false, reason: 'email' };
   return { ok: true, uid: `${n} <${e}>` };
 }
 
@@ -130,7 +133,7 @@ export const GPG_COPY: Record<Lang, GpgCopy> = {
     starting: 'Starting Linux…', downloading: p => `Downloading the Linux system (first use only)… ${p}%`, working: 'Working with GnuPG…', cancel: 'Cancel',
     doneEncrypt: 'Encrypted.', doneDecrypt: 'Decrypted.', doneSign: 'Signed.', doneVerify: 'The signature is good.', doneGen: 'Key pair generated.',
     cancelled: 'Cancelled.', tooLarge: 'This file is too large for the beta Linux engine on this device.', noOutput: 'GnuPG finished but produced no output.',
-    badName: 'Enter a name (no < > or line breaks).', badEmail: 'Enter a valid email address.', needKey: 'Paste a key first.', needInput: 'Enter text or choose a file first.',
+    badName: 'Enter a name that does not start with - and has no < > or line breaks.', badEmail: 'Enter a valid email address that does not start with -.', needKey: 'Paste a key first.', needInput: 'Enter text or choose a file first.',
     failedGen: 'GnuPG could not generate the keys.', failedEncrypt: 'GnuPG could not encrypt this.', failedDecrypt: 'GnuPG could not decrypt this. Check the key, the passphrase and the message.',
     failedSign: 'GnuPG could not sign this. Check the key and the passphrase.', failedVerify: 'The signature could not be verified.',
   },
@@ -153,7 +156,7 @@ export const GPG_COPY: Record<Lang, GpgCopy> = {
     starting: 'Menyalakan Linux…', downloading: p => `Mengunduh sistem Linux (hanya pemakaian pertama)… ${p}%`, working: 'Bekerja dengan GnuPG…', cancel: 'Batal',
     doneEncrypt: 'Terenkripsi.', doneDecrypt: 'Terdekripsi.', doneSign: 'Ditandatangani.', doneVerify: 'Tanda tangan valid.', doneGen: 'Pasangan kunci dibuat.',
     cancelled: 'Dibatalkan.', tooLarge: 'File ini terlalu besar untuk mesin Linux beta di perangkat ini.', noOutput: 'GnuPG selesai tetapi tidak menghasilkan keluaran.',
-    badName: 'Isi nama (tanpa < > atau pindah baris).', badEmail: 'Isi alamat email yang valid.', needKey: 'Tempel kunci terlebih dahulu.', needInput: 'Isi teks atau pilih file terlebih dahulu.',
+    badName: 'Isi nama yang tidak diawali - dan tanpa < > atau pindah baris.', badEmail: 'Isi alamat email yang valid dan tidak diawali -.', needKey: 'Tempel kunci terlebih dahulu.', needInput: 'Isi teks atau pilih file terlebih dahulu.',
     failedGen: 'GnuPG tidak bisa membuat kunci.', failedEncrypt: 'GnuPG tidak bisa mengenkripsi ini.', failedDecrypt: 'GnuPG tidak bisa mendekripsi ini. Periksa kunci, passphrase, dan pesannya.',
     failedSign: 'GnuPG tidak bisa menandatangani ini. Periksa kunci dan passphrase.', failedVerify: 'Tanda tangan tidak bisa diverifikasi.',
   },

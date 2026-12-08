@@ -75,6 +75,8 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
 
   const switchTab = (next: Tab) => {
     if (running) return;
+    // Secret material is not kept longer than needed: leaving a tab wipes keys and passphrases.
+    setGenRes(null); setGenPass(''); setDecKey(''); setDecPass(''); setSignKey(''); setSignPass(''); setSignRes(null); setDecRes(null);
     setTab(next); setError(''); setStderr(''); setStatus('');
   };
 

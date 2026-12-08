@@ -53,8 +53,23 @@ test('rejects a bad email before starting Linux', async ({ page }) => {
   await page.getByTestId('gpg-name').fill('Test User');
   await page.getByTestId('gpg-email').fill('nope');
   await page.getByTestId('gpg-run').click();
-  await expect(page.getByRole('alert')).toContainText('Enter a valid email address.');
+  await expect(page.getByRole('alert')).toContainText('Enter a valid email address');
   expect(await calls(page)).toBeUndefined();
+});
+
+test('rejects an option-like name and clears generated keys when leaving the tab', async ({ page }) => {
+  await open(page, [{ match: '^sh gpg\\.sh gen ', files: { 'pub.asc': bytes(PUB), 'sec.asc': bytes(SEC), 'fpr.txt': bytes(FPR + '\n') } }]);
+  await page.getByTestId('gpg-name').fill('--homedir=/x foo');
+  await page.getByTestId('gpg-email').fill('test@example.com');
+  await page.getByTestId('gpg-run').click();
+  await expect(page.getByRole('alert')).toContainText('does not start with -');
+  expect(await calls(page)).toBeUndefined();
+  await page.getByTestId('gpg-name').fill('Test User');
+  await page.getByTestId('gpg-run').click();
+  await expect(page.getByTestId('gpg-sec')).toHaveValue(SEC);
+  await page.getByTestId('gpg-tab-encrypt').click();
+  await page.getByTestId('gpg-tab-gen').click();
+  await expect(page.getByTestId('gpg-sec')).toHaveCount(0);
 });
 
 test('encrypts text to a pasted public key', async ({ page }) => {

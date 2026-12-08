@@ -31,7 +31,7 @@ describe('gpgRunArgs', () => {
 describe('GPG_SCRIPT', () => {
   it('uses a fresh homedir, quick-gen/add-key with the planned algorithms and stops the agent', () => {
     expect(GPG_SCRIPT).toContain(GPG_HOME);
-    expect(GPG_SCRIPT).toContain('--quick-gen-key "$uid" ed25519 sign,cert');
+    expect(GPG_SCRIPT).toContain('--quick-gen-key -- "$uid" ed25519 sign,cert');
     expect(GPG_SCRIPT).toContain('--quick-add-key "$fpr" cv25519 encr');
     expect(GPG_SCRIPT).toContain('gpgconf --homedir');
     expect(GPG_SCRIPT).toContain('--kill all');
@@ -54,6 +54,19 @@ describe('gpgUid', () => {
   it('rejects angle brackets and line breaks in the name', () => {
     expect(gpgUid('Ada <x>', 'a@example.com').ok).toBe(false);
     expect(gpgUid('Ada\nLovelace', 'a@example.com').ok).toBe(false);
+  });
+});
+
+describe('gpgUid option-like values', () => {
+  it('rejects a name or email that starts with a dash', () => {
+    expect(gpgUid('--homedir=/x foo', 'a@example.com')).toEqual({ ok: false, reason: 'name' });
+    expect(gpgUid(' -Ada', 'a@example.com').ok).toBe(false);
+    expect(gpgUid('Ada', '-a@example.com')).toEqual({ ok: false, reason: 'email' });
+  });
+  it('puts -- before the uid and wipes the keyring on exit and signals', () => {
+    expect(GPG_SCRIPT).toContain('--quick-gen-key -- "$uid"');
+    expect(GPG_SCRIPT).toContain('trap cleanup EXIT');
+    expect(GPG_SCRIPT).toMatch(/trap '.*' INT TERM HUP/);
   });
 });
 
