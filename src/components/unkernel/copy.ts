@@ -1,0 +1,41 @@
+import type { Lang } from '@/i18n/config';
+
+export interface UnkernelCopy {
+  label: string;
+  help: string;
+  /** `{mb}` is replaced; the sentence is dropped when the size is unknown. */
+  info: (mb?: number) => string;
+  unsupported: (reason: string) => string;
+  chromiumSerial: string;
+  chromiumUsb: string;
+}
+
+export const COPY: Record<Lang, UnkernelCopy> = {
+  en: {
+    label: 'Use the Linux engine (unkernel beta)',
+    help: 'Runs the real Linux tool in your browser. Turn off to use the built-in engine.',
+    info: mb =>
+      `Beta: this tool runs a real Linux system in your browser (unkernel). ${
+        mb ? `The first use downloads about ${mb} MB, then it's cached. ` : ''
+      }Your files never leave your device.`,
+    unsupported: reason => `Your browser can't run this: ${reason}`,
+    chromiumSerial: 'Needs a Chromium browser (Chrome or Edge) on desktop for Web Serial.',
+    chromiumUsb: 'Needs a Chromium browser (Chrome or Edge) on desktop for WebUSB.',
+  },
+  id: {
+    label: 'Pakai mesin Linux (unkernel beta)',
+    help: 'Menjalankan tool Linux asli di browser Anda. Matikan untuk memakai mesin bawaan.',
+    info: mb =>
+      `Beta: tool ini menjalankan sistem Linux sungguhan di browser Anda (unkernel). ${
+        mb ? `Pemakaian pertama mengunduh sekitar ${mb} MB, lalu disimpan di cache. ` : ''
+      }File Anda tidak pernah keluar dari perangkat.`,
+    unsupported: reason => `Browser Anda tidak dapat menjalankannya: ${reason}`,
+    chromiumSerial: 'Butuh browser Chromium (Chrome atau Edge) di desktop untuk Web Serial.',
+    chromiumUsb: 'Butuh browser Chromium (Chrome atau Edge) di desktop untuk WebUSB.',
+  },
+};
+
+export function sizeFor(table: Record<string, number>, toolId: string): number | undefined {
+  const v = table[toolId];
+  return typeof v === 'number' && v > 0 ? Math.max(1, Math.round(v)) : undefined;
+}
