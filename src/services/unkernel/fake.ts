@@ -47,6 +47,10 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
       if (rule.stderr) io.onOutput(rule.stderr);
     }
     for (const name of io?.outputs ?? []) if (rule.files?.[name]) files[name] = rule.files[name];
+    if (io?.outputDir) {
+      const prefix = io.outputDir.replace(/^\/+|\/+$/g, '') + '/';
+      for (const [name, bytes] of Object.entries(rule.files ?? {})) if (name.startsWith(prefix)) files[name.slice(prefix.length)] = bytes;
+    }
     return { stdout: rule.stdout ?? '', stderr: rule.stderr ?? '', exitCode: rule.exitCode ?? 0, files };
   };
 

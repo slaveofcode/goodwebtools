@@ -5,18 +5,31 @@
  */
 import { UNKERNEL_IMAGE } from './image';
 import { stderrTail, walkFiles } from './engine.lib';
-import { createRunner, type RunnerVm } from './runner';
+import { createRunner, isRunPath, type RunnerVm } from './runner';
 
 export type EngineProgress = { phase: 'kernel' | 'boot' | 'image'; loaded: number; total?: number };
 
+/**
+ * One command's files. Each run gets its own fresh working directory under /mnt/io
+ * (never reused, removed afterwards), so pass and read files by relative name, never
+ * as /mnt/io/<name>.
+ */
 export interface RunIO {
-  /** Input files, written to /mnt/io/<name>. */
+  /** Input files, written to the run's working directory under these (relative) names. */
   files?: Record<string, Uint8Array>;
-  /** Names (relative to /mnt/io) to read back after the run, when they exist. */
+  /** Names (relative to the run's working directory) to read back after the run, when they exist. */
   outputs?: string[];
+  /**
+   * A directory in the run's working directory: after the run, every regular file in it
+   * (recursively) is returned in `files`, keyed by its path relative to it (e.g. `sub/a.txt`).
+   */
+  outputDir?: string;
   input?: string;
   signal?: AbortSignal;
-  /** Defaults to /mnt/io. */
+  /**
+   * Defaults to the run's working directory. A relative path is resolved inside it; an
+   * absolute one is used as is (inputs and outputs still live in the run directory).
+   */
   cwd?: string;
   /** Called with output (stdout and stderr, in arrival order) while the program runs. `input` is ignored then. */
   onOutput?: (chunk: string) => void;
@@ -42,12 +55,14 @@ export interface UnkernelEngine {
   /** Root's login shell on a pty, started in /mnt/io. */
   spawnShell(size?: { cols: number; rows: number }): ShellSession;
   /**
-   * The /mnt/io share, for shell sessions (paths relative to /mnt/io). `run` empties
-   * it before and after each command, so don't mix the two on one engine.
+   * The /mnt/io share, for shell sessions (paths relative to /mnt/io). `run` works in a
+   * hidden directory of its own there and leaves other files alone. The guest caches
+   * the share's metadata for about a second, so a shell may briefly see the old version
+   * of a file replaced here under the same name.
    */
   putFile(name: string, bytes: Uint8Array): void;
   readFile(path: string): Uint8Array;
-  /** Every regular file under /mnt/io, sorted. */
+  /** Every regular file under /mnt/io, sorted (run working directories excluded). */
   listFiles(): string[];
   /**
    * Attach a Web Serial port (from `navigator.serial.requestPort()`, in a click) to the
@@ -235,7 +250,7 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     attachUsb,
     putFile: (name, bytes) => memFs.writeFile('/' + name, bytes),
     readFile: (path) => memFs.readFile('/' + path),
-    listFiles: () => walkFiles(memFs),
+    listFiles: () => walkFiles(memFs).filter((p) => !isRunPath(p)),
     vm,
     stop,
   };

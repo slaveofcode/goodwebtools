@@ -1,25 +1,59 @@
 import { describe, it, expect, vi } from 'vitest';
-import { createRunner, type RunnerFs, type RunnerVm } from './runner';
+import { createRunner, RUN_DIR_PREFIX, type RunnerFs, type RunnerVm } from './runner';
 
-function stubFs(): RunnerFs {
+function stubFs(): RunnerFs & { keys(): string[] } {
   const m = new Map<string, Uint8Array>();
+  const dirs = new Set<string>();
   return {
-    list: () => [...m.keys()].map((k) => k.slice(1)),
-    rm: (p) => { m.delete(p); },
+    keys: () => [...dirs, ...m.keys()].sort(),
+    list: (d) => {
+      const base = d === '/' ? '/' : d + '/';
+      const names = new Set<string>();
+      for (const k of m.keys()) if (k.startsWith(base)) names.add(k.slice(base.length).split('/')[0]);
+      return [...names];
+    },
+    stat: (p) => (m.has(p) ? { type: 'file' } : dirs.has(p) || [...m.keys()].some((k) => k.startsWith(p + '/')) ? { type: 'dir' } : undefined),
+    rm: (p, o) => {
+      m.delete(p); dirs.delete(p);
+      if (o.recursive) for (const k of [...m.keys(), ...dirs]) if (k.startsWith(p + '/')) { m.delete(k); dirs.delete(k); }
+    },
+    mkdirp: (p) => { dirs.add(p); },
     writeFile: (p, b) => { m.set(p, b); },
     exists: (p) => m.has(p),
     readFile: (p) => m.get(p)!,
   };
 }
 const ok = { stdout: 'o', stderr: '', exitCode: 0 };
+/** The share path (no /mnt/io) of a guest cwd. */
+const share = (cwd: string) => cwd.replace(/^\/mnt\/io/, '');
 
 describe('createRunner', () => {
   it('returns output files and maps null exit code to -1', async () => {
     const fs = stubFs();
-    const vm: RunnerVm = { exec: vi.fn(async () => { fs.writeFile('/out.txt', new Uint8Array([1])); return { ...ok, exitCode: null }; }) };
+    const vm: RunnerVm = { exec: vi.fn(async (_c, _a, o) => { fs.writeFile(share(o.cwd) + '/out.txt', new Uint8Array([1])); return { ...ok, exitCode: null }; }) };
     const r = await createRunner(vm, fs, () => false)('x', [], { outputs: ['out.txt', 'nope'] });
     expect(r.exitCode).toBe(-1);
     expect(Object.keys(r.files)).toEqual(['out.txt']);
+  });
+
+  it('returns every file under outputDir, keyed relative to it', async () => {
+    const fs = stubFs();
+    const vm: RunnerVm = { exec: vi.fn(async (_c, _a, o) => {
+      const d = share(o.cwd);
+      fs.writeFile(d + '/out/a.txt', new Uint8Array([1]));
+      fs.writeFile(d + '/out/sub/b.txt', new Uint8Array([2]));
+      fs.writeFile(d + '/other.txt', new Uint8Array([3]));
+      return ok;
+    }) };
+    const r = await createRunner(vm, fs, () => false)('x', [], { outputDir: 'out' });
+    expect(Object.keys(r.files).sort()).toEqual(['a.txt', 'sub/b.txt']);
+    expect([...r.files['sub/b.txt']]).toEqual([2]);
+  });
+
+  it('returns no files for a missing outputDir', async () => {
+    const vm: RunnerVm = { exec: vi.fn(async () => ok) };
+    const r = await createRunner(vm, stubFs(), () => false)('x', [], { outputDir: 'out' });
+    expect(r.files).toEqual({});
   });
 
   it('rejects an already-aborted signal before exec', async () => {
@@ -62,6 +96,90 @@ describe('createRunner', () => {
     expect(vm.exec).not.toHaveBeenCalled();
   });
 
+  describe('per-run working directory', () => {
+    const dirOf = (vm: RunnerVm, call: number) => (vm.exec as ReturnType<typeof vi.fn>).mock.calls[call][2].cwd as string;
+
+    it('writes inputs into a fresh directory, runs there and removes it afterwards', async () => {
+      const fs = stubFs();
+      const seen: string[][] = [];
+      const vm: RunnerVm = { exec: vi.fn(async () => { seen.push(fs.keys()); return ok; }) };
+      const run = createRunner(vm, fs, () => false);
+      await run('cat', ['in.txt'], { files: { 'in.txt': new Uint8Array([1]) } });
+      await run('cat', ['in.txt'], { files: { 'in.txt': new Uint8Array([2]) } });
+      const [a, b] = [dirOf(vm, 0), dirOf(vm, 1)];
+      expect(a).toMatch(new RegExp(`^/mnt/io/\\${RUN_DIR_PREFIX}\\d+-\\w+$`));
+      expect(b).not.toBe(a);
+      expect(seen[0]).toContain(share(a) + '/in.txt');
+      expect(seen[1]).toContain(share(b) + '/in.txt');
+      expect(seen[1].some((k) => k.startsWith(share(a)))).toBe(false);
+      expect(fs.keys()).toEqual([]);
+    });
+
+    it('creates the directory even without inputs', async () => {
+      const fs = stubFs();
+      let existed = false;
+      const vm: RunnerVm = { exec: vi.fn(async (_c, _a, o) => { existed = fs.stat(share(o.cwd))?.type === 'dir'; return ok; }) };
+      await createRunner(vm, fs, () => false)('ls', []);
+      expect(existed).toBe(true);
+    });
+
+    it('removes the directory when the program fails or exec throws', async () => {
+      const fs = stubFs();
+      let n = 0;
+      const vm: RunnerVm = { exec: vi.fn(async () => { if (++n === 2) throw new Error('boom'); return { ...ok, exitCode: 3 }; }) };
+      const run = createRunner(vm, fs, () => false);
+      await expect(run('x', [], { files: { a: new Uint8Array([1]) } })).resolves.toMatchObject({ exitCode: 3 });
+      expect(fs.keys()).toEqual([]);
+      await expect(run('x', [], { files: { a: new Uint8Array([1]) } })).rejects.toThrow('boom');
+      expect(fs.keys()).toEqual([]);
+    });
+
+    it('removes the directory on abort', async () => {
+      const fs = stubFs();
+      const vm: RunnerVm = { exec: vi.fn(() => new Promise<never>(() => {})) };
+      const ac = new AbortController();
+      const p = createRunner(vm, fs, () => false)('x', [], { files: { a: new Uint8Array([1]) }, signal: ac.signal });
+      await Promise.resolve();
+      expect(fs.keys().length).toBeGreaterThan(0);
+      ac.abort();
+      await expect(p).rejects.toMatchObject({ name: 'AbortError' });
+      expect(fs.keys()).toEqual([]);
+    });
+
+    it('leaves other files in the share alone and sweeps leftover run directories', async () => {
+      const fs = stubFs();
+      fs.writeFile('/upload.txt', new Uint8Array([9]));
+      fs.writeFile(`/${RUN_DIR_PREFIX}0-old/in.txt`, new Uint8Array([1]));
+      const vm: RunnerVm = { exec: vi.fn(async () => ok) };
+      await createRunner(vm, fs, () => false)('x', []);
+      expect(fs.keys()).toEqual(['/upload.txt']);
+    });
+
+    it('reads outputs from the run directory only', async () => {
+      const fs = stubFs();
+      fs.writeFile('/out.txt', new Uint8Array([9]));
+      const vm: RunnerVm = { exec: vi.fn(async () => ok) };
+      const r = await createRunner(vm, fs, () => false)('x', [], { outputs: ['out.txt'], outputDir: 'out' });
+      expect(r.files).toEqual({});
+    });
+
+    it('uses an absolute cwd as is (inputs still go to the run directory)', async () => {
+      const fs = stubFs();
+      let inputs: string[] = [];
+      const vm: RunnerVm = { exec: vi.fn(async () => { inputs = fs.keys(); return ok; }) };
+      await createRunner(vm, fs, () => false)('x', [], { cwd: '/tmp', files: { a: new Uint8Array([1]) } });
+      expect(dirOf(vm, 0)).toBe('/tmp');
+      expect(inputs.some((k) => k.startsWith(`/${RUN_DIR_PREFIX}`) && k.endsWith('/a'))).toBe(true);
+    });
+
+    it('resolves a relative cwd inside the run directory', async () => {
+      const fs = stubFs();
+      const vm: RunnerVm = { exec: vi.fn(async () => ok) };
+      await createRunner(vm, fs, () => false)('x', [], { cwd: 'sub/', files: { 'sub/a': new Uint8Array([1]) } });
+      expect(dirOf(vm, 0)).toMatch(new RegExp(`^/mnt/io/\\${RUN_DIR_PREFIX}[^/]+/sub$`));
+    });
+  });
+
   describe('onOutput streaming', () => {
     const enc = new TextEncoder();
     const stream = (parts: string[]) => new ReadableStream<Uint8Array>({ start(c) { for (const p of parts) c.enqueue(enc.encode(p)); c.close(); } });
@@ -76,7 +194,7 @@ describe('createRunner', () => {
       const chunks: string[] = [];
       const r = await createRunner(vm, stubFs(), () => false)('esptool', ['x'], { onOutput: (c) => chunks.push(c) });
       expect(vm.exec).not.toHaveBeenCalled();
-      expect(spawn).toHaveBeenCalledWith('esptool', ['x'], expect.objectContaining({ pty: false, cwd: '/mnt/io' }));
+      expect(spawn).toHaveBeenCalledWith('esptool', ['x'], expect.objectContaining({ pty: false, cwd: expect.stringMatching(new RegExp(`^/mnt/io/\\${RUN_DIR_PREFIX}`)) }));
       expect(chunks.join('')).toContain('err');
       expect(r).toMatchObject({ stdout: 'ab', stderr: 'err', exitCode: 0 });
     });
