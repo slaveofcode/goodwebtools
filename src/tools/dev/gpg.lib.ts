@@ -34,13 +34,12 @@ export function gpgRunArgs(op: GpgOp, o: GpgOpts): string[] {
 
 /**
  * One operation per run (the share is emptied around every command, so a keyring cannot
- * survive). Inputs are files in /mnt/io (uid.txt, pass.txt, pub.asc, sec.asc, in.bin,
- * msg.txt, signed.asc); outputs go to fixed names (pub.asc, sec.asc, fpr.txt, out.bin,
- * out.asc). User values only ever arrive as file contents, never in a command line.
+ * survive). Inputs are files in the run's working directory (uid.txt, pass.txt, pub.asc,
+ * sec.asc, in.bin, msg.txt, signed.asc), which the script runs in; outputs go to fixed
+ * names there (pub.asc, sec.asc, fpr.txt, out.bin, out.asc). User values only ever arrive as file contents, never in a command line.
  */
 export const GPG_SCRIPT = String.raw`# GnuPG driver: sh gpg.sh <op> <gpg args...>. One throwaway homedir per run.
 main() {
-  cd /mnt/io || return 1
   op=$1; shift
   rm -rf /tmp/gnupg; mkdir -m 700 /tmp/gnupg || return 1
   case "$op" in
