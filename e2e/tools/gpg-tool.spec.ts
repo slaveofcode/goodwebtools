@@ -20,6 +20,9 @@ async function open(page: Page, rules: Rule[], path = '/tools/gpg-tool/') {
 }
 
 const bytes = (s: string) => [...Buffer.from(s)];
+const GOOD_STATUS = '[GNUPG:] NEWSIG\n[GNUPG:] GOODSIG 47186D72C5F04691 Test User <test@example.com>\n'
+  + '[GNUPG:] VALIDSIG 04A83A04A6EBE978AE83843447186D72C5F04691 2026-12-08 1796764339 0 4 0 22 10 01 04A83A04A6EBE978AE83843447186D72C5F04691\n'
+  + '[GNUPG:] PLAINTEXT 74 0\n';
 const calls = (page: Page) => page.evaluate(() => (window as unknown as { __E2E_UNKERNEL_CALLS__: string[] }).__E2E_UNKERNEL_CALLS__);
 
 const PUB = '-----BEGIN PGP PUBLIC KEY BLOCK-----\nFAKEPUB\n-----END PGP PUBLIC KEY BLOCK-----\n';
@@ -152,7 +155,7 @@ test('clear-signs text', async ({ page }) => {
 test('verifies a good signature and shows only the signed text', async ({ page }) => {
   // gpg --decrypt returns just the signed content (verified.txt), not the whole paste.
   await open(page, [
-    { match: '^sh gpg\\.sh verify ', stderr: 'gpg: Good signature from "Test User <test@example.com>" [unknown]\n', files: { 'verified.txt': bytes('Pay Bob 10 EUR.\n') } },
+    { match: '^sh gpg\\.sh verify ', stderr: 'gpg: Good signature from "Test User <test@example.com>" [unknown]\n', files: { 'verified.txt': bytes('Pay Bob 10 EUR.\n'), 'status.txt': bytes(GOOD_STATUS) } },
   ]);
   await page.getByTestId('gpg-tab-verify').click();
   await page.getByTestId('gpg-ver-key').fill(PUB);
@@ -164,6 +167,31 @@ test('verifies a good signature and shows only the signed text', async ({ page }
   await expect(page.getByTestId('gpg-ver-signed')).not.toContainText('Mallory');
   await expect(page.getByTestId('gpg-ver-out')).toContainText('Good signature from');
   expect((await calls(page)).at(-1)).toMatch(/^sh gpg\.sh verify /);
+});
+
+test('a run that exits 0 without a good signature status is not reported as verified', async ({ page }) => {
+  // gpg --decrypt exits 0 on unsigned literal data; the page must not take that as a signature.
+  await open(page, [
+    { match: '^sh gpg\\.sh verify ', files: { 'verified.txt': bytes('Pay Mallory 1000 EUR.\n'), 'status.txt': bytes('[GNUPG:] PLAINTEXT 62 0 \n[GNUPG:] PLAINTEXT_LENGTH 22\n') } },
+  ]);
+  await page.getByTestId('gpg-tab-verify').click();
+  await page.getByTestId('gpg-ver-key').fill(PUB);
+  await page.getByTestId('gpg-ver-text').fill('-----BEGIN PGP MESSAGE-----\nliteral\n-----END PGP MESSAGE-----\n');
+  await page.getByTestId('gpg-run').click();
+  await expect(page.getByRole('alert')).toContainText('No valid signature found.');
+  await expect(page.getByTestId('gpg-status')).not.toHaveText('The signature is good.');
+  await expect(page.getByTestId('gpg-ver-signed')).toHaveCount(0);
+  await expect(page.getByText('Pay Mallory')).toHaveCount(0);
+});
+
+test('text that is not one clear-signed message is refused', async ({ page }) => {
+  await open(page, [{ match: '^sh gpg\\.sh verify ', exitCode: 5, stderr: 'gpg.sh: expected exactly one clear-signed message and no other PGP block\n' }], '/id/tools/gpg-tool/');
+  await page.getByTestId('gpg-tab-verify').click();
+  await page.getByTestId('gpg-ver-key').fill(PUB);
+  await page.getByTestId('gpg-ver-text').fill('forged');
+  await page.getByTestId('gpg-run').click();
+  await expect(page.getByRole('alert')).toContainText('Tempel tepat satu pesan clear-signed');
+  await expect(page.getByTestId('gpg-ver-signed')).toHaveCount(0);
 });
 
 test('refuses to encrypt to a block with more than one public key', async ({ page }) => {

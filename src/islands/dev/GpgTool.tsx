@@ -14,7 +14,7 @@ import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { bootPercent } from '@/tools/dev/linux-terminal.lib';
 import {
-  GPG_COPY, GPG_EXIT_MANY_KEYS, GPG_SCRIPT, GPG_SCRIPT_NAME, decryptedName, encryptedName, gpgRunArgs, gpgUid,
+  GPG_COPY, GPG_EXIT_MANY_KEYS, GPG_EXIT_NO_VALID_SIG, GPG_EXIT_NOT_CLEARSIGNED, GPG_SCRIPT, GPG_SCRIPT_NAME, decryptedName, encryptedName, gpgRunArgs, gpgUid, gpgVerifyStatus,
   type GpgOp, type GpgOpts,
 } from '@/tools/dev/gpg.lib';
 import type { Lang } from '@/i18n/config';
@@ -187,14 +187,19 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
     if (!verKey.trim()) { setError(t.needKey); setStderr(''); return; }
     if (!verText.trim()) { setError(t.needInput); setStderr(''); return; }
     setVerRes(null);
-    // gpg --decrypt checks the signature and returns only the signed content: show that,
-    // not the pasted text, so text added around a signed block cannot pass as signed.
-    await exec('verify', {}, { 'pub.asc': enc.encode(verKey), 'signed.asc': enc.encode(verText) }, ['verified.txt'], t.failedVerify, t.doneVerify, (f, err) => {
+    // The script accepts one clear-signed message only if gpg's status shows exactly one good,
+    // valid signature; the page checks status.txt again and shows only verified.txt (the signed
+    // content), so neither unsigned data nor text added around the block can pass as signed.
+    await exec('verify', {}, { 'pub.asc': enc.encode(verKey), 'signed.asc': enc.encode(verText) }, ['verified.txt', 'status.txt'], t.failedVerify, t.doneVerify, (f, err) => {
+      const status = f['status.txt'];
+      if (!status || !gpgVerifyStatus(dec.decode(status)).ok) { setError(t.noValidSig); setStderr(err.trim()); return false; }
       const signed = f['verified.txt'];
       if (!signed) return noOutput();
       setVerRes({ signed: dec.decode(signed), log: err.trim() });
       return true;
-    });
+    }, code => (code === GPG_EXIT_NO_VALID_SIG ? t.noValidSig
+      : code === GPG_EXIT_NOT_CLEARSIGNED ? t.oneSignedBlock
+      : code === GPG_EXIT_MANY_KEYS ? t.oneSignerKey : undefined));
   };
 
   const save = async (n: string, blob: Blob) => {
