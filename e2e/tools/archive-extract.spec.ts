@@ -5,7 +5,7 @@ import { waitForHydration } from '../hydration';
 // (window.__E2E_UNKERNEL__). libarchive runs first and fails on these stand-in files.
 test.describe.configure({ timeout: 120_000 });
 
-type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]> };
+type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; delayMs?: number; files?: Record<string, number[]> };
 
 const bytes = (s: string) => [...Buffer.from(s)];
 
@@ -54,4 +54,23 @@ test('with the Linux engine off there is no 7z retry', async ({ page }) => {
   await expect(page.getByRole('alert')).toBeVisible();
   expect(await calls(page)).toEqual([]);
   await expect(page.getByLabel('Archive password')).toHaveCount(0);
+});
+
+test('a new archive supersedes a running unlock; the old result never shows', async ({ page }) => {
+  await open(page, [
+    { match: '^7zz x -y -oout secret\\.7z -ps3cret$', delayMs: 1500, files: { 'out/old.txt': bytes('A') } },
+    { match: '^7zz x -y -oout secret\\.7z ', exitCode: 2, stderr: 'ERROR: Wrong password : a.txt\n' },
+    { match: '^7zz x -y -oout other\\.7z -p$', delayMs: 4000, files: { 'out/new.txt': bytes('B') } },
+  ], true);
+  await page.locator('input[type=file]').setInputFiles(archive);
+  const pw = page.getByLabel('Archive password');
+  await pw.fill('s3cret');
+  await page.getByRole('button', { name: 'Open archive' }).click();
+  await page.locator('input[type=file]').setInputFiles({ ...archive, name: 'other.7z' });
+  // Well past the old run's delay, the new run is still going: nothing from the old one shows.
+  await page.waitForTimeout(2500);
+  await expect(page.getByText('old.txt')).toHaveCount(0);
+  await expect(page.getByText('new.txt')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText('old.txt')).toHaveCount(0);
+  await expect(page.getByRole('alert')).toHaveCount(0);
 });

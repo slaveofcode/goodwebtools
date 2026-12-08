@@ -99,6 +99,8 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
   const [password, setPassword] = useState('');
   const [unlockBusy, setUnlockBusy] = useState(false);
   const abort = useRef<AbortController | null>(null);
+  // Bumped for every opened archive, so a superseded run can tell its results are stale.
+  const gen = useRef(0);
   // The Linux engine (7-Zip) is a fallback only while the global switch is on AND the browser supports it.
   // Read when a file is opened (engineAvailable), so flipping the switch applies to the next archive.
   const [unkernelOn] = useUnkernelEnabled();
@@ -169,22 +171,34 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
   const open = async (files: File[]) => {
     const file = files[0];
     if (!file) return;
+    // A new archive supersedes any 7zz run still in flight; its results are dropped silently.
+    abort.current?.abort();
+    const my = ++gen.current;
+    const stale = () => my !== gen.current;
     setBusy(true);
     setError('');
     setEntries([]);
     setLocked(null);
     setPassword('');
     setArchiveName(file.name);
-    const withEngine = await engineAvailable();
+    let withEngine = false;
     try {
+      withEngine = await engineAvailable();
+    } catch { /* support check failed: no Linux engine */ }
+    try {
+      if (stale()) return;
       const Archive = await loadArchive();
       const archive = await Archive.open(file);
+      if (stale()) return;
       // Encrypted entries can't be read by libarchive without a password: hand over to 7zz.
-      if (withEngine && (await archive.hasEncryptedData().catch(() => false))) {
+      const encrypted = withEngine && (await archive.hasEncryptedData().catch(() => false));
+      if (stale()) return;
+      if (encrypted) {
         await openWithSeven(file);
         return;
       }
       const arr = (await archive.getFilesArray()) as { file: Entry['file']; path: string }[];
+      if (stale()) return;
       const mapped: Entry[] = visible(arr.map(a => ({
         name: `${a.path ?? ''}${a.file.name}`,
         size: a.file.size ?? 0,
@@ -198,6 +212,7 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
       setEntries(mapped);
       if (mapped.length === 0) setError(t.noFiles);
     } catch (e) {
+      if (stale()) return;
       if (withEngine) {
         await openWithSeven(file);
       } else {
@@ -208,7 +223,7 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
         );
       }
     } finally {
-      setBusy(false);
+      if (!stale()) setBusy(false);
     }
   };
 
