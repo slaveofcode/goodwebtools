@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { waitForHydration } from '../hydration';
 
 // Arduino Uploader UI with the DEV-only scripted engine (window.__E2E_UNKERNEL__) and a
 // stubbed navigator.serial. Real avrdude needs a board; the argument builder is unit-tested.
@@ -25,6 +26,8 @@ async function open(page: Page, rules: Rule[], opts: { serial?: boolean; cancelP
   }, { r: rules, serial, cancelPicker });
   await page.goto(path);
   await expect(page.getByTestId('unkernel-info')).toBeVisible();
+  // Server-rendered: a click on Connect before hydration does nothing.
+  await waitForHydration(page.getByRole('button', { name: /Connect board|Hubungkan board/ }));
 }
 
 const hex = (name: string) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(':00000001FF\n') });
