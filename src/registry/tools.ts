@@ -1347,6 +1347,18 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'document-convert',
+    name: 'Document Converter',
+    category: 'Documents',
+    route: '/tools/document-convert',
+    keywords: ['document', 'convert', 'converter', 'pandoc', 'markdown', 'docx', 'word', 'odt', 'epub', 'html', 'rst', 'latex', 'md to docx', 'docx to markdown', 'docx to html', 'konversi dokumen', 'ubah dokumen', 'markdown ke word'],
+    icon: FileType2,
+    summary: 'Convert Markdown, Word, ODT, EPUB, HTML, RST and LaTeX with Pandoc',
+    load: () => import('@/islands/documents/DocumentConvert'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'markdown',
     name: 'Markdown Preview',
     category: 'Dev',

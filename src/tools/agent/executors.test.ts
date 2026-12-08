@@ -171,3 +171,29 @@ describe('executor registry', () => {
     expect(executorFor('nope')).toBeUndefined();
   });
 });
+
+describe('document-convert executor', () => {
+  it('scopes for document-format requests, not image ones', () => {
+    expect(scopeExecutors('convert this markdown to docx').map(e => e.toolId)).toContain('document-convert');
+    expect(scopeExecutors('use pandoc on this file').map(e => e.toolId)).toContain('document-convert');
+    expect(scopeExecutors('convert this image to webp').map(e => e.toolId)).not.toContain('document-convert');
+  });
+  it('declares a "to" param defaulting to docx', () => {
+    const e = executorFor('document-convert')!;
+    expect(e.params).toEqual([expect.objectContaining({ key: 'to', default: 'docx' })]);
+  });
+  it('runs pandoc in the engine and returns the converted file', async () => {
+    const out = new TextEncoder().encode('DOCX');
+    (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__ = [{ match: '^pandoc a\\.md -o a\\.docx$', files: { 'a.docx': out } }];
+    try {
+      const e = executorFor('document-convert')!;
+      const r = await e.execute({ files: { file: new File(['# hi'], 'a.md') }, params: {} });
+      expect(r.filename).toBe('a.docx');
+      expect(await r.blob!.text()).toBe('DOCX');
+      await expect(e.execute({ files: { file: new File(['x'], 'a.md') }, params: { to: 'pdf' } })).rejects.toThrow(/unsupported format/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.png') }, params: {} })).rejects.toThrow(/unsupported input/);
+    } finally {
+      delete (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__;
+    }
+  });
+});

@@ -6,6 +6,7 @@ All notable changes to GoodWebTools are documented here.
 
 ### Added
 - **Linux Terminal (beta):** a real Alpine Linux shell in a browser tab, powered by unkernel (Linux compiled to WebAssembly). Python, BusyBox, OpenSSL, GnuPG, pandoc and more are installed; upload files into /mnt/io and download results. No internet inside, and nothing leaves your device.
+- **Document Converter (beta):** convert Markdown, Word, OpenDocument, EPUB, HTML, reStructuredText, LaTeX and plain text with Pandoc, running in a Linux system in your browser tab (unkernel). Optional table of contents and standalone HTML. Your file never leaves your device.
 
 ## Website & extension — October–November 2026
 

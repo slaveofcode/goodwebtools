@@ -626,6 +626,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the generator works with no internet connection.' },
     ],
   },
+  'document-convert': {
+    title: 'Document Converter Online — Markdown, Word, EPUB, HTML with Pandoc',
+    description: 'Convert Markdown, Word (.docx), OpenDocument, EPUB, HTML, reStructuredText, LaTeX and plain text with Pandoc, free. Runs in your browser; your file never leaves your device.',
+    intro: 'Document Converter runs Pandoc, the standard document conversion program, on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Turn Markdown into Word, a Word file into HTML or Markdown, an EPUB into plain text, and more, with options for a table of contents and standalone HTML. Your document is processed on your device and is never uploaded. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Drop a .md, .docx, .odt, .epub, .html, .rst, .tex or .txt file.',
+      'Choose the format to convert to, and tick the table of contents or standalone options if you want them.',
+      'Press Convert and wait for Pandoc to finish (the first use downloads the Linux system once).',
+      'Download the converted file, or press Cancel to stop a long conversion.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. The conversion runs in a Linux system inside your browser tab and the file never goes to a server.' },
+      { q: 'Which formats can I convert between?', a: 'Inputs are Markdown, Word (.docx), OpenDocument (.odt), EPUB, HTML, reStructuredText, LaTeX and plain text. Outputs are Word, ODT, EPUB, HTML, Markdown, reStructuredText, LaTeX and plain text.' },
+      { q: 'Why did my conversion fail?', a: 'Pandoc reports the reason, and the page shows the end of its message. The most common causes are a damaged file or a file that is not really the format its extension says.' },
+    ],
+  },
   'linux-terminal': {
     title: 'Linux Terminal Online — Alpine Linux in Your Browser, Free',
     description: 'Run a real Alpine Linux shell in a browser tab: Python, BusyBox, OpenSSL, GnuPG, pandoc and more. No internet inside the terminal, no account, and your files stay on your device.',
@@ -4349,6 +4365,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah mendukung PPN dan terbilang Indonesia?', a: 'Ya. Atur persentase PPN (default 11%) dan, untuk invoice IDR, total ditulis dalam terbilang secara otomatis.' },
       { q: 'Mata uang apa saja yang didukung?', a: 'IDR, USD, EUR, GBP, SGD, dan MYR, masing-masing dengan simbol dan pemisah yang tepat.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat invoice bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'document-convert': {
+    title: 'Konverter Dokumen Online — Markdown, Word, EPUB, HTML dengan Pandoc',
+    description: 'Konversi Markdown, Word (.docx), OpenDocument, EPUB, HTML, reStructuredText, LaTeX, dan teks biasa dengan Pandoc, gratis. Berjalan di browser; file Anda tidak pernah keluar dari perangkat.',
+    intro: 'Konverter Dokumen menjalankan Pandoc, program konversi dokumen standar, di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Ubah Markdown menjadi Word, file Word menjadi HTML atau Markdown, EPUB menjadi teks biasa, dan lainnya, dengan opsi daftar isi dan HTML mandiri. Dokumen Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Letakkan file .md, .docx, .odt, .epub, .html, .rst, .tex, atau .txt.',
+      'Pilih format tujuan, lalu centang daftar isi atau dokumen mandiri jika perlu.',
+      'Tekan Konversi dan tunggu Pandoc selesai (pemakaian pertama mengunduh sistem Linux sekali).',
+      'Unduh file hasil konversi, atau tekan Batal untuk menghentikan konversi yang lama.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Konversi berjalan di sistem Linux di dalam tab browser Anda dan file tidak pernah dikirim ke server.' },
+      { q: 'Format apa saja yang bisa dikonversi?', a: 'Masukan: Markdown, Word (.docx), OpenDocument (.odt), EPUB, HTML, reStructuredText, LaTeX, dan teks biasa. Hasil: Word, ODT, EPUB, HTML, Markdown, reStructuredText, LaTeX, dan teks biasa.' },
+      { q: 'Kenapa konversi saya gagal?', a: 'Pandoc melaporkan penyebabnya, dan halaman menampilkan bagian akhir pesannya. Penyebab paling umum adalah file rusak atau file yang sebenarnya bukan format sesuai ekstensinya.' },
     ],
   },
   'linux-terminal': {

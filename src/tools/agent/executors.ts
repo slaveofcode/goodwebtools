@@ -576,6 +576,35 @@ export const AGENT_EXECUTORS: AgentExecutor[] = [
     },
   },
   {
+    toolId: 'document-convert', description: 'Convert a document (Markdown, Word, ODT, EPUB, HTML, RST, LaTeX, text) to another format with Pandoc — docx, odt, epub, html, md, rst, latex or txt',
+    match: re(/pandoc|(markdown|\bmd\b|docx|word|odt|epub|rst|latex).*\b(to|into|as)\b.*\b(docx|word|odt|epub|html|markdown|\bmd\b|rst|latex|plain text|txt)\b|(convert|change|turn|export).*\b(markdown|docx|odt|epub|rst|latex)\b.*\b(file|document|doc)\b/i),
+    files: [{ key: 'file', accept: '.md,.markdown,.docx,.odt,.epub,.html,.htm,.rst,.tex,.txt', label: 'Document' }],
+    params: [{ key: 'to', type: 'string', label: 'Format (docx/odt/epub/html/md/rst/latex/txt)', default: 'docx' }],
+    execute: async ({ files, params }, onProgress) => {
+      const { pandocArgs, PANDOC_TARGETS, isPandocInput } = await import('@/tools/documents/pandoc.lib');
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const { checkInputSize, safeName } = await import('@/services/unkernel/engine.lib');
+      const { isMobileDevice } = await import('@/tools/media/run-media.lib');
+      const file = files.file;
+      if (!isPandocInput(file.name)) throw new Error('unsupported input — use .md, .docx, .odt, .epub, .html, .rst, .tex or .txt');
+      const want = String(params.to ?? 'docx').toLowerCase().replace(/^\./, '');
+      const alias: Record<string, string> = { markdown: 'md', tex: 'latex', text: 'txt', word: 'docx' };
+      const to = PANDOC_TARGETS.find(t => t.value === (alias[want] ?? want));
+      if (!to) throw new Error(`unsupported format "${want}" — use ${PANDOC_TARGETS.map(t => t.value).join(', ')}`);
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) throw new Error(tooBig);
+      const inName = safeName(file.name);
+      const { args, outName } = pandocArgs(inName, to.value, {});
+      onProgress?.(0.1, 'starting Linux');
+      const engine = await getEngine();
+      onProgress?.(0.5, 'converting with Pandoc');
+      const r = await runOrThrow(engine, 'pandoc', args, { files: { [inName]: new Uint8Array(await file.arrayBuffer()) }, outputs: [outName] });
+      const out = r.files[outName];
+      if (!out || out.length === 0) throw new Error('Pandoc produced no output');
+      return { blob: new Blob([out as BlobPart]), filename: outName, text: `converted to ${to.value} — ${humanSize(out.length)}` };
+    },
+  },
+  {
     toolId: 'video-compress', description: 'Compress a video file to a target size in megabytes',
     match: re(/(video|vid|mp4|mov|mkv|movie|clip|footage|webm).*(compress|smaller|reduce|shrink|size|\bmb\b|\bkb\b)|(compress|smaller|reduce|shrink).*(video|vid|mp4|mov|mkv|movie|clip|footage|webm)/i),
     files: [{ key: 'file', accept: 'video/*', label: 'Video' }],

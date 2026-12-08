@@ -67,6 +67,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "nik-decoder": { name: "Decoder NIK / KTP", summary: "Validasi NIK Indonesia dan decode provinsi, tanggal lahir & jenis kelamin" },
   "terbilang": { name: "Terbilang (Angka ke Kata)", summary: "Konversi angka menjadi kata dalam Bahasa Indonesia untuk faktur & cek" },
   "ppn-pph-calculator": { name: "Kalkulator PPN & PPh", summary: "Hitung PPN dan potongan PPh Indonesia pada faktur" },
+  "document-convert": { name: "Konverter Dokumen", summary: "Konversi Markdown, Word, ODT, EPUB, HTML, RST & LaTeX dengan Pandoc" },
   "linux-terminal": { name: "Terminal Linux", summary: "Shell Alpine Linux sungguhan yang berjalan di browser Anda; file tetap di perangkat Anda" },
   "translator": { name: "Penerjemah Offline (Inggris \u21c4 Indonesia)", summary: "Terjemahkan Inggris \u21c4 Indonesia di perangkat Anda \u2014 privat, bisa offline" },
   "word-counter": { name: "Penghitung Kata", summary: "Hitung kata, karakter, kalimat & waktu baca" },
