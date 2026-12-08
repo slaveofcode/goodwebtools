@@ -36,7 +36,7 @@ export default function ArduinoUploader({ lang = 'en' }: { lang?: Lang }) {
     setError('');
     const f = files.find(x => isHexFile(x.name));
     if (!f) { setError(t.notHex); return; }
-    const tooBig = checkInputSize(f.size, isMobileDevice());
+    const tooBig = checkInputSize(f.size, isMobileDevice(), lang);
     if (tooBig) { setError(tooBig); return; }
     setFile(f);
   };
@@ -103,6 +103,11 @@ export default function ArduinoUploader({ lang = 'en' }: { lang?: Lang }) {
           ) : (
             <Button variant="secondary" onClick={disconnect} disabled={busy}>
               <Unplug className="h-4 w-4" aria-hidden="true" /> {t.disconnect}
+            </Button>
+          )}
+          {conn === 'connecting' && (
+            <Button variant="secondary" onClick={disconnect} data-testid="avr-connect-cancel">
+              <X className="h-4 w-4" aria-hidden="true" /> {t.cancel}
             </Button>
           )}
           <span data-testid="avr-conn" className="text-sm font-bold">

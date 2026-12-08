@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import { waitForHydration } from './hydration';
 import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from 'node:fs';
 
 // The real unkernel engine in the browser, on the Linux Terminal page (the first page
@@ -43,18 +44,21 @@ test('a client-router visit from a normal page ends cross-origin isolated after 
     swaps: sessionStorage.getItem('e2e-swaps'),
     reloaded: sessionStorage.getItem('gwt-iso-reload'),
   }));
-  // Home page, then exactly one reload of the tool page after the client-router swap.
-  expect(seen).toEqual({ docs: '2', swaps: '1', reloaded: '/tools/linux-terminal/' });
+  // Home page, then exactly one reload of the tool page after the client-router swap;
+  // the reloaded page is isolated, so the reload marker has been cleared again.
+  expect(seen).toEqual({ docs: '2', swaps: '1', reloaded: null });
 });
 
 // The terminal UI on the real kernel with the GoodWebTools image, when it has been built
 // locally (scripts/unkernel/out/gwt-1.erofs, git-ignored). Served with Range support
 // the way R2 serves it in production.
 const IMAGE = 'scripts/unkernel/out/gwt-1.erofs';
-test('the terminal runs a real shell on the local image', async ({ page }) => {
-  test.skip(!existsSync(IMAGE), 'local image not built');
+
+/** Serve the local image with Range support, the way R2 serves it in production. */
+async function serveImage(page: Page, before?: () => Promise<void>) {
   const size = statSync(IMAGE).size;
   await page.route('**/models/unkernel/gwt-1.erofs', async (route) => {
+    await before?.();
     const range = /bytes=(\d+)-(\d*)/.exec(route.request().headers()['range'] ?? '');
     if (!range) return route.fulfill({ status: 200, body: readFileSync(IMAGE), headers: { 'accept-ranges': 'bytes' } });
     const start = Number(range[1]);
@@ -69,6 +73,11 @@ test('the terminal runs a real shell on the local image', async ({ page }) => {
       headers: { 'accept-ranges': 'bytes', 'content-range': `bytes ${start}-${end}/${size}`, 'content-type': 'application/octet-stream' },
     });
   });
+}
+
+test('the terminal runs a real shell on the local image', async ({ page }) => {
+  test.skip(!existsSync(IMAGE), 'local image not built');
+  await serveImage(page);
   await page.goto('/tools/linux-terminal/');
   await page.waitForFunction(() => {
     const b = [...document.querySelectorAll('button')].find(x => x.textContent === 'Start Linux');
@@ -94,4 +103,59 @@ test('the terminal runs a real shell on the local image', async ({ page }) => {
   const dl = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download out.txt' }).click();
   expect(readFileSync(await (await dl).path()).toString()).toBe('SHOUT\n');
+});
+
+// The VM runs in a worker on isolated pages: leaving for a page that does not use the
+// engine (client router) stops it; moving to another Linux tool keeps it for reuse.
+test('leaving a Linux tool through the client router stops its VM', async ({ page }) => {
+  test.skip(!existsSync(IMAGE), 'local image not built');
+  await serveImage(page);
+  await page.goto('/tools/ssh-keygen/');
+  expect(await page.evaluate(() => self.crossOriginIsolated)).toBe(true);
+  const before = page.workers().length;
+  const run = page.getByRole('button', { name: 'Generate key pair', exact: true });
+  await waitForHydration(run);
+  await run.click();
+  await expect(page.getByTestId('ssh-status')).toHaveText('Key pair created.', { timeout: 90_000 });
+  expect(page.workers().length).toBeGreaterThan(before);
+
+  // Another Linux tool keeps the VM.
+  const toTool = page.locator('a[href="/tools/openssl-tool/"]').first();
+  if (await toTool.count()) {
+    await toTool.scrollIntoViewIfNeeded();
+    await toTool.click();
+    await expect(page).toHaveURL(/\/tools\/openssl-tool\/$/);
+    expect(page.workers().length).toBeGreaterThan(before);
+  }
+
+  // A page without the engine stops it.
+  const home = page.locator('header a[href="/"]').first();
+  await home.click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect.poll(() => page.workers().length, { timeout: 15_000 }).toBe(before);
+});
+
+// Cancel during the first-use download or boot aborts the boot itself (createKernel's
+// signal): the image stops being fetched and no VM is left running.
+test('Cancel during the boot stops it', async ({ page }) => {
+  test.skip(!existsSync(IMAGE), 'local image not built');
+  let imageRequests = 0;
+  let release!: () => void;
+  const gate = new Promise<void>((r) => { release = r; });
+  // Hold the download until the test has cancelled, then serve it normally: a boot that
+  // ignored the cancel would go on to start a VM.
+  await serveImage(page, async () => { imageRequests++; await gate; });
+  await page.goto('/tools/ssh-keygen/');
+  const before = page.workers().length;
+  const run = page.getByRole('button', { name: 'Generate key pair', exact: true });
+  await waitForHydration(run);
+  await run.click();
+  await expect.poll(() => imageRequests, { timeout: 60_000 }).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(page.getByTestId('ssh-status')).toHaveText('Cancelled.');
+  release();
+  await expect.poll(() => page.workers().length, { timeout: 15_000 }).toBe(before);
+  const seen = imageRequests;
+  await page.waitForTimeout(1_000);
+  expect(imageRequests).toBe(seen);
 });

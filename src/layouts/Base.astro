@@ -173,6 +173,9 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
       }
       applyEnvClasses();
       document.addEventListener('astro:after-swap', applyEnvClasses);
+      // This document has been through a client-router navigation (isolation-reload.ts:
+      // Linux tools reload once only then, never after a hard load).
+      document.addEventListener('astro:after-swap', function () { window.__gwtClientNav = true; });
 
       // Delegated on document (persists across view transitions) so the in-page
       // "search tools" hint keeps working after client-side navigations.

@@ -70,7 +70,7 @@ export default function SshKeygen({ lang = 'en' }: { lang?: Lang }) {
     setRunning(true); setWorking(false);
     try {
       const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       setWorking(true);
       const base = keyBase(kind);

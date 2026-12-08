@@ -37,7 +37,7 @@ export default function PdfToPdfa({ lang = 'en' }: { lang?: Lang }) {
     if (!f) return;
     setResult(null); setError(''); setStderr(''); setStatus(''); setPhase('idle');
     if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) { setFile(null); setError(t.notPdf); return; }
-    const tooBig = checkInputSize(f.size, isMobileDevice());
+    const tooBig = checkInputSize(f.size, isMobileDevice(), lang);
     if (tooBig) { setFile(null); setError(tooBig); return; }
     setFile(f);
   };
@@ -53,7 +53,7 @@ export default function PdfToPdfa({ lang = 'en' }: { lang?: Lang }) {
       const { args, outName } = pdfaArgs(inName, level);
       const bytes = new Uint8Array(await file.arrayBuffer());
       const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       setConverting(true);
       const r = await runOrThrow(engine, 'gs', args, { files: { [inName]: bytes }, outputs: [outName], signal: ac.signal });

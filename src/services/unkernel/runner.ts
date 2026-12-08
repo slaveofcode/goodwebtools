@@ -42,13 +42,19 @@ export const RUN_DIR_PREFIX = '.gwt-run-';
 /** Whether a share path (relative, no leading slash) lies in a run's working directory. */
 export const isRunPath = (rel: string): boolean => rel.startsWith(RUN_DIR_PREFIX);
 
-/** Runs on pipes and reports output as it arrives; the program is killed on abort. */
+/**
+ * Runs on pipes and reports output as it arrives; the program is killed on abort. With
+ * `maxOutput`, each stream keeps at most that many characters: past it the program is
+ * killed and `truncated` is set, so a runaway loop cannot fill host memory.
+ */
 async function spawnStreaming(
   vm: RunnerVm, cmd: string, args: string[], cwd: string, signal: AbortSignal, onOutput: (chunk: string) => void,
-): Promise<{ stdout: string; stderr: string; exitCode: number | null }> {
+  maxOutput = Infinity,
+): Promise<{ stdout: string; stderr: string; exitCode: number | null; truncated: boolean }> {
   const proc = await vm.spawn!(cmd, args, { pty: false, cwd, signal });
   const kill = () => { try { proc.kill('SIGKILL'); } catch { /* gone */ } void proc.close().catch(() => {}); };
   if (signal.aborted) kill(); else signal.addEventListener('abort', kill, { once: true });
+  let truncated = false;
   try {
     void proc.stdin.getWriter().close().catch(() => {});
     const pump = async (stream: ReadableStream<Uint8Array>) => {
@@ -58,7 +64,13 @@ async function spawnStreaming(
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        const text = dec.decode(value, { stream: true });
+        if (truncated) continue; // draining after the kill
+        let text = dec.decode(value, { stream: true });
+        if (all.length + text.length > maxOutput) {
+          text = text.slice(0, maxOutput - all.length);
+          truncated = true;
+          kill();
+        }
         all += text;
         if (text) onOutput(text);
       }
@@ -66,7 +78,7 @@ async function spawnStreaming(
     };
     const [stdout, stderr] = await Promise.all([pump(proc.stdout), pump(proc.stderr)]);
     const end = await proc.ended;
-    return { stdout, stderr, exitCode: end.type === 'exit' ? (end.code ?? 0) : null };
+    return { stdout, stderr, exitCode: end.type === 'exit' ? (end.code ?? 0) : null, truncated };
   } finally {
     signal.removeEventListener('abort', kill);
   }
@@ -117,9 +129,10 @@ export function createRunner(vm: RunnerVm, fs: RunnerFs, isStopped: () => boolea
       });
       aborted.catch(() => {});
       io.signal?.addEventListener('abort', onAbort!, { once: true });
-      const r = await Promise.race([
-        io.onOutput && vm.spawn
-          ? spawnStreaming(vm, cmd, args, cwd, ctl.signal, io.onOutput)
+      const stream = (io.onOutput || io.maxOutput !== undefined) && vm.spawn;
+      const r: { stdout: string; stderr: string; exitCode: number | null; truncated?: boolean } = await Promise.race([
+        stream
+          ? spawnStreaming(vm, cmd, args, cwd, ctl.signal, io.onOutput ?? (() => {}), io.maxOutput)
           : vm.exec(cmd, args, { input: io.input, encoding: 'utf8', cwd, signal: ctl.signal }),
         aborted,
       ]);
@@ -132,7 +145,7 @@ export function createRunner(vm: RunnerVm, fs: RunnerFs, isStopped: () => boolea
           for (const rel of walkFiles(fs, sub)) files[rel.slice(sub.length + 1)] = fs.readFile('/' + rel);
         }
       }
-      return { stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode ?? -1, files };
+      return { stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode ?? -1, files, ...(r.truncated ? { truncated: true } : {}) };
     } finally {
       if (onAbort) io.signal?.removeEventListener('abort', onAbort);
       cleanup();

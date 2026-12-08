@@ -6,7 +6,11 @@ let resolveEngine: (e: unknown) => void = () => {};
 const getEngine = vi.fn(() => new Promise(r => { resolveEngine = r; }));
 vi.mock('@/services/unkernel/engine', () => ({
   getEngine: () => getEngine(),
-  unkernelSupport: () => Promise.resolve({ ok: true }),
+}));
+// The support probe sees this test's runtime (no JSPI): report a capable browser.
+vi.mock('@/services/unkernel/engine.lib', async (orig) => ({
+  ...(await orig<typeof import('@/services/unkernel/engine.lib')>()),
+  quickSupport: () => ({ ok: true }),
 }));
 vi.mock('@/services/unkernel/image', () => ({ FIRST_USE_MB: {} }));
 

@@ -10,6 +10,12 @@ export interface UnkernelCopy {
   supportedBrowsers: string;
   chromiumSerial: string;
   chromiumUsb: string;
+  /** Label of the first-use download bar. */
+  downloading: string;
+  /** Shown while the Linux system starts. */
+  booting: string;
+  /** Link text to the licence notices page. */
+  licences: string;
 }
 
 export const COPY: Record<Lang, UnkernelCopy> = {
@@ -24,6 +30,9 @@ export const COPY: Record<Lang, UnkernelCopy> = {
     supportedBrowsers: 'It works in Chrome or Edge 137+, Firefox 153+ and Safari 27+.',
     chromiumSerial: 'Needs a Chromium browser (Chrome or Edge) on desktop for Web Serial.',
     chromiumUsb: 'Needs a Chromium browser (Chrome or Edge) on desktop for WebUSB.',
+    downloading: 'Downloading the Linux engine',
+    booting: 'Starting the Linux engine…',
+    licences: 'Licences and source code',
   },
   id: {
     label: 'Pakai mesin Linux (unkernel beta)',
@@ -36,10 +45,18 @@ export const COPY: Record<Lang, UnkernelCopy> = {
     supportedBrowsers: 'Bisa dipakai di Chrome atau Edge 137+, Firefox 153+, dan Safari 27+.',
     chromiumSerial: 'Butuh browser Chromium (Chrome atau Edge) di desktop untuk Web Serial.',
     chromiumUsb: 'Butuh browser Chromium (Chrome atau Edge) di desktop untuk WebUSB.',
+    downloading: 'Mengunduh mesin Linux',
+    booting: 'Menyalakan mesin Linux…',
+    licences: 'Lisensi dan kode sumber',
   },
 };
 
 export function sizeFor(table: Record<string, number>, toolId: string): number | undefined {
   const v = table[toolId];
   return typeof v === 'number' && v > 0 ? Math.max(1, Math.round(v)) : undefined;
+}
+
+/** The licence notices page for the Linux engine (EN or ID). */
+export function licencesHref(lang: Lang): string {
+  return lang === 'id' ? '/id/licenses/unkernel/' : '/licenses/unkernel/';
 }

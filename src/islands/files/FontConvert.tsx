@@ -54,7 +54,7 @@ export default function FontConvert({ lang = 'en' }: { lang?: Lang }) {
     if (skipped > 0) problems.push(t.notFont(skipped));
     const ok: File[] = [];
     for (const f of fonts) {
-      const tooBig = checkInputSize(f.size, isMobileDevice());
+      const tooBig = checkInputSize(f.size, isMobileDevice(), lang);
       if (tooBig) problems.push(`${f.name}: ${tooBig}`); else ok.push(f);
     }
     setFiles(ok);
@@ -74,7 +74,7 @@ export default function FontConvert({ lang = 'en' }: { lang?: Lang }) {
     let lastTail = '';
     try {
       const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       const inNames = uniqueNames(files.map(f => f.name));
       for (let i = 0; i < files.length; i++) {
