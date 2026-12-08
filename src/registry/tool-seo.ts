@@ -752,6 +752,21 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Do I need a passphrase?', a: 'It is strongly recommended. Without one, anyone who gets the private key file can use it. A passphrase must have at least 5 characters.' },
     ],
   },
+  'font-convert': {
+    title: 'Font Converter Online — TTF, OTF, WOFF, WOFF2 and Subsetting, Free',
+    description: 'Convert fonts between TTF, OTF, WOFF and WOFF2 and keep only the characters you need, free. fontTools runs in your browser; your fonts never leave your device.',
+    intro: 'Font Converter runs fontTools on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Wrap a TTF or OTF as WOFF or WOFF2 for the web, unwrap a web font back to a plain font file, and optionally subset the font to just the characters you type, which can shrink it dramatically. You see the size before and after, and several fonts download as one ZIP. It does not convert TrueType outlines to CFF outlines or back. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Drop one or more TTF, OTF, WOFF or WOFF2 files.',
+      'Choose WOFF2, WOFF or a plain font file. To make the file smaller, type or paste the characters to keep, or press Keep basic Latin.',
+      'Press Convert font and download the result. The sizes before and after are shown.',
+    ],
+    faqs: [
+      { q: 'Are my fonts uploaded?', a: 'No. fontTools runs in a Linux system inside your browser tab, so the fonts are converted on your device and never go to a server.' },
+      { q: 'Can I convert TTF to OTF?', a: 'Not by changing outlines. A plain output keeps the font\'s own type: TrueType fonts save as .ttf and CFF fonts as .otf. Converting between TrueType and CFF outlines is not supported.' },
+      { q: 'What does subsetting do?', a: 'It removes every character you do not list, so a font used for a logo or a few headings can drop from hundreds of kilobytes to a few. Text that uses a removed character will fall back to another font.' },
+    ],
+  },
   'translator': {
     title: "English to Indonesian Translator — Private & Offline, Free",
     description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and after a one-time model download it works offline.",
@@ -4617,6 +4632,21 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah kunci privat saya diunggah?', a: 'Tidak. ssh-keygen berjalan di sistem Linux di dalam tab browser Anda, jadi kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. Kunci juga tidak disimpan, jadi segera unduh.' },
       { q: 'Jenis kunci mana yang sebaiknya dipilih?', a: 'Ed25519 pendek, cepat, dan didukung GitHub, GitLab, serta OpenSSH versi terkini. Pilih RSA 4096 hanya untuk sistem lama; pembuatannya bisa memakan 10 detik atau lebih. ECDSA memakai kurva nistp256 256-bit.' },
       { q: 'Apakah saya perlu frasa sandi?', a: 'Sangat disarankan. Tanpa frasa sandi, siapa pun yang mendapat file kunci privat bisa memakainya. Frasa sandi minimal 5 karakter.' },
+    ],
+  },
+  'font-convert': {
+    title: 'Konverter Font Online — TTF, OTF, WOFF, WOFF2 dan Subset, Gratis',
+    description: 'Konversi font antara TTF, OTF, WOFF, dan WOFF2 serta simpan hanya karakter yang dibutuhkan, gratis. fontTools berjalan di browser; font Anda tidak keluar dari perangkat.',
+    intro: 'Konverter Font menjalankan fontTools di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Bungkus TTF atau OTF menjadi WOFF atau WOFF2 untuk web, buka kembali font web menjadi file font biasa, dan bila perlu buat subset berisi hanya karakter yang Anda ketik sehingga ukurannya bisa menyusut drastis. Ukuran sebelum dan sesudah ditampilkan, dan beberapa font diunduh sebagai satu ZIP. Tool ini tidak mengubah outline TrueType menjadi CFF atau sebaliknya. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Letakkan satu atau beberapa file TTF, OTF, WOFF, atau WOFF2.',
+      'Pilih WOFF2, WOFF, atau file font biasa. Untuk memperkecil file, ketik atau tempel karakter yang ingin disimpan, atau tekan Simpan Latin dasar.',
+      'Tekan Konversi font lalu unduh hasilnya. Ukuran sebelum dan sesudah ditampilkan.',
+    ],
+    faqs: [
+      { q: 'Apakah font saya diunggah?', a: 'Tidak. fontTools berjalan di sistem Linux di dalam tab browser Anda, jadi font dikonversi di perangkat Anda dan tidak pernah dikirim ke server.' },
+      { q: 'Bisakah saya mengonversi TTF ke OTF?', a: 'Tidak dengan mengubah outline. Keluaran biasa mempertahankan jenis font aslinya: font TrueType disimpan sebagai .ttf dan font CFF sebagai .otf. Konversi antara outline TrueType dan CFF tidak didukung.' },
+      { q: 'Apa fungsi subset?', a: 'Subset membuang semua karakter yang tidak Anda tulis, sehingga font untuk logo atau beberapa judul bisa turun dari ratusan kilobyte menjadi beberapa kilobyte. Teks yang memakai karakter yang dibuang akan memakai font lain.' },
     ],
   },
   'translator': {

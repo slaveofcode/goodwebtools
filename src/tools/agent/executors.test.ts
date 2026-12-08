@@ -251,3 +251,35 @@ describe('raw-to-image executor', () => {
     }
   });
 });
+
+describe('font-convert executor', () => {
+  it('scopes for font requests, not plain image ones', () => {
+    expect(scopeExecutors('convert this font to woff2').map(e => e.toolId)).toContain('font-convert');
+    expect(scopeExecutors('subset Inter.ttf').map(e => e.toolId)).toContain('font-convert');
+    expect(scopeExecutors('compress this image').map(e => e.toolId)).not.toContain('font-convert');
+  });
+  it('declares format and subset params', () => {
+    expect(executorFor('font-convert')!.params).toEqual([
+      expect.objectContaining({ key: 'format', default: 'woff2' }),
+      expect.objectContaining({ key: 'subset', default: '' }),
+    ]);
+  });
+  it('runs font.py or pyftsubset in the engine and rejects bad input, format, subset and engine failures', async () => {
+    (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__ = [
+      { match: '^python3 /usr/share/gwt/font\\.py a\\.ttf a\\.woff2 woff2$', files: { 'a.woff2': [1, 2, 3] } },
+      { match: '^pyftsubset a\\.ttf --text=abc --flavor=woff --output-file=a-subset\\.woff$', exitCode: 1, stderr: 'boom' },
+    ];
+    try {
+      const e = executorFor('font-convert')!;
+      const ok = await e.execute({ files: { file: new File(['x'], 'a.ttf') }, params: {} });
+      expect(ok.filename).toBe('a.woff2');
+      expect(ok.text).toMatch(/WOFF2/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.ttf') }, params: { format: 'woff', subset: 'abc' } })).rejects.toThrow(/boom/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.ttf') }, params: { subset: 'a\nb' } })).rejects.toThrow(/control/i);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.ttf') }, params: { format: 'eot' } })).rejects.toThrow(/unsupported format/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.png') }, params: {} })).rejects.toThrow(/unsupported input/);
+    } finally {
+      delete (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__;
+    }
+  });
+});

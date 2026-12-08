@@ -5,6 +5,7 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Font Converter (beta):** convert fonts between TTF, OTF, WOFF and WOFF2 and optionally subset them to just the characters you need, with fontTools running in a Linux system in your browser tab (unkernel). Several fonts download as one ZIP, and the size before and after is shown. TrueType and CFF outlines are not converted into each other.
 - **SSH Key Generator (beta):** generate Ed25519, RSA 4096 or ECDSA SSH key pairs with an optional passphrase using OpenSSH ssh-keygen, running in a Linux system in your browser tab (unkernel). See the public key and SHA256 fingerprint and download both files. The private key never leaves your device and is not stored.
 - **SSL Certificate & CSR (beta):** create a CSR and private key or a self-signed certificate (ECDSA P-256, RSA 2048 or 4096, with domain, wildcard and IP alternative names) and decode any certificate or CSR with OpenSSL, running in a Linux system in your browser tab (unkernel). Keys never leave your device and are not stored.
 - **PGP Encrypt & Sign (beta):** generate Ed25519/Curve25519 PGP key pairs and encrypt, decrypt, clear-sign and verify text or files with GnuPG, running in a Linux system in your browser tab (unkernel). Keys, passphrases and messages never leave your device, and nothing is stored after you close the tab.
