@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -510,6 +510,42 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'esp-flasher',
+    name: 'ESP32 / ESP8266 Flasher',
+    category: 'Testers',
+    route: '/tools/esp-flasher',
+    keywords: ['esp32', 'esp8266', 'esptool', 'flash firmware', 'flasher', 'esp flasher', 'serial flasher', 'web serial', 'microcontroller', 'nodemcu', 'firmware bin', 'flash esp32', 'flash esp8266', 'flash firmware esp32', 'upload firmware', 'mikrokontroler', 'flash firmware esp'],
+    icon: Cpu,
+    summary: 'Flash firmware to an ESP32 or ESP8266 board over USB with esptool',
+    load: () => import('@/islands/devices/EspFlasher'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
+    id: 'arduino-uploader',
+    name: 'Arduino Uploader',
+    category: 'Testers',
+    route: '/tools/arduino-uploader',
+    keywords: ['arduino', 'avrdude', 'upload hex', 'hex uploader', 'arduino uno', 'arduino nano', 'arduino mega', 'arduino leonardo', 'flash hex', 'upload sketch', 'web serial', 'atmega328p', 'microcontroller', 'compiled sketch', 'upload sketch arduino', 'unggah sketch', 'unggah hex', 'mikrokontroler', 'papan arduino'],
+    icon: CircuitBoard,
+    summary: 'Upload a compiled Arduino .hex sketch to an Uno, Nano, Mega or Leonardo with avrdude',
+    load: () => import('@/islands/devices/ArduinoUploader'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
+    id: 'adb-fastboot',
+    name: 'Android ADB & Fastboot',
+    category: 'Testers',
+    route: '/tools/adb-fastboot',
+    keywords: ['adb', 'fastboot', 'android', 'adb install', 'install apk', 'sideload apk', 'adb devices', 'adb shell', 'reboot bootloader', 'android debug bridge', 'webusb', 'usb debugging', 'android phone', 'bootloader', 'getprop', 'android tools', 'pasang apk', 'instal apk', 'debugging usb', 'ponsel android', 'hp android'],
+    icon: Smartphone,
+    summary: 'Run adb and fastboot on an Android phone over USB: list devices, install an APK, reboot',
+    load: () => import('@/islands/devices/AdbFastboot'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'pdf-extract-images',
     name: 'Extract Images from PDF',
     category: 'PDF',
@@ -650,6 +686,18 @@ export const tools: ToolDef[] = [
     icon: Languages,
     summary: "Translate English \u21c4 Indonesian on your device \u2014 private, works offline",
     load: () => import('@/islands/dev/Translator'),
+    status: 'beta'
+  },
+  {
+    id: 'linux-terminal',
+    name: 'Linux Terminal',
+    category: 'Dev',
+    route: '/tools/linux-terminal',
+    keywords: ['linux', 'terminal', 'shell', 'alpine', 'command line', 'cli', 'busybox', 'python', 'online linux', 'linux in browser', 'sandbox', 'terminal linux online', 'coba linux', 'baris perintah'],
+    icon: TerminalSquare,
+    summary: 'A real Alpine Linux shell that runs in your browser; your files stay on your device',
+    load: () => import('@/islands/dev/LinuxTerminal'),
+    needsIsolation: true,
     status: 'beta'
   },
   {
@@ -1335,6 +1383,18 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'document-convert',
+    name: 'Document Converter',
+    category: 'Documents',
+    route: '/tools/document-convert',
+    keywords: ['document', 'convert', 'converter', 'pandoc', 'markdown', 'docx', 'word', 'odt', 'epub', 'html', 'rst', 'latex', 'md to docx', 'docx to markdown', 'docx to html', 'konversi dokumen', 'ubah dokumen', 'markdown ke word'],
+    icon: FileType2,
+    summary: 'Convert Markdown, Word, ODT, EPUB, HTML, RST and LaTeX with Pandoc',
+    load: () => import('@/islands/documents/DocumentConvert'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'markdown',
     name: 'Markdown Preview',
     category: 'Dev',
@@ -1555,6 +1615,18 @@ export const tools: ToolDef[] = [
     status: 'stable'
   },
   {
+    id: 'pdf-to-pdfa',
+    name: 'PDF to PDF/A',
+    category: 'PDF',
+    route: '/tools/pdf-to-pdfa',
+    keywords: ['pdf', 'pdfa', 'pdf/a', 'pdf/a-1b', 'pdf/a-2b', 'pdf/a-3b', 'archive', 'archival', 'long-term', 'ghostscript', 'convert pdf to pdf/a', 'arsip pdf', 'pdf arsip', 'konversi pdf ke pdf/a'],
+    icon: FileCheck2,
+    summary: 'Convert a PDF to PDF/A for archiving with Ghostscript',
+    load: () => import('@/islands/pdf/PdfToPdfa'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'pdf-protect',
     name: 'Protect PDF',
     category: 'PDF',
@@ -1618,6 +1690,18 @@ export const tools: ToolDef[] = [
     icon: ImageDown,
     summary: 'Convert iPhone HEIC/HEIF photos to JPG',
     load: () => import('@/islands/image/HeicToJpg'),
+    status: 'beta'
+  },
+  {
+    id: 'raw-to-image',
+    name: 'Camera RAW to JPG/PNG',
+    category: 'Image',
+    route: '/tools/raw-to-image',
+    keywords: ['raw', 'camera raw', 'dng', 'arw', 'cr2', 'cr3', 'nef', 'orf', 'raf', 'rw2', 'jpg', 'jpeg', 'png', 'convert', 'libraw', 'dcraw', 'sony', 'canon', 'nikon', 'samsung expert raw', 'foto raw', 'konversi raw', 'ubah raw ke jpg'],
+    icon: Aperture,
+    summary: 'Convert Camera RAW photos (DNG, ARW, CR2, NEF…) to JPG or PNG',
+    load: () => import('@/islands/image/RawToImage'),
+    needsIsolation: true,
     status: 'beta'
   },
   {

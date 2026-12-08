@@ -171,3 +171,83 @@ describe('executor registry', () => {
     expect(executorFor('nope')).toBeUndefined();
   });
 });
+
+describe('document-convert executor', () => {
+  it('scopes for document-format requests, not image ones', () => {
+    expect(scopeExecutors('convert this markdown to docx').map(e => e.toolId)).toContain('document-convert');
+    expect(scopeExecutors('use pandoc on this file').map(e => e.toolId)).toContain('document-convert');
+    expect(scopeExecutors('convert this image to webp').map(e => e.toolId)).not.toContain('document-convert');
+  });
+  it('declares a "to" param defaulting to docx', () => {
+    const e = executorFor('document-convert')!;
+    expect(e.params).toEqual([expect.objectContaining({ key: 'to', default: 'docx' })]);
+  });
+  it('runs pandoc in the engine and returns the converted file', async () => {
+    const out = new TextEncoder().encode('DOCX');
+    (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__ = [{ match: '^pandoc a\\.md -o a\\.docx$', files: { 'a.docx': out } }];
+    try {
+      const e = executorFor('document-convert')!;
+      const r = await e.execute({ files: { file: new File(['# hi'], 'a.md') }, params: {} });
+      expect(r.filename).toBe('a.docx');
+      expect(await r.blob!.text()).toBe('DOCX');
+      await expect(e.execute({ files: { file: new File(['x'], 'a.md') }, params: { to: 'pdf' } })).rejects.toThrow(/unsupported format/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.png') }, params: {} })).rejects.toThrow(/unsupported input/);
+    } finally {
+      delete (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__;
+    }
+  });
+});
+
+describe('pdf-to-pdfa executor', () => {
+  it('scopes for PDF/A requests, not plain PDF ones', () => {
+    expect(scopeExecutors('convert this pdf to pdf/a').map(e => e.toolId)).toContain('pdf-to-pdfa');
+    expect(scopeExecutors('make this pdf archival').map(e => e.toolId)).toContain('pdf-to-pdfa');
+    expect(scopeExecutors('compress this pdf').map(e => e.toolId)).not.toContain('pdf-to-pdfa');
+    expect(scopeExecutors('merge pdf a and pdf b').map(e => e.toolId)).not.toContain('pdf-to-pdfa');
+  });
+  it('declares a "level" param defaulting to 2b', () => {
+    const e = executorFor('pdf-to-pdfa')!;
+    expect(e.params).toEqual([expect.objectContaining({ key: 'level', default: '2b' })]);
+  });
+  it('runs gs in the engine with the right level and returns the PDF/A file', async () => {
+    const out = new TextEncoder().encode('PDFA');
+    (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__ = [
+      { match: '^gs -dPDFA=2 .* -sOutputFile=a-pdfa\\.pdf a\\.pdf$', files: { 'a-pdfa.pdf': out } },
+      { match: '^gs -dPDFA=3 ', exitCode: 1, stderr: 'boom' },
+    ];
+    try {
+      const e = executorFor('pdf-to-pdfa')!;
+      const r = await e.execute({ files: { file: new File(['%PDF'], 'a.pdf') }, params: {} });
+      expect(r.filename).toBe('a-pdfa.pdf');
+      expect(await r.blob!.text()).toBe('PDFA');
+      await expect(e.execute({ files: { file: new File(['%PDF'], 'a.pdf') }, params: { level: '3b' } })).rejects.toThrow(/boom/);
+      await expect(e.execute({ files: { file: new File(['%PDF'], 'a.pdf') }, params: { level: '4b' } })).rejects.toThrow(/unsupported level/);
+    } finally {
+      delete (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__;
+    }
+  });
+});
+
+describe('raw-to-image executor', () => {
+  it('scopes for Camera RAW requests, not plain image ones', () => {
+    expect(scopeExecutors('convert this raw photo to jpg').map(e => e.toolId)).toContain('raw-to-image');
+    expect(scopeExecutors('open this .dng file').map(e => e.toolId)).toContain('raw-to-image');
+    expect(scopeExecutors('compress this image').map(e => e.toolId)).not.toContain('raw-to-image');
+  });
+  it('declares a "format" param defaulting to jpg', () => {
+    expect(executorFor('raw-to-image')!.params).toEqual([expect.objectContaining({ key: 'format', default: 'jpg' })]);
+  });
+  it('runs dcraw_emu in the engine and rejects bad input, format and engine failures', async () => {
+    (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__ = [
+      { match: '^dcraw_emu -w a\\.dng$', exitCode: 1, stderr: 'boom' },
+    ];
+    try {
+      const e = executorFor('raw-to-image')!;
+      await expect(e.execute({ files: { file: new File(['x'], 'a.dng') }, params: {} })).rejects.toThrow(/boom/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.dng') }, params: { format: 'webp' } })).rejects.toThrow(/unsupported format/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.png') }, params: {} })).rejects.toThrow(/unsupported input/);
+    } finally {
+      delete (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__;
+    }
+  });
+});

@@ -1,10 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { ResultActions } from '@/components/ui/ResultActions';
 import { PdfPreview } from '@/components/ui/PdfPreview';
 import { Alert } from '@/components/ui/Alert';
+import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
+import { useUnkernelSupport } from '@/components/unkernel/useSupport';
+import { useUnkernelEnabled } from '@/stores/unkernel.store';
 import { compressPdf } from '@/tools/pdf/pdf.lib';
+import { compressGsCopy, gsCompressArgs, GS_MAX_PRESET, pickSmaller } from '@/tools/pdf/ghostscript.lib';
+import { bootPercent } from '@/tools/dev/linux-terminal.lib';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { checkInputSize, safeName, stderrTail } from '@/services/unkernel/engine.lib';
+import { isMobileDevice } from '@/tools/media/run-media.lib';
+import type { EngineProgress } from '@/services/unkernel/engine';
 import { formatBytes } from '@/tools/image/canvas.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -54,20 +63,82 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
   const [result, setResult] = useState<Blob | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [stderr, setStderr] = useState('');
+  const [level, setLevel] = useState<'standard' | 'max'>('standard');
+  const [gray, setGray] = useState(false);
+  const [keptOriginal, setKeptOriginal] = useState(false);
+  const [gsRunning, setGsRunning] = useState(false);
+  const [gsConverting, setGsConverting] = useState(false);
+  const [progress, setProgress] = useState<EngineProgress | null>(null);
+  const [status, setStatus] = useState('');
+  const abort = useRef<AbortController | null>(null);
+  // The Linux engine is offered only while the global switch is on AND this browser supports it.
+  // Read at run time, so flipping the switch mid-session applies to the next run.
+  const [unkernelOn] = useUnkernelEnabled();
+  const support = useUnkernelSupport();
+  const engineOn = unkernelOn && support?.ok === true;
+  const g = compressGsCopy[lang] ?? compressGsCopy.en;
+
+  useEffect(() => () => abort.current?.abort(), []);
 
   const onDrop = (files: File[]) => {
     setFile(files.find(f => f.type === 'application/pdf' || f.name.endsWith('.pdf')) ?? null);
     setResult(null);
     setError('');
+    setStderr('');
+    setStatus('');
+    setKeptOriginal(false);
+  };
+
+  // Maximum: Ghostscript in the Linux engine, loaded only here so the default path stays light.
+  const runGs = async (f: File) => {
+    const ac = new AbortController();
+    abort.current = ac;
+    setGsRunning(true);
+    setGsConverting(false);
+    setProgress(null);
+    try {
+      const inName = safeName(f.name);
+      const { args, outName } = gsCompressArgs(inName, GS_MAX_PRESET, gray);
+      const tooBig = checkInputSize(f.size, isMobileDevice());
+      if (tooBig) { setError(tooBig); return; }
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const engine = await getEngine({ onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
+      if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      setGsConverting(true);
+      const r = await runOrThrow(engine, 'gs', args, { files: { [inName]: bytes }, outputs: [outName], signal: ac.signal });
+      if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      const out = r.files[outName];
+      if (!out || out.length === 0) { setError(g.noOutput); setStderr(stderrTail(r.stderr)); return; }
+      if (pickSmaller(f.size, out.length) === 'original') {
+        setResult(f);
+        setKeptOriginal(true);
+      } else {
+        setResult(new Blob([out as BlobPart], { type: 'application/pdf' }));
+      }
+    } catch (e) {
+      if (ac.signal.aborted || (e as Error)?.name === 'AbortError') { setStatus(g.cancelled); return; }
+      setError(g.failed);
+      setStderr((e as { stderrTail?: string }).stderrTail ?? ((e as Error).message || String(e)));
+    } finally {
+      if (abort.current === ac) abort.current = null;
+      setGsRunning(false);
+      setGsConverting(false);
+    }
   };
 
   const run = async () => {
     if (!file) return;
     setBusy(true);
     setError('');
+    setStderr('');
+    setStatus('');
     setResult(null);
+    setKeptOriginal(false);
     try {
-      setResult(await compressPdf(file));
+      if (engineOn && level === 'max') await runGs(file);
+      else setResult(await compressPdf(file));
     } catch (e) {
       setError(e instanceof Error ? e.message : t.compressionFailed);
     } finally {
@@ -75,11 +146,14 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
     }
   };
 
+  const pct = progress ? bootPercent(progress) : null;
+
   const reduction =
     file && result ? Math.round((1 - result.size / file.size) * 100) : null;
 
   return (
     <div className="space-y-4">
+      <UnkernelToggle lang={lang} toolId="pdf-compress" />
       <Dropzone onDrop={onDrop} accept="application/pdf" multiple={false}>
         <div className="space-y-1">
           <p className="text-lg font-bold">{t.dropTitle}</p>
@@ -95,16 +169,62 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
         </p>
       )}
 
+      {engineOn && (
+        <div className="space-y-2 border-2 border-border p-3">
+          <div className="flex flex-wrap items-end gap-4">
+            <label className="space-y-1 text-sm font-bold">
+              <span className="block">{g.level}</span>
+              <select
+                value={level}
+                onChange={e => setLevel(e.target.value as 'standard' | 'max')}
+                disabled={busy}
+                className="block border-2 border-border bg-background px-2 py-1.5 text-sm font-normal"
+              >
+                <option value="standard">{g.standard}</option>
+                <option value="max">{g.maximum}</option>
+              </select>
+            </label>
+            {level === 'max' && (
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={gray} onChange={e => setGray(e.target.checked)} disabled={busy} /> {g.grayscale}
+              </label>
+            )}
+          </div>
+          {level === 'max' && <p className="text-xs text-muted-foreground">{g.maximumHelp}</p>}
+        </div>
+      )}
+
       <div className="flex flex-wrap gap-2">
         <Button onClick={run} disabled={!file || busy}>
           {busy ? t.compressing : t.compressPdf}
         </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); }}>
+        {gsRunning && <Button variant="secondary" onClick={() => abort.current?.abort()}>{g.cancel}</Button>}
+        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); setStderr(''); setStatus(''); setKeptOriginal(false); }} disabled={gsRunning}>
           {t.clear}
         </Button>
       </div>
 
-      {error && <Alert variant="error">{error}</Alert>}
+      {gsRunning && (
+        <div className="space-y-2">
+          {!gsConverting && pct !== null && progress?.phase === 'image'
+            ? <ProgressBar percent={pct} label={g.downloading(Math.round(pct))} />
+            : <p className="text-sm font-bold uppercase tracking-wide">{gsConverting ? g.running : g.starting}</p>}
+        </div>
+      )}
+
+      <p role="status" aria-live="polite" data-testid="pdfc-status" className="text-sm">{status}</p>
+
+      {error && (
+        <Alert variant="error">
+          <p>{error}</p>
+          {stderr && (
+            <>
+              <p className="mt-2 text-xs font-bold">{g.stderr}</p>
+              <pre data-testid="pdfc-stderr" className="mt-1 overflow-auto whitespace-pre-wrap break-words text-xs">{stderr}</pre>
+            </>
+          )}
+        </Alert>
+      )}
 
       {result && (
         <>
@@ -125,7 +245,7 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
           </div>
           {reduction !== null && reduction <= 0 && (
             <Alert variant="success">
-              {t.alreadyCompressed}
+              {keptOriginal ? g.keptOriginal : t.alreadyCompressed}
             </Alert>
           )}
           <PdfPreview source={result} />

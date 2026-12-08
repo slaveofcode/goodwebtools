@@ -151,7 +151,7 @@ async function fromBitmap(blob: Blob): Promise<Decoded> {
 }
 
 /** Camera RAW files (Samsung Expert RAW .dng, Sony .arw, Canon .cr2/.cr3, Nikon .nef, …). */
-const RAW_EXT = /\.(dng|arw|cr2|cr3|nef|nrw|orf|raf|rw2|pef|srw)$/i;
+export const RAW_EXT = /\.(dng|arw|cr2|cr3|nef|nrw|orf|raf|rw2|pef|srw)$/i;
 
 /** Enough of the file to reach a JPEG's frame header past large EXIF/thumbnail segments. */
 const HEAD_BYTES = 1 << 20;
@@ -165,7 +165,7 @@ const HEAD_BYTES = 1 << 20;
 export async function decodeImage(file: Blob, fit?: FitFn): Promise<Decoded> {
   if (file.size === 0) throw new ImageDecodeError('empty', 'The file is empty.');
   const name = 'name' in file && typeof file.name === 'string' ? file.name : '';
-  if (RAW_EXT.test(name)) throw new ImageDecodeError('raw', 'Camera RAW files can’t be opened in the browser.');
+  if (RAW_EXT.test(name)) throw new ImageDecodeError('raw', 'Camera RAW files can’t be opened here. Use the Camera RAW to JPG/PNG tool (/tools/raw-to-image/) instead.');
   const head = new Uint8Array(await file.slice(0, HEAD_BYTES).arrayBuffer());
   const kind = sniffImage(head);
 

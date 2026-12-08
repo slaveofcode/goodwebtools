@@ -6,6 +6,8 @@ export interface UnkernelCopy {
   /** `{mb}` is replaced; the sentence is dropped when the size is unknown. */
   info: (mb?: number) => string;
   unsupported: (reason: string) => string;
+  /** Shown with the unsupported reason. */
+  supportedBrowsers: string;
   chromiumSerial: string;
   chromiumUsb: string;
 }
@@ -19,6 +21,7 @@ export const COPY: Record<Lang, UnkernelCopy> = {
         mb ? `The first use downloads about ${mb} MB, then it's cached. ` : ''
       }Your files never leave your device.`,
     unsupported: reason => `Your browser can't run this: ${reason}`,
+    supportedBrowsers: 'It works in Chrome or Edge 137+, Firefox 153+ and Safari 27+.',
     chromiumSerial: 'Needs a Chromium browser (Chrome or Edge) on desktop for Web Serial.',
     chromiumUsb: 'Needs a Chromium browser (Chrome or Edge) on desktop for WebUSB.',
   },
@@ -30,6 +33,7 @@ export const COPY: Record<Lang, UnkernelCopy> = {
         mb ? `Pemakaian pertama mengunduh sekitar ${mb} MB, lalu disimpan di cache. ` : ''
       }File Anda tidak pernah keluar dari perangkat.`,
     unsupported: reason => `Browser Anda tidak dapat menjalankannya: ${reason}`,
+    supportedBrowsers: 'Bisa dipakai di Chrome atau Edge 137+, Firefox 153+, dan Safari 27+.',
     chromiumSerial: 'Butuh browser Chromium (Chrome atau Edge) di desktop untuk Web Serial.',
     chromiumUsb: 'Butuh browser Chromium (Chrome atau Edge) di desktop untuk WebUSB.',
   },
