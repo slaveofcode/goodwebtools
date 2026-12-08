@@ -4,6 +4,7 @@ import tailwind from '@astrojs/tailwind';
 import AstroPWA from '@vite-pwa/astro';
 import sitemap from '@astrojs/sitemap';
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 // --- Build SHA ----------------------------------------------------------------
 // Short commit SHA identifying the deployed build, surfaced in tool error
@@ -52,6 +53,27 @@ export default defineConfig({
   trailingSlash: 'ignore',
   vite: {
     plugins: [
+      // Dev-only: COOP/COEP for tools that run a Linux engine (SharedArrayBuffer),
+      // mirroring the _headers file emitted for deploys. Routes come from src/generated/isolated-routes.json
+      // (written by scripts/stage-isolated-routes.mjs); re-read per request so a
+      // missing/changed file never crashes the dev server.
+      {
+        name: 'gwt-isolation-dev',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            try {
+              const list = JSON.parse(readFileSync(new URL('./src/generated/isolated-routes.json', import.meta.url), 'utf8'));
+              const p = (req.url || '').split('?')[0];
+              const page = p.endsWith('/') ? p : p + '/';
+              if (list.includes(page)) {
+                res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+                res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
+              }
+            } catch { /* no list yet: no isolation */ }
+            next();
+          });
+        },
+      },
       // Dev-only shim for the worker's /api/llm-proxy route (see worker/index.js).
       // Astro dev serves via Vite, not the Cloudflare Worker, so the CORS-blocked
       // cloud LLM providers (OpenCode Go/Zen) would 404 in `npm run dev` without
@@ -151,6 +173,8 @@ export default defineConfig({
             // only loaded when a model is opened — stable names keep them out of
             // the PWA precache via globIgnores.
             if (id.includes('node_modules/three/')) return 'three';
+            // unkernel: Linux-in-wasm engine, loaded on demand by the Linux-powered tools.
+            if (id.includes('node_modules/unkernel/')) return 'unkernel';
             if (id.includes('node_modules/jsblender/') || id.includes('node_modules/fzstd/')) return 'jsblender';
           },
         },
@@ -232,6 +256,12 @@ export default defineConfig({
           '**/webllm*.js',
           '**/three*.js',
           '**/jsblender*.js',
+          // unkernel (Linux-in-wasm engine): the SDK chunk and its wasm payloads load
+          // only when a Linux-powered tool runs. Astro names the chunk `unkernel.HASH.js`.
+          '**/unkernel*.js',
+          '**/unkernel*.wasm',
+          '**/kwvk-naga*.wasm',
+          '**/virgl*',
           'draco/**',
           'og/*.png',
         ],

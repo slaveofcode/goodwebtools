@@ -103,6 +103,7 @@ committed — they live in R2 under `/models/`, mirroring the on-disk layout.
 | `ort/` | Object Remover (onnxruntime-web WASM) | ~76 MB |
 | `lama/` | Object Remover (LaMa ONNX) | ~200 MB |
 | `ffmpeg/` | Video/audio tools (ffmpeg.wasm) | ~31 MB |
+| `unkernel/` | Linux-powered tools (unkernel image, `gwt-1.erofs`) | ~216 MB |
 
 Stage them locally, then sync to R2 (`sync:r2` reads the bucket names from
 `wrangler.jsonc`, so it targets whatever prod/staging are configured to use):
@@ -121,6 +122,12 @@ Uploads are idempotent (`wrangler r2 object put --remote`), so re-running retrie
 failures and re-staging + re-syncing updates a bumped model version. (You can
 also drag the folders into the bucket via the dashboard, or use `rclone`.)
 **Until the models are in R2, the AI tools 404.**
+
+**Linux image (unkernel tools):** the image is built by CI, not staged. Run the
+"unkernel image" GitHub workflow (or open its latest run), download the `gwt-1`
+artifact, and put `gwt-1.erofs` in `public/models/unkernel/` (gitignored like the
+other models), then run `npm run sync:r2`. Until it is in R2, the Linux-powered
+tools can't boot.
 
 > **Local dev:** `npm run stage:models` also lets `npm run dev` serve the models
 > from `public/models/**`. `public/models/` is gitignored, so CI never uploads it.
