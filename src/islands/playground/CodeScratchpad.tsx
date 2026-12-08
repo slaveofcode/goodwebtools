@@ -1,9 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Plus, X, FolderOpen, Save, Copy, Check } from 'lucide-react';
+import { Plus, X, FolderOpen, Save, Copy, Check, Play, Square } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import MonacoEditor from './MonacoEditor';
 import { extensionToLanguage } from '@/tools/playground/language.lib';
 import { loadFiles, saveFiles, type ScratchFile } from '@/tools/playground/scratchpad.store';
+import { runCommandFor } from '@/tools/playground/run.lib';
+import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
+import { useUnkernelSupport } from '@/components/unkernel/useSupport';
+import { useUnkernelEnabled } from '@/stores/unkernel.store';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { bootPercent } from '@/tools/dev/linux-terminal.lib';
+import { uniqueNames } from '@/services/unkernel/engine.lib';
+import type { EngineProgress } from '@/services/unkernel/engine';
 import { fileService } from '@/services/file';
 import { clipboardService } from '@/services/clipboard';
 import type { Lang } from '@/i18n/config';
@@ -21,6 +29,17 @@ const TR: Record<Lang, {
   newFile: string;
   unsaved: string;
   helper: ReactNode;
+  run: string;
+  stop: string;
+  stopped: string;
+  starting: string;
+  downloading: (pct: number) => string;
+  running: string;
+  output: string;
+  stderr: string;
+  exitCode: (n: number) => string;
+  killed: string;
+  noOutput: string;
 }> = {
   en: {
     fileNamePrompt: 'File name (extension sets the language):',
@@ -34,6 +53,17 @@ const TR: Record<Lang, {
     closeFile: (name) => `Close ${name}`,
     newFile: 'New file',
     unsaved: 'Unsaved changes',
+    run: 'Run',
+    stop: 'Stop',
+    stopped: 'Stopped.',
+    starting: 'Starting Linux…',
+    downloading: (p) => `Downloading the Linux system (first use only)… ${p}%`,
+    running: 'Running…',
+    output: 'Output',
+    stderr: 'stderr',
+    exitCode: (n) => `Exit code ${n}`,
+    killed: 'Stopped (killed)',
+    noOutput: '(no output)',
     helper: (
       <>
         Tabs autosave locally. Double-click a tab to rename. Save <kbd>⌘S</kbd>, open <kbd>⌘O</kbd>.
@@ -54,6 +84,17 @@ const TR: Record<Lang, {
     closeFile: (name) => `Tutup ${name}`,
     newFile: 'File baru',
     unsaved: 'Perubahan belum disimpan',
+    run: 'Jalankan',
+    stop: 'Hentikan',
+    stopped: 'Dihentikan.',
+    starting: 'Menyalakan Linux…',
+    downloading: (p) => `Mengunduh sistem Linux (hanya pemakaian pertama)… ${p}%`,
+    running: 'Menjalankan…',
+    output: 'Keluaran',
+    stderr: 'stderr',
+    exitCode: (n) => `Kode keluar ${n}`,
+    killed: 'Dihentikan (dimatikan)',
+    noOutput: '(tanpa keluaran)',
     helper: (
       <>
         Tab tersimpan otomatis secara lokal. Klik dua kali tab untuk mengganti nama. Simpan <kbd>⌘S</kbd>, buka <kbd>⌘O</kbd>.
@@ -109,6 +150,17 @@ export default function CodeScratchpad({ lang = 'en' }: { lang?: Lang }) {
   // Tabs linked to a file on disk (per tab id), and tabs with unsaved edits.
   const handles = useRef<Map<string, FsFileHandle>>(new Map());
   const [dirty, setDirty] = useState<Set<string>>(new Set());
+
+  // Run .py / .sh in the Linux engine (beta). Offered only while the global switch is on AND supported.
+  const [unkernelOn] = useUnkernelEnabled();
+  const support = useUnkernelSupport();
+  const [runState, setRunState] = useState<'idle' | 'starting' | 'running'>('idle');
+  const [progress, setProgress] = useState<EngineProgress | null>(null);
+  const [runOut, setRunOut] = useState<{ stdout: string; stderr: string; exitCode: number } | null>(null);
+  const [runError, setRunError] = useState('');
+  const [runStatus, setRunStatus] = useState('');
+  const abort = useRef<AbortController | null>(null);
+  useEffect(() => () => abort.current?.abort(), []);
 
   const markClean = (id: string) =>
     setDirty((d) => { if (!d.has(id)) return d; const n = new Set(d); n.delete(id); return n; });
@@ -238,10 +290,53 @@ export default function CodeScratchpad({ lang = 'en' }: { lang?: Lang }) {
     }
   };
 
+  const activeIdx = files.findIndex((f) => f.id === activeId);
+  const runnable = active ? runCommandFor(active.name) : null;
+  const showRun = unkernelOn && support?.ok === true && runnable !== null;
+  const busy = runState !== 'idle';
+
+  const runActive = async () => {
+    if (!active || busy) return;
+    // All open files go to /mnt/io under safe, unique names; the command uses the active file's name.
+    const names = uniqueNames(files.map((f) => f.name));
+    const cmd = runCommandFor(names[activeIdx]);
+    if (!cmd) return;
+    const enc = new TextEncoder();
+    const input: Record<string, Uint8Array> = {};
+    files.forEach((f, i) => { input[names[i]] = enc.encode(f.content); });
+    const ac = new AbortController();
+    abort.current = ac;
+    setRunState('starting');
+    setProgress(null);
+    setRunOut(null);
+    setRunError('');
+    setRunStatus('');
+    try {
+      const { getEngine } = await import('@/services/unkernel/engine');
+      const engine = await getEngine({ onProgress: (p) => { if (!ac.signal.aborted) setProgress(p); } });
+      if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      setRunState('running');
+      // No onOutput: streaming merges stdout and stderr, and stderr is shown separately in red.
+      const r = await engine.run(cmd.cmd, cmd.args, { files: input, signal: ac.signal });
+      if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      setRunOut({ stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode });
+    } catch (e) {
+      const err = e as Error & { code?: string };
+      if (ac.signal.aborted || err?.name === 'AbortError' || err?.code === 'ABORTED') setRunStatus(t.stopped);
+      else setRunError(err?.message || String(e));
+    } finally {
+      if (abort.current === ac) abort.current = null;
+      setRunState('idle');
+    }
+  };
+
+  const pct = progress ? bootPercent(progress) : null;
+
   if (!ready) return <p className="text-sm text-muted-foreground">{t.loading}</p>;
 
   return (
     <div className="space-y-3">
+      <UnkernelToggle lang={lang} toolId="code-scratchpad" />
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap items-center gap-1">
           {files.map((f) => (
@@ -259,6 +354,12 @@ export default function CodeScratchpad({ lang = 'en' }: { lang?: Lang }) {
           <button onClick={addFile} aria-label={t.newFile} className="border-2 border-border bg-muted p-1 press-brutal"><Plus className="h-4 w-4" /></button>
         </div>
         <div className="ml-auto flex gap-2">
+          {showRun && !busy && (
+            <Button onClick={runActive}><Play className="h-4 w-4" />{t.run}</Button>
+          )}
+          {busy && (
+            <Button variant="secondary" onClick={() => abort.current?.abort()}><Square className="h-4 w-4" />{t.stop}</Button>
+          )}
           <Button variant="secondary" onClick={copyActive}>
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             {copied ? t.copied : t.copy}
@@ -281,6 +382,26 @@ export default function CodeScratchpad({ lang = 'en' }: { lang?: Lang }) {
           onSave={saveActive}
           onOpen={openFromDisk}
         />
+      )}
+
+      {busy && (
+        runState === 'starting' && pct !== null && progress?.phase === 'image'
+          ? <ProgressBar percent={pct} label={t.downloading(Math.round(pct))} />
+          : <p className="text-sm font-bold uppercase tracking-wide">{runState === 'starting' ? t.starting : t.running}</p>
+      )}
+      <p role="status" aria-live="polite" data-testid="run-status" className="text-sm">{runStatus}</p>
+      {runError && <p role="alert" data-testid="run-error" className="text-sm text-red-600 dark:text-red-400">{runError}</p>}
+      {runOut && (
+        <div className="space-y-2 border-2 border-border p-3" data-testid="run-output">
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.output}</p>
+          {runOut.stdout || !runOut.stderr
+            ? <pre data-testid="run-stdout" className="overflow-auto whitespace-pre-wrap break-words text-sm">{runOut.stdout || t.noOutput}</pre>
+            : null}
+          {runOut.stderr && (
+            <pre data-testid="run-stderr" aria-label={t.stderr} className="overflow-auto whitespace-pre-wrap break-words text-sm text-red-600 dark:text-red-400">{runOut.stderr}</pre>
+          )}
+          <p data-testid="run-exit" className="text-xs font-bold">{runOut.exitCode === -1 ? t.killed : t.exitCode(runOut.exitCode)}</p>
+        </div>
       )}
     </div>
   );
