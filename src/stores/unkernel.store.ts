@@ -3,9 +3,14 @@ import { useCallback, useSyncExternalStore } from 'react';
 const KEY = 'gwt-unkernel';
 export const UNKERNEL_EVENT = 'gwt:unkernel';
 
+// Set only when a write to storage failed: the choice then holds in memory for this page
+// session (it won't persist across reloads), so the switch still works.
+let memoryOverride: boolean | null = null;
+
 /** Whether hybrid tools should use the Linux engine. Defaults to on. */
 export function isUnkernelEnabled(): boolean {
   if (typeof window === 'undefined') return true;
+  if (memoryOverride !== null) return memoryOverride;
   try {
     return localStorage.getItem(KEY) !== '0';
   } catch {
@@ -17,8 +22,9 @@ export function setUnkernelEnabled(on: boolean): void {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(KEY, on ? '1' : '0');
+    memoryOverride = null;
   } catch {
-    /* storage unavailable: the preference just doesn't persist */
+    memoryOverride = on;
   }
   window.dispatchEvent(new Event(UNKERNEL_EVENT));
 }

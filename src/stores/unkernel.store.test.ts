@@ -3,7 +3,7 @@ import { renderHook, act } from '@testing-library/react';
 import { isUnkernelEnabled, setUnkernelEnabled, useUnkernelEnabled } from './unkernel.store';
 
 describe('unkernel store', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => { setUnkernelEnabled(true); localStorage.clear(); });
   afterEach(() => { vi.restoreAllMocks(); });
 
   it('defaults to on when nothing is stored', () => {
@@ -29,7 +29,12 @@ describe('unkernel store', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('denied'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('denied'); });
     expect(isUnkernelEnabled()).toBe(true);
+    const fn = vi.fn();
+    window.addEventListener('gwt:unkernel', fn);
     expect(() => setUnkernelEnabled(false)).not.toThrow();
+    window.removeEventListener('gwt:unkernel', fn);
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(isUnkernelEnabled()).toBe(false);
   });
 
   it('useUnkernelEnabled follows changes made elsewhere', () => {
