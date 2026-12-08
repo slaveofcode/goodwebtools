@@ -4,20 +4,30 @@ import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class {} }));
-vi.mock('./isolated-routes.json', () => ({ default: ['/tools/linux-tool/', '/id/tools/linux-tool/'] }));
 
 const { default: worker, parseRange } = await import('./index.js');
-const { isolatedRoutes } = await import('../scripts/stage-isolated-routes.mjs');
+const { isolatedRoutes, headersFile } = await import('../scripts/stage-isolated-routes.mjs');
 
 const BYTES = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
 
 function makeEnv() {
   const gets = [];
+  // Fake R2: honours {offset,length}|{offset}|{suffix}, reports full size + served range,
+  // and throws for a range starting past the end (as R2 does).
   const obj = (range) => {
-    const o = range ? BYTES.slice(range.offset, range.offset + range.length) : BYTES;
+    const size = BYTES.length;
+    let served = { offset: 0, length: size };
+    if (range && range.suffix !== undefined) {
+      const length = Math.min(range.suffix, size);
+      served = { offset: size - length, length };
+    } else if (range) {
+      if (range.offset >= size) throw new Error('range not satisfiable');
+      served = { offset: range.offset, length: Math.min(range.length ?? size, size - range.offset) };
+    }
     return {
-      body: new Blob([o]).stream(),
-      size: BYTES.length,
+      body: new Blob([BYTES.slice(served.offset, served.offset + served.length)]).stream(),
+      size,
+      range: range ? served : undefined,
       httpEtag: '"e"',
       writeHttpMetadata: (h) => h.set('content-type', 'application/octet-stream'),
     };
@@ -67,33 +77,36 @@ describe('/models range requests', () => {
     expect((await call(env, '/models/nope.bin')).status).toBe(404);
     expect((await call(env, '/models/nope.bin', { range: 'bytes=0-1' })).status).toBe(404);
   });
+  it('serves open-ended and suffix ranges', async () => {
+    const { env } = makeEnv();
+    const a = await call(env, '/models/m.bin', { range: 'bytes=7-' });
+    expect(a.status).toBe(206);
+    expect(a.headers.get('content-range')).toBe('bytes 7-9/10');
+    const b = await call(env, '/models/m.bin', { range: 'bytes=-3' });
+    expect(b.headers.get('content-range')).toBe('bytes 7-9/10');
+    expect(b.headers.get('content-length')).toBe('3');
+  });
 });
 
 describe('parseRange', () => {
-  it('handles open-ended, suffix, clamped and invalid ranges', () => {
-    expect(parseRange('bytes=4-', 10)).toEqual({ offset: 4, length: 6 });
-    expect(parseRange('bytes=-3', 10)).toEqual({ offset: 7, length: 3 });
-    expect(parseRange('bytes=-30', 10)).toEqual({ offset: 0, length: 10 });
-    expect(parseRange('bytes=8-99', 10)).toEqual({ offset: 8, length: 2 });
-    expect(parseRange('bytes=5-2', 10)).toBe('unsatisfiable');
-    expect(parseRange('bytes=-0', 10)).toBe('unsatisfiable');
-    expect(parseRange('items=1-2', 10)).toBeNull();
-    expect(parseRange('bytes=0-1,3-4', 10)).toBeNull();
+  it('maps to R2 ranges and ignores unsupported forms', () => {
+    expect(parseRange('bytes=4-')).toEqual({ offset: 4 });
+    expect(parseRange('bytes=-3')).toEqual({ suffix: 3 });
+    expect(parseRange('bytes=2-5')).toEqual({ offset: 2, length: 4 });
+    expect(parseRange('bytes=5-2')).toBeNull();
+    expect(parseRange('bytes=-0')).toBeNull();
+    expect(parseRange('items=1-2')).toBeNull();
+    expect(parseRange('bytes=0-1,3-4')).toBeNull();
+    expect(parseRange(null)).toBeNull();
   });
 });
 
-describe('isolation headers', () => {
-  it.each(['/tools/linux-tool/', '/tools/linux-tool', '/id/tools/linux-tool/'])('%s gets COOP/COEP', async (p) => {
-    const { env } = makeEnv();
-    const res = await call(env, p);
-    expect(res.headers.get('cross-origin-opener-policy')).toBe('same-origin');
-    expect(res.headers.get('cross-origin-embedder-policy')).toBe('credentialless');
-  });
-  it('other tool pages get neither', async () => {
-    const { env } = makeEnv();
-    const res = await call(env, '/tools/json-format/');
-    expect(res.headers.get('cross-origin-opener-policy')).toBeNull();
-    expect(res.headers.get('cross-origin-embedder-policy')).toBeNull();
+describe('headersFile (stage script)', () => {
+  it('emits one COOP/COEP block per route', () => {
+    expect(headersFile(['/tools/b/', '/id/tools/b/'])).toBe(
+      '/tools/b/\n  Cross-Origin-Opener-Policy: same-origin\n  Cross-Origin-Embedder-Policy: credentialless\n\n' +
+      '/id/tools/b/\n  Cross-Origin-Opener-Policy: same-origin\n  Cross-Origin-Embedder-Policy: credentialless\n');
+    expect(headersFile([])).toBe('');
   });
 });
 

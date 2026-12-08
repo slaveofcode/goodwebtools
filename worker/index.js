@@ -13,28 +13,17 @@
  */
 export { SignalRoom } from './signal-room.js';
 import { handleReport } from './report.js';
-import isolatedRoutes from './isolated-routes.json';
 
-const ISOLATED = new Set(isolatedRoutes);
-
-/** Parse a single `Range: bytes=…` header against `size`. Returns null (no/ignored range),
- *  'unsatisfiable', or `{ offset, length }`. */
-export function parseRange(header, size) {
+/** Parse a single `Range: bytes=…` header into an R2 range (`{offset,length}`, `{offset}`
+ *  or `{suffix}`), or null when absent/unsupported (served as a whole GET). */
+export function parseRange(header) {
   const m = /^bytes=(\d*)-(\d*)$/.exec((header || '').trim());
   if (!m || (m[1] === '' && m[2] === '')) return null;
-  let start;
-  let end;
-  if (m[1] === '') {
-    const n = Number(m[2]);
-    if (n === 0) return 'unsatisfiable';
-    start = Math.max(0, size - n);
-    end = size - 1;
-  } else {
-    start = Number(m[1]);
-    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
-  }
-  if (start >= size || start > end) return 'unsatisfiable';
-  return { offset: start, length: end - start + 1 };
+  if (m[1] === '') return Number(m[2]) === 0 ? null : { suffix: Number(m[2]) };
+  const offset = Number(m[1]);
+  if (m[2] === '') return { offset };
+  const end = Number(m[2]);
+  return end < offset ? null : { offset, length: end - offset + 1 };
 }
 
 export default {
@@ -193,18 +182,16 @@ export default {
         return new Response('Method not allowed', { status: 405 });
       }
       const key = decodeURIComponent(url.pathname.slice('/models/'.length));
-      const rangeHeader = request.headers.get('range');
-      let range = null;
-      if (rangeHeader) {
-        // Size is needed to resolve open-ended/suffix ranges and to reject bad ones.
-        const meta = await env.MODELS.head(key);
-        if (!meta) return new Response('Model not found', { status: 404 });
-        range = parseRange(rangeHeader, meta.size);
-        if (range === 'unsatisfiable') {
-          return new Response(null, { status: 416, headers: { 'content-range': `bytes */${meta.size}` } });
-        }
+      const range = parseRange(request.headers.get('range'));
+      let object;
+      try {
+        object = await env.MODELS.get(key, range ? { range } : undefined);
+      } catch (e) {
+        // R2 rejects a range that starts past the end of the object.
+        const meta = range ? await env.MODELS.head(key) : null;
+        if (!meta) throw e;
+        return new Response(null, { status: 416, headers: { 'content-range': `bytes */${meta.size}` } });
       }
-      const object = await env.MODELS.get(key, range ? { range } : undefined);
       if (!object || !object.body) return new Response('Model not found', { status: 404 });
 
       const headers = new Headers();
@@ -213,9 +200,10 @@ export default {
       headers.set('accept-ranges', 'bytes');
       // Models are immutable and versioned by filename — cache hard.
       headers.set('cache-control', 'public, max-age=31536000, immutable');
-      if (range) {
-        headers.set('content-range', `bytes ${range.offset}-${range.offset + range.length - 1}/${object.size}`);
-        headers.set('content-length', String(range.length));
+      if (range && object.range) {
+        const { offset, length } = object.range;
+        headers.set('content-range', `bytes ${offset}-${offset + length - 1}/${object.size}`);
+        headers.set('content-length', String(length));
         return new Response(object.body, { status: 206, headers });
       }
       return new Response(object.body, { headers });
@@ -240,16 +228,6 @@ export default {
       }
     }
 
-    const res = await env.ASSETS.fetch(request);
-    // Tools that run a Linux engine need SharedArrayBuffer → cross-origin isolation.
-    // `credentialless` COEP keeps third-party embeds (maps, analytics) working.
-    const page = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
-    if (ISOLATED.has(page) && (res.headers.get('content-type') || '').includes('text/html')) {
-      const headers = new Headers(res.headers);
-      headers.set('cross-origin-opener-policy', 'same-origin');
-      headers.set('cross-origin-embedder-policy', 'credentialless');
-      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-    }
-    return res;
+    return env.ASSETS.fetch(request);
   },
 };

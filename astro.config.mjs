@@ -54,7 +54,7 @@ export default defineConfig({
   vite: {
     plugins: [
       // Dev-only: COOP/COEP for tools that run a Linux engine (SharedArrayBuffer),
-      // mirroring worker/index.js. Routes come from worker/isolated-routes.json
+      // mirroring the _headers file emitted for deploys. Routes come from src/generated/isolated-routes.json
       // (written by scripts/stage-isolated-routes.mjs); re-read per request so a
       // missing/changed file never crashes the dev server.
       {
@@ -62,7 +62,7 @@ export default defineConfig({
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
             try {
-              const list = JSON.parse(readFileSync(new URL('./worker/isolated-routes.json', import.meta.url), 'utf8'));
+              const list = JSON.parse(readFileSync(new URL('./src/generated/isolated-routes.json', import.meta.url), 'utf8'));
               const p = (req.url || '').split('?')[0];
               const page = p.endsWith('/') ? p : p + '/';
               if (list.includes(page)) {
