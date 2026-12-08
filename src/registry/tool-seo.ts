@@ -471,6 +471,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. As a PWA it works with no connection once loaded.' },
     ],
   },
+  'esp-flasher': {
+    title: 'ESP32 & ESP8266 Flasher Online — Flash Firmware with esptool',
+    description: 'Flash firmware to an ESP32 or ESP8266 board from your browser with the real esptool over Web Serial, free. Your firmware files never leave your device.',
+    intro: 'ESP32 / ESP8266 Flasher runs the real esptool on a Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) and talks to your board through Web Serial. Read the chip, flash one or more .bin files at the offsets you choose, or erase the flash. Your firmware files are processed on your device and are never uploaded. This tool is in beta; Web Serial needs Chrome or Edge on a desktop computer, and the first use downloads the Linux system once.',
+    howTo: [
+      'Plug in your ESP32 or ESP8266 board and press Connect board, then pick its serial port in the browser prompt.',
+      'Press Read chip info to confirm the board responds. If it does not, hold BOOT and tap EN to enter download mode.',
+      'Drop your .bin files and set a flash offset for each one: 0x0 for a single merged image, or 0x1000, 0x8000 and 0x10000 for separate ESP32 bootloader, partition table and app files.',
+      'Press Flash firmware, watch the esptool log, and keep the board plugged in until it finishes.',
+    ],
+    faqs: [
+      { q: 'Is my firmware uploaded?', a: 'No. The .bin files are read in your browser and written to the board over USB through a Linux system inside your tab. Nothing goes to a server.' },
+      { q: 'Which browsers can flash a board?', a: 'Web Serial is available in desktop Chrome and Edge only. Firefox, Safari and mobile browsers cannot open a serial port, so use Chrome or Edge on a computer.' },
+      { q: 'Which offsets should I use?', a: 'A single merged image goes at 0x0. For separate ESP32 files, the bootloader is usually at 0x1000, the partition table at 0x8000 and the application at 0x10000; ESP32-S3 and C3 bootloaders start at 0x0. Check your build tool output if unsure.' },
+    ],
+  },
   'keyboard-test': {
     title: 'Free Keyboard Test — Find Dead or Stuck Keys',
     description: 'Test every key on your keyboard online. Press each key and watch it light up on a visual layout — a dead key never changes. Nothing is sent anywhere.',
@@ -4242,6 +4258,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Saya dengar nada kiri di kanan — apa artinya?', a: 'Channel Anda mungkin tertukar di pengaturan OS/audio, atau headphone terpasang terbalik. Periksa keduanya.' },
       { q: 'Saya tidak bisa mendengar nada tertinggi.', a: 'Itu bisa normal — kebanyakan orang dewasa tidak dapat mendengar di atas 15–17 kHz, dan speaker kecil memangkas nada tinggi. Coba headphone untuk nada tinggi.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. Sebagai PWA tetap berjalan tanpa koneksi setelah dimuat.' },
+    ],
+  },
+  'esp-flasher': {
+    title: 'Flasher ESP32 & ESP8266 Online — Flash Firmware dengan esptool',
+    description: 'Flash firmware ke board ESP32 atau ESP8266 dari browser dengan esptool asli lewat Web Serial, gratis. File firmware Anda tidak pernah keluar dari perangkat.',
+    intro: 'Flasher ESP32 / ESP8266 menjalankan esptool asli di sistem Linux di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) dan berkomunikasi dengan board Anda lewat Web Serial. Baca info chip, flash satu atau beberapa file .bin pada offset pilihan Anda, atau hapus flash. File firmware diproses di perangkat Anda dan tidak pernah diunggah. Tool ini masih beta; Web Serial butuh Chrome atau Edge di komputer desktop, dan pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Colokkan board ESP32 atau ESP8266 Anda, tekan Hubungkan board, lalu pilih port serialnya di jendela browser.',
+      'Tekan Baca info chip untuk memastikan board merespons. Jika tidak, tahan BOOT dan tekan EN untuk masuk mode unduh.',
+      'Letakkan file .bin dan atur offset flash untuk masing-masing: 0x0 untuk satu image gabungan, atau 0x1000, 0x8000, dan 0x10000 untuk file bootloader, tabel partisi, dan aplikasi ESP32 yang terpisah.',
+      'Tekan Flash firmware, pantau log esptool, dan biarkan board tetap terhubung sampai selesai.',
+    ],
+    faqs: [
+      { q: 'Apakah firmware saya diunggah?', a: 'Tidak. File .bin dibaca di browser Anda dan ditulis ke board lewat USB melalui sistem Linux di dalam tab. Tidak ada yang dikirim ke server.' },
+      { q: 'Browser apa yang bisa mem-flash board?', a: 'Web Serial hanya tersedia di Chrome dan Edge desktop. Firefox, Safari, dan browser ponsel tidak bisa membuka port serial, jadi pakai Chrome atau Edge di komputer.' },
+      { q: 'Offset mana yang harus saya pakai?', a: 'Satu image gabungan diletakkan di 0x0. Untuk file ESP32 terpisah, bootloader biasanya di 0x1000, tabel partisi di 0x8000, dan aplikasi di 0x10000; bootloader ESP32-S3 dan C3 mulai di 0x0. Periksa keluaran build tool Anda jika ragu.' },
     ],
   },
   'keyboard-test': {

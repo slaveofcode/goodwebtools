@@ -10,6 +10,7 @@ All notable changes to GoodWebTools are documented here.
 - **PDF to PDF/A (beta):** convert a PDF to PDF/A-1b, 2b or 3b with Ghostscript, running in a Linux system in your browser tab (unkernel). Your file never leaves your device.
 - **Compress PDF, Maximum (beta):** with the Linux engine switch on, a new Maximum level compresses with Ghostscript, with an optional grayscale mode; if the result is not smaller, your original is kept.
 - **Camera RAW to JPG/PNG (beta):** convert RAW photos (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2 and more) to JPG or PNG with LibRaw, running in a Linux system in your browser tab (unkernel). Batches download as one ZIP. Image Converter also opens RAW files when the Linux engine switch is on. Your photos never leave your device.
+- **ESP32 / ESP8266 Flasher (beta):** flash firmware to an ESP32 or ESP8266 board over USB with the real esptool, running in a Linux system in your browser tab (unkernel) and talking to your board through Web Serial (desktop Chrome or Edge). Read the chip, flash one or more .bin files at chosen offsets, or erase the flash, with a live esptool log. Your firmware never leaves your device.
 
 ## Website & extension — October–November 2026
 

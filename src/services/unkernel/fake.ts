@@ -19,9 +19,10 @@ export const FAKE_PROMPT = '/mnt/io # ';
 const enc = new TextEncoder();
 const crlf = (s: string) => s.replace(/\r?\n/g, '\r\n');
 
-export function createFakeEngine(rules: FakeRule[]): UnkernelEngine {
+export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPorts: unknown[] } {
   const find = (line: string) => rules.find((r) => new RegExp(r.match).test(line));
   const share = new Map<string, Uint8Array>();
+  const serialPorts: unknown[] = [];
 
   const run = async (cmd: string, args: string[], io?: RunIO): Promise<RunResult> => {
     if (io?.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
@@ -29,6 +30,10 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine {
     const rule = find(line);
     if (!rule) return { stdout: '', stderr: `fake engine: no rule for "${line}"`, exitCode: 127, files: {} };
     const files: Record<string, Uint8Array> = {};
+    if (io?.onOutput) {
+      if (rule.stdout) io.onOutput(rule.stdout);
+      if (rule.stderr) io.onOutput(rule.stderr);
+    }
     for (const name of io?.outputs ?? []) if (rule.files?.[name]) files[name] = rule.files[name];
     return { stdout: rule.stdout ?? '', stderr: rule.stderr ?? '', exitCode: rule.exitCode ?? 0, files };
   };
@@ -88,9 +93,16 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine {
     return { output, write, resize: () => {}, close };
   };
 
+  const attachSerial = async (port: unknown) => {
+    serialPorts.push(port);
+    return async () => { const i = serialPorts.indexOf(port); if (i >= 0) serialPorts.splice(i, 1); };
+  };
+
   return {
     run,
     spawnShell,
+    attachSerial,
+    serialPorts,
     putFile: (name, bytes) => { share.set(name, bytes); },
     readFile: (path) => {
       const b = share.get(path);

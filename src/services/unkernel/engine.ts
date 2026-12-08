@@ -5,7 +5,7 @@
  */
 import { UNKERNEL_IMAGE } from './image';
 import { stderrTail, walkFiles } from './engine.lib';
-import { createRunner } from './runner';
+import { createRunner, type RunnerVm } from './runner';
 
 export type EngineProgress = { phase: 'kernel' | 'boot' | 'image'; loaded: number; total?: number };
 
@@ -18,6 +18,8 @@ export interface RunIO {
   signal?: AbortSignal;
   /** Defaults to /mnt/io. */
   cwd?: string;
+  /** Called with output (stdout and stderr, in arrival order) while the program runs. `input` is ignored then. */
+  onOutput?: (chunk: string) => void;
 }
 
 export interface RunResult {
@@ -47,6 +49,12 @@ export interface UnkernelEngine {
   readFile(path: string): Uint8Array;
   /** Every regular file under /mnt/io, sorted. */
   listFiles(): string[];
+  /**
+   * Attach a Web Serial port (from `navigator.serial.requestPort()`, in a click) to the
+   * guest as /dev/ttyACM0. Needs `getEngine({ serial: true })`. Returns a function that
+   * detaches it (closing the port).
+   */
+  attachSerial(port: unknown): Promise<() => Promise<void>>;
   /** The underlying unkernel KernelHandle (untyped to keep the SDK out of consumers). */
   vm: unknown;
   stop(): Promise<void>;
@@ -156,7 +164,21 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     try { await vm.stop(); } catch { /* already gone */ }
   };
 
-  const run = createRunner(vm, memFs, () => stopped);
+  const run = createRunner(vm as unknown as RunnerVm, memFs, () => stopped);
+
+  const attachSerial = async (port: unknown) => {
+    if (!opts.serial) throw new Error('Serial was not enabled for this engine');
+    const { webSerialBackend } = await import('unkernel/web');
+    if (!vm.serial) throw new Error('This Linux engine has no serial support');
+    const serial = vm.serial;
+    const slot = serial.attach(webSerialBackend(port as Parameters<typeof webSerialBackend>[0]));
+    let detached = false;
+    return async () => {
+      if (detached) return;
+      detached = true;
+      try { await serial.detach(slot); } catch { /* already gone */ }
+    };
+  };
 
   const spawnShell = (size?: { cols: number; rows: number }): ShellSession => {
     const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io', ...size });
@@ -184,6 +206,7 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
   return {
     run,
     spawnShell,
+    attachSerial,
     putFile: (name, bytes) => memFs.writeFile('/' + name, bytes),
     readFile: (path) => memFs.readFile('/' + path),
     listFiles: () => walkFiles(memFs),

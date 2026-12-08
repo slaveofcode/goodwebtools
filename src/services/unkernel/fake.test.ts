@@ -59,4 +59,16 @@ describe('fake shell', () => {
     expect([...e.readFile('z.bin')]).toEqual([7]);
     expect(() => e.readFile('missing')).toThrow(/missing/);
   });
+
+  it('streams output to onOutput and records a serial port', async () => {
+    const e = createFakeEngine([{ match: '^esptool', stdout: 'out\n', stderr: 'err\n' }]);
+    const chunks: string[] = [];
+    await e.run('esptool', ['x'], { onOutput: (c) => chunks.push(c) });
+    expect(chunks.join('')).toBe('out\nerr\n');
+    const port = { fake: true };
+    const detach = await e.attachSerial(port);
+    expect(e.serialPorts).toEqual([port]);
+    await detach();
+    expect(e.serialPorts).toEqual([]);
+  });
 });

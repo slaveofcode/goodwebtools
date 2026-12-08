@@ -61,4 +61,49 @@ describe('createRunner', () => {
     await expect(run('x', [])).rejects.toThrow('Linux engine stopped');
     expect(vm.exec).not.toHaveBeenCalled();
   });
+
+  describe('onOutput streaming', () => {
+    const enc = new TextEncoder();
+    const stream = (parts: string[]) => new ReadableStream<Uint8Array>({ start(c) { for (const p of parts) c.enqueue(enc.encode(p)); c.close(); } });
+    const proc = (o: string[], e: string[], code = 0) => ({
+      stdout: stream(o), stderr: stream(e), ended: Promise.resolve({ type: 'exit' as const, code }),
+      stdin: { getWriter: () => ({ close: async () => {} }) }, kill: vi.fn(), close: vi.fn(async () => {}),
+    });
+
+    it('uses spawn on pipes, reports each chunk live and still returns the full output', async () => {
+      const spawn = vi.fn(async () => proc(['a', 'b'], ['err']));
+      const vm: RunnerVm = { exec: vi.fn(), spawn };
+      const chunks: string[] = [];
+      const r = await createRunner(vm, stubFs(), () => false)('esptool', ['x'], { onOutput: (c) => chunks.push(c) });
+      expect(vm.exec).not.toHaveBeenCalled();
+      expect(spawn).toHaveBeenCalledWith('esptool', ['x'], expect.objectContaining({ pty: false, cwd: '/mnt/io' }));
+      expect(chunks.join('')).toContain('err');
+      expect(r).toMatchObject({ stdout: 'ab', stderr: 'err', exitCode: 0 });
+    });
+
+    it('passes the exit code through', async () => {
+      const vm: RunnerVm = { exec: vi.fn(), spawn: vi.fn(async () => proc([], [], 2)) };
+      const r = await createRunner(vm, stubFs(), () => false)('x', [], { onOutput: () => {} });
+      expect(r.exitCode).toBe(2);
+    });
+
+    it('kills the program on abort and rejects', async () => {
+      const p = { ...proc([], []), ended: new Promise<never>(() => {}), stdout: new ReadableStream<Uint8Array>(), stderr: new ReadableStream<Uint8Array>() };
+      const vm: RunnerVm = { exec: vi.fn(), spawn: vi.fn(async () => p) };
+      const ac = new AbortController();
+      const run = createRunner(vm, stubFs(), () => false)('x', [], { onOutput: () => {}, signal: ac.signal });
+      await new Promise((r) => setTimeout(r, 0));
+      ac.abort();
+      await expect(run).rejects.toMatchObject({ name: 'AbortError' });
+      expect(p.kill).toHaveBeenCalledWith('SIGKILL');
+    });
+
+    it('falls back to exec when the VM cannot spawn', async () => {
+      const vm: RunnerVm = { exec: vi.fn(async () => ok) };
+      const chunks: string[] = [];
+      await createRunner(vm, stubFs(), () => false)('x', [], { onOutput: (c) => chunks.push(c) });
+      expect(vm.exec).toHaveBeenCalled();
+      expect(chunks).toEqual(['o']);
+    });
+  });
 });
