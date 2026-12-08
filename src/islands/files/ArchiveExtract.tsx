@@ -1,7 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
+import { useUnkernelSupport } from '@/components/unkernel/useSupport';
+import { useUnkernelEnabled } from '@/stores/unkernel.store';
+import { checkInputSize, safeName, stderrTail } from '@/services/unkernel/engine.lib';
+import { isMobileDevice } from '@/tools/media/run-media.lib';
+import { sevenExtractArgs, needsPassword } from '@/tools/files/sevenzip.lib';
 import { downloadService } from '@/services/download';
 import { formatBytes } from '@/tools/image/canvas.lib';
 import type { Lang } from '@/i18n/config';
@@ -17,6 +24,11 @@ const TR: Record<Lang, {
   archiveWord: string;
   fileCount: (n: number) => string;
   download: string;
+  password: string;
+  passwordNeeded: string;
+  wrongPassword: string;
+  unlock: string;
+  extracting: string;
 }> = {
   en: {
     noFiles: 'No files found in this archive.',
@@ -24,11 +36,16 @@ const TR: Record<Lang, {
     couldNotExtract: (name) => `Could not extract "${name}".`,
     dropArchive: 'Drop an archive or click to browse',
     dropHint: 'Extract RAR, 7z, TAR, GZ, ZIP and more — decoded in your browser',
-    footer: "Extract-only. Creating .rar/.7z isn't possible client-side (proprietary formats). The first open loads a ~1 MB decoder, then it's cached.",
+    footer: "Creating .7z is possible in Zip (beta); creating .rar isn't possible client-side (proprietary format). The first open loads a ~1 MB decoder, then it's cached.",
     reading: (name) => `Reading ${name}…`,
     archiveWord: 'archive',
     fileCount: (n) => `${n} file${n === 1 ? '' : 's'}`,
     download: 'Download',
+    password: 'Archive password',
+    passwordNeeded: 'This archive is password-protected. Enter the password to open it.',
+    wrongPassword: 'Wrong password. Try again.',
+    unlock: 'Open archive',
+    extracting: 'Extracting in the Linux engine…',
   },
   id: {
     noFiles: 'Tidak ada file yang ditemukan dalam arsip ini.',
@@ -36,11 +53,16 @@ const TR: Record<Lang, {
     couldNotExtract: (name) => `Tidak dapat mengekstrak "${name}".`,
     dropArchive: 'Letakkan arsip atau klik untuk menjelajah',
     dropHint: 'Ekstrak RAR, 7z, TAR, GZ, ZIP dan lainnya — didekode di browser Anda',
-    footer: "Hanya ekstrak. Membuat .rar/.7z tidak mungkin di sisi klien (format proprietari). Pembukaan pertama memuat dekoder ~1 MB, lalu di-cache.",
+    footer: "Membuat .7z bisa dilakukan di Zip (beta); membuat .rar tidak mungkin di sisi klien (format proprietari). Pembukaan pertama memuat dekoder ~1 MB, lalu di-cache.",
     reading: (name) => `Membaca ${name}…`,
     archiveWord: 'arsip',
     fileCount: (n) => `${n} file`,
     download: 'Unduh',
+    password: 'Kata sandi arsip',
+    passwordNeeded: 'Arsip ini dilindungi kata sandi. Masukkan kata sandi untuk membukanya.',
+    wrongPassword: 'Kata sandi salah. Coba lagi.',
+    unlock: 'Buka arsip',
+    extracting: 'Mengekstrak di mesin Linux…',
   },
 };
 
@@ -72,36 +94,136 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // A password-protected archive waiting for its password (kept in memory only, never stored).
+  const [locked, setLocked] = useState<File | null>(null);
+  const [password, setPassword] = useState('');
+  const [unlockBusy, setUnlockBusy] = useState(false);
+  const abort = useRef<AbortController | null>(null);
+  // Bumped for every opened archive, so a superseded run can tell its results are stale.
+  const gen = useRef(0);
+  // The Linux engine (7-Zip) is a fallback only while the global switch is on AND the browser supports it.
+  // Read when a file is opened (engineAvailable), so flipping the switch applies to the next archive.
+  const [unkernelOn] = useUnkernelEnabled();
+  const support = useUnkernelSupport();
+
+  useEffect(() => () => abort.current?.abort(), []);
+
+  /** engineOn, but waits for the support check when a file is picked before it has finished. */
+  const engineAvailable = async () => {
+    if (!unkernelOn) return false;
+    if (support) return support.ok;
+    const { unkernelSupport } = await import('@/services/unkernel/engine');
+    return (await unkernelSupport()).ok;
+  };
+
+  const visible = (list: Entry[]) =>
+    // Hide macOS archive cruft (__MACOSX/, AppleDouble ._ files).
+    list.filter(e => !e.name.includes('__MACOSX/') && !(e.name.split('/').pop() || '').startsWith('._'));
+
+  /** Retry in the Linux engine with 7zz. Returns true when the archive was opened or the failure was shown. */
+  const openWithSeven = async (file: File, pw?: string) => {
+    abort.current?.abort();
+    const ac = new AbortController();
+    abort.current = ac;
+    try {
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) { setError(tooBig); return; }
+      const inName = safeName(file.name);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const { getEngine } = await import('@/services/unkernel/engine');
+      const engine = await getEngine();
+      if (ac.signal.aborted) return;
+      const r = await engine.run('7zz', sevenExtractArgs(inName, pw), { files: { [inName]: bytes }, outputDir: 'out', signal: ac.signal });
+      if (ac.signal.aborted) return;
+      if (r.exitCode !== 0) {
+        if (needsPassword(r.stderr)) {
+          setLocked(file);
+          setError(pw ? t.wrongPassword : t.passwordNeeded);
+        } else {
+          setLocked(null);
+          setError(`${t.couldNotRead} ${stderrTail(r.stderr)}`.trim());
+        }
+        return;
+      }
+      const mapped = visible(Object.entries(r.files).map(([name, data]) => ({
+        name,
+        size: data.length,
+        file: { name: name.split('/').pop() || name, size: data.length, extract: async () => new File([data as BlobPart], name.split('/').pop() || name) },
+      })).sort((a, b) => a.name.localeCompare(b.name)));
+      setLocked(null);
+      setPassword('');
+      setEntries(mapped);
+      setError(mapped.length === 0 ? t.noFiles : '');
+    } catch (e) {
+      if (ac.signal.aborted || (e as Error)?.name === 'AbortError') return;
+      setError(t.couldNotRead);
+    } finally {
+      if (abort.current === ac) abort.current = null;
+    }
+  };
+
+  const unlock = async () => {
+    if (!locked || !password) return;
+    setUnlockBusy(true);
+    try { await openWithSeven(locked, password); } finally { setUnlockBusy(false); }
+  };
 
   const open = async (files: File[]) => {
     const file = files[0];
     if (!file) return;
+    // A new archive supersedes any 7zz run still in flight; its results are dropped silently.
+    abort.current?.abort();
+    const my = ++gen.current;
+    const stale = () => my !== gen.current;
     setBusy(true);
     setError('');
     setEntries([]);
+    setLocked(null);
+    setPassword('');
     setArchiveName(file.name);
+    let withEngine = false;
     try {
+      withEngine = await engineAvailable();
+    } catch { /* support check failed: no Linux engine */ }
+    try {
+      if (stale()) return;
       const Archive = await loadArchive();
       const archive = await Archive.open(file);
+      if (stale()) return;
+      // Encrypted entries can't be read by libarchive without a password: hand over to 7zz.
+      const encrypted = withEngine && (await archive.hasEncryptedData().catch(() => false));
+      if (stale()) return;
+      if (encrypted) {
+        await openWithSeven(file);
+        return;
+      }
       const arr = (await archive.getFilesArray()) as { file: Entry['file']; path: string }[];
-      const mapped: Entry[] = arr
-        .map(a => ({
-          name: `${a.path ?? ''}${a.file.name}`,
-          size: a.file.size ?? 0,
-          file: a.file,
-        }))
-        // Hide macOS archive cruft (__MACOSX/, AppleDouble ._ files).
-        .filter(e => !e.name.includes('__MACOSX/') && !(e.name.split('/').pop() || '').startsWith('._'));
+      if (stale()) return;
+      const mapped: Entry[] = visible(arr.map(a => ({
+        name: `${a.path ?? ''}${a.file.name}`,
+        size: a.file.size ?? 0,
+        file: a.file,
+      })));
+      if (mapped.length === 0 && withEngine) {
+        // libarchive found nothing (e.g. a format it can't read): let 7-Zip try.
+        await openWithSeven(file);
+        return;
+      }
       setEntries(mapped);
       if (mapped.length === 0) setError(t.noFiles);
     } catch (e) {
-      setError(
-        e instanceof Error && e.message
-          ? e.message
-          : t.couldNotRead
-      );
+      if (stale()) return;
+      if (withEngine) {
+        await openWithSeven(file);
+      } else {
+        setError(
+          e instanceof Error && e.message
+            ? e.message
+            : t.couldNotRead
+        );
+      }
     } finally {
-      setBusy(false);
+      if (!stale()) setBusy(false);
     }
   };
 
@@ -118,6 +240,7 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
 
   return (
     <div className="space-y-4">
+      <UnkernelToggle lang={lang} toolId="archive-extract" />
       <Dropzone onDrop={open} accept={ACCEPT} multiple={false}>
         <div className="space-y-1">
           <p className="text-lg font-bold">{t.dropArchive}</p>
@@ -157,6 +280,26 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
             </li>
           ))}
         </ul>
+      )}
+
+      {locked && (
+        <form
+          className="flex flex-wrap items-end gap-2"
+          onSubmit={e => { e.preventDefault(); void unlock(); }}
+        >
+          <label className="space-y-1 text-sm font-bold">
+            <span className="block">{t.password}</span>
+            <input
+              type="password"
+              autoComplete="off"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              disabled={unlockBusy}
+              className="block border-2 border-border bg-background px-2 py-1.5 text-sm font-normal"
+            />
+          </label>
+          <Button type="submit" disabled={!password || unlockBusy}>{unlockBusy ? t.extracting : t.unlock}</Button>
+        </form>
       )}
 
       {error && <Alert variant="error">{error}</Alert>}

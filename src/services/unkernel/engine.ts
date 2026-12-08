@@ -14,6 +14,11 @@ export interface RunIO {
   files?: Record<string, Uint8Array>;
   /** Names (relative to /mnt/io) to read back after the run, when they exist. */
   outputs?: string[];
+  /**
+   * A directory under /mnt/io: after the run, every regular file in it (recursively) is
+   * returned in `files`, keyed by its path relative to the directory (e.g. `sub/a.txt`).
+   */
+  outputDir?: string;
   input?: string;
   signal?: AbortSignal;
   /** Defaults to /mnt/io. */

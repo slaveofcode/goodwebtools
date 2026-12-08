@@ -8,6 +8,11 @@ describe('createFakeEngine', () => {
     expect(r.stdout).toBe('hi');
     expect(Object.keys(r.files)).toEqual(['o.jpg']);
   });
+  it('returns rule files under outputDir keyed relative to it', async () => {
+    const f = createFakeEngine([{ match: '^7zz x', files: { 'out/a.txt': new Uint8Array([1]), 'out/sub/b.txt': new Uint8Array([2]), 'x.bin': new Uint8Array([3]) } }]);
+    const r = await f.run('7zz', ['x'], { outputDir: 'out' });
+    expect(Object.keys(r.files).sort()).toEqual(['a.txt', 'sub/b.txt']);
+  });
   it('returns exit 127 when no rule matches', async () => {
     const r = await e.run('nope', []);
     expect(r.exitCode).toBe(127);
