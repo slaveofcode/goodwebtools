@@ -471,6 +471,54 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. As a PWA it works with no connection once loaded.' },
     ],
   },
+  'adb-fastboot': {
+    title: 'Android ADB & Fastboot Online — Install APK and Run adb in Your Browser',
+    description: 'Run the real adb and fastboot on an Android phone from your browser over WebUSB, free: list devices, install an APK, read the model, reboot to bootloader. Nothing is uploaded.',
+    intro: 'Android ADB & Fastboot runs the real Android platform tools (adb and fastboot) on a Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) and talks to your phone through WebUSB. Use quick actions to list devices, install an APK, read the phone model, reboot to the bootloader or reboot from fastboot, with a live log. Your files and phone data are processed on your device and never uploaded. This tool is in beta; WebUSB needs Chrome or Edge on a desktop computer, and the first use downloads the Linux system once.',
+    howTo: [
+      'On the phone open Settings → About phone and tap Build number seven times, then open Developer options and turn on USB debugging.',
+      'Plug the phone in with a data cable, press Connect phone and choose it in the browser prompt. Close any adb server already running on your computer first.',
+      'Accept the "Allow USB debugging?" prompt on the phone, then press adb devices to check it is listed.',
+      'Drop an .apk file and press Install APK, or use the other quick actions. After a reboot the phone reconnects as a new USB device, so press Connect phone again.',
+    ],
+    faqs: [
+      { q: 'Is my APK uploaded?', a: 'No. The APK is read in your browser and sent to the phone over USB through a Linux system inside your tab. Nothing goes to a server.' },
+      { q: 'Which browsers support it?', a: 'WebUSB is available in desktop Chrome and Edge only. Firefox, Safari and mobile browsers cannot open a USB device, so use Chrome or Edge on a computer.' },
+      { q: 'Why does the connection fail?', a: 'Only one program can use the phone at a time. Close any adb server on your computer (run "adb kill-server" or quit Android Studio), then connect again, and make sure USB debugging is on and the cable carries data.' },
+    ],
+  },
+  'arduino-uploader': {
+    title: 'Arduino Uploader Online — Upload a .hex Sketch with avrdude',
+    description: 'Upload a compiled Arduino .hex sketch to an Uno, Nano, Mega or Leonardo from your browser with the real avrdude over Web Serial, free. Your sketch never leaves your device.',
+    intro: 'Arduino Uploader runs the real avrdude on a Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) and talks to your board through Web Serial. Pick your board, drop the compiled .hex file and upload it, with a live avrdude log. Your sketch is processed on your device and is never uploaded anywhere. This tool is in beta; Web Serial needs Chrome or Edge on a desktop computer, and the first use downloads the Linux system once.',
+    howTo: [
+      'In the Arduino IDE choose Sketch → Export Compiled Binary, then take the .hex file from the sketch folder (not the one with "with_bootloader" in its name).',
+      'Select your board here, press Connect board and pick its serial port in the browser prompt.',
+      'Drop the .hex file. For a Leonardo or Micro, press its reset button twice quickly just before uploading.',
+      'Press Upload sketch, watch the avrdude log, and keep the board plugged in until it finishes.',
+    ],
+    faqs: [
+      { q: 'Is my sketch uploaded?', a: 'No. The .hex file is read in your browser and written to the board over USB through a Linux system inside your tab. Nothing goes to a server.' },
+      { q: 'Which browsers can upload to a board?', a: 'Web Serial is available in desktop Chrome and Edge only. Firefox, Safari and mobile browsers cannot open a serial port, so use Chrome or Edge on a computer.' },
+      { q: 'Can I upload an .ino file?', a: 'No, the board needs a compiled .hex. Compile in the Arduino IDE and use Sketch → Export Compiled Binary to get one.' },
+    ],
+  },
+  'esp-flasher': {
+    title: 'ESP32 & ESP8266 Flasher Online — Flash Firmware with esptool',
+    description: 'Flash firmware to an ESP32 or ESP8266 board from your browser with the real esptool over Web Serial, free. Your firmware files never leave your device.',
+    intro: 'ESP32 / ESP8266 Flasher runs the real esptool on a Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) and talks to your board through Web Serial. Read the chip, flash one or more .bin files at the offsets you choose, or erase the flash. Your firmware files are processed on your device and are never uploaded. This tool is in beta; Web Serial needs Chrome or Edge on a desktop computer, and the first use downloads the Linux system once.',
+    howTo: [
+      'Plug in your ESP32 or ESP8266 board and press Connect board, then pick its serial port in the browser prompt.',
+      'Press Read chip info to confirm the board responds. If it does not, hold BOOT and tap EN to enter download mode.',
+      'Drop your .bin files and set a flash offset for each one: 0x0 for a single merged image, or 0x1000, 0x8000 and 0x10000 for separate ESP32 bootloader, partition table and app files.',
+      'Press Flash firmware, watch the esptool log, and keep the board plugged in until it finishes.',
+    ],
+    faqs: [
+      { q: 'Is my firmware uploaded?', a: 'No. The .bin files are read in your browser and written to the board over USB through a Linux system inside your tab. Nothing goes to a server.' },
+      { q: 'Which browsers can flash a board?', a: 'Web Serial is available in desktop Chrome and Edge only. Firefox, Safari and mobile browsers cannot open a serial port, so use Chrome or Edge on a computer.' },
+      { q: 'Which offsets should I use?', a: 'A single merged image goes at 0x0. For separate ESP32 files, the bootloader is usually at 0x1000, the partition table at 0x8000 and the application at 0x10000; ESP32-S3 and C3 bootloaders start at 0x0. Check your build tool output if unsure.' },
+    ],
+  },
   'keyboard-test': {
     title: 'Free Keyboard Test — Find Dead or Stuck Keys',
     description: 'Test every key on your keyboard online. Press each key and watch it light up on a visual layout — a dead key never changes. Nothing is sent anywhere.',
@@ -624,6 +672,38 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it handle Indonesian PPN and terbilang?', a: 'Yes. Set the PPN percentage (11% by default) and, for IDR invoices, the total is spelled out in Indonesian words automatically.' },
       { q: 'Which currencies are supported?', a: 'IDR, USD, EUR, GBP, SGD and MYR, each formatted with the right symbol and grouping.' },
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the generator works with no internet connection.' },
+    ],
+  },
+  'document-convert': {
+    title: 'Document Converter Online — Markdown, Word, EPUB, HTML with Pandoc',
+    description: 'Convert Markdown, Word (.docx), OpenDocument, EPUB, HTML, reStructuredText, LaTeX and plain text with Pandoc, free. Runs in your browser; your file never leaves your device.',
+    intro: 'Document Converter runs Pandoc, the standard document conversion program, on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Turn Markdown into Word, a Word file into HTML or Markdown, an EPUB into plain text, and more, with options for a table of contents and standalone HTML. Your document is processed on your device and is never uploaded. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Drop a .md, .docx, .odt, .epub, .html, .rst, .tex or .txt file.',
+      'Choose the format to convert to, and tick the table of contents or standalone options if you want them.',
+      'Press Convert and wait for Pandoc to finish (the first use downloads the Linux system once).',
+      'Download the converted file, or press Cancel to stop a long conversion.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. The conversion runs in a Linux system inside your browser tab and the file never goes to a server.' },
+      { q: 'Which formats can I convert between?', a: 'Inputs are Markdown, Word (.docx), OpenDocument (.odt), EPUB, HTML, reStructuredText, LaTeX and plain text. Outputs are Word, ODT, EPUB, HTML, Markdown, reStructuredText, LaTeX and plain text.' },
+      { q: 'Why did my conversion fail?', a: 'Pandoc reports the reason, and the page shows the end of its message. The most common causes are a damaged file or a file that is not really the format its extension says.' },
+    ],
+  },
+  'linux-terminal': {
+    title: 'Linux Terminal Online — Alpine Linux in Your Browser, Free',
+    description: 'Run a real Alpine Linux shell in a browser tab: Python, BusyBox, OpenSSL, GnuPG, pandoc and more. No internet inside the terminal, no account, and your files stay on your device.',
+    intro: 'Linux Terminal boots a real Alpine Linux system inside your browser tab with unkernel, Linux compiled to WebAssembly. You get a root shell with BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip and more, ready for quick experiments, learning shell commands or processing a file without installing anything. Upload files into /mnt/io, work on them in the shell, then download the results. The system has no internet access, and nothing you do leaves your device. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari.',
+    howTo: [
+      'Press Start Linux and wait for the system to boot (the first start downloads it once).',
+      'Type commands in the terminal; the shell starts in /mnt/io.',
+      'Use Upload to add files to /mnt/io, then work on them in the shell.',
+      'Use Download to save a file from /mnt/io, or Reset to start over with a clean system.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. Upload only copies the file into the Linux system running in your browser tab. Nothing is sent to a server, and everything is cleared when you leave the page.' },
+      { q: 'Can I install packages or use the internet?', a: 'No. The terminal has no network access, so apk, pip and curl can’t download anything. The programs listed on the page are already installed.' },
+      { q: 'Is it a real Linux?', a: 'Yes. It runs the real Linux kernel, compiled to WebAssembly, with an Alpine Linux system on top. Programs are the normal Alpine builds.' },
     ],
   },
   'translator': {
@@ -2445,6 +2525,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does the compress PDF tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps compressing PDFs with no internet connection.' },
     ],
   },
+  'pdf-to-pdfa': {
+    title: 'PDF to PDF/A Converter Online — PDF/A-1b, 2b, 3b with Ghostscript',
+    description: 'Convert a PDF to PDF/A-1b, PDF/A-2b or PDF/A-3b for long-term archiving with Ghostscript, free. Runs in your browser; your file never leaves your device.',
+    intro: 'PDF to PDF/A runs Ghostscript on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) to convert a PDF into PDF/A, the archival PDF format used for records and long-term storage. Choose PDF/A-1b, 2b or 3b. Your document is processed on your device and is never uploaded. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once. The result is not checked with a PDF/A validator.',
+    howTo: [
+      'Drop a PDF onto the box or click to browse for one.',
+      'Choose the PDF/A level; 2b suits most uses.',
+      'Press Convert to PDF/A and wait for Ghostscript to finish (the first use downloads the Linux system once).',
+      'Download the PDF/A file, or press Cancel to stop a long conversion.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. The conversion runs in a Linux system inside your browser tab and the file never goes to a server.' },
+      { q: 'Which PDF/A level should I pick?', a: 'PDF/A-2b is the usual choice. Use 1b when an archive asks for the oldest and most widely accepted level, and 3b when the PDF carries embedded files such as an invoice XML.' },
+      { q: 'Is the result guaranteed to be valid PDF/A?', a: 'Ghostscript converts the file and drops features that PDF/A does not allow, but the result is not checked with a PDF/A validator here. If an archive requires proof of conformance, validate the output with a dedicated validator.' },
+    ],
+  },
   'pdf-protect': {
     title: 'Free Protect PDF Tool — Add Password AES-256',
     description: 'A free online tool to password-protect a PDF with AES-256 encryption. Runs entirely in your browser — your PDF is never uploaded.',
@@ -2551,6 +2647,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Can I convert many HEIC photos at once?', a: 'Yes. Drop as many .heic or .heif files as you like, convert them in one go, and download them individually or all together as a single ZIP archive.' },
       { q: 'Does it work on Windows, Mac, and Android?', a: 'Yes. It runs in any modern browser on any operating system — no iPhone or Apple software required to open the photos.' },
       { q: 'Will converting lose photo quality?', a: 'JPG is a lossy format, but at a high quality setting the difference is hard to see. Use the quality slider to keep more detail, or lower it for smaller files.' },
+    ],
+  },
+  'raw-to-image': {
+    title: 'Camera RAW to JPG/PNG Converter Online — DNG, ARW, CR2, NEF',
+    description: 'Convert Camera RAW photos (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2) to JPG or PNG with LibRaw, free. Runs in your browser; your photos never leave your device.',
+    intro: 'Camera RAW to JPG/PNG runs LibRaw (dcraw_emu) on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) to develop RAW photos from Sony, Canon, Nikon, Fujifilm, Olympus, Panasonic, Pentax, Samsung and Adobe DNG into ordinary JPG or PNG files. Convert one photo or a whole batch (several files download as one ZIP), choose camera or automatic white balance, and optionally half size for speed. Your photos are processed on your device and are never uploaded. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once. It applies default settings and is not a replacement for a RAW editor.',
+    howTo: [
+      'Drop one or more RAW photos onto the box, or click to browse for them.',
+      'Choose JPG or PNG, the white balance, and half size if you want a faster, smaller result.',
+      'Press Convert and wait (the first use downloads the Linux system once); press Cancel to stop.',
+      'Download the file, or all results as one ZIP when you converted several photos.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. The photos are developed in a Linux system inside your browser tab and never go to a server.' },
+      { q: 'Which RAW formats are supported?', a: 'DNG (including Samsung Expert RAW), ARW, CR2, CR3, NEF, NRW, ORF, RAF, RW2, PEF and SRW. Support for a very new camera depends on the LibRaw version bundled in the Linux system.' },
+      { q: 'Will the result look like my camera JPG?', a: 'Not exactly. The conversion uses LibRaw defaults (8-bit sRGB output with the camera or automatic white balance) and none of your camera\'s picture styles, so colours and contrast can differ from the in-camera JPG.' },
     ],
   },
   'image-viewer': {
@@ -4180,6 +4292,54 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah bekerja offline?', a: 'Ya. Sebagai PWA tetap berjalan tanpa koneksi setelah dimuat.' },
     ],
   },
+  'adb-fastboot': {
+    title: 'ADB & Fastboot Android Online — Pasang APK dan Jalankan adb di Browser',
+    description: 'Jalankan adb dan fastboot asli pada ponsel Android dari browser lewat WebUSB, gratis: lihat perangkat, pasang APK, baca model, reboot ke bootloader. Tidak ada yang diunggah.',
+    intro: 'ADB & Fastboot Android menjalankan program platform Android asli (adb dan fastboot) di sistem Linux di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) dan berkomunikasi dengan ponsel lewat WebUSB. Pakai aksi cepat untuk melihat perangkat, memasang APK, membaca model ponsel, reboot ke bootloader, atau reboot dari fastboot, dengan log langsung. File dan data ponsel Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta; WebUSB butuh Chrome atau Edge di komputer desktop, dan pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Di ponsel buka Pengaturan → Tentang ponsel dan ketuk Nomor build tujuh kali, lalu buka Opsi pengembang dan aktifkan Debugging USB.',
+      'Colokkan ponsel dengan kabel data, tekan Hubungkan ponsel, lalu pilih ponsel di jendela browser. Tutup dulu server adb yang sedang berjalan di komputer Anda.',
+      'Setujui permintaan "Izinkan debugging USB?" di ponsel, lalu tekan adb devices untuk memastikan ponsel terdaftar.',
+      'Letakkan file .apk lalu tekan Pasang APK, atau pakai aksi cepat lainnya. Setelah reboot, ponsel terhubung lagi sebagai perangkat USB baru, jadi tekan Hubungkan ponsel lagi.',
+    ],
+    faqs: [
+      { q: 'Apakah APK saya diunggah?', a: 'Tidak. APK dibaca di browser Anda dan dikirim ke ponsel lewat USB melalui sistem Linux di dalam tab. Tidak ada yang dikirim ke server.' },
+      { q: 'Browser apa yang mendukung?', a: 'WebUSB hanya tersedia di Chrome dan Edge desktop. Firefox, Safari, dan browser ponsel tidak bisa membuka perangkat USB, jadi pakai Chrome atau Edge di komputer.' },
+      { q: 'Mengapa koneksi gagal?', a: 'Hanya satu program yang bisa memakai ponsel dalam satu waktu. Tutup server adb di komputer Anda (jalankan "adb kill-server" atau tutup Android Studio), lalu hubungkan lagi, dan pastikan debugging USB aktif serta kabel mendukung data.' },
+    ],
+  },
+  'arduino-uploader': {
+    title: 'Pengunggah Arduino Online — Unggah Sketch .hex dengan avrdude',
+    description: 'Unggah sketch Arduino .hex hasil kompilasi ke Uno, Nano, Mega, atau Leonardo dari browser dengan avrdude asli lewat Web Serial, gratis. Sketch Anda tidak pernah keluar dari perangkat.',
+    intro: 'Pengunggah Arduino menjalankan avrdude asli di sistem Linux di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) dan berkomunikasi dengan board lewat Web Serial. Pilih board, letakkan file .hex hasil kompilasi, lalu unggah, dengan log avrdude langsung. Sketch diproses di perangkat Anda dan tidak pernah diunggah ke mana pun. Tool ini masih beta; Web Serial butuh Chrome atau Edge di komputer desktop, dan pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Di Arduino IDE pilih Sketch → Export Compiled Binary, lalu ambil file .hex dari folder sketch (bukan yang namanya memuat "with_bootloader").',
+      'Pilih board Anda di sini, tekan Hubungkan board, lalu pilih port serialnya di jendela browser.',
+      'Letakkan file .hex. Untuk Leonardo atau Micro, tekan tombol reset dua kali dengan cepat tepat sebelum mengunggah.',
+      'Tekan Unggah sketch, pantau log avrdude, dan biarkan board tetap terhubung sampai selesai.',
+    ],
+    faqs: [
+      { q: 'Apakah sketch saya diunggah?', a: 'Tidak. File .hex dibaca di browser Anda dan ditulis ke board lewat USB melalui sistem Linux di dalam tab. Tidak ada yang dikirim ke server.' },
+      { q: 'Browser apa yang bisa mengunggah ke board?', a: 'Web Serial hanya tersedia di Chrome dan Edge desktop. Firefox, Safari, dan browser ponsel tidak bisa membuka port serial, jadi pakai Chrome atau Edge di komputer.' },
+      { q: 'Bisakah saya mengunggah file .ino?', a: 'Tidak, board butuh file .hex hasil kompilasi. Kompilasi di Arduino IDE lalu pakai Sketch → Export Compiled Binary untuk mendapatkannya.' },
+    ],
+  },
+  'esp-flasher': {
+    title: 'Flasher ESP32 & ESP8266 Online — Flash Firmware dengan esptool',
+    description: 'Flash firmware ke board ESP32 atau ESP8266 dari browser dengan esptool asli lewat Web Serial, gratis. File firmware Anda tidak pernah keluar dari perangkat.',
+    intro: 'Flasher ESP32 / ESP8266 menjalankan esptool asli di sistem Linux di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) dan berkomunikasi dengan board Anda lewat Web Serial. Baca info chip, flash satu atau beberapa file .bin pada offset pilihan Anda, atau hapus flash. File firmware diproses di perangkat Anda dan tidak pernah diunggah. Tool ini masih beta; Web Serial butuh Chrome atau Edge di komputer desktop, dan pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Colokkan board ESP32 atau ESP8266 Anda, tekan Hubungkan board, lalu pilih port serialnya di jendela browser.',
+      'Tekan Baca info chip untuk memastikan board merespons. Jika tidak, tahan BOOT dan tekan EN untuk masuk mode unduh.',
+      'Letakkan file .bin dan atur offset flash untuk masing-masing: 0x0 untuk satu image gabungan, atau 0x1000, 0x8000, dan 0x10000 untuk file bootloader, tabel partisi, dan aplikasi ESP32 yang terpisah.',
+      'Tekan Flash firmware, pantau log esptool, dan biarkan board tetap terhubung sampai selesai.',
+    ],
+    faqs: [
+      { q: 'Apakah firmware saya diunggah?', a: 'Tidak. File .bin dibaca di browser Anda dan ditulis ke board lewat USB melalui sistem Linux di dalam tab. Tidak ada yang dikirim ke server.' },
+      { q: 'Browser apa yang bisa mem-flash board?', a: 'Web Serial hanya tersedia di Chrome dan Edge desktop. Firefox, Safari, dan browser ponsel tidak bisa membuka port serial, jadi pakai Chrome atau Edge di komputer.' },
+      { q: 'Offset mana yang harus saya pakai?', a: 'Satu image gabungan diletakkan di 0x0. Untuk file ESP32 terpisah, bootloader biasanya di 0x1000, tabel partisi di 0x8000, dan aplikasi di 0x10000; bootloader ESP32-S3 dan C3 mulai di 0x0. Periksa keluaran build tool Anda jika ragu.' },
+    ],
+  },
   'keyboard-test': {
     title: 'Tes Keyboard Gratis — Temukan Tombol Mati atau Macet',
     description: 'Tes setiap tombol keyboard Anda online. Tekan tiap tombol dan lihat menyala pada tata letak visual — tombol mati tidak pernah berubah. Tidak ada yang dikirim.',
@@ -4333,6 +4493,38 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah mendukung PPN dan terbilang Indonesia?', a: 'Ya. Atur persentase PPN (default 11%) dan, untuk invoice IDR, total ditulis dalam terbilang secara otomatis.' },
       { q: 'Mata uang apa saja yang didukung?', a: 'IDR, USD, EUR, GBP, SGD, dan MYR, masing-masing dengan simbol dan pemisah yang tepat.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat invoice bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'document-convert': {
+    title: 'Konverter Dokumen Online — Markdown, Word, EPUB, HTML dengan Pandoc',
+    description: 'Konversi Markdown, Word (.docx), OpenDocument, EPUB, HTML, reStructuredText, LaTeX, dan teks biasa dengan Pandoc, gratis. Berjalan di browser; file Anda tidak pernah keluar dari perangkat.',
+    intro: 'Konverter Dokumen menjalankan Pandoc, program konversi dokumen standar, di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Ubah Markdown menjadi Word, file Word menjadi HTML atau Markdown, EPUB menjadi teks biasa, dan lainnya, dengan opsi daftar isi dan HTML mandiri. Dokumen Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Letakkan file .md, .docx, .odt, .epub, .html, .rst, .tex, atau .txt.',
+      'Pilih format tujuan, lalu centang daftar isi atau dokumen mandiri jika perlu.',
+      'Tekan Konversi dan tunggu Pandoc selesai (pemakaian pertama mengunduh sistem Linux sekali).',
+      'Unduh file hasil konversi, atau tekan Batal untuk menghentikan konversi yang lama.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Konversi berjalan di sistem Linux di dalam tab browser Anda dan file tidak pernah dikirim ke server.' },
+      { q: 'Format apa saja yang bisa dikonversi?', a: 'Masukan: Markdown, Word (.docx), OpenDocument (.odt), EPUB, HTML, reStructuredText, LaTeX, dan teks biasa. Hasil: Word, ODT, EPUB, HTML, Markdown, reStructuredText, LaTeX, dan teks biasa.' },
+      { q: 'Kenapa konversi saya gagal?', a: 'Pandoc melaporkan penyebabnya, dan halaman menampilkan bagian akhir pesannya. Penyebab paling umum adalah file rusak atau file yang sebenarnya bukan format sesuai ekstensinya.' },
+    ],
+  },
+  'linux-terminal': {
+    title: 'Terminal Linux Online — Alpine Linux di Browser, Gratis',
+    description: 'Jalankan shell Alpine Linux sungguhan di tab browser: Python, BusyBox, OpenSSL, GnuPG, pandoc, dan lainnya. Tidak ada internet di dalam terminal, tanpa akun, dan file Anda tetap di perangkat Anda.',
+    intro: 'Terminal Linux menyalakan sistem Alpine Linux sungguhan di dalam tab browser Anda dengan unkernel, yaitu Linux yang dikompilasi ke WebAssembly. Anda mendapat shell root dengan BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip, dan lainnya, siap untuk eksperimen cepat, belajar perintah shell, atau mengolah file tanpa memasang apa pun. Unggah file ke /mnt/io, olah di shell, lalu unduh hasilnya. Sistem ini tidak punya akses internet, dan tidak ada yang keluar dari perangkat Anda. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru.',
+    howTo: [
+      'Tekan Mulai Linux dan tunggu sistem menyala (start pertama mengunduhnya sekali).',
+      'Ketik perintah di terminal; shell dimulai di /mnt/io.',
+      'Pakai Unggah untuk menambahkan file ke /mnt/io, lalu olah di shell.',
+      'Pakai Unduh untuk menyimpan file dari /mnt/io, atau Reset untuk mulai lagi dengan sistem bersih.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Unggah hanya menyalin file ke sistem Linux yang berjalan di tab browser Anda. Tidak ada yang dikirim ke server, dan semuanya dihapus saat Anda meninggalkan halaman.' },
+      { q: 'Bisakah memasang paket atau memakai internet?', a: 'Tidak. Terminal tidak punya akses jaringan, jadi apk, pip, dan curl tidak bisa mengunduh apa pun. Program yang tercantum di halaman sudah terpasang.' },
+      { q: 'Apakah ini Linux sungguhan?', a: 'Ya. Yang berjalan adalah kernel Linux asli yang dikompilasi ke WebAssembly, dengan sistem Alpine Linux di atasnya. Programnya adalah build Alpine biasa.' },
     ],
   },
   'translator': {
@@ -6154,6 +6346,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah tool compress PDF bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, PDF tetap dapat dikompres tanpa koneksi internet.' },
     ],
   },
+  'pdf-to-pdfa': {
+    title: 'Konverter PDF ke PDF/A Online — PDF/A-1b, 2b, 3b dengan Ghostscript',
+    description: 'Konversi PDF ke PDF/A-1b, PDF/A-2b, atau PDF/A-3b untuk pengarsipan jangka panjang dengan Ghostscript, gratis. Berjalan di browser; file Anda tidak pernah keluar dari perangkat.',
+    intro: 'PDF ke PDF/A menjalankan Ghostscript di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) untuk mengubah PDF menjadi PDF/A, format PDF untuk arsip dan penyimpanan jangka panjang. Pilih PDF/A-1b, 2b, atau 3b. Dokumen Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali. Hasilnya tidak diperiksa dengan validator PDF/A.',
+    howTo: [
+      'Letakkan PDF ke dalam kotak atau klik untuk menelusuri file.',
+      'Pilih tingkat PDF/A; 2b cocok untuk kebanyakan keperluan.',
+      'Tekan Konversi ke PDF/A dan tunggu Ghostscript selesai (pemakaian pertama mengunduh sistem Linux sekali).',
+      'Unduh file PDF/A, atau tekan Batal untuk menghentikan konversi yang lama.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Konversi berjalan di sistem Linux di dalam tab browser Anda dan file tidak pernah dikirim ke server.' },
+      { q: 'Tingkat PDF/A mana yang sebaiknya dipilih?', a: 'PDF/A-2b adalah pilihan umum. Pakai 1b jika arsip meminta tingkat tertua dan paling banyak diterima, dan 3b jika PDF membawa file tersemat seperti XML faktur.' },
+      { q: 'Apakah hasilnya pasti PDF/A yang valid?', a: 'Ghostscript mengonversi file dan membuang fitur yang tidak diizinkan PDF/A, tetapi hasilnya tidak diperiksa dengan validator PDF/A di sini. Jika arsip mensyaratkan bukti kesesuaian, validasi hasilnya dengan validator khusus.' },
+    ],
+  },
   'pdf-protect': {
     title: 'Tool Proteksi PDF Gratis — Tambah Kata Sandi AES-256',
     description: 'Tool online gratis untuk melindungi PDF dengan kata sandi menggunakan enkripsi AES-256. Berjalan sepenuhnya di browser Anda — PDF Anda tidak pernah diunggah.',
@@ -6260,6 +6468,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bisakah saya mengonversi banyak foto HEIC sekaligus?', a: 'Ya. Jatuhkan sebanyak mungkin file .heic atau .heif, konversi sekaligus, dan unduh satu per satu atau semuanya sebagai satu arsip ZIP.' },
       { q: 'Apakah bekerja di Windows, Mac, dan Android?', a: 'Ya. Berjalan di browser modern mana pun di sistem operasi apa pun — tanpa perlu iPhone atau perangkat lunak Apple untuk membuka foto.' },
       { q: 'Apakah konversi menurunkan kualitas foto?', a: 'JPG adalah format lossy, tetapi pada pengaturan kualitas tinggi perbedaannya sulit terlihat. Gunakan penggeser kualitas untuk mempertahankan lebih banyak detail, atau turunkan untuk berkas yang lebih kecil.' },
+    ],
+  },
+  'raw-to-image': {
+    title: 'Konverter Camera RAW ke JPG/PNG Online — DNG, ARW, CR2, NEF',
+    description: 'Konversi foto Camera RAW (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2) ke JPG atau PNG dengan LibRaw, gratis. Berjalan di browser; foto Anda tidak pernah keluar dari perangkat.',
+    intro: 'Camera RAW ke JPG/PNG menjalankan LibRaw (dcraw_emu) di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) untuk mengembangkan foto RAW dari Sony, Canon, Nikon, Fujifilm, Olympus, Panasonic, Pentax, Samsung, dan Adobe DNG menjadi file JPG atau PNG biasa. Konversi satu foto atau satu batch (beberapa file diunduh sebagai satu ZIP), pilih white balance kamera atau otomatis, dan opsional setengah ukuran agar lebih cepat. Foto Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali. Tool ini memakai pengaturan bawaan dan bukan pengganti editor RAW.',
+    howTo: [
+      'Letakkan satu atau beberapa foto RAW ke dalam kotak, atau klik untuk menelusuri file.',
+      'Pilih JPG atau PNG, white balance, dan setengah ukuran jika ingin hasil yang lebih cepat dan kecil.',
+      'Tekan Konversi dan tunggu (pemakaian pertama mengunduh sistem Linux sekali); tekan Batal untuk menghentikan.',
+      'Unduh file-nya, atau semua hasil sebagai satu ZIP jika Anda mengonversi beberapa foto.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Foto dikembangkan di sistem Linux di dalam tab browser Anda dan tidak pernah dikirim ke server.' },
+      { q: 'Format RAW apa saja yang didukung?', a: 'DNG (termasuk Samsung Expert RAW), ARW, CR2, CR3, NEF, NRW, ORF, RAF, RW2, PEF, dan SRW. Dukungan untuk kamera yang sangat baru bergantung pada versi LibRaw di sistem Linux.' },
+      { q: 'Apakah hasilnya sama dengan JPG dari kamera?', a: 'Tidak persis. Konversi memakai pengaturan bawaan LibRaw (keluaran sRGB 8-bit dengan white balance kamera atau otomatis) tanpa gaya gambar kamera Anda, sehingga warna dan kontras bisa berbeda dari JPG bawaan kamera.' },
     ],
   },
   'image-viewer': {

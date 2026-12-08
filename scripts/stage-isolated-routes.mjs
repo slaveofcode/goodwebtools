@@ -17,12 +17,18 @@ export function isolatedRoutes(source) {
   const re = /\{\s*id:\s*'([^']+)'[\s\S]*?load:\s*\(\)\s*=>\s*import\('[^']+'\)[^}]*\}/g;
   const routes = [];
   let m;
+  let entries = 0;
   while ((m = re.exec(source))) {
+    entries++;
     if (!/needsIsolation:\s*true/.test(m[0])) continue;
     const route = (m[0].match(/route:\s*'([^']+)'/) || [])[1] || `/tools/${m[1]}`;
     const en = route.replace(/\/+$/, '') + '/';
     routes.push(en, '/id' + en);
   }
+  // The scrape is regex-based: fail loudly if an entry's shape stops matching it,
+  // rather than silently dropping a tool's isolation headers.
+  const loads = (source.match(/\bload:\s*\(\)\s*=>\s*import\(/g) || []).length;
+  if (entries !== loads) throw new Error(`stage-isolated-routes: matched ${entries} registry entries but found ${loads} load() lines`);
   return routes;
 }
 

@@ -466,6 +466,33 @@ export const AGENT_EXECUTORS: AgentExecutor[] = [
     },
   },
   {
+    toolId: 'pdf-to-pdfa', description: 'Convert a PDF to PDF/A (archival PDF) with Ghostscript — level 1b, 2b or 3b',
+    match: re(/pdf\s*\/\s*a\b|pdf-a\b|\bpdfa\b|archiv(al|e|ing).*pdf|pdf.*archiv(al|e|ing)/i),
+    files: [{ key: 'file', accept: '.pdf,application/pdf', label: 'PDF' }],
+    params: [{ key: 'level', type: 'string', label: 'PDF/A level (1b/2b/3b)', default: '2b' }],
+    execute: async ({ files, params }, onProgress) => {
+      const { pdfaArgs, PDFA_LEVELS } = await import('@/tools/pdf/ghostscript.lib');
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const { checkInputSize, safeName } = await import('@/services/unkernel/engine.lib');
+      const { isMobileDevice } = await import('@/tools/media/run-media.lib');
+      const file = files.file;
+      const raw = String(params.level ?? '2b').toLowerCase().replace(/^pdf\/?a-?/, '');
+      const level = PDFA_LEVELS.find(l => l === raw || l[0] === raw);
+      if (!level) throw new Error(`unsupported level "${params.level}" — use ${PDFA_LEVELS.join(', ')}`);
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) throw new Error(tooBig);
+      const inName = safeName(file.name);
+      const { args, outName } = pdfaArgs(inName, level);
+      onProgress?.(0.1, 'starting Linux');
+      const engine = await getEngine();
+      onProgress?.(0.5, 'converting with Ghostscript');
+      const r = await runOrThrow(engine, 'gs', args, { files: { [inName]: new Uint8Array(await file.arrayBuffer()) }, outputs: [outName] });
+      const out = r.files[outName];
+      if (!out || out.length === 0) throw new Error('Ghostscript produced no output');
+      return { blob: new Blob([out as BlobPart], { type: 'application/pdf' }), filename: outName, text: `converted to PDF/A-${level} — ${humanSize(out.length)}` };
+    },
+  },
+  {
     toolId: 'pdf-rotate', description: 'Rotate every page of a PDF (90, 180 or 270 degrees)', match: re(/rotate.*pdf|pdf.*rotate|turn.*pdf/i),
     files: [{ key: 'file', accept: '.pdf,application/pdf', label: 'PDF' }],
     params: [{ key: 'degrees', type: 'number', label: 'Degrees (90/180/270)', default: 90 }],
@@ -573,6 +600,63 @@ export const AGENT_EXECUTORS: AgentExecutor[] = [
       const mime = ({ png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif' } as Record<string, string>)[fmt] || 'image/webp';
       const blob = await convertImage(files.file, mime);
       return { blob, filename: `converted.${fmt}`, text: `converted to ${fmt.toUpperCase()} — ${Math.round(blob.size / 1024)} KB` };
+    },
+  },
+  {
+    toolId: 'raw-to-image', description: 'Convert a Camera RAW photo (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2…) to JPG or PNG with LibRaw',
+    match: re(/\braw\b.*(photo|image|picture|file)|camera raw|\.(dng|arw|cr2|cr3|nef|orf|raf|rw2)\b|\b(dng|arw|cr2|cr3|nef|orf|raf|rw2)\b/i),
+    files: [{ key: 'file', accept: '.dng,.arw,.cr2,.cr3,.nef,.nrw,.orf,.raf,.rw2,.pef,.srw', label: 'RAW photo' }],
+    params: [{ key: 'format', type: 'string', label: 'Format (jpg/png)', default: 'jpg' }],
+    execute: async ({ files, params }, onProgress) => {
+      const { dcrawArgs, decodePpm, encodeImageData, isRawName, rawOutName } = await import('@/tools/image/raw.lib');
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const { checkInputSize, safeName } = await import('@/services/unkernel/engine.lib');
+      const { isMobileDevice } = await import('@/tools/media/run-media.lib');
+      const file = files.file;
+      if (!isRawName(file.name)) throw new Error('unsupported input — use a Camera RAW file (.dng, .arw, .cr2, .cr3, .nef, .orf, .raf, .rw2…)');
+      const fmt = String(params.format ?? 'jpg').toLowerCase().replace('jpeg', 'jpg');
+      if (fmt !== 'jpg' && fmt !== 'png') throw new Error(`unsupported format "${params.format}" — use jpg or png`);
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) throw new Error(tooBig);
+      const inName = safeName(file.name);
+      const { args, outName } = dcrawArgs(inName, { wb: 'camera' });
+      onProgress?.(0.1, 'starting Linux');
+      const engine = await getEngine();
+      onProgress?.(0.5, 'developing the RAW photo');
+      const r = await runOrThrow(engine, 'dcraw_emu', args, { files: { [inName]: new Uint8Array(await file.arrayBuffer()) }, outputs: [outName] });
+      const ppm = r.files[outName];
+      if (!ppm || ppm.length === 0) throw new Error('LibRaw produced no output');
+      const blob = await encodeImageData(decodePpm(ppm), fmt);
+      return { blob, filename: rawOutName(file.name, fmt), text: `converted to ${fmt.toUpperCase()} — ${humanSize(blob.size)}` };
+    },
+  },
+  {
+    toolId: 'document-convert', description: 'Convert a document (Markdown, Word, ODT, EPUB, HTML, RST, LaTeX, text) to another format with Pandoc — docx, odt, epub, html, md, rst, latex or txt',
+    match: re(/pandoc|(markdown|\bmd\b|docx|word|odt|epub|rst|latex).*\b(to|into|as)\b.*\b(docx|word|odt|epub|html|markdown|\bmd\b|rst|latex|plain text|txt)\b|(convert|change|turn|export).*\b(markdown|docx|odt|epub|rst|latex)\b.*\b(file|document|doc)\b/i),
+    files: [{ key: 'file', accept: '.md,.markdown,.docx,.odt,.epub,.html,.htm,.rst,.tex,.txt', label: 'Document' }],
+    params: [{ key: 'to', type: 'string', label: 'Format (docx/odt/epub/html/md/rst/latex/txt)', default: 'docx' }],
+    execute: async ({ files, params }, onProgress) => {
+      const { pandocArgs, PANDOC_TARGETS, isPandocInput } = await import('@/tools/documents/pandoc.lib');
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const { checkInputSize, safeName } = await import('@/services/unkernel/engine.lib');
+      const { isMobileDevice } = await import('@/tools/media/run-media.lib');
+      const file = files.file;
+      if (!isPandocInput(file.name)) throw new Error('unsupported input — use .md, .docx, .odt, .epub, .html, .rst, .tex or .txt');
+      const want = String(params.to ?? 'docx').toLowerCase().replace(/^\./, '');
+      const alias: Record<string, string> = { markdown: 'md', tex: 'latex', text: 'txt', word: 'docx' };
+      const to = PANDOC_TARGETS.find(t => t.value === (alias[want] ?? want));
+      if (!to) throw new Error(`unsupported format "${want}" — use ${PANDOC_TARGETS.map(t => t.value).join(', ')}`);
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) throw new Error(tooBig);
+      const inName = safeName(file.name);
+      const { args, outName } = pandocArgs(inName, to.value, {});
+      onProgress?.(0.1, 'starting Linux');
+      const engine = await getEngine();
+      onProgress?.(0.5, 'converting with Pandoc');
+      const r = await runOrThrow(engine, 'pandoc', args, { files: { [inName]: new Uint8Array(await file.arrayBuffer()) }, outputs: [outName] });
+      const out = r.files[outName];
+      if (!out || out.length === 0) throw new Error('Pandoc produced no output');
+      return { blob: new Blob([out as BlobPart]), filename: outName, text: `converted to ${to.value} — ${humanSize(out.length)}` };
     },
   },
   {

@@ -42,7 +42,7 @@ test('terms, contact and changelog pages render in both languages', async ({ pag
   await expect(page.getByRole('heading', { level: 1, name: 'Hubungi GoodWebTools' })).toBeVisible();
 
   await page.goto('/changelog/');
-  await expect(page.getByTestId('changelog').locator('h2').first()).toContainText('Website & extension');
+  await expect(page.getByTestId('changelog').locator('h2').first()).toContainText('Website');
   await expect(page.getByTestId('changelog')).toContainText('1.0.0-beta.7');
 });
 

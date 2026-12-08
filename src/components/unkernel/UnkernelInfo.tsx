@@ -12,7 +12,11 @@ export function UnkernelInfo({ lang, toolId, needs }: Props) {
     <div className="space-y-1 border-2 border-border bg-surface p-3 text-sm" data-testid="unkernel-info">
       <p>{t.info(sizeFor(FIRST_USE_MB, toolId))}</p>
       {needs && <p className="text-xs opacity-70">{needs === 'serial' ? t.chromiumSerial : t.chromiumUsb}</p>}
-      {support && !support.ok && <p role="alert" className="text-xs font-medium text-red-600 dark:text-red-400">{t.unsupported(support.reason)}</p>}
+      {support && !support.ok && (
+        <p role="alert" className="text-xs font-medium text-red-600 dark:text-red-400">
+          {t.unsupported(support.reason)} {t.supportedBrowsers}
+        </p>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -6,7 +6,15 @@ import { ImageResult } from '@/components/ui/ImageResult';
 import { processImage } from '@/tools/image/canvas.lib';
 import { imageToIco, imageToGif, imageToSvg, canvasSupportsType } from '@/tools/image/encode.lib';
 import { usePasteImage } from '@/hooks/usePasteImage';
-import type { Lang } from '@/i18n/config';
+import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
+import { useUnkernelSupport } from '@/components/unkernel/useSupport';
+import { useUnkernelEnabled } from '@/stores/unkernel.store';
+import { ImageDecodeError } from '@/tools/image/decode.lib';
+import { RAW_ACCEPT, dcrawArgs, decodePpm, encodeImageData, isRawName } from '@/tools/image/raw.lib';
+import { checkInputSize, safeName } from '@/services/unkernel/engine.lib';
+import { unkernelSupport } from '@/services/unkernel/engine';
+import { isMobileDevice } from '@/tools/media/run-media.lib';
+import { localizePath, type Lang } from '@/i18n/config';
 
 const TR: Record<Lang, {
   drop: string;
@@ -17,6 +25,7 @@ const TR: Record<Lang, {
   convertTo: (label: string) => string;
   clear: string;
   conversionFailed: string;
+  raw: { blocked: string; link: string; developing: string; failed: string; stderr: string; cancel: string; cancelled: string };
   notes: Record<string, string>;
 }> = {
   en: {
@@ -28,6 +37,15 @@ const TR: Record<Lang, {
     convertTo: (label) => `Convert to ${label}`,
     clear: 'Clear',
     conversionFailed: 'Conversion failed',
+    raw: {
+      blocked: 'Camera RAW files can’t be opened here. Use the',
+      link: 'Camera RAW to JPG/PNG tool',
+      developing: 'Developing the RAW photo with LibRaw…',
+      failed: 'LibRaw could not read this RAW file.',
+      stderr: 'LibRaw output',
+      cancel: 'Cancel',
+      cancelled: 'Cancelled.',
+    },
     notes: {
       avif: 'AVIF (AV1 image) — great compression, modern browsers.',
       gif: 'Single frame, 256 colors.',
@@ -44,6 +62,15 @@ const TR: Record<Lang, {
     convertTo: (label) => `Konversi ke ${label}`,
     clear: 'Bersihkan',
     conversionFailed: 'Konversi gagal',
+    raw: {
+      blocked: 'File Camera RAW tidak bisa dibuka di sini. Gunakan',
+      link: 'tool Camera RAW ke JPG/PNG',
+      developing: 'Mengembangkan foto RAW dengan LibRaw…',
+      failed: 'LibRaw tidak bisa membaca file RAW ini.',
+      stderr: 'Keluaran LibRaw',
+      cancel: 'Batal',
+      cancelled: 'Dibatalkan.',
+    },
     notes: {
       avif: 'AVIF (AV1 image) — kompresi bagus, browser modern.',
       gif: 'Satu frame, 256 warna.',
@@ -106,6 +133,18 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
   const [result, setResult] = useState<Blob | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [rawBlocked, setRawBlocked] = useState(false);
+  const [rawBusy, setRawBusy] = useState(false);
+  const [stderr, setStderr] = useState('');
+  const [status, setStatus] = useState('');
+  const abort = useRef<AbortController | null>(null);
+  // RAW files are read through the Linux engine only while the global switch is on AND this
+  // browser supports it. Read at run time, so flipping the switch applies to the next run.
+  const [unkernelOn] = useUnkernelEnabled();
+  const support = useUnkernelSupport();
+  const engineOn = unkernelOn && support?.ok === true;
+
+  useEffect(() => () => abort.current?.abort(), []);
 
   useEffect(() => {
     canvasSupportsType('image/avif').then(setAvifOk);
@@ -116,25 +155,63 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
   const outName = file ? file.name.replace(/\.[^.]+$/, '') + '.' + fmt.ext : `image.${fmt.ext}`;
 
   const onDrop = (files: File[]) => {
-    setFile(files.find(f => f.type.startsWith('image/')) ?? null);
+    setFile(files.find(f => f.type.startsWith('image/') || isRawName(f.name)) ?? null);
     setResult(null);
     setError('');
+    setRawBlocked(false);
+    setStderr('');
+    setStatus('');
+  };
+
+  /** Develop a RAW photo with dcraw_emu in the Linux engine; returns it as a lossless PNG file. */
+  const developRaw = async (f: File, signal: AbortSignal): Promise<File> => {
+    const tooBig = checkInputSize(f.size, isMobileDevice());
+    if (tooBig) throw new Error(tooBig);
+    const inName = safeName(f.name);
+    const { args, outName } = dcrawArgs(inName, { wb: 'camera' });
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+    const engine = await getEngine();
+    if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+    const r = await runOrThrow(engine, 'dcraw_emu', args, { files: { [inName]: bytes }, outputs: [outName], signal });
+    if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+    const ppm = r.files[outName];
+    if (!ppm || ppm.length === 0) throw new Error(t.raw.failed);
+    const png = await encodeImageData(decodePpm(ppm), 'png');
+    return new File([png], f.name.replace(/\.[^.]+$/, '') + '.png', { type: 'image/png' });
   };
 
   usePasteImage(f => onDrop([f]));
 
   const run = async () => {
     if (!file) return;
-    setBusy(true);
     setError('');
+    setRawBlocked(false);
+    setStderr('');
+    setStatus('');
     setResult(null);
+    const isRaw = isRawName(file.name);
+    if (isRaw) {
+      // The hook may not have resolved yet (fast drop-and-convert on first load): wait for the cached check.
+      setBusy(true);
+      const ok = unkernelOn && (support ?? await unkernelSupport()).ok;
+      if (!ok) { setBusy(false); setRawBlocked(true); return; }
+    }
+    setBusy(true);
+    const ac = new AbortController();
     try {
+      let src = file;
+      if (isRaw) {
+        abort.current = ac;
+        setRawBusy(true);
+        src = await developRaw(file, ac.signal);
+      }
       let blob: Blob;
-      if (fmt.kind === 'ico') blob = await imageToIco(file);
-      else if (fmt.kind === 'gif') blob = await imageToGif(file);
-      else if (fmt.kind === 'svg') blob = await imageToSvg(file);
+      if (fmt.kind === 'ico') blob = await imageToIco(src);
+      else if (fmt.kind === 'gif') blob = await imageToGif(src);
+      else if (fmt.kind === 'svg') blob = await imageToSvg(src);
       else {
-        const out = await processImage(file, {
+        const out = await processImage(src, {
           mimeType: fmt.mime!,
           quality: fmt.lossy ? quality / 100 : undefined,
         });
@@ -142,15 +219,21 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
       }
       setResult(blob);
     } catch (e) {
-      setError(e instanceof Error ? e.message : t.conversionFailed);
+      if (ac.signal.aborted || (e as Error)?.name === 'AbortError') setStatus(t.raw.cancelled);
+      else if (e instanceof ImageDecodeError && e.kind === 'raw') setRawBlocked(true);
+      else if ((e as { stderrTail?: string }).stderrTail !== undefined) { setError(t.raw.failed); setStderr((e as { stderrTail: string }).stderrTail); }
+      else setError(e instanceof Error ? e.message : t.conversionFailed);
     } finally {
+      if (abort.current === ac) abort.current = null;
+      setRawBusy(false);
       setBusy(false);
     }
   };
 
   return (
     <div className="space-y-4">
-      <Dropzone onDrop={onDrop} accept="image/*" multiple={false}>
+      <UnkernelToggle lang={lang} toolId="image-convert" />
+      <Dropzone onDrop={onDrop} accept={engineOn ? `image/*,${RAW_ACCEPT}` : 'image/*'} multiple={false}>
         <div className="space-y-1">
           <p className="text-lg font-bold">{t.drop}</p>
           <p className="text-sm text-muted-foreground">
@@ -201,12 +284,32 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
         <Button onClick={run} disabled={!file || busy}>
           {busy ? t.converting : t.convertTo(fmt.label)}
         </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); }}>
+        {rawBusy && <Button variant="secondary" onClick={() => abort.current?.abort()}>{t.raw.cancel}</Button>}
+        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); setRawBlocked(false); setStderr(''); setStatus(''); }}>
           {t.clear}
         </Button>
       </div>
 
-      {error && <Alert variant="error">{error}</Alert>}
+      {rawBusy && <p role="status" className="text-sm font-bold uppercase tracking-wide" data-testid="imgconv-raw-busy">{t.raw.developing}</p>}
+      {status && <p role="status" className="text-sm" data-testid="imgconv-status">{status}</p>}
+
+      {rawBlocked && (
+        <Alert variant="error">
+          {t.raw.blocked}{' '}
+          <a href={localizePath('/tools/raw-to-image', lang)} className="font-bold underline">{t.raw.link}</a>.
+        </Alert>
+      )}
+      {error && (
+        <Alert variant="error">
+          <p>{error}</p>
+          {stderr && (
+            <>
+              <p className="mt-2 text-xs font-bold">{t.raw.stderr}</p>
+              <pre data-testid="imgconv-stderr" className="mt-1 overflow-auto whitespace-pre-wrap break-words text-xs">{stderr}</pre>
+            </>
+          )}
+        </Alert>
+      )}
       {result && <ImageResult blob={result} filename={outName} originalSize={file?.size} />}
     </div>
   );

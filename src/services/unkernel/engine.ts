@@ -4,8 +4,8 @@
  * an in-memory file system mounted at /mnt/io.
  */
 import { UNKERNEL_IMAGE } from './image';
-import { stderrTail } from './engine.lib';
-import { createRunner } from './runner';
+import { stderrTail, walkFiles } from './engine.lib';
+import { createRunner, type RunnerVm } from './runner';
 
 export type EngineProgress = { phase: 'kernel' | 'boot' | 'image'; loaded: number; total?: number };
 
@@ -18,6 +18,8 @@ export interface RunIO {
   signal?: AbortSignal;
   /** Defaults to /mnt/io. */
   cwd?: string;
+  /** Called with output (stdout and stderr, in arrival order) while the program runs. `input` is ignored then. */
+  onOutput?: (chunk: string) => void;
 }
 
 export interface RunResult {
@@ -37,7 +39,27 @@ export interface ShellSession {
 
 export interface UnkernelEngine {
   run(cmd: string, args: string[], io?: RunIO): Promise<RunResult>;
-  spawnShell(): ShellSession;
+  /** Root's login shell on a pty, started in /mnt/io. */
+  spawnShell(size?: { cols: number; rows: number }): ShellSession;
+  /**
+   * The /mnt/io share, for shell sessions (paths relative to /mnt/io). `run` empties
+   * it before and after each command, so don't mix the two on one engine.
+   */
+  putFile(name: string, bytes: Uint8Array): void;
+  readFile(path: string): Uint8Array;
+  /** Every regular file under /mnt/io, sorted. */
+  listFiles(): string[];
+  /**
+   * Attach a Web Serial port (from `navigator.serial.requestPort()`, in a click) to the
+   * guest as /dev/ttyACM0. Needs `getEngine({ serial: true })`. Returns a function that
+   * detaches it (closing the port).
+   */
+  attachSerial(port: unknown): Promise<() => Promise<void>>;
+  /**
+   * Attach a WebUSB device (from `navigator.usb.requestDevice()`, in a click) to the guest's
+   * USB root hub. Needs `getEngine({ usb: true })`. Returns a function that detaches it.
+   */
+  attachUsb(device: unknown): Promise<() => Promise<void>>;
   /** The underlying unkernel KernelHandle (untyped to keep the SDK out of consumers). */
   vm: unknown;
   stop(): Promise<void>;
@@ -96,14 +118,23 @@ function hookPageHide() {
   });
 }
 
-interface E2EWindow { __E2E_UNKERNEL__?: import('./fake').FakeRule[]; __gwtUnkernelSelfTest?: () => Promise<RunResult> }
+interface E2EWindow {
+  __E2E_UNKERNEL__?: import('./fake').FakeRule[];
+  /** The commands the scripted engine ran, in order (latest engine). */
+  __E2E_UNKERNEL_CALLS__?: string[];
+  __gwtUnkernelSelfTest?: (opts?: { base?: boolean }) => Promise<{ stdout: string; exitCode: number | null; isolated: boolean }>;
+}
 
 export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
   // E2E hook: a scripted engine injected by Playwright. Behind import.meta.env.DEV so
   // it is tree-shaken from production.
   if (import.meta.env.DEV) {
     const rules = (window as unknown as E2EWindow).__E2E_UNKERNEL__;
-    if (rules) return import('./fake').then(({ createFakeEngine }) => createFakeEngine(rules));
+    if (rules) return import('./fake').then(({ createFakeEngine }) => {
+      const e = createFakeEngine(rules);
+      (window as unknown as E2EWindow).__E2E_UNKERNEL_CALLS__ = e.calls;
+      return e;
+    });
   }
   const key = `${opts.serial ? 's' : ''}${opts.usb ? 'u' : ''}`;
   let p = engines.get(key);
@@ -144,10 +175,38 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     try { await vm.stop(); } catch { /* already gone */ }
   };
 
-  const run = createRunner(vm, memFs, () => stopped);
+  const run = createRunner(vm as unknown as RunnerVm, memFs, () => stopped);
 
-  const spawnShell = (): ShellSession => {
-    const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io' });
+  const attachSerial = async (port: unknown) => {
+    if (!opts.serial) throw new Error('Serial was not enabled for this engine');
+    const { webSerialBackend } = await import('unkernel/web');
+    if (!vm.serial) throw new Error('This Linux engine has no serial support');
+    const serial = vm.serial;
+    const slot = serial.attach(webSerialBackend(port as Parameters<typeof webSerialBackend>[0]));
+    let detached = false;
+    return async () => {
+      if (detached) return;
+      detached = true;
+      try { await serial.detach(slot); } catch { /* already gone */ }
+    };
+  };
+
+  const attachUsb = async (device: unknown) => {
+    if (!opts.usb) throw new Error('USB was not enabled for this engine');
+    const { webUsbBackend } = await import('unkernel/web');
+    if (!vm.usb) throw new Error('This Linux engine has no USB support');
+    const usb = vm.usb;
+    const slot = await usb.attach(webUsbBackend(device as Parameters<typeof webUsbBackend>[0]));
+    let detached = false;
+    return async () => {
+      if (detached) return;
+      detached = true;
+      try { await usb.detach(slot); } catch { /* already gone */ }
+    };
+  };
+
+  const spawnShell = (size?: { cols: number; rows: number }): ShellSession => {
+    const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io', ...size });
     const output = new ReadableStream<Uint8Array>({
       async start(ctl) {
         try {
@@ -169,10 +228,33 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     };
   };
 
-  return { run, spawnShell, vm, stop };
+  return {
+    run,
+    spawnShell,
+    attachSerial,
+    attachUsb,
+    putFile: (name, bytes) => memFs.writeFile('/' + name, bytes),
+    readFile: (path) => memFs.readFile('/' + path),
+    listFiles: () => walkFiles(memFs),
+    vm,
+    stop,
+  };
 }
 
-// DEV-only: lets Playwright boot the real kernel and run a command (tree-shaken from production).
+// DEV-only: lets Playwright boot the real kernel and run a command (tree-shaken from
+// production). `base` boots the SDK's bundled base system instead of the GoodWebTools
+// image, which the dev server does not serve (it lives in R2).
 if (import.meta.env.DEV && typeof window !== 'undefined') {
-  (window as unknown as E2EWindow).__gwtUnkernelSelfTest = async () => (await getEngine()).run('uname', ['-a']);
+  (window as unknown as E2EWindow).__gwtUnkernelSelfTest = async ({ base = false } = {}) => {
+    const isolated = self.crossOriginIsolated;
+    if (!base) return { ...(await (await getEngine()).run('uname', ['-a'])), isolated };
+    const { createKernel } = await import('unkernel/web');
+    const vm = await createKernel({ worker: isolated });
+    try {
+      const r = await vm.exec('echo', ['ok'], { encoding: 'utf8' });
+      return { stdout: r.stdout, exitCode: r.exitCode, isolated };
+    } finally {
+      await vm.stop().catch(() => {});
+    }
+  };
 }
