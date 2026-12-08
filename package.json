@@ -83,6 +83,8 @@
     "@tensorflow/tfjs": "^4.22.0",
     "@tmcw/togeojson": "^7.1.2",
     "@upscalerjs/esrgan-slim": "^1.0.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
     "@xyflow/react": "^12.11.2",
     "astro": "^4.16.19",
     "cmdk": "^0.2.1",

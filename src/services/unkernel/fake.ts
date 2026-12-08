@@ -13,25 +13,92 @@ export interface FakeRule {
   files?: Record<string, Uint8Array>;
 }
 
+/** What the scripted shell prints before each command line. */
+export const FAKE_PROMPT = '/mnt/io # ';
+
+const enc = new TextEncoder();
+const crlf = (s: string) => s.replace(/\r?\n/g, '\r\n');
+
 export function createFakeEngine(rules: FakeRule[]): UnkernelEngine {
+  const find = (line: string) => rules.find((r) => new RegExp(r.match).test(line));
+  const share = new Map<string, Uint8Array>();
+
   const run = async (cmd: string, args: string[], io?: RunIO): Promise<RunResult> => {
     if (io?.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     const line = [cmd, ...args].join(' ');
-    const rule = rules.find((r) => new RegExp(r.match).test(line));
+    const rule = find(line);
     if (!rule) return { stdout: '', stderr: `fake engine: no rule for "${line}"`, exitCode: 127, files: {} };
     const files: Record<string, Uint8Array> = {};
     for (const name of io?.outputs ?? []) if (rule.files?.[name]) files[name] = rule.files[name];
     return { stdout: rule.stdout ?? '', stderr: rule.stderr ?? '', exitCode: rule.exitCode ?? 0, files };
   };
+
+  /** Output for one command line: `echo` and `ls` are built in, then the rules. */
+  const answer = (line: string): string => {
+    const [cmd, ...args] = line.trim().split(/\s+/);
+    if (!cmd) return '';
+    if (cmd === 'echo') return args.join(' ') + '\n';
+    if (cmd === 'ls') return [...share.keys()].sort().map((n) => n + '\n').join('');
+    const rule = find(line.trim());
+    if (!rule) return `sh: ${cmd}: not found\n`;
+    return (rule.stdout ?? '') + (rule.stderr ?? '');
+  };
+
+  /**
+   * A line-mode shell like a pty in cooked mode: echoes what is typed (backspace
+   * erases), and on Enter prints the command's output and a new prompt. `exit` ends it.
+   */
   const spawnShell = (): ShellSession => {
     let ctl!: ReadableStreamDefaultController<Uint8Array>;
-    const output = new ReadableStream<Uint8Array>({ start: (c) => { ctl = c; } });
-    return {
-      output,
-      write: async (data) => { ctl.enqueue(typeof data === 'string' ? new TextEncoder().encode(data) : data); },
-      resize: () => {},
-      close: async () => { try { ctl.close(); } catch { /* already closed */ } },
+    let closed = false;
+    const output = new ReadableStream<Uint8Array>({
+      start: (c) => {
+        ctl = c;
+        c.enqueue(enc.encode(FAKE_PROMPT));
+      },
+    });
+    const close = async () => {
+      if (closed) return;
+      closed = true;
+      try { ctl.close(); } catch { /* already closed */ }
     };
+    let line = '';
+    const write = async (data: Uint8Array | string) => {
+      if (closed) return;
+      const text = typeof data === 'string' ? data : new TextDecoder().decode(data);
+      let out = '';
+      for (const ch of text) {
+        if (ch === '\r' || ch === '\n') {
+          const cmd = line;
+          line = '';
+          if (cmd.trim() === 'exit') {
+            ctl.enqueue(enc.encode(out + '\r\n'));
+            return close();
+          }
+          out += '\r\n' + crlf(answer(cmd)) + FAKE_PROMPT;
+        } else if (ch === '\x7f' || ch === '\b') {
+          if (line) { line = line.slice(0, -1); out += '\b \b'; }
+        } else if (ch >= ' ') {
+          line += ch;
+          out += ch;
+        }
+      }
+      if (out) ctl.enqueue(enc.encode(out));
+    };
+    return { output, write, resize: () => {}, close };
   };
-  return { run, spawnShell, vm: null, stop: async () => {} };
+
+  return {
+    run,
+    spawnShell,
+    putFile: (name, bytes) => { share.set(name, bytes); },
+    readFile: (path) => {
+      const b = share.get(path);
+      if (!b) throw new Error(`No such file: ${path}`);
+      return b;
+    },
+    listFiles: () => [...share.keys()].sort(),
+    vm: null,
+    stop: async () => {},
+  };
 }

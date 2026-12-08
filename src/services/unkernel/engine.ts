@@ -4,7 +4,7 @@
  * an in-memory file system mounted at /mnt/io.
  */
 import { UNKERNEL_IMAGE } from './image';
-import { stderrTail } from './engine.lib';
+import { stderrTail, walkFiles } from './engine.lib';
 import { createRunner } from './runner';
 
 export type EngineProgress = { phase: 'kernel' | 'boot' | 'image'; loaded: number; total?: number };
@@ -37,7 +37,16 @@ export interface ShellSession {
 
 export interface UnkernelEngine {
   run(cmd: string, args: string[], io?: RunIO): Promise<RunResult>;
-  spawnShell(): ShellSession;
+  /** Root's login shell on a pty, started in /mnt/io. */
+  spawnShell(size?: { cols: number; rows: number }): ShellSession;
+  /**
+   * The /mnt/io share, for shell sessions (paths relative to /mnt/io). `run` empties
+   * it before and after each command, so don't mix the two on one engine.
+   */
+  putFile(name: string, bytes: Uint8Array): void;
+  readFile(path: string): Uint8Array;
+  /** Every regular file under /mnt/io, sorted. */
+  listFiles(): string[];
   /** The underlying unkernel KernelHandle (untyped to keep the SDK out of consumers). */
   vm: unknown;
   stop(): Promise<void>;
@@ -96,7 +105,10 @@ function hookPageHide() {
   });
 }
 
-interface E2EWindow { __E2E_UNKERNEL__?: import('./fake').FakeRule[]; __gwtUnkernelSelfTest?: () => Promise<RunResult> }
+interface E2EWindow {
+  __E2E_UNKERNEL__?: import('./fake').FakeRule[];
+  __gwtUnkernelSelfTest?: (opts?: { base?: boolean }) => Promise<{ stdout: string; exitCode: number | null; isolated: boolean }>;
+}
 
 export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
   // E2E hook: a scripted engine injected by Playwright. Behind import.meta.env.DEV so
@@ -146,8 +158,8 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
 
   const run = createRunner(vm, memFs, () => stopped);
 
-  const spawnShell = (): ShellSession => {
-    const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io' });
+  const spawnShell = (size?: { cols: number; rows: number }): ShellSession => {
+    const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io', ...size });
     const output = new ReadableStream<Uint8Array>({
       async start(ctl) {
         try {
@@ -169,10 +181,31 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     };
   };
 
-  return { run, spawnShell, vm, stop };
+  return {
+    run,
+    spawnShell,
+    putFile: (name, bytes) => memFs.writeFile('/' + name, bytes),
+    readFile: (path) => memFs.readFile('/' + path),
+    listFiles: () => walkFiles(memFs),
+    vm,
+    stop,
+  };
 }
 
-// DEV-only: lets Playwright boot the real kernel and run a command (tree-shaken from production).
+// DEV-only: lets Playwright boot the real kernel and run a command (tree-shaken from
+// production). `base` boots the SDK's bundled base system instead of the GoodWebTools
+// image, which the dev server does not serve (it lives in R2).
 if (import.meta.env.DEV && typeof window !== 'undefined') {
-  (window as unknown as E2EWindow).__gwtUnkernelSelfTest = async () => (await getEngine()).run('uname', ['-a']);
+  (window as unknown as E2EWindow).__gwtUnkernelSelfTest = async ({ base = false } = {}) => {
+    const isolated = self.crossOriginIsolated;
+    if (!base) return { ...(await (await getEngine()).run('uname', ['-a'])), isolated };
+    const { createKernel } = await import('unkernel/web');
+    const vm = await createKernel({ worker: isolated });
+    try {
+      const r = await vm.exec('echo', ['ok'], { encoding: 'utf8' });
+      return { stdout: r.stdout, exitCode: r.exitCode, isolated };
+    } finally {
+      await vm.stop().catch(() => {});
+    }
+  };
 }

@@ -34,3 +34,20 @@ export function uniqueNames(names: string[]): string[] {
     return dot > 0 ? `${s.slice(0, dot)}-${count}${s.slice(dot)}` : `${s}-${count}`;
   });
 }
+
+interface WalkFs {
+  list(path: string): string[];
+  stat(path: string): { type: string } | undefined;
+}
+
+/** Paths (relative, no leading slash) of the regular files under `dir`, sorted. Links are skipped. */
+export function walkFiles(fs: WalkFs, dir = ''): string[] {
+  const out: string[] = [];
+  for (const name of fs.list('/' + dir)) {
+    const rel = dir ? `${dir}/${name}` : name;
+    const type = fs.stat('/' + rel)?.type;
+    if (type === 'dir') out.push(...walkFiles(fs, rel));
+    else if (type === 'file') out.push(rel);
+  }
+  return out.sort();
+}

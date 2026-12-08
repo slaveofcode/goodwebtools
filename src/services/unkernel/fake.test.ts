@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createFakeEngine } from './fake';
+import { createFakeEngine, FAKE_PROMPT } from './fake';
 
 describe('createFakeEngine', () => {
   const e = createFakeEngine([{ match: '^convert a\\.png', stdout: 'hi', exitCode: 0, files: { 'o.jpg': new Uint8Array([9]) } }]);
@@ -12,5 +12,51 @@ describe('createFakeEngine', () => {
     const r = await e.run('nope', []);
     expect(r.exitCode).toBe(127);
     expect(r.stderr).toContain('nope');
+  });
+});
+
+/** Everything the shell printed until it ends or `n` chunks arrived. */
+async function read(out: ReadableStream<Uint8Array>, n = Infinity): Promise<string> {
+  const reader = out.getReader();
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    s += new TextDecoder().decode(value);
+  }
+  reader.releaseLock();
+  return s;
+}
+
+describe('fake shell', () => {
+  it('echoes typed input and answers echo, ls and rules, then ends on exit', async () => {
+    const e = createFakeEngine([{ match: '^uname', stdout: 'Linux\n' }]);
+    e.putFile('b.txt', new Uint8Array([1]));
+    e.putFile('a.txt', new Uint8Array([2]));
+    const sh = e.spawnShell();
+    await sh.write('echo hi\r');
+    await sh.write('uname -a\r');
+    await sh.write('ls\r');
+    await sh.write('nope\r');
+    await sh.write('exit\r');
+    expect(await read(sh.output)).toBe(
+      FAKE_PROMPT + 'echo hi\r\nhi\r\n' + FAKE_PROMPT +
+      'uname -a\r\nLinux\r\n' + FAKE_PROMPT +
+      'ls\r\na.txt\r\nb.txt\r\n' + FAKE_PROMPT +
+      'nope\r\nsh: nope: not found\r\n' + FAKE_PROMPT +
+      'exit\r\n',
+    );
+  });
+  it('erases on backspace', async () => {
+    const sh = createFakeEngine([]).spawnShell();
+    await sh.write('echo hx\x7fi\r');
+    expect(await read(sh.output, 2)).toBe(FAKE_PROMPT + 'echo hx\b \bi\r\nhi\r\n' + FAKE_PROMPT);
+  });
+  it('keeps uploaded files readable and listed', () => {
+    const e = createFakeEngine([]);
+    e.putFile('z.bin', new Uint8Array([7]));
+    expect(e.listFiles()).toEqual(['z.bin']);
+    expect([...e.readFile('z.bin')]).toEqual([7]);
+    expect(() => e.readFile('missing')).toThrow(/missing/);
   });
 });

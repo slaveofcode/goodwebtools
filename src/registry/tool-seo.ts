@@ -626,6 +626,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the generator works with no internet connection.' },
     ],
   },
+  'linux-terminal': {
+    title: 'Linux Terminal Online — Alpine Linux in Your Browser, Free',
+    description: 'Run a real Alpine Linux shell in a browser tab: Python, BusyBox, OpenSSL, GnuPG, pandoc and more. Works offline, no account, and your files never leave your device.',
+    intro: 'Linux Terminal boots a real Alpine Linux system inside your browser tab with unkernel, Linux compiled to WebAssembly. You get a root shell with BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip and more, ready for quick experiments, learning shell commands or processing a file without installing anything. Upload files into /mnt/io, work on them in the shell, then download the results. The system has no internet access, and nothing you do leaves your device. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari.',
+    howTo: [
+      'Press Start Linux and wait for the system to boot (the first start downloads it once).',
+      'Type commands in the terminal; the shell starts in /mnt/io.',
+      'Use Upload to add files to /mnt/io, then work on them in the shell.',
+      'Use Download to save a file from /mnt/io, or Reset to start over with a clean system.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. Upload only copies the file into the Linux system running in your browser tab. Nothing is sent to a server, and everything is cleared when you leave the page.' },
+      { q: 'Can I install packages or use the internet?', a: 'No. The terminal has no network access, so apk, pip and curl can’t download anything. The programs listed on the page are already installed.' },
+      { q: 'Is it a real Linux?', a: 'Yes. It runs the real Linux kernel, compiled to WebAssembly, with an Alpine Linux system on top. Programs are the normal Alpine builds.' },
+    ],
+  },
   'translator': {
     title: "English to Indonesian Translator — Private & Offline, Free",
     description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and after a one-time model download it works offline.",
@@ -4333,6 +4349,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah mendukung PPN dan terbilang Indonesia?', a: 'Ya. Atur persentase PPN (default 11%) dan, untuk invoice IDR, total ditulis dalam terbilang secara otomatis.' },
       { q: 'Mata uang apa saja yang didukung?', a: 'IDR, USD, EUR, GBP, SGD, dan MYR, masing-masing dengan simbol dan pemisah yang tepat.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat invoice bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'linux-terminal': {
+    title: 'Terminal Linux Online — Alpine Linux di Browser, Gratis',
+    description: 'Jalankan shell Alpine Linux sungguhan di tab browser: Python, BusyBox, OpenSSL, GnuPG, pandoc, dan lainnya. Bisa offline, tanpa akun, dan file Anda tidak pernah keluar dari perangkat.',
+    intro: 'Terminal Linux menyalakan sistem Alpine Linux sungguhan di dalam tab browser Anda dengan unkernel, yaitu Linux yang dikompilasi ke WebAssembly. Anda mendapat shell root dengan BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip, dan lainnya, siap untuk eksperimen cepat, belajar perintah shell, atau mengolah file tanpa memasang apa pun. Unggah file ke /mnt/io, olah di shell, lalu unduh hasilnya. Sistem ini tidak punya akses internet, dan tidak ada yang keluar dari perangkat Anda. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru.',
+    howTo: [
+      'Tekan Mulai Linux dan tunggu sistem menyala (start pertama mengunduhnya sekali).',
+      'Ketik perintah di terminal; shell dimulai di /mnt/io.',
+      'Pakai Unggah untuk menambahkan file ke /mnt/io, lalu olah di shell.',
+      'Pakai Unduh untuk menyimpan file dari /mnt/io, atau Reset untuk mulai lagi dengan sistem bersih.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Unggah hanya menyalin file ke sistem Linux yang berjalan di tab browser Anda. Tidak ada yang dikirim ke server, dan semuanya dihapus saat Anda meninggalkan halaman.' },
+      { q: 'Bisakah memasang paket atau memakai internet?', a: 'Tidak. Terminal tidak punya akses jaringan, jadi apk, pip, dan curl tidak bisa mengunduh apa pun. Program yang tercantum di halaman sudah terpasang.' },
+      { q: 'Apakah ini Linux sungguhan?', a: 'Ya. Yang berjalan adalah kernel Linux asli yang dikompilasi ke WebAssembly, dengan sistem Alpine Linux di atasnya. Programnya adalah build Alpine biasa.' },
     ],
   },
   'translator': {

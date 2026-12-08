@@ -2,6 +2,11 @@
 
 All notable changes to GoodWebTools are documented here.
 
+## Website — December 2026
+
+### Added
+- **Linux Terminal (beta):** a real Alpine Linux shell in a browser tab, powered by unkernel (Linux compiled to WebAssembly). Python, BusyBox, OpenSSL, GnuPG, pandoc and more are installed; upload files into /mnt/io and download results. No internet inside, and nothing leaves your device.
+
 ## Website & extension — October–November 2026
 
 ### Added

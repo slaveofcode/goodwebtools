@@ -1,0 +1,226 @@
+import { useEffect, useRef, useState } from 'react';
+import { Download, Play, RotateCcw, Upload } from 'lucide-react';
+import type { Terminal } from '@xterm/xterm';
+import type { FitAddon } from '@xterm/addon-fit';
+import { Button } from '@/components/ui/Button';
+import { Alert } from '@/components/ui/Alert';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { UnkernelInfo } from '@/components/unkernel/UnkernelInfo';
+import { useUnkernelSupport } from '@/components/unkernel/useSupport';
+import { downloadService } from '@/services/download.service';
+import { checkInputSize, uniqueNames } from '@/services/unkernel/engine.lib';
+import type { EngineProgress, ShellSession, UnkernelEngine } from '@/services/unkernel/engine';
+import { isMobileDevice } from '@/tools/media/run-media.lib';
+import { PROGRAMS, TERMINAL_COPY, bootPercent } from '@/tools/dev/linux-terminal.lib';
+import type { Lang } from '@/i18n/config';
+
+type Phase = 'idle' | 'booting' | 'ready' | 'ended' | 'error';
+
+interface Session {
+  engine: UnkernelEngine;
+  shell: ShellSession;
+  dispose: () => void;
+}
+
+export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
+  const t = TERMINAL_COPY[lang] ?? TERMINAL_COPY.en;
+  const support = useUnkernelSupport();
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [progress, setProgress] = useState<EngineProgress | null>(null);
+  const [error, setError] = useState('');
+  const [status, setStatus] = useState('');
+  const [files, setFiles] = useState<string[] | null>(null);
+
+  const hostRef = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const downloadWrap = useRef<HTMLDivElement>(null);
+  const term = useRef<{ term: Terminal; fit: FitAddon; ro: ResizeObserver } | null>(null);
+  const session = useRef<Session | null>(null);
+  /** Bumped by every start/reset/unmount so stale boots and output pumps stop. */
+  const gen = useRef(0);
+
+  const ensureTerminal = async () => {
+    if (term.current) return term.current;
+    const [{ Terminal }, { FitAddon }] = await Promise.all([
+      import('@xterm/xterm'),
+      import('@xterm/addon-fit'),
+      import('@xterm/xterm/css/xterm.css'),
+    ]);
+    const xt = new Terminal({
+      cursorBlink: true,
+      fontSize: 14,
+      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+      theme: { background: '#000000', foreground: '#e5e5e5' },
+    });
+    const fit = new FitAddon();
+    xt.loadAddon(fit);
+    xt.open(hostRef.current!);
+    xt.textarea?.setAttribute('aria-label', t.terminal);
+    fit.fit();
+    const ro = new ResizeObserver(() => { try { fit.fit(); } catch { /* hidden */ } });
+    ro.observe(hostRef.current!);
+    term.current = { term: xt, fit, ro };
+    return term.current;
+  };
+
+  const start = async () => {
+    const id = ++gen.current;
+    setPhase('booting'); setError(''); setStatus(''); setProgress(null); setFiles(null);
+    try {
+      const { term: xt } = await ensureTerminal();
+      const { getEngine } = await import('@/services/unkernel/engine');
+      const engine = await getEngine({ onProgress: p => { if (id === gen.current) setProgress(p); } });
+      if (id !== gen.current) return;
+      const shell = engine.spawnShell({ cols: xt.cols, rows: xt.rows });
+      const subs = [
+        xt.onData(d => { void shell.write(d).catch(() => {}); }),
+        xt.onResize(({ cols, rows }) => shell.resize(cols, rows)),
+      ];
+      session.current = { engine, shell, dispose: () => subs.forEach(s => s.dispose()) };
+      void (async () => {
+        const reader = shell.output.getReader();
+        try {
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done || id !== gen.current) break;
+            xt.write(value);
+          }
+        } catch { /* the pty went away; treated like an exit */ }
+        if (id === gen.current) setPhase('ended');
+      })();
+      setPhase('ready');
+      xt.focus();
+    } catch (e) {
+      if (id !== gen.current) return;
+      setError(t.failed((e as Error).message || String(e)));
+      setPhase('error');
+    }
+  };
+
+  const teardown = async () => {
+    gen.current++;
+    const s = session.current;
+    session.current = null;
+    if (!s) return;
+    s.dispose();
+    await s.shell.close().catch(() => {});
+    await s.engine.stop().catch(() => {});
+  };
+
+  const reset = async () => {
+    await teardown();
+    term.current?.term.reset();
+    await start();
+  };
+
+  useEffect(() => () => {
+    void teardown();
+    term.current?.ro.disconnect();
+    term.current?.term.dispose();
+    term.current = null;
+  }, []);
+
+  const onUpload = async (list: FileList | null) => {
+    const s = session.current;
+    if (!s || !list?.length) return;
+    const picked = [...list];
+    const tooBig = checkInputSize(picked.reduce((n, f) => n + f.size, 0), isMobileDevice());
+    if (tooBig) { setStatus(tooBig); return; }
+    const names = uniqueNames(picked.map(f => f.name));
+    for (let i = 0; i < picked.length; i++) s.engine.putFile(names[i], new Uint8Array(await picked[i].arrayBuffer()));
+    setStatus(t.uploaded(names.join(', ')));
+    term.current?.term.focus();
+  };
+
+  const toggleDownloads = () => {
+    const s = session.current;
+    setFiles(f => (f || !s ? null : s.engine.listFiles()));
+  };
+
+  const focusDownload = () => downloadWrap.current?.querySelector('button')?.focus();
+
+  const download = async (name: string) => {
+    const s = session.current;
+    if (!s) return;
+    setFiles(null);
+    try {
+      const bytes = s.engine.readFile(name);
+      await downloadService.download(new Blob([bytes as BlobPart]), name.split('/').pop() || name);
+    } catch (e) {
+      setStatus((e as Error).message || String(e));
+    }
+    focusDownload();
+  };
+
+  const alive = phase === 'ready' || phase === 'ended';
+  const pct = progress ? bootPercent(progress) : null;
+  const blocked = support !== null && !support.ok;
+
+  return (
+    <div className="space-y-4">
+      <UnkernelInfo lang={lang} toolId="linux-terminal" />
+      <div className="space-y-1 text-sm">
+        <p>{t.noInternet}</p>
+        <p className="font-bold">{t.programs}:</p>
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs opacity-80" data-testid="programs">
+          {PROGRAMS.map(p => <li key={p.name}>{p.name}</li>)}
+        </ul>
+      </div>
+
+      <div role="toolbar" aria-label={t.toolbar} className="flex flex-wrap items-start gap-2">
+        <Button variant="secondary" disabled={!alive} onClick={() => fileInput.current?.click()} aria-label={t.uploadLabel} title={t.uploadLabel}>
+          <Upload className="h-4 w-4" aria-hidden="true" />{t.upload}
+        </Button>
+        <input ref={fileInput} type="file" multiple className="hidden" tabIndex={-1} aria-hidden="true"
+          data-testid="terminal-upload" onChange={e => { void onUpload(e.target.files); e.target.value = ''; }} />
+        <div className="relative" ref={downloadWrap}
+          onKeyDown={e => { if (e.key === 'Escape' && files !== null) { setFiles(null); focusDownload(); } }}>
+          <Button variant="secondary" disabled={!alive} onClick={toggleDownloads}
+            aria-label={t.downloadLabel} title={t.downloadLabel} aria-expanded={files !== null} aria-controls="terminal-files">
+            <Download className="h-4 w-4" aria-hidden="true" />{t.download}
+          </Button>
+          {files !== null && (
+            <div id="terminal-files" className="absolute left-0 z-10 mt-1 max-h-64 min-w-56 overflow-auto border-2 border-border bg-surface p-1 shadow-brutal-sm">
+              {files.length === 0
+                ? <p className="p-2 text-sm">{t.noFiles}</p>
+                : <ul>{files.map(f => (
+                  <li key={f}>
+                    <button type="button" className="block w-full px-2 py-1 text-left font-mono text-sm hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                      aria-label={t.downloadOne(f)} onClick={() => { void download(f); }}>{f}</button>
+                  </li>
+                ))}</ul>}
+            </div>
+          )}
+        </div>
+        <Button variant="secondary" disabled={!alive && phase !== 'error'} onClick={() => { void reset(); }} aria-label={t.resetLabel} title={t.resetLabel}>
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />{t.reset}
+        </Button>
+      </div>
+
+      <div className="relative h-[60vh] min-h-[320px] border-2 border-border bg-black p-2" role="region" aria-label={t.terminal}>
+        <div ref={hostRef} className="h-full w-full" data-testid="terminal" />
+        {phase !== 'ready' && phase !== 'ended' && (
+          <div className="absolute inset-0 flex items-center justify-center p-6">
+            {phase === 'booting' ? (
+              <div className="w-full max-w-sm text-white">
+                {pct !== null && progress
+                  ? <ProgressBar percent={pct} label={t.phase[progress.phase]} />
+                  : <p role="status" className="text-center text-sm font-bold uppercase tracking-wide">{t.phase[progress?.phase ?? 'kernel']}</p>}
+              </div>
+            ) : (
+              <Button onClick={() => { void start(); }} disabled={blocked}>
+                <Play className="h-4 w-4" aria-hidden="true" />{t.start}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {error && <Alert variant="error">{error}</Alert>}
+      <p role="status" aria-live="polite" className="text-sm" data-testid="terminal-status">
+        {phase === 'ended' ? t.ended : status}
+      </p>
+      <p className="text-xs opacity-70">{t.hint}</p>
+    </div>
+  );
+}

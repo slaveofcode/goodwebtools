@@ -31,6 +31,7 @@ describe('unkernel notices', () => {
     expect(screen.getByText(/downloads about 3 MB/)).toBeTruthy();
     expect(screen.getByText(/WebUSB/)).toBeTruthy();
     expect(await screen.findByText(/no SAB/)).toBeTruthy();
+    expect(screen.getByText(/Chrome or Edge 137\+, Firefox 153\+ and Safari 27\+/)).toBeTruthy();
   });
 
   it('info omits the size when unknown', async () => {
