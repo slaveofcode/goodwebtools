@@ -471,6 +471,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. As a PWA it works with no connection once loaded.' },
     ],
   },
+  'arduino-uploader': {
+    title: 'Arduino Uploader Online — Upload a .hex Sketch with avrdude',
+    description: 'Upload a compiled Arduino .hex sketch to an Uno, Nano, Mega or Leonardo from your browser with the real avrdude over Web Serial, free. Your sketch never leaves your device.',
+    intro: 'Arduino Uploader runs the real avrdude on a Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) and talks to your board through Web Serial. Pick your board, drop the compiled .hex file and upload it, with a live avrdude log. Your sketch is processed on your device and is never uploaded anywhere. This tool is in beta; Web Serial needs Chrome or Edge on a desktop computer, and the first use downloads the Linux system once.',
+    howTo: [
+      'In the Arduino IDE choose Sketch → Export Compiled Binary, then take the .hex file from the sketch folder (not the one with "with_bootloader" in its name).',
+      'Select your board here, press Connect board and pick its serial port in the browser prompt.',
+      'Drop the .hex file. For a Leonardo or Micro, press its reset button twice quickly just before uploading.',
+      'Press Upload sketch, watch the avrdude log, and keep the board plugged in until it finishes.',
+    ],
+    faqs: [
+      { q: 'Is my sketch uploaded?', a: 'No. The .hex file is read in your browser and written to the board over USB through a Linux system inside your tab. Nothing goes to a server.' },
+      { q: 'Which browsers can upload to a board?', a: 'Web Serial is available in desktop Chrome and Edge only. Firefox, Safari and mobile browsers cannot open a serial port, so use Chrome or Edge on a computer.' },
+      { q: 'Can I upload an .ino file?', a: 'No, the board needs a compiled .hex. Compile in the Arduino IDE and use Sketch → Export Compiled Binary to get one.' },
+    ],
+  },
   'esp-flasher': {
     title: 'ESP32 & ESP8266 Flasher Online — Flash Firmware with esptool',
     description: 'Flash firmware to an ESP32 or ESP8266 board from your browser with the real esptool over Web Serial, free. Your firmware files never leave your device.',
@@ -4258,6 +4274,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Saya dengar nada kiri di kanan — apa artinya?', a: 'Channel Anda mungkin tertukar di pengaturan OS/audio, atau headphone terpasang terbalik. Periksa keduanya.' },
       { q: 'Saya tidak bisa mendengar nada tertinggi.', a: 'Itu bisa normal — kebanyakan orang dewasa tidak dapat mendengar di atas 15–17 kHz, dan speaker kecil memangkas nada tinggi. Coba headphone untuk nada tinggi.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. Sebagai PWA tetap berjalan tanpa koneksi setelah dimuat.' },
+    ],
+  },
+  'arduino-uploader': {
+    title: 'Pengunggah Arduino Online — Unggah Sketch .hex dengan avrdude',
+    description: 'Unggah sketch Arduino .hex hasil kompilasi ke Uno, Nano, Mega, atau Leonardo dari browser dengan avrdude asli lewat Web Serial, gratis. Sketch Anda tidak pernah keluar dari perangkat.',
+    intro: 'Pengunggah Arduino menjalankan avrdude asli di sistem Linux di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) dan berkomunikasi dengan board lewat Web Serial. Pilih board, letakkan file .hex hasil kompilasi, lalu unggah, dengan log avrdude langsung. Sketch diproses di perangkat Anda dan tidak pernah diunggah ke mana pun. Tool ini masih beta; Web Serial butuh Chrome atau Edge di komputer desktop, dan pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Di Arduino IDE pilih Sketch → Export Compiled Binary, lalu ambil file .hex dari folder sketch (bukan yang namanya memuat "with_bootloader").',
+      'Pilih board Anda di sini, tekan Hubungkan board, lalu pilih port serialnya di jendela browser.',
+      'Letakkan file .hex. Untuk Leonardo atau Micro, tekan tombol reset dua kali dengan cepat tepat sebelum mengunggah.',
+      'Tekan Unggah sketch, pantau log avrdude, dan biarkan board tetap terhubung sampai selesai.',
+    ],
+    faqs: [
+      { q: 'Apakah sketch saya diunggah?', a: 'Tidak. File .hex dibaca di browser Anda dan ditulis ke board lewat USB melalui sistem Linux di dalam tab. Tidak ada yang dikirim ke server.' },
+      { q: 'Browser apa yang bisa mengunggah ke board?', a: 'Web Serial hanya tersedia di Chrome dan Edge desktop. Firefox, Safari, dan browser ponsel tidak bisa membuka port serial, jadi pakai Chrome atau Edge di komputer.' },
+      { q: 'Bisakah saya mengunggah file .ino?', a: 'Tidak, board butuh file .hex hasil kompilasi. Kompilasi di Arduino IDE lalu pakai Sketch → Export Compiled Binary untuk mendapatkannya.' },
     ],
   },
   'esp-flasher': {
