@@ -64,6 +64,20 @@ export function fontArgs(inName: string, to: FontTarget, subset?: string): { cmd
   return { cmd: 'python3', args: ['/usr/share/gwt/font.py', inName, outName, flavor], outName };
 }
 
+/** Make names unique within a batch: `a.woff2`, `a-2.woff2`, ... (case-insensitive, unicode kept). */
+export function dedupeNames(names: string[]): string[] {
+  const seen = new Set<string>();
+  return names.map((n) => {
+    const dot = n.lastIndexOf('.');
+    const stem = dot > 0 ? n.slice(0, dot) : n;
+    const ext = dot > 0 ? n.slice(dot) : '';
+    let out = n;
+    for (let i = 2; seen.has(out.toLowerCase()); i++) out = `${stem}-${i}${ext}`;
+    seen.add(out.toLowerCase());
+    return out;
+  });
+}
+
 /** Percent change from `before` to `after` bytes, rounded; 0 when `before` is 0. */
 export function fontSizeDelta(before: number, after: number): number {
   return before > 0 ? Math.round(((after - before) / before) * 100) : 0;
@@ -81,7 +95,7 @@ export interface FontCopy {
   convert: (n: number) => string; cancel: string; another: string; download: string; downloadZip: string;
   starting: string; downloading: (pct: number) => string; converting: (i: number, n: number, name: string) => string;
   done: (n: number) => string; cancelled: string; notFont: (n: number) => string; failed: (name: string) => string;
-  stderr: string; noOutput: string; note: string; before: string; after: string; sizes: (b: string, a: string, pct: number) => string;
+  elapsed: (s: number) => string; stderr: string; noOutput: string; note: string; running: string; sizes: (b: string, a: string, pct: number) => string;
 }
 
 export const fontCopy: Record<Lang, FontCopy> = {
@@ -98,7 +112,8 @@ export const fontCopy: Record<Lang, FontCopy> = {
     notFont: n => `${n} ${n === 1 ? 'file was' : 'files were'} skipped because it is not a TTF, OTF, WOFF or WOFF2 font.`,
     failed: name => `Could not convert ${name}.`, stderr: 'fontTools output', noOutput: 'fontTools finished but produced no font.',
     note: 'Wrapping and unwrapping only: this does not convert TrueType outlines (.ttf) into CFF outlines (.otf) or back. A plain output keeps the font\'s own type, so a TrueType font saves as .ttf and a CFF font as .otf.',
-    before: 'Before', after: 'After',
+    elapsed: s => `${s}s elapsed`,
+    running: 'Large fonts can take up to a minute each.',
     sizes: (b, a, pct) => `${b} → ${a} (${pct > 0 ? '+' : ''}${pct}%)`,
   },
   id: {
@@ -114,7 +129,8 @@ export const fontCopy: Record<Lang, FontCopy> = {
     notFont: n => `${n} file dilewati karena bukan font TTF, OTF, WOFF, atau WOFF2.`,
     failed: name => `Tidak bisa mengonversi ${name}.`, stderr: 'Keluaran fontTools', noOutput: 'fontTools selesai tetapi tidak menghasilkan font.',
     note: 'Hanya membungkus dan membuka bungkus: ini tidak mengubah outline TrueType (.ttf) menjadi outline CFF (.otf) atau sebaliknya. Keluaran biasa mempertahankan jenis font aslinya, jadi font TrueType disimpan sebagai .ttf dan font CFF sebagai .otf.',
-    before: 'Sebelum', after: 'Sesudah',
+    elapsed: s => `${s} detik berlalu`,
+    running: 'Font besar bisa memakan waktu hingga satu menit per file.',
     sizes: (b, a, pct) => `${b} → ${a} (${pct > 0 ? '+' : ''}${pct}%)`,
   },
 };

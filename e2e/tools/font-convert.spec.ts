@@ -6,7 +6,7 @@ import { waitForHydration } from '../hydration';
 // Real font.py / pyftsubset on the real kernel were checked against the shipped image by hand.
 test.describe.configure({ timeout: 120_000 });
 
-type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]> };
+type Rule = { match: string; delayMs?: number; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]> };
 
 async function open(page: Page, rules: Rule[], path = '/tools/font-convert/') {
   await page.addInitScript((r) => {
@@ -102,4 +102,27 @@ test('skips a file that is not a font, in Indonesian', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Konverter Font');
   await page.locator('input[type=file]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('x') });
   await expect(page.getByRole('alert').filter({ hasText: 'bukan font' })).toBeVisible();
+});
+
+test('colliding output names are made unique in a batch', async ({ page }) => {
+  await open(page, [
+    { match: '^python3 /usr/share/gwt/font\\.py a\\.ttf a\\.woff2 woff2$', files: { 'a.woff2': woff2 } },
+    { match: '^python3 /usr/share/gwt/font\\.py a\\.otf a\\.woff2 woff2$', files: { 'a.woff2': woff2 } },
+  ]);
+  await page.locator('input[type=file]').setInputFiles([ttfFile('a.ttf'), otfFile('a.otf')]);
+  await page.getByRole('button', { name: 'Convert 2 fonts', exact: true }).click();
+  await expect(page.getByTestId('font-status')).toHaveText('Converted 2 fonts.');
+  await expect(page.getByRole('button', { name: 'Download a.woff2' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download a-2.woff2' })).toBeVisible();
+});
+
+test('a running conversion shows the long-run note, elapsed seconds and Cancel', async ({ page }) => {
+  await open(page, [{ match: '^python3 ', delayMs: 4000, files: { 'a.woff2': woff2 } }]);
+  await page.locator('input[type=file]').setInputFiles(ttfFile('a.ttf'));
+  await page.getByRole('button', { name: 'Convert font', exact: true }).click();
+  const note = page.getByTestId('font-running');
+  await expect(note).toContainText('Large fonts can take up to a minute each.');
+  await expect(note).toContainText(/[1-9]s elapsed/);
+  await expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();
+  await expect(page.getByTestId('font-status')).toHaveText('Converted 1 font.');
 });

@@ -11,7 +11,7 @@ import { checkInputSize, stderrTail, uniqueNames } from '@/services/unkernel/eng
 import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { createZip } from '@/tools/files/zip.lib';
-import { BASIC_LATIN, FONT_ACCEPT, SUBSET_MAX, detectOutline, fmtBytes, fontArgs, fontCopy, fontOutName, fontSizeDelta, isFontName, validateSubset, type FontTarget } from '@/tools/files/font.lib';
+import { BASIC_LATIN, FONT_ACCEPT, SUBSET_MAX, detectOutline, fmtBytes, fontArgs, dedupeNames, fontCopy, fontOutName, fontSizeDelta, isFontName, validateSubset, type FontTarget } from '@/tools/files/font.lib';
 import { bootPercent } from '@/tools/dev/linux-terminal.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -35,6 +35,16 @@ export default function FontConvert({ lang = 'en' }: { lang?: Lang }) {
   const abort = useRef<AbortController | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
+
+  // Elapsed seconds for the file being converted (restarts per file).
+  const [secs, setSecs] = useState(0);
+  const curI = current?.i ?? 0;
+  useEffect(() => {
+    setSecs(0);
+    if (!curI) return;
+    const id = setInterval(() => setSecs(s => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [curI]);
 
   const onDrop = (dropped: File[]) => {
     setResults([]); setError(''); setStderr(''); setStatus(''); setPhase('idle');
@@ -86,10 +96,14 @@ export default function FontConvert({ lang = 'en' }: { lang?: Lang }) {
           lastTail = (e as { stderrTail?: string }).stderrTail ?? ((e as Error).message || String(e));
         }
       }
+      const uniq = dedupeNames(outs.map(o => o.name));
+      outs.forEach((o, i) => { o.name = uniq[i]; });
       setResults(outs);
       if (problems.length) { setError(problems.join(' ')); setStderr(lastTail); }
       if (outs.length) { setStatus(t.done(outs.length)); setPhase('done'); } else setPhase('idle');
     } catch (e) {
+      const uniq = dedupeNames(outs.map(o => o.name));
+      outs.forEach((o, i) => { o.name = uniq[i]; });
       setResults(outs);
       setPhase(outs.length ? 'done' : 'idle');
       if (ac.signal.aborted || (e as Error)?.name === 'AbortError') { setStatus(t.cancelled); return; }
@@ -175,6 +189,7 @@ export default function FontConvert({ lang = 'en' }: { lang?: Lang }) {
           {!current && pct !== null && progress?.phase === 'image'
             ? <ProgressBar percent={pct} label={t.downloading(Math.round(pct))} />
             : <p className="text-sm font-bold uppercase tracking-wide">{current ? t.converting(current.i, files.length, current.name) : t.starting}</p>}
+          <p data-testid="font-running" className="text-xs text-muted-foreground">{t.running}{current ? ` ${t.elapsed(secs)}` : ''}</p>
         </div>
       )}
 

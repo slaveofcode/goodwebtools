@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fontArgs, detectOutline, isFontName, fontOutName, validateSubset, SUBSET_MAX, BASIC_LATIN, fontSizeDelta } from './font.lib';
+import { fontArgs, detectOutline, isFontName, fontOutName, validateSubset, SUBSET_MAX, BASIC_LATIN, fontSizeDelta, dedupeNames } from './font.lib';
 
 const ascii = (s: string) => [...s].map(c => c.charCodeAt(0));
 const u32 = (n: number) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
@@ -80,5 +80,11 @@ describe('fontSizeDelta', () => {
     expect(fontSizeDelta(1000, 250)).toBe(-75);
     expect(fontSizeDelta(1000, 1500)).toBe(50);
     expect(fontSizeDelta(0, 10)).toBe(0);
+  });
+});
+
+describe('dedupeNames', () => {
+  it('numbers repeated names and leaves others alone', () => {
+    expect(dedupeNames(['a.woff2', 'b.woff2', 'a.woff2', 'A.woff2'])).toEqual(['a.woff2', 'b.woff2', 'a-2.woff2', 'A-3.woff2']);
   });
 });
