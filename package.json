@@ -130,6 +130,7 @@
     "terser": "^5.50.0",
     "three": "^0.186.1",
     "turndown": "^7.2.4",
+    "unkernel": "0.3.0-261208-e33fa0c",
     "upscaler": "^1.0.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "yaml": "^2.9.0",

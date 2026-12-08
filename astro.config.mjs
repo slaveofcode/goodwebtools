@@ -151,6 +151,8 @@ export default defineConfig({
             // only loaded when a model is opened — stable names keep them out of
             // the PWA precache via globIgnores.
             if (id.includes('node_modules/three/')) return 'three';
+            // unkernel: Linux-in-wasm engine, loaded on demand by the Linux-powered tools.
+            if (id.includes('node_modules/unkernel/')) return 'unkernel';
             if (id.includes('node_modules/jsblender/') || id.includes('node_modules/fzstd/')) return 'jsblender';
           },
         },
@@ -232,6 +234,12 @@ export default defineConfig({
           '**/webllm*.js',
           '**/three*.js',
           '**/jsblender*.js',
+          // unkernel (Linux-in-wasm engine): the SDK chunk and its wasm payloads load
+          // only when a Linux-powered tool runs. Astro names the chunk `unkernel.HASH.js`.
+          '**/unkernel*.js',
+          '**/unkernel*.wasm',
+          '**/kwvk-naga*.wasm',
+          '**/virgl*',
           'draco/**',
           'og/*.png',
         ],
