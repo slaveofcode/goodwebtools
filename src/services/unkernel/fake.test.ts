@@ -71,4 +71,13 @@ describe('fake shell', () => {
     await detach();
     expect(e.serialPorts).toEqual([]);
   });
+
+  it('records an attached USB device until detached', async () => {
+    const e = createFakeEngine([]);
+    const dev = { fake: 'usb' };
+    const detach = await e.attachUsb(dev);
+    expect(e.usbDevices).toEqual([dev]);
+    await detach();
+    expect(e.usbDevices).toEqual([]);
+  });
 });

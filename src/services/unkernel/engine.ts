@@ -55,6 +55,11 @@ export interface UnkernelEngine {
    * detaches it (closing the port).
    */
   attachSerial(port: unknown): Promise<() => Promise<void>>;
+  /**
+   * Attach a WebUSB device (from `navigator.usb.requestDevice()`, in a click) to the guest's
+   * USB root hub. Needs `getEngine({ usb: true })`. Returns a function that detaches it.
+   */
+  attachUsb(device: unknown): Promise<() => Promise<void>>;
   /** The underlying unkernel KernelHandle (untyped to keep the SDK out of consumers). */
   vm: unknown;
   stop(): Promise<void>;
@@ -180,6 +185,20 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     };
   };
 
+  const attachUsb = async (device: unknown) => {
+    if (!opts.usb) throw new Error('USB was not enabled for this engine');
+    const { webUsbBackend } = await import('unkernel/web');
+    if (!vm.usb) throw new Error('This Linux engine has no USB support');
+    const usb = vm.usb;
+    const slot = await usb.attach(webUsbBackend(device as Parameters<typeof webUsbBackend>[0]));
+    let detached = false;
+    return async () => {
+      if (detached) return;
+      detached = true;
+      try { await usb.detach(slot); } catch { /* already gone */ }
+    };
+  };
+
   const spawnShell = (size?: { cols: number; rows: number }): ShellSession => {
     const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io', ...size });
     const output = new ReadableStream<Uint8Array>({
@@ -207,6 +226,7 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     run,
     spawnShell,
     attachSerial,
+    attachUsb,
     putFile: (name, bytes) => memFs.writeFile('/' + name, bytes),
     readFile: (path) => memFs.readFile('/' + path),
     listFiles: () => walkFiles(memFs),

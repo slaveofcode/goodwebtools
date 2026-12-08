@@ -56,6 +56,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "mouse-test": { name: "Tes Mouse", summary: "Tes tombol mouse, scroll & drift double-click" },
   "esp-flasher": { name: "Flasher ESP32 / ESP8266", summary: "Flash firmware ke board ESP32 atau ESP8266 lewat USB dengan esptool" },
   "arduino-uploader": { name: "Pengunggah Arduino", summary: "Unggah sketch Arduino .hex hasil kompilasi ke Uno, Nano, Mega, atau Leonardo dengan avrdude" },
+  "adb-fastboot": { name: "ADB & Fastboot Android", summary: "Jalankan adb dan fastboot di ponsel Android lewat USB: lihat perangkat, pasang APK, reboot" },
   "screen-test": { name: "Tes Dead Pixel", summary: "Pengulang warna layar penuh untuk mendeteksi pixel mati atau macet" },
   "pdf-extract-images": { name: "Ekstrak Gambar dari PDF", summary: "Tarik gambar yang tertanam dari sebuah PDF" },
   "pptx-viewer": { name: "Penampil PPTX", summary: "Buka dan baca slide PowerPoint di browser Anda" },

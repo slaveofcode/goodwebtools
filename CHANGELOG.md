@@ -12,6 +12,7 @@ All notable changes to GoodWebTools are documented here.
 - **Camera RAW to JPG/PNG (beta):** convert RAW photos (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2 and more) to JPG or PNG with LibRaw, running in a Linux system in your browser tab (unkernel). Batches download as one ZIP. Image Converter also opens RAW files when the Linux engine switch is on. Your photos never leave your device.
 - **ESP32 / ESP8266 Flasher (beta):** flash firmware to an ESP32 or ESP8266 board over USB with the real esptool, running in a Linux system in your browser tab (unkernel) and talking to your board through Web Serial (desktop Chrome or Edge). Read the chip, flash one or more .bin files at chosen offsets, or erase the flash, with a live esptool log. Your firmware never leaves your device.
 - **Arduino Uploader (beta):** upload a compiled .hex sketch to an Arduino Uno, Nano, Mega or Leonardo with the real avrdude, running in a Linux system in your browser tab (unkernel) and talking to your board through Web Serial (desktop Chrome or Edge), with a live avrdude log. Your sketch never leaves your device.
+- **Android ADB & Fastboot (beta):** run the real adb and fastboot on an Android phone, in a Linux system in your browser tab (unkernel) with the phone attached through WebUSB (desktop Chrome or Edge). Quick actions list devices, install an APK, read the phone model and reboot to the bootloader or from fastboot, with a live log. Your files and phone data never leave your device.
 
 ## Website & extension — October–November 2026
 

@@ -471,6 +471,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. As a PWA it works with no connection once loaded.' },
     ],
   },
+  'adb-fastboot': {
+    title: 'Android ADB & Fastboot Online — Install APK and Run adb in Your Browser',
+    description: 'Run the real adb and fastboot on an Android phone from your browser over WebUSB, free: list devices, install an APK, read the model, reboot to bootloader. Nothing is uploaded.',
+    intro: 'Android ADB & Fastboot runs the real Android platform tools (adb and fastboot) on a Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) and talks to your phone through WebUSB. Use quick actions to list devices, install an APK, read the phone model, reboot to the bootloader or reboot from fastboot, with a live log. Your files and phone data are processed on your device and never uploaded. This tool is in beta; WebUSB needs Chrome or Edge on a desktop computer, and the first use downloads the Linux system once.',
+    howTo: [
+      'On the phone open Settings → About phone and tap Build number seven times, then open Developer options and turn on USB debugging.',
+      'Plug the phone in with a data cable, press Connect phone and choose it in the browser prompt. Close any adb server already running on your computer first.',
+      'Accept the "Allow USB debugging?" prompt on the phone, then press adb devices to check it is listed.',
+      'Drop an .apk file and press Install APK, or use the other quick actions. After a reboot the phone reconnects as a new USB device, so press Connect phone again.',
+    ],
+    faqs: [
+      { q: 'Is my APK uploaded?', a: 'No. The APK is read in your browser and sent to the phone over USB through a Linux system inside your tab. Nothing goes to a server.' },
+      { q: 'Which browsers support it?', a: 'WebUSB is available in desktop Chrome and Edge only. Firefox, Safari and mobile browsers cannot open a USB device, so use Chrome or Edge on a computer.' },
+      { q: 'Why does the connection fail?', a: 'Only one program can use the phone at a time. Close any adb server on your computer (run "adb kill-server" or quit Android Studio), then connect again, and make sure USB debugging is on and the cable carries data.' },
+    ],
+  },
   'arduino-uploader': {
     title: 'Arduino Uploader Online — Upload a .hex Sketch with avrdude',
     description: 'Upload a compiled Arduino .hex sketch to an Uno, Nano, Mega or Leonardo from your browser with the real avrdude over Web Serial, free. Your sketch never leaves your device.',
@@ -4274,6 +4290,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Saya dengar nada kiri di kanan — apa artinya?', a: 'Channel Anda mungkin tertukar di pengaturan OS/audio, atau headphone terpasang terbalik. Periksa keduanya.' },
       { q: 'Saya tidak bisa mendengar nada tertinggi.', a: 'Itu bisa normal — kebanyakan orang dewasa tidak dapat mendengar di atas 15–17 kHz, dan speaker kecil memangkas nada tinggi. Coba headphone untuk nada tinggi.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. Sebagai PWA tetap berjalan tanpa koneksi setelah dimuat.' },
+    ],
+  },
+  'adb-fastboot': {
+    title: 'ADB & Fastboot Android Online — Pasang APK dan Jalankan adb di Browser',
+    description: 'Jalankan adb dan fastboot asli pada ponsel Android dari browser lewat WebUSB, gratis: lihat perangkat, pasang APK, baca model, reboot ke bootloader. Tidak ada yang diunggah.',
+    intro: 'ADB & Fastboot Android menjalankan program platform Android asli (adb dan fastboot) di sistem Linux di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) dan berkomunikasi dengan ponsel lewat WebUSB. Pakai aksi cepat untuk melihat perangkat, memasang APK, membaca model ponsel, reboot ke bootloader, atau reboot dari fastboot, dengan log langsung. File dan data ponsel Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta; WebUSB butuh Chrome atau Edge di komputer desktop, dan pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Di ponsel buka Pengaturan → Tentang ponsel dan ketuk Nomor build tujuh kali, lalu buka Opsi pengembang dan aktifkan Debugging USB.',
+      'Colokkan ponsel dengan kabel data, tekan Hubungkan ponsel, lalu pilih ponsel di jendela browser. Tutup dulu server adb yang sedang berjalan di komputer Anda.',
+      'Setujui permintaan "Izinkan debugging USB?" di ponsel, lalu tekan adb devices untuk memastikan ponsel terdaftar.',
+      'Letakkan file .apk lalu tekan Pasang APK, atau pakai aksi cepat lainnya. Setelah reboot, ponsel terhubung lagi sebagai perangkat USB baru, jadi tekan Hubungkan ponsel lagi.',
+    ],
+    faqs: [
+      { q: 'Apakah APK saya diunggah?', a: 'Tidak. APK dibaca di browser Anda dan dikirim ke ponsel lewat USB melalui sistem Linux di dalam tab. Tidak ada yang dikirim ke server.' },
+      { q: 'Browser apa yang mendukung?', a: 'WebUSB hanya tersedia di Chrome dan Edge desktop. Firefox, Safari, dan browser ponsel tidak bisa membuka perangkat USB, jadi pakai Chrome atau Edge di komputer.' },
+      { q: 'Mengapa koneksi gagal?', a: 'Hanya satu program yang bisa memakai ponsel dalam satu waktu. Tutup server adb di komputer Anda (jalankan "adb kill-server" atau tutup Android Studio), lalu hubungkan lagi, dan pastikan debugging USB aktif serta kabel mendukung data.' },
     ],
   },
   'arduino-uploader': {

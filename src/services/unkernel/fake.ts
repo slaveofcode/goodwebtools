@@ -19,10 +19,11 @@ export const FAKE_PROMPT = '/mnt/io # ';
 const enc = new TextEncoder();
 const crlf = (s: string) => s.replace(/\r?\n/g, '\r\n');
 
-export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPorts: unknown[] } {
+export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPorts: unknown[]; usbDevices: unknown[] } {
   const find = (line: string) => rules.find((r) => new RegExp(r.match).test(line));
   const share = new Map<string, Uint8Array>();
   const serialPorts: unknown[] = [];
+  const usbDevices: unknown[] = [];
 
   const run = async (cmd: string, args: string[], io?: RunIO): Promise<RunResult> => {
     if (io?.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
@@ -98,11 +99,18 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
     return async () => { const i = serialPorts.indexOf(port); if (i >= 0) serialPorts.splice(i, 1); };
   };
 
+  const attachUsb = async (device: unknown) => {
+    usbDevices.push(device);
+    return async () => { const i = usbDevices.indexOf(device); if (i >= 0) usbDevices.splice(i, 1); };
+  };
+
   return {
     run,
     spawnShell,
     attachSerial,
+    attachUsb,
     serialPorts,
+    usbDevices,
     putFile: (name, bytes) => { share.set(name, bytes); },
     readFile: (path) => {
       const b = share.get(path);
