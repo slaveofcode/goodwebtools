@@ -261,11 +261,17 @@ export default defineConfig({
           // unkernel (Linux-in-wasm engine): the SDK chunk and its wasm payloads load
           // only when a Linux-powered tool runs. Astro names the chunk `unkernel.HASH.js`.
           '**/unkernel*.js',
+          // xterm.js (Linux Terminal's terminal emulator, ~330 KB): imported only when the terminal starts.
+          '**/xterm*.js',
+          '**/addon-fit*.js',
           '**/unkernel*.wasm',
           '**/kwvk-naga*.wasm',
           '**/virgl*',
           'draco/**',
           'og/*.png',
+          // Licence notices for the Linux engine: reference pages, not needed offline.
+          'licenses/**',
+          'id/licenses/**',
         ],
         runtimeCaching: [
           {
