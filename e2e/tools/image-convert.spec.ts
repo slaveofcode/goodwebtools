@@ -21,7 +21,7 @@ const dng = { name: 'shot.dng', mimeType: 'application/octet-stream', buffer: Bu
 
 test('with the Linux engine on, a .dng converts to JPEG', async ({ page }) => {
   await open(page, [{ match: '^dcraw_emu -w shot\\.dng$', files: { 'shot.dng.ppm': ppm } }], true);
-  await expect(page.getByTestId('unkernel-toggle')).toBeVisible();
+  await expect(page.getByTestId('unkernel-toggle')).toBeVisible({ timeout: 60_000 }); // cold dev server
   await page.locator('input[type=file]').setInputFiles(dng);
   await page.getByRole('button', { name: 'JPEG', exact: true }).click();
   await page.getByRole('button', { name: 'Convert to JPEG', exact: true }).click();

@@ -12,6 +12,7 @@ import { useUnkernelEnabled } from '@/stores/unkernel.store';
 import { ImageDecodeError } from '@/tools/image/decode.lib';
 import { RAW_ACCEPT, dcrawArgs, decodePpm, encodeImageData, isRawName } from '@/tools/image/raw.lib';
 import { checkInputSize, safeName } from '@/services/unkernel/engine.lib';
+import { unkernelSupport } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { localizePath, type Lang } from '@/i18n/config';
 
@@ -190,7 +191,12 @@ export default function ImageConvert({ lang = 'en' }: { lang?: Lang }) {
     setStatus('');
     setResult(null);
     const isRaw = isRawName(file.name);
-    if (isRaw && !engineOn) { setRawBlocked(true); return; }
+    if (isRaw) {
+      // The hook may not have resolved yet (fast drop-and-convert on first load): wait for the cached check.
+      setBusy(true);
+      const ok = unkernelOn && (support ?? await unkernelSupport()).ok;
+      if (!ok) { setBusy(false); setRawBlocked(true); return; }
+    }
     setBusy(true);
     const ac = new AbortController();
     try {
