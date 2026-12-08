@@ -659,7 +659,7 @@ export const tools: ToolDef[] = [
     route: '/tools/linux-terminal',
     keywords: ['linux', 'terminal', 'shell', 'alpine', 'command line', 'cli', 'busybox', 'python', 'online linux', 'linux in browser', 'sandbox', 'terminal linux online', 'coba linux', 'baris perintah'],
     icon: TerminalSquare,
-    summary: 'A real Alpine Linux shell in your browser tab, fully offline',
+    summary: 'A real Alpine Linux shell that runs in your browser; your files stay on your device',
     load: () => import('@/islands/dev/LinuxTerminal'),
     needsIsolation: true,
     status: 'beta'

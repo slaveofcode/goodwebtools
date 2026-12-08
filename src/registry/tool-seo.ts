@@ -628,7 +628,7 @@ const en: Record<string, ToolSeoContent> = {
   },
   'linux-terminal': {
     title: 'Linux Terminal Online — Alpine Linux in Your Browser, Free',
-    description: 'Run a real Alpine Linux shell in a browser tab: Python, BusyBox, OpenSSL, GnuPG, pandoc and more. Works offline, no account, and your files never leave your device.',
+    description: 'Run a real Alpine Linux shell in a browser tab: Python, BusyBox, OpenSSL, GnuPG, pandoc and more. No internet inside the terminal, no account, and your files stay on your device.',
     intro: 'Linux Terminal boots a real Alpine Linux system inside your browser tab with unkernel, Linux compiled to WebAssembly. You get a root shell with BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip and more, ready for quick experiments, learning shell commands or processing a file without installing anything. Upload files into /mnt/io, work on them in the shell, then download the results. The system has no internet access, and nothing you do leaves your device. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari.',
     howTo: [
       'Press Start Linux and wait for the system to boot (the first start downloads it once).',
@@ -4353,7 +4353,7 @@ const id: Record<string, ToolSeoContent> = {
   },
   'linux-terminal': {
     title: 'Terminal Linux Online — Alpine Linux di Browser, Gratis',
-    description: 'Jalankan shell Alpine Linux sungguhan di tab browser: Python, BusyBox, OpenSSL, GnuPG, pandoc, dan lainnya. Bisa offline, tanpa akun, dan file Anda tidak pernah keluar dari perangkat.',
+    description: 'Jalankan shell Alpine Linux sungguhan di tab browser: Python, BusyBox, OpenSSL, GnuPG, pandoc, dan lainnya. Tidak ada internet di dalam terminal, tanpa akun, dan file Anda tetap di perangkat Anda.',
     intro: 'Terminal Linux menyalakan sistem Alpine Linux sungguhan di dalam tab browser Anda dengan unkernel, yaitu Linux yang dikompilasi ke WebAssembly. Anda mendapat shell root dengan BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip, dan lainnya, siap untuk eksperimen cepat, belajar perintah shell, atau mengolah file tanpa memasang apa pun. Unggah file ke /mnt/io, olah di shell, lalu unduh hasilnya. Sistem ini tidak punya akses internet, dan tidak ada yang keluar dari perangkat Anda. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru.',
     howTo: [
       'Tekan Mulai Linux dan tunggu sistem menyala (start pertama mengunduhnya sekali).',

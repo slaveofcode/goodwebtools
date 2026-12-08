@@ -38,14 +38,19 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
   const session = useRef<Session | null>(null);
   /** Bumped by every start/reset/unmount so stale boots and output pumps stop. */
   const gen = useRef(0);
+  /** The generation of the start still waiting for its engine, if any. */
+  const booting = useRef<number | null>(null);
 
-  const ensureTerminal = async () => {
+  /** The terminal, or null when this start went stale or the island unmounted meanwhile. */
+  const ensureTerminal = async (id: number) => {
     if (term.current) return term.current;
     const [{ Terminal }, { FitAddon }] = await Promise.all([
       import('@xterm/xterm'),
       import('@xterm/addon-fit'),
       import('@xterm/xterm/css/xterm.css'),
     ]);
+    const host = hostRef.current;
+    if (id !== gen.current || !host) return null;
     const xt = new Terminal({
       cursorBlink: true,
       fontSize: 14,
@@ -54,11 +59,11 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
     });
     const fit = new FitAddon();
     xt.loadAddon(fit);
-    xt.open(hostRef.current!);
+    xt.open(host);
     xt.textarea?.setAttribute('aria-label', t.terminal);
     fit.fit();
     const ro = new ResizeObserver(() => { try { fit.fit(); } catch { /* hidden */ } });
-    ro.observe(hostRef.current!);
+    ro.observe(host);
     term.current = { term: xt, fit, ro };
     return term.current;
   };
@@ -66,11 +71,20 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
   const start = async () => {
     const id = ++gen.current;
     setPhase('booting'); setError(''); setStatus(''); setProgress(null); setFiles(null);
+    booting.current = id;
     try {
-      const { term: xt } = await ensureTerminal();
+      const terminal = await ensureTerminal(id);
+      if (!terminal) return;
+      const xt = terminal.term;
       const { getEngine } = await import('@/services/unkernel/engine');
       const engine = await getEngine({ onProgress: p => { if (id === gen.current) setProgress(p); } });
-      if (id !== gen.current) return;
+      if (id !== gen.current) {
+        // Abandoned (unmount or reset) mid-boot: stop the VM unless a newer start
+        // waits for, or already runs on, the same cached engine.
+        const newerBooting = booting.current !== null && booting.current > id;
+        if (!newerBooting && session.current?.engine !== engine) void engine.stop().catch(() => {});
+        return;
+      }
       const shell = engine.spawnShell({ cols: xt.cols, rows: xt.rows });
       const subs = [
         xt.onData(d => { void shell.write(d).catch(() => {}); }),
@@ -94,6 +108,8 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
       if (id !== gen.current) return;
       setError(t.failed((e as Error).message || String(e)));
       setPhase('error');
+    } finally {
+      if (booting.current === id) booting.current = null;
     }
   };
 
