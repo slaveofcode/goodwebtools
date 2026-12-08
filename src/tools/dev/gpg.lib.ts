@@ -32,11 +32,22 @@ export function gpgRunArgs(op: GpgOp, o: GpgOpts): string[] {
   return [GPG_SCRIPT_NAME, op, ...gpgArgs(op, o)];
 }
 
+/** Exit status of gpg.sh when the pasted public key block holds more than one key (encrypt). */
+export const GPG_EXIT_MANY_KEYS = 3;
+
 /**
- * One operation per run (the share is emptied around every command, so a keyring cannot
- * survive). Inputs are files in the run's working directory (uid.txt, pass.txt, pub.asc,
- * sec.asc, in.bin, msg.txt, signed.asc), which the script runs in; outputs go to fixed
- * names there (pub.asc, sec.asc, fpr.txt, out.bin, out.asc). User values only ever arrive as file contents, never in a command line.
+ * One operation per run: every run gets its own fresh working directory (removed
+ * afterwards) and the keyring is a throwaway homedir in the guest's /tmp, so nothing
+ * survives between runs. Inputs are files in the run's working directory (uid.txt,
+ * pass.txt, pub.asc, sec.asc, in.bin, msg.txt, signed.asc), which the script runs in;
+ * outputs go to fixed names there (pub.asc, sec.asc, fpr.txt, out.bin, out.asc,
+ * verified.txt). User values only ever arrive as file contents, never in a command line.
+ *
+ * - encrypt refuses a block with more than one public key (exit GPG_EXIT_MANY_KEYS)
+ *   rather than silently encrypting to whichever key comes first.
+ * - verify uses `--decrypt`: it checks the signature, exits non-zero on a bad one, and
+ *   writes only the signed content to verified.txt, so text pasted around a clearsigned
+ *   block can never pass as signed.
  */
 export const GPG_SCRIPT = String.raw`# GnuPG driver: sh gpg.sh <op> <gpg args...>. One throwaway homedir per run.
 main() {
@@ -53,6 +64,8 @@ main() {
       printf '%s\n' "$fpr" > fpr.txt ;;
     encrypt)
       gpg "$@" --import pub.asc || return 1
+      n=$(gpg "$@" --list-keys --with-colons | awk -F: '$1=="pub"{n++} END{print n+0}')
+      if [ "$n" != 1 ]; then echo "gpg.sh: expected exactly one public key, found $n" >&2; return 3; fi
       fpr=$(gpg "$@" --list-keys --with-colons | awk -F: '$1=="fpr"{print $10;exit}')
       gpg "$@" --recipient "$fpr" --output out.bin --encrypt in.bin ;;
     decrypt)
@@ -63,7 +76,7 @@ main() {
       gpg "$@" --output out.asc --clear-sign msg.txt ;;
     verify)
       gpg "$@" --import pub.asc || return 1
-      gpg "$@" --verify signed.asc ;;
+      gpg "$@" --output verified.txt --decrypt signed.asc ;;
     *) echo "unknown operation: $op" >&2; return 2 ;;
   esac
 }
@@ -111,6 +124,7 @@ export interface GpgCopy {
   cancelled: string; tooLarge: string; noOutput: string;
   badName: string; badEmail: string; needKey: string; needInput: string;
   failedGen: string; failedEncrypt: string; failedDecrypt: string; failedSign: string; failedVerify: string;
+  oneKeyOnly: string; signedText: string; signedTextHelp: string;
 }
 
 export const GPG_COPY: Record<Lang, GpgCopy> = {
@@ -136,6 +150,8 @@ export const GPG_COPY: Record<Lang, GpgCopy> = {
     badName: 'Enter a name that does not start with - and has no < > or line breaks.', badEmail: 'Enter a valid email address that does not start with -.', needKey: 'Paste a key first.', needInput: 'Enter text or choose a file first.',
     failedGen: 'GnuPG could not generate the keys.', failedEncrypt: 'GnuPG could not encrypt this.', failedDecrypt: 'GnuPG could not decrypt this. Check the key, the passphrase and the message.',
     failedSign: 'GnuPG could not sign this. Check the key and the passphrase.', failedVerify: 'The signature could not be verified.',
+    oneKeyOnly: 'Paste exactly one public key. This block holds more than one, so it is not clear whom to encrypt to.',
+    signedText: 'Signed text', signedTextHelp: 'Only this text is covered by the signature. Anything outside the signed block is ignored.',
   },
   id: {
     intro: 'Buat kunci PGP lalu enkripsi, dekripsi, tanda tangani, dan verifikasi dengan GnuPG yang berjalan di sistem Linux di dalam tab browser Anda. Kunci, passphrase, dan pesan tetap di perangkat Anda.',
@@ -159,5 +175,7 @@ export const GPG_COPY: Record<Lang, GpgCopy> = {
     badName: 'Isi nama yang tidak diawali - dan tanpa < > atau pindah baris.', badEmail: 'Isi alamat email yang valid dan tidak diawali -.', needKey: 'Tempel kunci terlebih dahulu.', needInput: 'Isi teks atau pilih file terlebih dahulu.',
     failedGen: 'GnuPG tidak bisa membuat kunci.', failedEncrypt: 'GnuPG tidak bisa mengenkripsi ini.', failedDecrypt: 'GnuPG tidak bisa mendekripsi ini. Periksa kunci, passphrase, dan pesannya.',
     failedSign: 'GnuPG tidak bisa menandatangani ini. Periksa kunci dan passphrase.', failedVerify: 'Tanda tangan tidak bisa diverifikasi.',
+    oneKeyOnly: 'Tempel tepat satu kunci publik. Blok ini berisi lebih dari satu kunci, jadi tidak jelas untuk siapa pesan dienkripsi.',
+    signedText: 'Teks yang ditandatangani', signedTextHelp: 'Hanya teks ini yang dicakup tanda tangan. Apa pun di luar blok bertanda tangan diabaikan.',
   },
 };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { GPG_SCRIPT, GPG_HOME, gpgArgs, gpgRunArgs, gpgUid, decryptedName, encryptedName, GPG_COPY } from './gpg.lib';
+import { GPG_SCRIPT, GPG_HOME, gpgArgs, gpgRunArgs, gpgUid, decryptedName, encryptedName, GPG_COPY, GPG_EXIT_MANY_KEYS } from './gpg.lib';
 
 const BASE = ['--batch', '--yes', '--homedir', GPG_HOME, '--pinentry-mode', 'loopback'];
 
@@ -85,5 +85,23 @@ describe('GPG_COPY', () => {
   it('has the same keys in EN and ID and never says "alat"', () => {
     expect(Object.keys(GPG_COPY.id).sort()).toEqual(Object.keys(GPG_COPY.en).sort());
     expect(JSON.stringify(GPG_COPY.id).toLowerCase()).not.toMatch(/\balat\b/);
+  });
+});
+
+describe('GPG_SCRIPT safety checks', () => {
+  it('refuses a public key block with more than one key', () => {
+    expect(GPG_SCRIPT).toContain(`$1=="pub"{n++}`);
+    expect(GPG_SCRIPT).toContain(`return ${GPG_EXIT_MANY_KEYS}`);
+  });
+  it('verifies with --decrypt so only the signed content comes back', () => {
+    expect(GPG_SCRIPT).toContain('--output verified.txt --decrypt signed.asc');
+    expect(GPG_SCRIPT).not.toContain('--verify');
+  });
+  it('has the new copy in both languages', () => {
+    for (const l of ['en', 'id'] as const) {
+      expect(GPG_COPY[l].oneKeyOnly).toBeTruthy();
+      expect(GPG_COPY[l].signedText).toBeTruthy();
+      expect(GPG_COPY[l].signedTextHelp).toBeTruthy();
+    }
   });
 });
