@@ -7,7 +7,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { UnkernelInfo } from '@/components/unkernel/UnkernelInfo';
 import { useUnkernelSupport } from '@/components/unkernel/useSupport';
 import { downloadService } from '@/services/download.service';
-import { checkInputSize, safeName } from '@/services/unkernel/engine.lib';
+import { checkInputSize, safeName, stderrTail } from '@/services/unkernel/engine.lib';
 import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { PANDOC_INPUT_ACCEPT, PANDOC_TARGETS, convertCopy, isPandocInput, pandocArgs, type PandocTarget } from '@/tools/documents/pandoc.lib';
@@ -61,7 +61,7 @@ export default function DocumentConvert({ lang = 'en' }: { lang?: Lang }) {
       const r = await runOrThrow(engine, 'pandoc', args, { files: { [inName]: bytes }, outputs: [outName], signal: ac.signal });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       const out = r.files[outName];
-      if (!out || out.length === 0) { setError(t.noOutput); setStderr(r.stderr); setPhase('idle'); return; }
+      if (!out || out.length === 0) { setError(t.noOutput); setStderr(stderrTail(r.stderr)); setPhase('idle'); return; }
       setResult({ name: outName, blob: new Blob([out as BlobPart]) });
       setStatus(t.done(outName));
       setPhase('done');

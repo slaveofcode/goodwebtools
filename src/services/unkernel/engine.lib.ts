@@ -15,10 +15,10 @@ export function checkInputSize(bytes: number, mobile: boolean): string | null {
   return `File is too large for the beta Linux engine on this device (limit ${n} MB).`;
 }
 
-/** Basename with every char outside [\w.-] replaced by `_`; the extension is kept. */
+/** Basename with every char outside [\w.-] replaced by `_` and leading `-` removed (never an option); the extension is kept. */
 export function safeName(name: string): string {
   const base = name.split(/[\\/]/).pop() ?? '';
-  const cleaned = base.replace(/[^\w.-]/g, '_').replace(/^\.+$/, '');
+  const cleaned = base.replace(/[^\w.-]/g, '_').replace(/^-+/, '').replace(/^\.+$/, '');
   return cleaned || 'file';
 }
 

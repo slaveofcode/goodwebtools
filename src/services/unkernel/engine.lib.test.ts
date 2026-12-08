@@ -28,6 +28,13 @@ describe('safeName', () => {
     expect(safeName('../a b?.pdf')).toBe('a_b_.pdf');
     expect(safeName('C:\\x\\y z.txt')).toBe('y_z.txt');
   });
+  it('strips leading dashes so a name is never parsed as an option', () => {
+    expect(safeName('-x.pdf')).toBe('x.pdf');
+    expect(safeName('--help')).toBe('help');
+    expect(safeName('-')).toBe('file');
+    expect(safeName('a-b.pdf')).toBe('a-b.pdf');
+    expect(uniqueNames(['-a.pdf', 'a.pdf'])).toEqual(['a.pdf', 'a-2.pdf']);
+  });
   it('falls back for empty names', () => {
     expect(safeName('')).toBe('file');
   });
