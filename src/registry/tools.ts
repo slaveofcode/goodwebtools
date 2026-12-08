@@ -713,6 +713,18 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'openssl-tool',
+    name: 'SSL Certificate & CSR',
+    category: 'Dev',
+    route: '/tools/openssl-tool',
+    keywords: ['ssl', 'tls', 'openssl', 'certificate', 'csr', 'x509', 'self-signed', 'san', 'decode certificate', 'csr generator', 'private key', 'pem', 'https', 'sertifikat', 'sertifikat ssl', 'buat csr'],
+    icon: ShieldCheck,
+    summary: 'Create a CSR or self-signed certificate and decode certificates with OpenSSL',
+    load: () => import('@/islands/dev/OpensslTool'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'word-counter',
     name: 'Word Counter',
     category: 'Dev',

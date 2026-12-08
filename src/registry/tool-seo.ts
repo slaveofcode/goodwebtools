@@ -722,6 +722,21 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Which key type does it make?', a: 'An Ed25519 key for signing and certifying, with a Curve25519 subkey for encryption, the modern default in GnuPG. Keys do not expire.' },
     ],
   },
+  'openssl-tool': {
+    title: 'SSL Certificate & CSR Generator Online — OpenSSL in Your Browser, Free',
+    description: 'Create a CSR and private key or a self-signed SSL/TLS certificate with SANs, and decode any certificate or CSR, free. OpenSSL runs in your browser; your keys never leave your device.',
+    intro: 'SSL Certificate & CSR runs OpenSSL on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Create a certificate signing request and private key to send to a certificate authority, make a self-signed certificate for development or an internal service, add subject alternative names for domains, wildcards and IP addresses, and decode any PEM or DER certificate or CSR to read its subject, issuer, validity and extensions. Keys are generated on your device and are never uploaded or stored: download the private key before you leave the tab. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Open Create CSR or Self-signed certificate, enter the common name, add any extra domains or IP addresses, and choose a key type.',
+      'Press the button, then copy or download the CSR or certificate and the private key.',
+      'To read a certificate or CSR, open Decode, paste the PEM or choose a .pem, .crt, .cer or .csr file, and press Decode.',
+    ],
+    faqs: [
+      { q: 'Is my private key uploaded?', a: 'No. OpenSSL runs in a Linux system inside your browser tab, so the key is made on your device and never goes to a server. It is not stored either, so download it right away.' },
+      { q: 'Which key types can I make?', a: 'ECDSA P-256, RSA 2048 and RSA 4096. RSA 4096 can take 10 seconds or more on a slower device.' },
+      { q: 'Will browsers trust a self-signed certificate?', a: 'Not by default. Use it for development or an internal service and add it to the trust store of the devices that need it; for a public site, send the CSR to a certificate authority.' },
+    ],
+  },
   'translator': {
     title: "English to Indonesian Translator — Private & Offline, Free",
     description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and after a one-time model download it works offline.",
@@ -4557,6 +4572,21 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah kunci saya diunggah?', a: 'Tidak. GnuPG berjalan di sistem Linux di dalam tab browser Anda, jadi kunci, passphrase, dan pesan tidak pernah dikirim ke server.' },
       { q: 'Apakah kunci saya disimpan?', a: 'Tidak. Kunci hanya ada di halaman dan hilang saat tab ditutup atau dimuat ulang, jadi unduh kunci publik dan kunci rahasia segera setelah dibuat.' },
       { q: 'Jenis kunci apa yang dibuat?', a: 'Kunci Ed25519 untuk menandatangani dan mensertifikasi, dengan subkunci Curve25519 untuk enkripsi, bawaan modern GnuPG. Kunci tidak kedaluwarsa.' },
+    ],
+  },
+  'openssl-tool': {
+    title: 'Pembuat Sertifikat SSL & CSR Online — OpenSSL di Browser, Gratis',
+    description: 'Buat CSR dan kunci privat atau sertifikat SSL/TLS tertanda tangan sendiri dengan SAN, serta baca isi sertifikat atau CSR, gratis. OpenSSL berjalan di browser; kunci Anda tidak pernah keluar dari perangkat.',
+    intro: 'Sertifikat SSL & CSR menjalankan OpenSSL di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Buat permintaan penandatanganan sertifikat dan kunci privat untuk dikirim ke otoritas sertifikat, buat sertifikat tertanda tangan sendiri untuk pengembangan atau layanan internal, tambahkan subject alternative name untuk domain, wildcard, dan alamat IP, lalu baca isi sertifikat atau CSR berformat PEM maupun DER untuk melihat subjek, penerbit, masa berlaku, dan ekstensinya. Kunci dibuat di perangkat Anda dan tidak pernah diunggah atau disimpan: unduh kunci privat sebelum meninggalkan tab. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Buka Buat CSR atau Sertifikat tertanda tangan sendiri, isi common name, tambahkan domain atau alamat IP lain jika perlu, lalu pilih jenis kunci.',
+      'Tekan tombolnya, lalu salin atau unduh CSR atau sertifikat dan kunci privatnya.',
+      'Untuk membaca sertifikat atau CSR, buka Baca isi, tempel PEM atau pilih file .pem, .crt, .cer, atau .csr, lalu tekan Baca isi.',
+    ],
+    faqs: [
+      { q: 'Apakah kunci privat saya diunggah?', a: 'Tidak. OpenSSL berjalan di sistem Linux di dalam tab browser Anda, jadi kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. Kunci juga tidak disimpan, jadi segera unduh.' },
+      { q: 'Jenis kunci apa yang bisa dibuat?', a: 'ECDSA P-256, RSA 2048, dan RSA 4096. RSA 4096 bisa memakan 10 detik atau lebih di perangkat yang lebih lambat.' },
+      { q: 'Apakah browser memercayai sertifikat tertanda tangan sendiri?', a: 'Tidak secara bawaan. Pakai untuk pengembangan atau layanan internal dan tambahkan ke penyimpanan kepercayaan perangkat yang membutuhkannya; untuk situs publik, kirim CSR ke otoritas sertifikat.' },
     ],
   },
   'translator': {
