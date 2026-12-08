@@ -1,0 +1,53 @@
+---
+import { ChevronRight } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
+// The same notice ships inside the Linux image (/usr/share/doc/gwt/NOTICE.md).
+import { compiledContent } from '../../../../scripts/unkernel/NOTICE.md';
+
+export function getStaticPaths() {
+  return LOCALES.map(lang => ({ params: { locale: localeParam(lang) }, props: { lang } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const T = {
+  en: {
+    title: 'Linux engine licences', home: 'Home',
+    meta: 'Licences and source code for the Linux engine (unkernel) and the programs that GoodWebTools runs in your browser.',
+    intro: 'Some GoodWebTools tools run a real Linux system (unkernel) inside your browser tab. These are the licences of the parts your browser downloads for them, with links to their source code.',
+  },
+  id: {
+    title: 'Lisensi mesin Linux', home: 'Beranda',
+    meta: 'Lisensi dan kode sumber mesin Linux (unkernel) serta program yang dijalankan GoodWebTools di browser Anda.',
+    intro: 'Beberapa tool GoodWebTools menjalankan sistem Linux sungguhan (unkernel) di dalam tab browser Anda. Berikut lisensi bagian-bagian yang diunduh browser Anda untuk tool tersebut, beserta tautan ke kode sumbernya. Pemberitahuan di bawah ini berbahasa Inggris, sama dengan salinannya di dalam image Linux.',
+  },
+}[lang];
+
+// The notice's own H1 is replaced by the page title above.
+const html = compiledContent().replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '');
+---
+
+<Base title={T.title} description={T.meta} lang={lang} localized ads={false}>
+  <main class="page-container max-w-4xl py-8">
+    <nav aria-label="Breadcrumb" class="mb-4">
+      <ol class="flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-muted-foreground">
+        <li><a href={localizePath('/', lang)} class="border-2 border-border bg-muted px-2 py-1 text-foreground shadow-brutal-sm press-brutal">{T.home}</a></li>
+        <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
+        <li aria-current="page" class="text-foreground">{T.title}</li>
+      </ol>
+    </nav>
+    <h1 class="mb-4 text-4xl font-bold">{T.title}</h1>
+    <p class="mb-6 text-muted-foreground">{T.intro}</p>
+    <div class="notice-body" data-testid="unkernel-notice" lang="en" set:html={html} />
+  </main>
+</Base>
+
+<style is:global>
+  .notice-body { line-height: 1.6; overflow-wrap: anywhere; }
+  .notice-body > * + * { margin-top: 1rem; }
+  .notice-body h2 { margin-top: 2rem; font-size: 1.5rem; font-weight: 700; }
+  .notice-body a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+  .notice-body code { font-family: ui-monospace, monospace; font-size: 0.9em; background: rgb(var(--muted)); padding: 0 0.25rem; border: 1px solid rgb(var(--border)); }
+  .notice-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.85rem; }
+  .notice-body th, .notice-body td { border: 2px solid rgb(var(--border)); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; min-width: 8rem; }
+</style>

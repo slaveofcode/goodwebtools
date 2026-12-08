@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { Lang } from '@/i18n/config';
 import { useUnkernelEnabled } from '@/stores/unkernel.store';
-import { COPY } from './copy';
+import { COPY, licencesHref } from './copy';
 import { useUnkernelSupport } from './useSupport';
 
 interface Props { lang: Lang; toolId: string }
@@ -26,6 +26,7 @@ export function UnkernelToggle({ lang }: Props) {
       <div>
         <label htmlFor={`${helpId}-sw`} className="font-bold">{t.label}</label>
         <p id={helpId} className="text-xs opacity-70">{t.help}</p>
+        <a href={licencesHref(lang)} className="text-xs font-bold underline decoration-2 underline-offset-2" data-testid="unkernel-licences">{t.licences}</a>
       </div>
     </div>
   );

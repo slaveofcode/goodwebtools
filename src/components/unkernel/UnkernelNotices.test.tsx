@@ -42,3 +42,14 @@ describe('unkernel notices', () => {
   });
 });
 
+describe('licence links', () => {
+  beforeEach(() => { localStorage.clear(); support.mockReset(); });
+  it('info and toggle link the licence page in the page language', async () => {
+    support.mockReturnValue({ ok: true });
+    const { unmount } = render(<UnkernelInfo lang="id" toolId="zip" />);
+    expect(screen.getByRole('link', { name: 'Lisensi dan kode sumber' }).getAttribute('href')).toBe('/id/licenses/unkernel/');
+    unmount();
+    render(<UnkernelToggle lang="en" toolId="zip" />);
+    expect((await screen.findByRole('link', { name: 'Licences and source code' })).getAttribute('href')).toBe('/licenses/unkernel/');
+  });
+});

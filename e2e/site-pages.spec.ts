@@ -81,3 +81,15 @@ test('ads load on content pages, not in embedded tools, settings or 404', async 
     await p.close();
   }
 });
+
+test('the Linux engine licence page renders in both languages with source links', async ({ page }) => {
+  await page.goto('/licenses/unkernel/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Linux engine licences' })).toBeVisible();
+  const notice = page.getByTestId('unkernel-notice');
+  await expect(notice).toContainText('GPL-2.0-only');
+  await expect(notice).toContainText('AGPL-3.0-or-later');
+  await expect(notice.locator('a[href^="https://gitlab.alpinelinux.org/alpine/aports/-/tree/"]').first()).toBeVisible();
+  await page.goto('/id/licenses/unkernel/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Lisensi mesin Linux' })).toBeVisible();
+  await expect(page.getByTestId('unkernel-notice')).toContainText('unkernel SDK');
+});
