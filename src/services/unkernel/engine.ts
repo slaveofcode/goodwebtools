@@ -4,7 +4,7 @@
  * an in-memory file system mounted at /mnt/io.
  */
 import { UNKERNEL_IMAGE } from './image';
-import { isEngineToolPath, quickSupport, stderrTail, walkFiles, type SupportResult } from './engine.lib';
+import { isEngineToolPath, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
 import { abortError, createEnginePool } from './pool';
 import { createRunner, isRunPath, type RunnerVm } from './runner';
 
@@ -179,17 +179,6 @@ function hookLifecycle() {
 }
 
 /** `a` and `b` combined: aborted as soon as either is. */
-function anySignal(a: AbortSignal, b?: AbortSignal): AbortSignal {
-  if (!b) return a;
-  if (typeof AbortSignal.any === 'function') return AbortSignal.any([a, b]);
-  const ac = new AbortController();
-  const fire = () => ac.abort();
-  if (a.aborted || b.aborted) fire();
-  a.addEventListener('abort', fire, { once: true });
-  b.addEventListener('abort', fire, { once: true });
-  return ac.signal;
-}
-
 interface E2EWindow {
   __E2E_UNKERNEL__?: import('./fake').FakeRule[];
   /** The commands the scripted engine ran, in order (latest engine). */
@@ -252,8 +241,10 @@ async function boot(
   };
 
   const runner = createRunner(vm as unknown as RunnerVm, memFs, () => stopped);
-  const run = (cmd: string, args: string[], io: RunIO = {}) =>
-    runner(cmd, args, { ...io, signal: anySignal(pageRuns.signal, io.signal) });
+  const run = async (cmd: string, args: string[], io: RunIO = {}) => {
+    const [signal, release] = anySignal(pageRuns.signal, io.signal);
+    try { return await runner(cmd, args, { ...io, signal }); } finally { release(); }
+  };
 
   const attachSerial = async (port: unknown) => {
     if (!opts.serial) throw new Error('Serial was not enabled for this engine');

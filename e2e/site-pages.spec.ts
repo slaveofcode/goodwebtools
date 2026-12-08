@@ -89,7 +89,10 @@ test('the Linux engine licence page renders in both languages with source links'
   await expect(notice).toContainText('GPL-2.0-only');
   await expect(notice).toContainText('AGPL-3.0-or-later');
   await expect(notice.locator('a[href^="https://gitlab.alpinelinux.org/alpine/aports/-/tree/"]').first()).toBeVisible();
+  // The language switcher keeps you on this page instead of falling back to the home page.
+  await expect(page.getByRole('group', { name: 'Language' }).getByRole('link', { name: 'Bahasa Indonesia' })).toHaveAttribute('href', '/id/licenses/unkernel/');
   await page.goto('/id/licenses/unkernel/');
+  await expect(page.getByRole('group', { name: 'Language' }).getByRole('link', { name: 'English' })).toHaveAttribute('href', '/licenses/unkernel/');
   await expect(page.getByRole('heading', { level: 1, name: 'Lisensi mesin Linux' })).toBeVisible();
   await expect(page.getByTestId('unkernel-notice')).toContainText('unkernel SDK');
 });

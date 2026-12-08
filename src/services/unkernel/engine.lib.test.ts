@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, quickSupport } from './engine.lib';
+import { describe, it, expect, vi } from 'vitest';
+import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, quickSupport, anySignal } from './engine.lib';
 import { tools } from '@/registry/tools';
 
 describe('stderrTail', () => {
@@ -102,5 +102,40 @@ describe('quickSupport', () => {
     expect(quickSupport({})).toEqual({
       ok: false, reason: 'WebAssembly is unavailable; BigInt is required for 64-bit WebAssembly values',
     });
+  });
+});
+
+describe('anySignal', () => {
+  const withoutAny = <T>(f: () => T): T => {
+    const any = (AbortSignal as { any?: unknown }).any;
+    (AbortSignal as { any?: unknown }).any = undefined;
+    try { return f(); } finally { (AbortSignal as { any?: unknown }).any = any; }
+  };
+  it('returns the first signal when there is no second', () => {
+    const a = new AbortController();
+    expect(anySignal(a.signal)[0]).toBe(a.signal);
+  });
+  it('aborts on either signal', () => {
+    for (const useAny of [true, false]) {
+      const a = new AbortController(); const b = new AbortController();
+      const [s1] = useAny ? anySignal(a.signal, b.signal) : withoutAny(() => anySignal(a.signal, b.signal));
+      b.abort();
+      expect(s1.aborted).toBe(true);
+      const c = new AbortController(); const d = new AbortController();
+      const [s2] = useAny ? anySignal(c.signal, d.signal) : withoutAny(() => anySignal(c.signal, d.signal));
+      c.abort();
+      expect(s2.aborted).toBe(true);
+    }
+  });
+  it('the fallback drops its listener on the long-lived signal when released', () => {
+    const a = new AbortController();
+    const add = vi.spyOn(a.signal, 'addEventListener');
+    const remove = vi.spyOn(a.signal, 'removeEventListener');
+    const b = new AbortController();
+    const [s, release] = withoutAny(() => anySignal(a.signal, b.signal));
+    release();
+    expect(remove).toHaveBeenCalledWith('abort', add.mock.calls[0][1]);
+    a.abort();
+    expect(s.aborted).toBe(false);
   });
 });

@@ -95,3 +95,22 @@ export function quickSupport(g: { WebAssembly?: unknown; BigInt?: unknown } = gl
   }
   return problems.length ? { ok: false, reason: problems.join('; ') } : { ok: true };
 }
+
+/**
+ * A signal that aborts when either does, and a release that drops the listeners it added.
+ * `a` is long-lived (the page's run signal), so without AbortSignal.any each run would
+ * otherwise leave a listener on it until the page is left.
+ */
+export function anySignal(a: AbortSignal, b?: AbortSignal): [AbortSignal, () => void] {
+  if (!b) return [a, () => {}];
+  if (typeof AbortSignal.any === 'function') return [AbortSignal.any([a, b]), () => {}];
+  const ac = new AbortController();
+  const fire = () => ac.abort();
+  const release = () => { a.removeEventListener('abort', fire); b.removeEventListener('abort', fire); };
+  if (a.aborted || b.aborted) fire();
+  else {
+    a.addEventListener('abort', fire, { once: true });
+    b.addEventListener('abort', fire, { once: true });
+  }
+  return [ac.signal, release];
+}

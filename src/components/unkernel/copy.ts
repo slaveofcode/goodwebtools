@@ -1,4 +1,4 @@
-import type { Lang } from '@/i18n/config';
+import { localizePath, type Lang } from '@/i18n/config';
 
 export interface UnkernelCopy {
   label: string;
@@ -58,5 +58,5 @@ export function sizeFor(table: Record<string, number>, toolId: string): number |
 
 /** The licence notices page for the Linux engine (EN or ID). */
 export function licencesHref(lang: Lang): string {
-  return lang === 'id' ? '/id/licenses/unkernel/' : '/licenses/unkernel/';
+  return localizePath('/licenses/unkernel/', lang);
 }
