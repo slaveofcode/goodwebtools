@@ -5,6 +5,7 @@
  */
 import { UNKERNEL_IMAGE } from './image';
 import { stderrTail } from './engine.lib';
+import { createRunner } from './runner';
 
 export type EngineProgress = { phase: 'kernel' | 'boot' | 'image'; loaded: number; total?: number };
 
@@ -135,7 +136,6 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     },
   });
 
-  let queue: Promise<unknown> = Promise.resolve();
   let stopped = false;
   const stop = async () => {
     if (stopped) return;
@@ -144,35 +144,7 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     try { await vm.stop(); } catch { /* already gone */ }
   };
 
-  const runOnce = async (cmd: string, args: string[], io: RunIO = {}): Promise<RunResult> => {
-    if (io.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-    for (const name of memFs.list('/')) memFs.rm('/' + name, { recursive: true, force: true });
-    for (const [name, bytes] of Object.entries(io.files ?? {})) memFs.writeFile('/' + name, bytes);
-
-    let aborted = false;
-    const onAbort = () => { aborted = true; void stop(); };
-    io.signal?.addEventListener('abort', onAbort, { once: true });
-    try {
-      const r = await vm.exec(cmd, args, { input: io.input, encoding: 'utf8', cwd: io.cwd ?? '/mnt/io' });
-      if (aborted) throw new DOMException('Aborted', 'AbortError');
-      const files: Record<string, Uint8Array> = {};
-      for (const name of io.outputs ?? []) if (memFs.exists('/' + name)) files[name] = memFs.readFile('/' + name);
-      return { stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode ?? -1, files };
-    } catch (e) {
-      if (aborted) throw new DOMException('Aborted', 'AbortError');
-      throw e;
-    } finally {
-      io.signal?.removeEventListener('abort', onAbort);
-      if (!stopped) for (const name of memFs.list('/')) memFs.rm('/' + name, { recursive: true, force: true });
-    }
-  };
-
-  const run: UnkernelEngine['run'] = (cmd, args, io) => {
-    // The guest share is one directory, so runs are serialized.
-    const next = queue.then(() => runOnce(cmd, args, io), () => runOnce(cmd, args, io));
-    queue = next.catch(() => {});
-    return next;
-  };
+  const run = createRunner(vm, memFs, () => stopped);
 
   const spawnShell = (): ShellSession => {
     const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io' });
