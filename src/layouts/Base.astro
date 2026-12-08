@@ -147,6 +147,37 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
         window.dispatchEvent(new Event('gwt-installed'));
       });
     </script>
+    <script is:inline>
+      // Browser page translation (Chrome/Edge "Translate this page") swaps text
+      // nodes for <font> wrappers behind React's back. React then calls
+      // insertBefore/removeChild with a node that is no longer there and the
+      // whole tool crashes (NotFoundError). Make those two calls tolerate it:
+      // insert before the wrapper that took the node's place when there is one,
+      // otherwise at the end; skip removing a node that is already gone.
+      // Only the failing case changes; every normal call goes straight through.
+      (function () {
+        if (typeof Node !== 'function' || !Node.prototype || Node.prototype.__gwtTranslateGuard) return;
+        var proto = Node.prototype;
+        var insertBefore = proto.insertBefore;
+        var removeChild = proto.removeChild;
+        proto.insertBefore = function (node, ref) {
+          if (ref && ref.parentNode !== this) {
+            var up = ref.parentNode;
+            while (up && up.parentNode !== this) up = up.parentNode;
+            return insertBefore.call(this, node, up || null);
+          }
+          return insertBefore.call(this, node, ref);
+        };
+        proto.removeChild = function (child) {
+          if (child && child.parentNode !== this) {
+            if (child.parentNode && this.contains(child)) return removeChild.call(child.parentNode, child);
+            return child;
+          }
+          return removeChild.call(this, child);
+        };
+        proto.__gwtTranslateGuard = true;
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
