@@ -227,3 +227,27 @@ describe('pdf-to-pdfa executor', () => {
     }
   });
 });
+
+describe('raw-to-image executor', () => {
+  it('scopes for Camera RAW requests, not plain image ones', () => {
+    expect(scopeExecutors('convert this raw photo to jpg').map(e => e.toolId)).toContain('raw-to-image');
+    expect(scopeExecutors('open this .dng file').map(e => e.toolId)).toContain('raw-to-image');
+    expect(scopeExecutors('compress this image').map(e => e.toolId)).not.toContain('raw-to-image');
+  });
+  it('declares a "format" param defaulting to jpg', () => {
+    expect(executorFor('raw-to-image')!.params).toEqual([expect.objectContaining({ key: 'format', default: 'jpg' })]);
+  });
+  it('runs dcraw_emu in the engine and rejects bad input, format and engine failures', async () => {
+    (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__ = [
+      { match: '^dcraw_emu -w a\\.dng$', exitCode: 1, stderr: 'boom' },
+    ];
+    try {
+      const e = executorFor('raw-to-image')!;
+      await expect(e.execute({ files: { file: new File(['x'], 'a.dng') }, params: {} })).rejects.toThrow(/boom/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.dng') }, params: { format: 'webp' } })).rejects.toThrow(/unsupported format/);
+      await expect(e.execute({ files: { file: new File(['x'], 'a.png') }, params: {} })).rejects.toThrow(/unsupported input/);
+    } finally {
+      delete (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__;
+    }
+  });
+});

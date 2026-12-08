@@ -155,6 +155,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "image-convert": { name: "Konverter Gambar", summary: "Konversi gambar antara PNG, JPEG, dan WebP" },
   "pas-foto": { name: "Pembuat Pas Foto", summary: "Buat pas foto 2x3, 3x4 & 4x6 siap cetak dengan latar bersih" },
   "image-heic-to-jpg": { name: "HEIC ke JPG", summary: "Konversi foto HEIC/HEIF iPhone ke JPG" },
+  "raw-to-image": { name: "Camera RAW ke JPG/PNG", summary: "Konversi foto Camera RAW (DNG, ARW, CR2, NEF…) ke JPG atau PNG" },
   "image-viewer": { name: "Penampil & Metadata Gambar", summary: "Lihat gambar apa pun dengan dimensi, EXIF, dan ukuran ICO" },
   "svg-viewer": { name: "Penampil & Konverter SVG", summary: "Lihat file SVG dan ekspor ke PNG, JPEG, atau WebP" },
   "monochrome": { name: "Hitam/Putih & Monokrom", summary: "Konversi gambar ke grayscale, hitam & putih, atau dithered" },

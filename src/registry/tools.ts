@@ -1657,6 +1657,18 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'raw-to-image',
+    name: 'Camera RAW to JPG/PNG',
+    category: 'Image',
+    route: '/tools/raw-to-image',
+    keywords: ['raw', 'camera raw', 'dng', 'arw', 'cr2', 'cr3', 'nef', 'orf', 'raf', 'rw2', 'jpg', 'jpeg', 'png', 'convert', 'libraw', 'dcraw', 'sony', 'canon', 'nikon', 'samsung expert raw', 'foto raw', 'konversi raw', 'ubah raw ke jpg'],
+    icon: Aperture,
+    summary: 'Convert Camera RAW photos (DNG, ARW, CR2, NEF…) to JPG or PNG',
+    load: () => import('@/islands/image/RawToImage'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'image-viewer',
     name: 'Image Viewer & Metadata',
     category: 'Image',

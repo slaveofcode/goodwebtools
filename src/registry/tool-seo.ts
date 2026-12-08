@@ -2601,6 +2601,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Will converting lose photo quality?', a: 'JPG is a lossy format, but at a high quality setting the difference is hard to see. Use the quality slider to keep more detail, or lower it for smaller files.' },
     ],
   },
+  'raw-to-image': {
+    title: 'Camera RAW to JPG/PNG Converter Online — DNG, ARW, CR2, NEF',
+    description: 'Convert Camera RAW photos (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2) to JPG or PNG with LibRaw, free. Runs in your browser; your photos never leave your device.',
+    intro: 'Camera RAW to JPG/PNG runs LibRaw (dcraw_emu) on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) to develop RAW photos from Sony, Canon, Nikon, Fujifilm, Olympus, Panasonic, Pentax, Samsung and Adobe DNG into ordinary JPG or PNG files. Convert one photo or a whole batch (several files download as one ZIP), choose camera or automatic white balance, and optionally half size for speed. Your photos are processed on your device and are never uploaded. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once. It applies default settings and is not a replacement for a RAW editor.',
+    howTo: [
+      'Drop one or more RAW photos onto the box, or click to browse for them.',
+      'Choose JPG or PNG, the white balance, and half size if you want a faster, smaller result.',
+      'Press Convert and wait (the first use downloads the Linux system once); press Cancel to stop.',
+      'Download the file, or all results as one ZIP when you converted several photos.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. The photos are developed in a Linux system inside your browser tab and never go to a server.' },
+      { q: 'Which RAW formats are supported?', a: 'DNG (including Samsung Expert RAW), ARW, CR2, CR3, NEF, NRW, ORF, RAF, RW2, PEF and SRW. Support for a very new camera depends on the LibRaw version bundled in the Linux system.' },
+      { q: 'Will the result look like my camera JPG?', a: 'Not exactly. The conversion uses LibRaw defaults (8-bit sRGB output with the camera or automatic white balance) and none of your camera\'s picture styles, so colours and contrast can differ from the in-camera JPG.' },
+    ],
+  },
   'image-viewer': {
     title: 'Free Image Viewer Tool — Dimensions & EXIF',
     description: 'A free online tool to view any image and read its dimensions, type, EXIF orientation, GPS and ICO sizes. Runs in your browser — images are never uploaded.',
@@ -6356,6 +6372,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bisakah saya mengonversi banyak foto HEIC sekaligus?', a: 'Ya. Jatuhkan sebanyak mungkin file .heic atau .heif, konversi sekaligus, dan unduh satu per satu atau semuanya sebagai satu arsip ZIP.' },
       { q: 'Apakah bekerja di Windows, Mac, dan Android?', a: 'Ya. Berjalan di browser modern mana pun di sistem operasi apa pun — tanpa perlu iPhone atau perangkat lunak Apple untuk membuka foto.' },
       { q: 'Apakah konversi menurunkan kualitas foto?', a: 'JPG adalah format lossy, tetapi pada pengaturan kualitas tinggi perbedaannya sulit terlihat. Gunakan penggeser kualitas untuk mempertahankan lebih banyak detail, atau turunkan untuk berkas yang lebih kecil.' },
+    ],
+  },
+  'raw-to-image': {
+    title: 'Konverter Camera RAW ke JPG/PNG Online — DNG, ARW, CR2, NEF',
+    description: 'Konversi foto Camera RAW (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2) ke JPG atau PNG dengan LibRaw, gratis. Berjalan di browser; foto Anda tidak pernah keluar dari perangkat.',
+    intro: 'Camera RAW ke JPG/PNG menjalankan LibRaw (dcraw_emu) di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) untuk mengembangkan foto RAW dari Sony, Canon, Nikon, Fujifilm, Olympus, Panasonic, Pentax, Samsung, dan Adobe DNG menjadi file JPG atau PNG biasa. Konversi satu foto atau satu batch (beberapa file diunduh sebagai satu ZIP), pilih white balance kamera atau otomatis, dan opsional setengah ukuran agar lebih cepat. Foto Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali. Tool ini memakai pengaturan bawaan dan bukan pengganti editor RAW.',
+    howTo: [
+      'Letakkan satu atau beberapa foto RAW ke dalam kotak, atau klik untuk menelusuri file.',
+      'Pilih JPG atau PNG, white balance, dan setengah ukuran jika ingin hasil yang lebih cepat dan kecil.',
+      'Tekan Konversi dan tunggu (pemakaian pertama mengunduh sistem Linux sekali); tekan Batal untuk menghentikan.',
+      'Unduh file-nya, atau semua hasil sebagai satu ZIP jika Anda mengonversi beberapa foto.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Foto dikembangkan di sistem Linux di dalam tab browser Anda dan tidak pernah dikirim ke server.' },
+      { q: 'Format RAW apa saja yang didukung?', a: 'DNG (termasuk Samsung Expert RAW), ARW, CR2, CR3, NEF, NRW, ORF, RAF, RW2, PEF, dan SRW. Dukungan untuk kamera yang sangat baru bergantung pada versi LibRaw di sistem Linux.' },
+      { q: 'Apakah hasilnya sama dengan JPG dari kamera?', a: 'Tidak persis. Konversi memakai pengaturan bawaan LibRaw (keluaran sRGB 8-bit dengan white balance kamera atau otomatis) tanpa gaya gambar kamera Anda, sehingga warna dan kontras bisa berbeda dari JPG bawaan kamera.' },
     ],
   },
   'image-viewer': {

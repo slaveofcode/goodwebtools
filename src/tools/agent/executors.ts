@@ -603,6 +603,34 @@ export const AGENT_EXECUTORS: AgentExecutor[] = [
     },
   },
   {
+    toolId: 'raw-to-image', description: 'Convert a Camera RAW photo (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2…) to JPG or PNG with LibRaw',
+    match: re(/\braw\b.*(photo|image|picture|file)|camera raw|\.(dng|arw|cr2|cr3|nef|orf|raf|rw2)\b|\b(dng|arw|cr2|cr3|nef|orf|raf|rw2)\b/i),
+    files: [{ key: 'file', accept: '.dng,.arw,.cr2,.cr3,.nef,.nrw,.orf,.raf,.rw2,.pef,.srw', label: 'RAW photo' }],
+    params: [{ key: 'format', type: 'string', label: 'Format (jpg/png)', default: 'jpg' }],
+    execute: async ({ files, params }, onProgress) => {
+      const { dcrawArgs, decodePpm, encodeImageData, isRawName, rawOutName } = await import('@/tools/image/raw.lib');
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const { checkInputSize, safeName } = await import('@/services/unkernel/engine.lib');
+      const { isMobileDevice } = await import('@/tools/media/run-media.lib');
+      const file = files.file;
+      if (!isRawName(file.name)) throw new Error('unsupported input — use a Camera RAW file (.dng, .arw, .cr2, .cr3, .nef, .orf, .raf, .rw2…)');
+      const fmt = String(params.format ?? 'jpg').toLowerCase().replace('jpeg', 'jpg');
+      if (fmt !== 'jpg' && fmt !== 'png') throw new Error(`unsupported format "${params.format}" — use jpg or png`);
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) throw new Error(tooBig);
+      const inName = safeName(file.name);
+      const { args, outName } = dcrawArgs(inName, { wb: 'camera' });
+      onProgress?.(0.1, 'starting Linux');
+      const engine = await getEngine();
+      onProgress?.(0.5, 'developing the RAW photo');
+      const r = await runOrThrow(engine, 'dcraw_emu', args, { files: { [inName]: new Uint8Array(await file.arrayBuffer()) }, outputs: [outName] });
+      const ppm = r.files[outName];
+      if (!ppm || ppm.length === 0) throw new Error('LibRaw produced no output');
+      const blob = await encodeImageData(decodePpm(ppm), fmt);
+      return { blob, filename: rawOutName(file.name, fmt), text: `converted to ${fmt.toUpperCase()} — ${humanSize(blob.size)}` };
+    },
+  },
+  {
     toolId: 'document-convert', description: 'Convert a document (Markdown, Word, ODT, EPUB, HTML, RST, LaTeX, text) to another format with Pandoc — docx, odt, epub, html, md, rst, latex or txt',
     match: re(/pandoc|(markdown|\bmd\b|docx|word|odt|epub|rst|latex).*\b(to|into|as)\b.*\b(docx|word|odt|epub|html|markdown|\bmd\b|rst|latex|plain text|txt)\b|(convert|change|turn|export).*\b(markdown|docx|odt|epub|rst|latex)\b.*\b(file|document|doc)\b/i),
     files: [{ key: 'file', accept: '.md,.markdown,.docx,.odt,.epub,.html,.htm,.rst,.tex,.txt', label: 'Document' }],
