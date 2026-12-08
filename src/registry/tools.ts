@@ -725,6 +725,18 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'ssh-keygen',
+    name: 'SSH Key Generator',
+    category: 'Dev',
+    route: '/tools/ssh-keygen',
+    keywords: ['ssh', 'ssh key', 'ssh-keygen', 'openssh', 'ed25519', 'rsa', 'ecdsa', 'public key', 'private key', 'key pair', 'github ssh key', 'gitlab', 'authorized_keys', 'id_rsa', 'fingerprint', 'kunci ssh', 'buat kunci ssh', 'kunci publik'],
+    icon: KeySquare,
+    summary: 'Generate Ed25519, RSA 4096 or ECDSA SSH key pairs with OpenSSH',
+    load: () => import('@/islands/dev/SshKeygen'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'word-counter',
     name: 'Word Counter',
     category: 'Dev',

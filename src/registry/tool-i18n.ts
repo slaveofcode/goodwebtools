@@ -74,6 +74,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "linux-terminal": { name: "Terminal Linux", summary: "Shell Alpine Linux sungguhan yang berjalan di browser Anda; file tetap di perangkat Anda" },
   "gpg-tool": { name: "Enkripsi & Tanda Tangan PGP", summary: "Buat kunci PGP lalu enkripsi, dekripsi, tanda tangani, dan verifikasi dengan GnuPG" },
   "openssl-tool": { name: "Sertifikat SSL & CSR", summary: "Buat CSR atau sertifikat tertanda tangan sendiri dan baca isi sertifikat dengan OpenSSL" },
+  "ssh-keygen": { name: "Pembuat Kunci SSH", summary: "Buat pasangan kunci SSH Ed25519, RSA 4096, atau ECDSA dengan OpenSSH" },
   "translator": { name: "Penerjemah Offline (Inggris \u21c4 Indonesia)", summary: "Terjemahkan Inggris \u21c4 Indonesia di perangkat Anda \u2014 privat, bisa offline" },
   "word-counter": { name: "Penghitung Kata", summary: "Hitung kata, karakter, kalimat & waktu baca" },
   "case-converter": { name: "Konverter Case", summary: "Konversi teks antara UPPER, lower, Title, camel, snake & kebab case" },

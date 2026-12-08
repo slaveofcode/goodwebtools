@@ -737,6 +737,21 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Will browsers trust a self-signed certificate?', a: 'Not by default. Use it for development or an internal service and add it to the trust store of the devices that need it; for a public site, send the CSR to a certificate authority.' },
     ],
   },
+  'ssh-keygen': {
+    title: 'SSH Key Generator Online — Ed25519, RSA 4096, ECDSA, Free',
+    description: 'Generate an SSH key pair for GitHub, GitLab or your servers with an optional passphrase, free. OpenSSH ssh-keygen runs in your browser; your private key never leaves your device.',
+    intro: 'SSH Key Generator runs OpenSSH ssh-keygen on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Choose Ed25519, RSA 4096 or ECDSA, add an optional comment and passphrase, and get the public key, its SHA256 fingerprint and both key files named the way OpenSSH names them (id_ed25519, id_rsa, id_ecdsa). The private key is generated on your device and is never uploaded or stored: download it before you leave the tab. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Choose a key type (Ed25519 is the best default), add a comment such as your email, and set a passphrase if you want one.',
+      'Press Generate key pair, then copy the public key and download the private key and the .pub file.',
+      'Move both files to ~/.ssh/, run chmod 600 on the private key, and add the public key to GitHub, GitLab or the authorized_keys file on your server.',
+    ],
+    faqs: [
+      { q: 'Is my private key uploaded?', a: 'No. ssh-keygen runs in a Linux system inside your browser tab, so the key is made on your device and never goes to a server. It is not stored either, so download it right away.' },
+      { q: 'Which key type should I choose?', a: 'Ed25519 is short, fast and supported by current GitHub, GitLab and OpenSSH versions. Choose RSA 4096 only for older systems; it can take 10 seconds or more to generate. ECDSA uses the 256-bit nistp256 curve.' },
+      { q: 'Do I need a passphrase?', a: 'It is strongly recommended. Without one, anyone who gets the private key file can use it. A passphrase must have at least 5 characters.' },
+    ],
+  },
   'translator': {
     title: "English to Indonesian Translator — Private & Offline, Free",
     description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and after a one-time model download it works offline.",
@@ -4587,6 +4602,21 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah kunci privat saya diunggah?', a: 'Tidak. OpenSSL berjalan di sistem Linux di dalam tab browser Anda, jadi kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. Kunci juga tidak disimpan, jadi segera unduh.' },
       { q: 'Jenis kunci apa yang bisa dibuat?', a: 'ECDSA P-256, RSA 2048, dan RSA 4096. RSA 4096 bisa memakan 10 detik atau lebih di perangkat yang lebih lambat.' },
       { q: 'Apakah browser memercayai sertifikat tertanda tangan sendiri?', a: 'Tidak secara bawaan. Pakai untuk pengembangan atau layanan internal dan tambahkan ke penyimpanan kepercayaan perangkat yang membutuhkannya; untuk situs publik, kirim CSR ke otoritas sertifikat.' },
+    ],
+  },
+  'ssh-keygen': {
+    title: 'Pembuat Kunci SSH Online — Ed25519, RSA 4096, ECDSA, Gratis',
+    description: 'Buat pasangan kunci SSH untuk GitHub, GitLab, atau server Anda dengan frasa sandi opsional, gratis. ssh-keygen dari OpenSSH berjalan di browser; kunci privat Anda tidak pernah keluar dari perangkat.',
+    intro: 'Pembuat Kunci SSH menjalankan ssh-keygen dari OpenSSH di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Pilih Ed25519, RSA 4096, atau ECDSA, tambahkan komentar dan frasa sandi jika mau, lalu dapatkan kunci publik, sidik jari SHA256-nya, dan kedua file kunci dengan nama yang dipakai OpenSSH (id_ed25519, id_rsa, id_ecdsa). Kunci privat dibuat di perangkat Anda dan tidak pernah diunggah atau disimpan: unduh sebelum meninggalkan tab. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Pilih jenis kunci (Ed25519 pilihan bawaan terbaik), isi komentar seperti email Anda, dan atur frasa sandi jika mau.',
+      'Tekan Buat pasangan kunci, lalu salin kunci publik dan unduh kunci privat serta file .pub.',
+      'Pindahkan kedua file ke ~/.ssh/, jalankan chmod 600 pada kunci privat, lalu tambahkan kunci publik ke GitHub, GitLab, atau file authorized_keys di server Anda.',
+    ],
+    faqs: [
+      { q: 'Apakah kunci privat saya diunggah?', a: 'Tidak. ssh-keygen berjalan di sistem Linux di dalam tab browser Anda, jadi kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. Kunci juga tidak disimpan, jadi segera unduh.' },
+      { q: 'Jenis kunci mana yang sebaiknya dipilih?', a: 'Ed25519 pendek, cepat, dan didukung GitHub, GitLab, serta OpenSSH versi terkini. Pilih RSA 4096 hanya untuk sistem lama; pembuatannya bisa memakan 10 detik atau lebih. ECDSA memakai kurva nistp256 256-bit.' },
+      { q: 'Apakah saya perlu frasa sandi?', a: 'Sangat disarankan. Tanpa frasa sandi, siapa pun yang mendapat file kunci privat bisa memakainya. Frasa sandi minimal 5 karakter.' },
     ],
   },
   'translator': {
