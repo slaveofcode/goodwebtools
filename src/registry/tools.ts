@@ -701,6 +701,18 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'gpg-tool',
+    name: 'PGP Encrypt & Sign',
+    category: 'Dev',
+    route: '/tools/gpg-tool',
+    keywords: ['pgp', 'gpg', 'gnupg', 'openpgp', 'encrypt', 'decrypt', 'sign', 'verify', 'signature', 'clearsign', 'key pair', 'public key', 'private key', 'keygen', 'enkripsi pgp', 'dekripsi', 'tanda tangan digital', 'kunci publik'],
+    icon: KeyRound,
+    summary: 'Generate PGP keys and encrypt, decrypt, sign and verify with GnuPG',
+    load: () => import('@/islands/dev/GpgTool'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
     id: 'word-counter',
     name: 'Word Counter',
     category: 'Dev',

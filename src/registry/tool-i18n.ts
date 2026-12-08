@@ -72,6 +72,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "ppn-pph-calculator": { name: "Kalkulator PPN & PPh", summary: "Hitung PPN dan potongan PPh Indonesia pada faktur" },
   "document-convert": { name: "Konverter Dokumen", summary: "Konversi Markdown, Word, ODT, EPUB, HTML, RST & LaTeX dengan Pandoc" },
   "linux-terminal": { name: "Terminal Linux", summary: "Shell Alpine Linux sungguhan yang berjalan di browser Anda; file tetap di perangkat Anda" },
+  "gpg-tool": { name: "Enkripsi & Tanda Tangan PGP", summary: "Buat kunci PGP lalu enkripsi, dekripsi, tanda tangani, dan verifikasi dengan GnuPG" },
   "translator": { name: "Penerjemah Offline (Inggris \u21c4 Indonesia)", summary: "Terjemahkan Inggris \u21c4 Indonesia di perangkat Anda \u2014 privat, bisa offline" },
   "word-counter": { name: "Penghitung Kata", summary: "Hitung kata, karakter, kalimat & waktu baca" },
   "case-converter": { name: "Konverter Case", summary: "Konversi teks antara UPPER, lower, Title, camel, snake & kebab case" },
