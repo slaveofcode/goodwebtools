@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -709,6 +709,30 @@ export const tools: ToolDef[] = [
     icon: KeyRound,
     summary: 'Generate PGP keys and encrypt, decrypt, sign and verify with GnuPG',
     load: () => import('@/islands/dev/GpgTool'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
+    id: 'openssl-tool',
+    name: 'SSL Certificate & CSR',
+    category: 'Dev',
+    route: '/tools/openssl-tool',
+    keywords: ['ssl', 'tls', 'openssl', 'certificate', 'csr', 'x509', 'self-signed', 'san', 'decode certificate', 'csr generator', 'private key', 'pem', 'https', 'sertifikat', 'sertifikat ssl', 'buat csr'],
+    icon: ShieldCheck,
+    summary: 'Create a CSR or self-signed certificate and decode certificates with OpenSSL',
+    load: () => import('@/islands/dev/OpensslTool'),
+    needsIsolation: true,
+    status: 'beta'
+  },
+  {
+    id: 'ssh-keygen',
+    name: 'SSH Key Generator',
+    category: 'Dev',
+    route: '/tools/ssh-keygen',
+    keywords: ['ssh', 'ssh key', 'ssh-keygen', 'openssh', 'ed25519', 'rsa', 'ecdsa', 'public key', 'private key', 'key pair', 'github ssh key', 'gitlab', 'authorized_keys', 'id_rsa', 'fingerprint', 'kunci ssh', 'buat kunci ssh', 'kunci publik'],
+    icon: KeySquare,
+    summary: 'Generate Ed25519, RSA 4096 or ECDSA SSH key pairs with OpenSSH',
+    load: () => import('@/islands/dev/SshKeygen'),
     needsIsolation: true,
     status: 'beta'
   },
@@ -2144,6 +2168,18 @@ export const tools: ToolDef[] = [
     summary: 'Split a large file into parts, or rejoin them (client-side)',
     load: () => import('@/islands/files/FileSplit'),
     status: 'stable'
+  },
+  {
+    id: 'font-convert',
+    name: 'Font Converter',
+    category: 'Files',
+    route: '/tools/font-convert',
+    keywords: ['font', 'convert font', 'ttf', 'otf', 'woff', 'woff2', 'webfont', 'web font', 'subset', 'font subset', 'pyftsubset', 'fonttools', 'truetype', 'opentype', 'konversi font', 'ubah font', 'font web'],
+    icon: Type,
+    summary: 'Convert fonts between TTF, OTF, WOFF and WOFF2, with optional subsetting',
+    load: () => import('@/islands/files/FontConvert'),
+    needsIsolation: true,
+    status: 'beta'
   },
   {
     id: 'hash',

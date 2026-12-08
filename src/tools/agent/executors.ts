@@ -631,6 +631,39 @@ export const AGENT_EXECUTORS: AgentExecutor[] = [
     },
   },
   {
+    toolId: 'font-convert', description: 'Convert a font between TTF, OTF, WOFF and WOFF2 with fontTools, optionally keeping only some characters (subset)',
+    match: re(/\b(font|typeface)\b.*\b(convert|woff2?|ttf|otf|subset)\b|\b(convert|subset)\b.*\b(font|typeface)\b|\.(ttf|otf|woff2?)\b|\b(ttf|otf|woff2?)\b/i),
+    files: [{ key: 'file', accept: '.ttf,.otf,.woff,.woff2', label: 'Font' }],
+    params: [
+      { key: 'format', type: 'string', label: 'Format (woff2/woff/plain)', default: 'woff2' },
+      { key: 'subset', type: 'string', label: 'Keep only these characters (optional)', default: '' },
+    ],
+    execute: async ({ files, params }, onProgress) => {
+      const { fontArgs, fontOutName, detectOutline, isFontName, fmtBytes } = await import('@/tools/files/font.lib');
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const { checkInputSize, safeName } = await import('@/services/unkernel/engine.lib');
+      const { isMobileDevice } = await import('@/tools/media/run-media.lib');
+      const file = files.file;
+      if (!isFontName(file.name)) throw new Error('unsupported input — use a .ttf, .otf, .woff or .woff2 font');
+      const fmt = String(params.format ?? 'woff2').toLowerCase();
+      if (fmt !== 'woff2' && fmt !== 'woff' && fmt !== 'plain') throw new Error(`unsupported format "${params.format}" — use woff2, woff or plain`);
+      const subset = String(params.subset ?? '');
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) throw new Error(tooBig);
+      const inName = safeName(file.name);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const to = fmt === 'plain' ? (detectOutline(bytes) ?? 'ttf') : fmt;
+      const { cmd, args, outName } = fontArgs(inName, to, subset || undefined);
+      onProgress?.(0.1, 'starting Linux');
+      const engine = await getEngine();
+      onProgress?.(0.5, 'converting the font');
+      const r = await runOrThrow(engine, cmd, args, { files: { [inName]: bytes }, outputs: [outName] });
+      const out = r.files[outName];
+      if (!out || out.length === 0) throw new Error('fontTools produced no output');
+      return { blob: new Blob([out as BlobPart], { type: 'font/' + to }), filename: fontOutName(file.name, to, !!subset), text: `converted to ${to.toUpperCase()} — ${fmtBytes(file.size)} → ${fmtBytes(out.length)}` };
+    },
+  },
+  {
     toolId: 'document-convert', description: 'Convert a document (Markdown, Word, ODT, EPUB, HTML, RST, LaTeX, text) to another format with Pandoc — docx, odt, epub, html, md, rst, latex or txt',
     match: re(/pandoc|(markdown|\bmd\b|docx|word|odt|epub|rst|latex).*\b(to|into|as)\b.*\b(docx|word|odt|epub|html|markdown|\bmd\b|rst|latex|plain text|txt)\b|(convert|change|turn|export).*\b(markdown|docx|odt|epub|rst|latex)\b.*\b(file|document|doc)\b/i),
     files: [{ key: 'file', accept: '.md,.markdown,.docx,.odt,.epub,.html,.htm,.rst,.tex,.txt', label: 'Document' }],

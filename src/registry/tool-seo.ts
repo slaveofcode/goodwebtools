@@ -722,6 +722,51 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Which key type does it make?', a: 'An Ed25519 key for signing and certifying, with a Curve25519 subkey for encryption, the modern default in GnuPG. Keys do not expire.' },
     ],
   },
+  'openssl-tool': {
+    title: 'SSL Certificate & CSR Generator Online — OpenSSL in Your Browser, Free',
+    description: 'Create a CSR and private key or a self-signed SSL/TLS certificate with SANs, and decode any certificate or CSR, free. OpenSSL runs in your browser; your keys never leave your device.',
+    intro: 'SSL Certificate & CSR runs OpenSSL on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Create a certificate signing request and private key to send to a certificate authority, make a self-signed certificate for development or an internal service, add subject alternative names for domains, wildcards and IP addresses, and decode any PEM or DER certificate or CSR to read its subject, issuer, validity and extensions. Keys are generated on your device and are never uploaded or stored: download the private key before you leave the tab. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Open Create CSR or Self-signed certificate, enter the common name, add any extra domains or IP addresses, and choose a key type.',
+      'Press the button, then copy or download the CSR or certificate and the private key.',
+      'To read a certificate or CSR, open Decode, paste the PEM or choose a .pem, .crt, .cer or .csr file, and press Decode.',
+    ],
+    faqs: [
+      { q: 'Is my private key uploaded?', a: 'No. OpenSSL runs in a Linux system inside your browser tab, so the key is made on your device and never goes to a server. It is not stored either, so download it right away.' },
+      { q: 'Which key types can I make?', a: 'ECDSA P-256, RSA 2048 and RSA 4096. RSA 4096 can take 10 seconds or more on a slower device.' },
+      { q: 'Will browsers trust a self-signed certificate?', a: 'Not by default. Use it for development or an internal service and add it to the trust store of the devices that need it; for a public site, send the CSR to a certificate authority.' },
+    ],
+  },
+  'ssh-keygen': {
+    title: 'SSH Key Generator Online — Ed25519, RSA 4096, ECDSA, Free',
+    description: 'Generate an SSH key pair for GitHub, GitLab or your servers with an optional passphrase, free. OpenSSH ssh-keygen runs in your browser; your private key never leaves your device.',
+    intro: 'SSH Key Generator runs OpenSSH ssh-keygen on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Choose Ed25519, RSA 4096 or ECDSA, add an optional comment and passphrase, and get the public key, its SHA256 fingerprint and both key files named the way OpenSSH names them (id_ed25519, id_rsa, id_ecdsa). The private key is generated on your device and is never uploaded or stored: download it before you leave the tab. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Choose a key type (Ed25519 is the best default), add a comment such as your email, and set a passphrase if you want one.',
+      'Press Generate key pair, then copy the public key and download the private key and the .pub file.',
+      'Move both files to ~/.ssh/, run chmod 600 on the private key, and add the public key to GitHub, GitLab or the authorized_keys file on your server.',
+    ],
+    faqs: [
+      { q: 'Is my private key uploaded?', a: 'No. ssh-keygen runs in a Linux system inside your browser tab, so the key is made on your device and never goes to a server. It is not stored either, so download it right away.' },
+      { q: 'Which key type should I choose?', a: 'Ed25519 is short, fast and supported by current GitHub, GitLab and OpenSSH versions. Choose RSA 4096 only for older systems; it can take 10 seconds or more to generate. ECDSA uses the 256-bit nistp256 curve.' },
+      { q: 'Do I need a passphrase?', a: 'It is strongly recommended. Without one, anyone who gets the private key file can use it. A passphrase must have at least 5 characters.' },
+    ],
+  },
+  'font-convert': {
+    title: 'Font Converter Online — TTF, OTF, WOFF, WOFF2 and Subsetting, Free',
+    description: 'Convert fonts between TTF, OTF, WOFF and WOFF2 and keep only the characters you need, free. fontTools runs in your browser; your fonts never leave your device.',
+    intro: 'Font Converter runs fontTools on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Wrap a TTF or OTF as WOFF or WOFF2 for the web, unwrap a web font back to a plain font file, and optionally subset the font to just the characters you type, which can shrink it dramatically. You see the size before and after, and several fonts download as one ZIP. It does not convert TrueType outlines to CFF outlines or back. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Drop one or more TTF, OTF, WOFF or WOFF2 files.',
+      'Choose WOFF2, WOFF or a plain font file. To make the file smaller, type or paste the characters to keep, or press Keep basic Latin.',
+      'Press Convert font and download the result. The sizes before and after are shown.',
+    ],
+    faqs: [
+      { q: 'Are my fonts uploaded?', a: 'No. fontTools runs in a Linux system inside your browser tab, so the fonts are converted on your device and never go to a server.' },
+      { q: 'Can I convert TTF to OTF?', a: 'Not by changing outlines. A plain output keeps the font\'s own type: TrueType fonts save as .ttf and CFF fonts as .otf. Converting between TrueType and CFF outlines is not supported.' },
+      { q: 'What does subsetting do?', a: 'It removes every character you do not list, so a font used for a logo or a few headings can drop from hundreds of kilobytes to a few. Text that uses a removed character will fall back to another font.' },
+    ],
+  },
   'translator': {
     title: "English to Indonesian Translator — Private & Offline, Free",
     description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and after a one-time model download it works offline.",
@@ -4557,6 +4602,51 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah kunci saya diunggah?', a: 'Tidak. GnuPG berjalan di sistem Linux di dalam tab browser Anda, jadi kunci, passphrase, dan pesan tidak pernah dikirim ke server.' },
       { q: 'Apakah kunci saya disimpan?', a: 'Tidak. Kunci hanya ada di halaman dan hilang saat tab ditutup atau dimuat ulang, jadi unduh kunci publik dan kunci rahasia segera setelah dibuat.' },
       { q: 'Jenis kunci apa yang dibuat?', a: 'Kunci Ed25519 untuk menandatangani dan mensertifikasi, dengan subkunci Curve25519 untuk enkripsi, bawaan modern GnuPG. Kunci tidak kedaluwarsa.' },
+    ],
+  },
+  'openssl-tool': {
+    title: 'Pembuat Sertifikat SSL & CSR Online — OpenSSL di Browser, Gratis',
+    description: 'Buat CSR dan kunci privat atau sertifikat SSL/TLS tertanda tangan sendiri dengan SAN, serta baca isi sertifikat atau CSR, gratis. OpenSSL berjalan di browser; kunci Anda tidak pernah keluar dari perangkat.',
+    intro: 'Sertifikat SSL & CSR menjalankan OpenSSL di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Buat permintaan penandatanganan sertifikat dan kunci privat untuk dikirim ke otoritas sertifikat, buat sertifikat tertanda tangan sendiri untuk pengembangan atau layanan internal, tambahkan subject alternative name untuk domain, wildcard, dan alamat IP, lalu baca isi sertifikat atau CSR berformat PEM maupun DER untuk melihat subjek, penerbit, masa berlaku, dan ekstensinya. Kunci dibuat di perangkat Anda dan tidak pernah diunggah atau disimpan: unduh kunci privat sebelum meninggalkan tab. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Buka Buat CSR atau Sertifikat tertanda tangan sendiri, isi common name, tambahkan domain atau alamat IP lain jika perlu, lalu pilih jenis kunci.',
+      'Tekan tombolnya, lalu salin atau unduh CSR atau sertifikat dan kunci privatnya.',
+      'Untuk membaca sertifikat atau CSR, buka Baca isi, tempel PEM atau pilih file .pem, .crt, .cer, atau .csr, lalu tekan Baca isi.',
+    ],
+    faqs: [
+      { q: 'Apakah kunci privat saya diunggah?', a: 'Tidak. OpenSSL berjalan di sistem Linux di dalam tab browser Anda, jadi kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. Kunci juga tidak disimpan, jadi segera unduh.' },
+      { q: 'Jenis kunci apa yang bisa dibuat?', a: 'ECDSA P-256, RSA 2048, dan RSA 4096. RSA 4096 bisa memakan 10 detik atau lebih di perangkat yang lebih lambat.' },
+      { q: 'Apakah browser memercayai sertifikat tertanda tangan sendiri?', a: 'Tidak secara bawaan. Pakai untuk pengembangan atau layanan internal dan tambahkan ke penyimpanan kepercayaan perangkat yang membutuhkannya; untuk situs publik, kirim CSR ke otoritas sertifikat.' },
+    ],
+  },
+  'ssh-keygen': {
+    title: 'Pembuat Kunci SSH Online — Ed25519, RSA 4096, ECDSA, Gratis',
+    description: 'Buat pasangan kunci SSH untuk GitHub, GitLab, atau server Anda dengan frasa sandi opsional, gratis. ssh-keygen dari OpenSSH berjalan di browser; kunci privat Anda tidak pernah keluar dari perangkat.',
+    intro: 'Pembuat Kunci SSH menjalankan ssh-keygen dari OpenSSH di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Pilih Ed25519, RSA 4096, atau ECDSA, tambahkan komentar dan frasa sandi jika mau, lalu dapatkan kunci publik, sidik jari SHA256-nya, dan kedua file kunci dengan nama yang dipakai OpenSSH (id_ed25519, id_rsa, id_ecdsa). Kunci privat dibuat di perangkat Anda dan tidak pernah diunggah atau disimpan: unduh sebelum meninggalkan tab. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Pilih jenis kunci (Ed25519 pilihan bawaan terbaik), isi komentar seperti email Anda, dan atur frasa sandi jika mau.',
+      'Tekan Buat pasangan kunci, lalu salin kunci publik dan unduh kunci privat serta file .pub.',
+      'Pindahkan kedua file ke ~/.ssh/, jalankan chmod 600 pada kunci privat, lalu tambahkan kunci publik ke GitHub, GitLab, atau file authorized_keys di server Anda.',
+    ],
+    faqs: [
+      { q: 'Apakah kunci privat saya diunggah?', a: 'Tidak. ssh-keygen berjalan di sistem Linux di dalam tab browser Anda, jadi kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. Kunci juga tidak disimpan, jadi segera unduh.' },
+      { q: 'Jenis kunci mana yang sebaiknya dipilih?', a: 'Ed25519 pendek, cepat, dan didukung GitHub, GitLab, serta OpenSSH versi terkini. Pilih RSA 4096 hanya untuk sistem lama; pembuatannya bisa memakan 10 detik atau lebih. ECDSA memakai kurva nistp256 256-bit.' },
+      { q: 'Apakah saya perlu frasa sandi?', a: 'Sangat disarankan. Tanpa frasa sandi, siapa pun yang mendapat file kunci privat bisa memakainya. Frasa sandi minimal 5 karakter.' },
+    ],
+  },
+  'font-convert': {
+    title: 'Konverter Font Online — TTF, OTF, WOFF, WOFF2 dan Subset, Gratis',
+    description: 'Konversi font antara TTF, OTF, WOFF, dan WOFF2 serta simpan hanya karakter yang dibutuhkan, gratis. fontTools berjalan di browser; font Anda tidak keluar dari perangkat.',
+    intro: 'Konverter Font menjalankan fontTools di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Bungkus TTF atau OTF menjadi WOFF atau WOFF2 untuk web, buka kembali font web menjadi file font biasa, dan bila perlu buat subset berisi hanya karakter yang Anda ketik sehingga ukurannya bisa menyusut drastis. Ukuran sebelum dan sesudah ditampilkan, dan beberapa font diunduh sebagai satu ZIP. Tool ini tidak mengubah outline TrueType menjadi CFF atau sebaliknya. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Letakkan satu atau beberapa file TTF, OTF, WOFF, atau WOFF2.',
+      'Pilih WOFF2, WOFF, atau file font biasa. Untuk memperkecil file, ketik atau tempel karakter yang ingin disimpan, atau tekan Simpan Latin dasar.',
+      'Tekan Konversi font lalu unduh hasilnya. Ukuran sebelum dan sesudah ditampilkan.',
+    ],
+    faqs: [
+      { q: 'Apakah font saya diunggah?', a: 'Tidak. fontTools berjalan di sistem Linux di dalam tab browser Anda, jadi font dikonversi di perangkat Anda dan tidak pernah dikirim ke server.' },
+      { q: 'Bisakah saya mengonversi TTF ke OTF?', a: 'Tidak dengan mengubah outline. Keluaran biasa mempertahankan jenis font aslinya: font TrueType disimpan sebagai .ttf dan font CFF sebagai .otf. Konversi antara outline TrueType dan CFF tidak didukung.' },
+      { q: 'Apa fungsi subset?', a: 'Subset membuang semua karakter yang tidak Anda tulis, sehingga font untuk logo atau beberapa judul bisa turun dari ratusan kilobyte menjadi beberapa kilobyte. Teks yang memakai karakter yang dibuang akan memakai font lain.' },
     ],
   },
   'translator': {
