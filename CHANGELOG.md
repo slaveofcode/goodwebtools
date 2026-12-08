@@ -14,6 +14,7 @@ All notable changes to GoodWebTools are documented here.
 - **Arduino Uploader (beta):** upload a compiled .hex sketch to an Arduino Uno, Nano, Mega or Leonardo with the real avrdude, running in a Linux system in your browser tab (unkernel) and talking to your board through Web Serial (desktop Chrome or Edge), with a live avrdude log. Your sketch never leaves your device.
 - **Android ADB & Fastboot (beta):** run the real adb and fastboot on an Android phone, in a Linux system in your browser tab (unkernel) with the phone attached through WebUSB (desktop Chrome or Edge). Quick actions list devices, install an APK, read the phone model and reboot to the bootloader or from fastboot, with a live log. Your files and phone data never leave your device.
 - **Code Scratchpad, Run (beta):** with the Linux engine switch on, run Python (.py) and shell (.sh) files from your tabs in a Linux system in your browser tab (unkernel). All open files are available to the script, with stdout, stderr and the exit code shown and a Stop button. No internet inside, and your code never leaves your device.
+- **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ## Website & extension — October–November 2026
 

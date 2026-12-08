@@ -4,7 +4,13 @@ import { createRunner, type RunnerFs, type RunnerVm } from './runner';
 function stubFs(): RunnerFs {
   const m = new Map<string, Uint8Array>();
   return {
-    list: () => [...m.keys()].map((k) => k.slice(1)),
+    list: (d) => {
+      const base = d === '/' ? '/' : d + '/';
+      const names = new Set<string>();
+      for (const k of m.keys()) if (k.startsWith(base)) names.add(k.slice(base.length).split('/')[0]);
+      return [...names];
+    },
+    stat: (p) => (m.has(p) ? { type: 'file' } : [...m.keys()].some((k) => k.startsWith(p + '/')) ? { type: 'dir' } : undefined),
     rm: (p) => { m.delete(p); },
     writeFile: (p, b) => { m.set(p, b); },
     exists: (p) => m.has(p),
@@ -20,6 +26,25 @@ describe('createRunner', () => {
     const r = await createRunner(vm, fs, () => false)('x', [], { outputs: ['out.txt', 'nope'] });
     expect(r.exitCode).toBe(-1);
     expect(Object.keys(r.files)).toEqual(['out.txt']);
+  });
+
+  it('returns every file under outputDir, keyed relative to it', async () => {
+    const fs = stubFs();
+    const vm: RunnerVm = { exec: vi.fn(async () => {
+      fs.writeFile('/out/a.txt', new Uint8Array([1]));
+      fs.writeFile('/out/sub/b.txt', new Uint8Array([2]));
+      fs.writeFile('/other.txt', new Uint8Array([3]));
+      return ok;
+    }) };
+    const r = await createRunner(vm, fs, () => false)('x', [], { outputDir: 'out' });
+    expect(Object.keys(r.files).sort()).toEqual(['a.txt', 'sub/b.txt']);
+    expect([...r.files['sub/b.txt']]).toEqual([2]);
+  });
+
+  it('returns no files for a missing outputDir', async () => {
+    const vm: RunnerVm = { exec: vi.fn(async () => ok) };
+    const r = await createRunner(vm, stubFs(), () => false)('x', [], { outputDir: 'out' });
+    expect(r.files).toEqual({});
   });
 
   it('rejects an already-aborted signal before exec', async () => {

@@ -1,8 +1,10 @@
 /** Run/queue/abort orchestration, separated from the SDK so it can be tested with stubs. */
 import type { RunIO, RunResult } from './engine';
+import { walkFiles } from './engine.lib';
 
 export interface RunnerFs {
   list(path: string): string[];
+  stat(path: string): { type: string } | undefined;
   rm(path: string, opts: { recursive: boolean; force: boolean }): void;
   writeFile(path: string, bytes: Uint8Array): void;
   exists(path: string): boolean;
@@ -93,6 +95,10 @@ export function createRunner(vm: RunnerVm, fs: RunnerFs, isStopped: () => boolea
       if (io.onOutput && !vm.spawn) io.onOutput(r.stdout + r.stderr);
       const files: Record<string, Uint8Array> = {};
       for (const name of io.outputs ?? []) if (fs.exists('/' + name)) files[name] = fs.readFile('/' + name);
+      if (io.outputDir) {
+        const dir = io.outputDir.replace(/^\/+|\/+$/g, '');
+        for (const rel of walkFiles(fs, dir)) files[rel.slice(dir.length + 1)] = fs.readFile('/' + rel);
+      }
       return { stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode ?? -1, files };
     } finally {
       io.signal?.removeEventListener('abort', onAbort);

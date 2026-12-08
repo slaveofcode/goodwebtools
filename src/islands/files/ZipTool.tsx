@@ -1,8 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, X, FileArchive } from 'lucide-react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
+import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
+import { useUnkernelSupport } from '@/components/unkernel/useSupport';
+import { useUnkernelEnabled } from '@/stores/unkernel.store';
+import { checkInputSize, stderrTail, uniqueNames } from '@/services/unkernel/engine.lib';
+import { isMobileDevice } from '@/tools/media/run-media.lib';
+import { sevenCreateArgs } from '@/tools/files/sevenzip.lib';
 import { downloadService } from '@/services/download';
 import { formatBytes } from '@/tools/image/canvas.lib';
 import { createZip, extractZip, type ZipEntry } from '@/tools/files/zip.lib';
@@ -27,6 +33,16 @@ const TR: Record<Lang, {
   reading: string;
   fileCount: (n: number) => string;
   download: string;
+  format: string;
+  level: string;
+  levelFast: string;
+  levelNormal: string;
+  levelMax: string;
+  password: string;
+  passwordHelp: string;
+  create7z: (n: number) => string;
+  sevenFailed: string;
+  noOutput: string;
 }> = {
   en: {
     createZip: 'Create ZIP',
@@ -45,6 +61,16 @@ const TR: Record<Lang, {
     reading: 'reading…',
     fileCount: (n) => `${n} file${n === 1 ? '' : 's'}`,
     download: 'Download',
+    format: 'Format',
+    level: 'Compression',
+    levelFast: 'Fast',
+    levelNormal: 'Normal',
+    levelMax: 'Maximum',
+    password: 'Password (optional)',
+    passwordHelp: 'A password encrypts the contents and the file names.',
+    create7z: (n) => `Create 7z (${n} file${n === 1 ? '' : 's'})`,
+    sevenFailed: 'Could not create the .7z archive.',
+    noOutput: 'The Linux engine produced no archive.',
   },
   id: {
     createZip: 'Buat ZIP',
@@ -63,6 +89,16 @@ const TR: Record<Lang, {
     reading: 'membaca…',
     fileCount: (n) => `${n} file`,
     download: 'Unduh',
+    format: 'Format',
+    level: 'Kompresi',
+    levelFast: 'Cepat',
+    levelNormal: 'Normal',
+    levelMax: 'Maksimum',
+    password: 'Kata sandi (opsional)',
+    passwordHelp: 'Kata sandi mengenkripsi isi dan nama file.',
+    create7z: (n) => `Buat 7z (${n} file)`,
+    sevenFailed: 'Tidak dapat membuat arsip .7z.',
+    noOutput: 'Mesin Linux tidak menghasilkan arsip.',
   },
 };
 
@@ -78,6 +114,17 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
   const [archiveName, setArchiveName] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [format, setFormat] = useState<'zip' | '7z'>('zip');
+  const [level, setLevel] = useState<1 | 5 | 9>(5);
+  const [password, setPassword] = useState('');
+  const abort = useRef<AbortController | null>(null);
+  // .7z is offered only while the global switch is on AND this browser supports the Linux engine.
+  const [unkernelOn] = useUnkernelEnabled();
+  const support = useUnkernelSupport();
+  const engineOn = unkernelOn && support?.ok === true;
+  const use7z = engineOn && format === '7z';
+
+  useEffect(() => () => abort.current?.abort(), []);
 
   useEffect(() => {
     setItems([]);
@@ -93,11 +140,38 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
 
   const removeItem = (id: string) => setItems(prev => prev.filter(i => i.id !== id));
 
+  const make7z = async () => {
+    const ac = new AbortController();
+    abort.current = ac;
+    try {
+      const total = items.reduce((sum, i) => sum + i.file.size, 0);
+      const tooBig = checkInputSize(total, isMobileDevice());
+      if (tooBig) { setError(tooBig); return; }
+      const names = uniqueNames(items.map(i => i.file.name));
+      const files: Record<string, Uint8Array> = {};
+      for (let i = 0; i < items.length; i++) files[names[i]] = new Uint8Array(await items[i].file.arrayBuffer());
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const engine = await getEngine();
+      if (ac.signal.aborted) return;
+      const out = 'archive.7z';
+      const r = await runOrThrow(engine, '7zz', sevenCreateArgs(out, names, { password: password || undefined, level }), { files, outputs: [out], signal: ac.signal });
+      const bytes = r.files[out];
+      if (!bytes || bytes.length === 0) { setError(`${t.noOutput} ${stderrTail(r.stderr)}`.trim()); return; }
+      await downloadService.download(new Blob([bytes as BlobPart], { type: 'application/x-7z-compressed' }), out);
+    } catch (e) {
+      if (ac.signal.aborted || (e as Error)?.name === 'AbortError') return;
+      setError(`${t.sevenFailed} ${(e as { stderrTail?: string }).stderrTail ?? ''}`.trim());
+    } finally {
+      if (abort.current === ac) abort.current = null;
+    }
+  };
+
   const makeZip = async () => {
     if (items.length === 0) return;
     setBusy(true);
     setError('');
     try {
+      if (use7z) { await make7z(); return; }
       const zipEntries: ZipEntry[] = await Promise.all(
         items.map(async ({ file }) => ({ name: file.name, data: new Uint8Array(await file.arrayBuffer()) }))
       );
@@ -135,6 +209,7 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
 
   return (
     <div className="space-y-4">
+      <UnkernelToggle lang={lang} toolId="zip" />
       <div className="flex gap-2">
         <Button variant={mode === 'create' ? 'primary' : 'secondary'} aria-pressed={mode === 'create'} onClick={() => setMode('create')}>
           <FileArchive className="h-4 w-4" />
@@ -169,9 +244,57 @@ export default function ZipTool({ lang = 'en' }: { lang?: Lang }) {
             </ul>
           )}
 
+          {engineOn && (
+            <div className="space-y-2 border-2 border-border p-3">
+              <div className="flex flex-wrap items-end gap-4">
+                <label className="space-y-1 text-sm font-bold">
+                  <span className="block">{t.format}</span>
+                  <select
+                    value={format}
+                    onChange={e => setFormat(e.target.value as 'zip' | '7z')}
+                    disabled={busy}
+                    className="block border-2 border-border bg-background px-2 py-1.5 text-sm font-normal"
+                  >
+                    <option value="zip">.zip</option>
+                    <option value="7z">.7z (beta)</option>
+                  </select>
+                </label>
+                {format === '7z' && (
+                  <>
+                    <label className="space-y-1 text-sm font-bold">
+                      <span className="block">{t.level}</span>
+                      <select
+                        value={level}
+                        onChange={e => setLevel(Number(e.target.value) as 1 | 5 | 9)}
+                        disabled={busy}
+                        className="block border-2 border-border bg-background px-2 py-1.5 text-sm font-normal"
+                      >
+                        <option value={1}>{t.levelFast}</option>
+                        <option value={5}>{t.levelNormal}</option>
+                        <option value={9}>{t.levelMax}</option>
+                      </select>
+                    </label>
+                    <label className="space-y-1 text-sm font-bold">
+                      <span className="block">{t.password}</span>
+                      <input
+                        type="password"
+                        autoComplete="new-password"
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                        disabled={busy}
+                        className="block border-2 border-border bg-background px-2 py-1.5 text-sm font-normal"
+                      />
+                    </label>
+                  </>
+                )}
+              </div>
+              {format === '7z' && <p className="text-xs text-muted-foreground">{t.passwordHelp}</p>}
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={makeZip} disabled={items.length === 0 || busy}>
-              {busy ? t.zipping : t.createZipCount(items.length)}
+              {busy ? t.zipping : use7z ? t.create7z(items.length) : t.createZipCount(items.length)}
             </Button>
             {items.length > 0 && (
               <>
