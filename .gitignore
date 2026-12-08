@@ -45,3 +45,6 @@ docs/superpowers/specs/2026-08-09-api-client-design.md
 /blob-report/
 /playwright/.cache/
 dist-extension/
+
+# unkernel image build outputs (scripts/unkernel/build-image.sh) — never committed
+scripts/unkernel/out/

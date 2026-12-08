@@ -1,0 +1,61 @@
+name: unkernel image
+
+# Builds gwt-1.erofs, the Linux disk image the unkernel-based tools boot
+# (scripts/unkernel/build-image.sh), checks every program in it on the real
+# unkernel kernel (scripts/unkernel/check-image.mjs) and uploads the image and
+# gwt-1.json as an artifact. The owner copies them to public/models/unkernel/
+# and runs `npm run sync:r2`; the image is never committed.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/unkernel/**'
+      - '.github/workflows/unkernel-image.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install erofs-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y erofs-utils
+
+      # Root: the image keeps the base's owners and setuid bits, and apk
+      # installs as root.
+      - name: Build the image
+        run: sudo env "PATH=$PATH" scripts/unkernel/build-image.sh
+
+      - name: Check the image on the unkernel kernel
+        run: sudo env "PATH=$PATH" node scripts/unkernel/check-image.mjs
+
+      - name: Size
+        run: |
+          size=$(stat -c %s scripts/unkernel/out/gwt-1.erofs)
+          echo "gwt-1.erofs: $size bytes ($((size / 1048576)) MiB)"
+          {
+            echo "### gwt-1.erofs: $((size / 1048576)) MiB"
+            echo '```json'
+            cat scripts/unkernel/out/gwt-1.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gwt-1
+          path: |
+            scripts/unkernel/out/gwt-1.erofs
+            scripts/unkernel/out/gwt-1.json
+          compression-level: 0
+          if-no-files-found: error
