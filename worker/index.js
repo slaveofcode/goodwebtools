@@ -14,6 +14,18 @@
 export { SignalRoom } from './signal-room.js';
 import { handleReport } from './report.js';
 
+/** Parse a single `Range: bytes=…` header into an R2 range (`{offset,length}`, `{offset}`
+ *  or `{suffix}`), or null when absent/unsupported (served as a whole GET). */
+export function parseRange(header) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec((header || '').trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null;
+  if (m[1] === '') return Number(m[2]) === 0 ? null : { suffix: Number(m[2]) };
+  const offset = Number(m[1]);
+  if (m[2] === '') return { offset };
+  const end = Number(m[2]);
+  return end < offset ? null : { offset, length: end - offset + 1 };
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -170,14 +182,30 @@ export default {
         return new Response('Method not allowed', { status: 405 });
       }
       const key = decodeURIComponent(url.pathname.slice('/models/'.length));
-      const object = await env.MODELS.get(key);
+      const range = parseRange(request.headers.get('range'));
+      let object;
+      try {
+        object = await env.MODELS.get(key, range ? { range } : undefined);
+      } catch (e) {
+        // R2 rejects a range that starts past the end of the object.
+        const meta = range ? await env.MODELS.head(key) : null;
+        if (!meta) throw e;
+        return new Response(null, { status: 416, headers: { 'content-range': `bytes */${meta.size}` } });
+      }
       if (!object || !object.body) return new Response('Model not found', { status: 404 });
 
       const headers = new Headers();
       object.writeHttpMetadata(headers);
       headers.set('etag', object.httpEtag);
+      headers.set('accept-ranges', 'bytes');
       // Models are immutable and versioned by filename — cache hard.
       headers.set('cache-control', 'public, max-age=31536000, immutable');
+      if (range && object.range) {
+        const { offset, length } = object.range;
+        headers.set('content-range', `bytes ${offset}-${offset + length - 1}/${object.size}`);
+        headers.set('content-length', String(length));
+        return new Response(object.body, { status: 206, headers });
+      }
       return new Response(object.body, { headers });
     }
 
