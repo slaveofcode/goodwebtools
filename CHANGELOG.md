@@ -7,6 +7,8 @@ All notable changes to GoodWebTools are documented here.
 ### Added
 - **Linux Terminal (beta):** a real Alpine Linux shell in a browser tab, powered by unkernel (Linux compiled to WebAssembly). Python, BusyBox, OpenSSL, GnuPG, pandoc and more are installed; upload files into /mnt/io and download results. No internet inside, and nothing leaves your device.
 - **Document Converter (beta):** convert Markdown, Word, OpenDocument, EPUB, HTML, reStructuredText, LaTeX and plain text with Pandoc, running in a Linux system in your browser tab (unkernel). Optional table of contents and standalone HTML. Your file never leaves your device.
+- **PDF to PDF/A (beta):** convert a PDF to PDF/A-1b, 2b or 3b with Ghostscript, running in a Linux system in your browser tab (unkernel). Your file never leaves your device.
+- **Compress PDF, Maximum (beta):** with the Linux engine switch on, a new Maximum level compresses with Ghostscript, with an optional grayscale mode; if the result is not smaller, your original is kept.
 
 ## Website & extension — October–November 2026
 

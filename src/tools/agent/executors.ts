@@ -466,6 +466,33 @@ export const AGENT_EXECUTORS: AgentExecutor[] = [
     },
   },
   {
+    toolId: 'pdf-to-pdfa', description: 'Convert a PDF to PDF/A (archival PDF) with Ghostscript — level 1b, 2b or 3b',
+    match: re(/pdf\s*\/\s*a\b|pdf-a\b|\bpdfa\b|archiv(al|e|ing).*pdf|pdf.*archiv(al|e|ing)/i),
+    files: [{ key: 'file', accept: '.pdf,application/pdf', label: 'PDF' }],
+    params: [{ key: 'level', type: 'string', label: 'PDF/A level (1b/2b/3b)', default: '2b' }],
+    execute: async ({ files, params }, onProgress) => {
+      const { pdfaArgs, PDFA_LEVELS } = await import('@/tools/pdf/ghostscript.lib');
+      const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
+      const { checkInputSize, safeName } = await import('@/services/unkernel/engine.lib');
+      const { isMobileDevice } = await import('@/tools/media/run-media.lib');
+      const file = files.file;
+      const raw = String(params.level ?? '2b').toLowerCase().replace(/^pdf\/?a-?/, '');
+      const level = PDFA_LEVELS.find(l => l === raw || l[0] === raw);
+      if (!level) throw new Error(`unsupported level "${params.level}" — use ${PDFA_LEVELS.join(', ')}`);
+      const tooBig = checkInputSize(file.size, isMobileDevice());
+      if (tooBig) throw new Error(tooBig);
+      const inName = safeName(file.name);
+      const { args, outName } = pdfaArgs(inName, level);
+      onProgress?.(0.1, 'starting Linux');
+      const engine = await getEngine();
+      onProgress?.(0.5, 'converting with Ghostscript');
+      const r = await runOrThrow(engine, 'gs', args, { files: { [inName]: new Uint8Array(await file.arrayBuffer()) }, outputs: [outName] });
+      const out = r.files[outName];
+      if (!out || out.length === 0) throw new Error('Ghostscript produced no output');
+      return { blob: new Blob([out as BlobPart], { type: 'application/pdf' }), filename: outName, text: `converted to PDF/A-${level} — ${humanSize(out.length)}` };
+    },
+  },
+  {
     toolId: 'pdf-rotate', description: 'Rotate every page of a PDF (90, 180 or 270 degrees)', match: re(/rotate.*pdf|pdf.*rotate|turn.*pdf/i),
     files: [{ key: 'file', accept: '.pdf,application/pdf', label: 'PDF' }],
     params: [{ key: 'degrees', type: 'number', label: 'Degrees (90/180/270)', default: 90 }],

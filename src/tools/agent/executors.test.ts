@@ -197,3 +197,33 @@ describe('document-convert executor', () => {
     }
   });
 });
+
+describe('pdf-to-pdfa executor', () => {
+  it('scopes for PDF/A requests, not plain PDF ones', () => {
+    expect(scopeExecutors('convert this pdf to pdf/a').map(e => e.toolId)).toContain('pdf-to-pdfa');
+    expect(scopeExecutors('make this pdf archival').map(e => e.toolId)).toContain('pdf-to-pdfa');
+    expect(scopeExecutors('compress this pdf').map(e => e.toolId)).not.toContain('pdf-to-pdfa');
+    expect(scopeExecutors('merge pdf a and pdf b').map(e => e.toolId)).not.toContain('pdf-to-pdfa');
+  });
+  it('declares a "level" param defaulting to 2b', () => {
+    const e = executorFor('pdf-to-pdfa')!;
+    expect(e.params).toEqual([expect.objectContaining({ key: 'level', default: '2b' })]);
+  });
+  it('runs gs in the engine with the right level and returns the PDF/A file', async () => {
+    const out = new TextEncoder().encode('PDFA');
+    (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__ = [
+      { match: '^gs -dPDFA=2 .* -sOutputFile=a-pdfa\\.pdf a\\.pdf$', files: { 'a-pdfa.pdf': out } },
+      { match: '^gs -dPDFA=3 ', exitCode: 1, stderr: 'boom' },
+    ];
+    try {
+      const e = executorFor('pdf-to-pdfa')!;
+      const r = await e.execute({ files: { file: new File(['%PDF'], 'a.pdf') }, params: {} });
+      expect(r.filename).toBe('a-pdfa.pdf');
+      expect(await r.blob!.text()).toBe('PDFA');
+      await expect(e.execute({ files: { file: new File(['%PDF'], 'a.pdf') }, params: { level: '3b' } })).rejects.toThrow(/boom/);
+      await expect(e.execute({ files: { file: new File(['%PDF'], 'a.pdf') }, params: { level: '4b' } })).rejects.toThrow(/unsupported level/);
+    } finally {
+      delete (window as unknown as Record<string, unknown>).__E2E_UNKERNEL__;
+    }
+  });
+});

@@ -2477,6 +2477,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does the compress PDF tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps compressing PDFs with no internet connection.' },
     ],
   },
+  'pdf-to-pdfa': {
+    title: 'PDF to PDF/A Converter Online — PDF/A-1b, 2b, 3b with Ghostscript',
+    description: 'Convert a PDF to PDF/A-1b, PDF/A-2b or PDF/A-3b for long-term archiving with Ghostscript, free. Runs in your browser; your file never leaves your device.',
+    intro: 'PDF to PDF/A runs Ghostscript on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly) to convert a PDF into PDF/A, the archival PDF format used for records and long-term storage. Choose PDF/A-1b, 2b or 3b. Your document is processed on your device and is never uploaded. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once. The result is not checked with a PDF/A validator.',
+    howTo: [
+      'Drop a PDF onto the box or click to browse for one.',
+      'Choose the PDF/A level; 2b suits most uses.',
+      'Press Convert to PDF/A and wait for Ghostscript to finish (the first use downloads the Linux system once).',
+      'Download the PDF/A file, or press Cancel to stop a long conversion.',
+    ],
+    faqs: [
+      { q: 'Is my file uploaded?', a: 'No. The conversion runs in a Linux system inside your browser tab and the file never goes to a server.' },
+      { q: 'Which PDF/A level should I pick?', a: 'PDF/A-2b is the usual choice. Use 1b when an archive asks for the oldest and most widely accepted level, and 3b when the PDF carries embedded files such as an invoice XML.' },
+      { q: 'Is the result guaranteed to be valid PDF/A?', a: 'Ghostscript converts the file and drops features that PDF/A does not allow, but the result is not checked with a PDF/A validator here. If an archive requires proof of conformance, validate the output with a dedicated validator.' },
+    ],
+  },
   'pdf-protect': {
     title: 'Free Protect PDF Tool — Add Password AES-256',
     description: 'A free online tool to password-protect a PDF with AES-256 encryption. Runs entirely in your browser — your PDF is never uploaded.',
@@ -6216,6 +6232,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Mengapa ukuran PDF saya nyaris tidak menyusut?', a: 'PDF yang sebagian besar berupa teks atau grafik vektor sudah terkompres dengan baik, jadi hanya sedikit yang bisa dihilangkan. Tool ini paling hemat pada PDF yang banyak berisi gambar seperti hasil scan dan dokumen penuh foto.' },
       { q: 'Apakah kompresi akan menurunkan kualitas?', a: 'Prosesnya mengompres ulang stream, gambar, dan font serta menghapus objek yang tidak terpakai untuk memangkas ukuran. Konten teks dan vektor tetap tajam; halaman yang didominasi gambar mungkin di-encode ulang untuk menghemat ruang.' },
       { q: 'Apakah tool compress PDF bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, PDF tetap dapat dikompres tanpa koneksi internet.' },
+    ],
+  },
+  'pdf-to-pdfa': {
+    title: 'Konverter PDF ke PDF/A Online — PDF/A-1b, 2b, 3b dengan Ghostscript',
+    description: 'Konversi PDF ke PDF/A-1b, PDF/A-2b, atau PDF/A-3b untuk pengarsipan jangka panjang dengan Ghostscript, gratis. Berjalan di browser; file Anda tidak pernah keluar dari perangkat.',
+    intro: 'PDF ke PDF/A menjalankan Ghostscript di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly) untuk mengubah PDF menjadi PDF/A, format PDF untuk arsip dan penyimpanan jangka panjang. Pilih PDF/A-1b, 2b, atau 3b. Dokumen Anda diproses di perangkat dan tidak pernah diunggah. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali. Hasilnya tidak diperiksa dengan validator PDF/A.',
+    howTo: [
+      'Letakkan PDF ke dalam kotak atau klik untuk menelusuri file.',
+      'Pilih tingkat PDF/A; 2b cocok untuk kebanyakan keperluan.',
+      'Tekan Konversi ke PDF/A dan tunggu Ghostscript selesai (pemakaian pertama mengunduh sistem Linux sekali).',
+      'Unduh file PDF/A, atau tekan Batal untuk menghentikan konversi yang lama.',
+    ],
+    faqs: [
+      { q: 'Apakah file saya diunggah?', a: 'Tidak. Konversi berjalan di sistem Linux di dalam tab browser Anda dan file tidak pernah dikirim ke server.' },
+      { q: 'Tingkat PDF/A mana yang sebaiknya dipilih?', a: 'PDF/A-2b adalah pilihan umum. Pakai 1b jika arsip meminta tingkat tertua dan paling banyak diterima, dan 3b jika PDF membawa file tersemat seperti XML faktur.' },
+      { q: 'Apakah hasilnya pasti PDF/A yang valid?', a: 'Ghostscript mengonversi file dan membuang fitur yang tidak diizinkan PDF/A, tetapi hasilnya tidak diperiksa dengan validator PDF/A di sini. Jika arsip mensyaratkan bukti kesesuaian, validasi hasilnya dengan validator khusus.' },
     ],
   },
   'pdf-protect': {

@@ -148,6 +148,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "pdf-delete": { name: "Hapus Halaman PDF", summary: "Hapus halaman dari PDF" },
   "pdf-watermark": { name: "Watermark PDF", summary: "Tambahkan watermark teks diagonal ke PDF" },
   "pdf-compress": { name: "Kompres PDF", summary: "Perkecil ukuran file PDF" },
+  "pdf-to-pdfa": { name: "PDF ke PDF/A", summary: "Konversi PDF ke PDF/A untuk pengarsipan dengan Ghostscript" },
   "pdf-protect": { name: "Proteksi PDF", summary: "Tambahkan kata sandi ke PDF (AES-256)" },
   "pdf-unlock": { name: "Buka Kunci PDF", summary: "Hapus kata sandi dari PDF" },
   "pdf-repair": { name: "Perbaiki PDF", summary: "Perbaiki PDF yang rusak agar bisa dibuka kembali (client-side)" },
