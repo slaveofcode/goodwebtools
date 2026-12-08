@@ -5,6 +5,7 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **PGP Encrypt & Sign (beta):** generate Ed25519/Curve25519 PGP key pairs and encrypt, decrypt, clear-sign and verify text or files with GnuPG, running in a Linux system in your browser tab (unkernel). Keys, passphrases and messages never leave your device, and nothing is stored after you close the tab.
 - **Linux Terminal (beta):** a real Alpine Linux shell in a browser tab, powered by unkernel (Linux compiled to WebAssembly). Python, BusyBox, OpenSSL, GnuPG, pandoc and more are installed; upload files into /mnt/io and download results. No internet inside, and nothing leaves your device.
 - **Document Converter (beta):** convert Markdown, Word, OpenDocument, EPUB, HTML, reStructuredText, LaTeX and plain text with Pandoc, running in a Linux system in your browser tab (unkernel). Optional table of contents and standalone HTML. Your file never leaves your device.
 - **PDF to PDF/A (beta):** convert a PDF to PDF/A-1b, 2b or 3b with Ghostscript, running in a Linux system in your browser tab (unkernel). Your file never leaves your device.

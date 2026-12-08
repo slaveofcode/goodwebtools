@@ -1,6 +1,6 @@
 /** Argument builders for the 7zz (7-Zip) program in the Linux engine. Pure, unit-tested. */
 
-/** Extract into `out/` (relative to /mnt/io). `-p` is always passed so 7zz never prompts. */
+/** Extract into `out/` (relative to the run's working directory). `-p` is always passed so 7zz never prompts. */
 export function sevenExtractArgs(archive: string, password?: string): string[] {
   return ['x', '-y', '-oout', archive, password ? '-p' + password : '-p'];
 }

@@ -706,6 +706,22 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is it a real Linux?', a: 'Yes. It runs the real Linux kernel, compiled to WebAssembly, with an Alpine Linux system on top. Programs are the normal Alpine builds.' },
     ],
   },
+  'gpg-tool': {
+    title: 'PGP Encrypt, Decrypt & Sign Online — GnuPG in Your Browser, Free',
+    description: 'Generate PGP key pairs and encrypt, decrypt, clear-sign and verify text or files with GnuPG, free. Runs in your browser; your keys, passphrases and messages never leave your device.',
+    intro: 'PGP Encrypt & Sign runs GnuPG on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Generate an Ed25519 and Curve25519 key pair, encrypt a message or file to someone\'s public key, decrypt what was sent to you, clear-sign text, and verify a signature. Keys, passphrases and messages are processed on your device and are never uploaded. Nothing is stored after you close the tab, so download your keys. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari; the first use downloads the Linux system once.',
+    howTo: [
+      'Open Generate key pair, enter a name, an email and an optional passphrase, and download the public and secret keys.',
+      'To encrypt, paste the recipient\'s public key, type a message or choose a file, and press Encrypt.',
+      'To decrypt or sign, paste your secret key and passphrase, add the message, and press Decrypt or Sign.',
+      'To verify, paste the signer\'s public key and the signed message, then press Verify signature.',
+    ],
+    faqs: [
+      { q: 'Are my keys uploaded?', a: 'No. GnuPG runs in a Linux system inside your browser tab, so keys, passphrases and messages never go to a server.' },
+      { q: 'Are my keys saved?', a: 'No. Keys exist only on the page and are gone when you close or reload the tab, so download your public and secret keys right after you generate them.' },
+      { q: 'Which key type does it make?', a: 'An Ed25519 key for signing and certifying, with a Curve25519 subkey for encryption, the modern default in GnuPG. Keys do not expire.' },
+    ],
+  },
   'translator': {
     title: "English to Indonesian Translator — Private & Offline, Free",
     description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and after a one-time model download it works offline.",
@@ -4525,6 +4541,22 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah file saya diunggah?', a: 'Tidak. Unggah hanya menyalin file ke sistem Linux yang berjalan di tab browser Anda. Tidak ada yang dikirim ke server, dan semuanya dihapus saat Anda meninggalkan halaman.' },
       { q: 'Bisakah memasang paket atau memakai internet?', a: 'Tidak. Terminal tidak punya akses jaringan, jadi apk, pip, dan curl tidak bisa mengunduh apa pun. Program yang tercantum di halaman sudah terpasang.' },
       { q: 'Apakah ini Linux sungguhan?', a: 'Ya. Yang berjalan adalah kernel Linux asli yang dikompilasi ke WebAssembly, dengan sistem Alpine Linux di atasnya. Programnya adalah build Alpine biasa.' },
+    ],
+  },
+  'gpg-tool': {
+    title: 'Enkripsi, Dekripsi & Tanda Tangan PGP Online — GnuPG di Browser, Gratis',
+    description: 'Buat pasangan kunci PGP lalu enkripsi, dekripsi, tanda tangani, dan verifikasi teks atau file dengan GnuPG, gratis. Berjalan di browser; kunci, passphrase, dan pesan Anda tidak pernah keluar dari perangkat.',
+    intro: 'Enkripsi & Tanda Tangan PGP menjalankan GnuPG di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Buat pasangan kunci Ed25519 dan Curve25519, enkripsi pesan atau file ke kunci publik seseorang, dekripsi pesan yang dikirim kepada Anda, tanda tangani teks, dan verifikasi tanda tangan. Kunci, passphrase, dan pesan diproses di perangkat Anda dan tidak pernah diunggah. Tidak ada yang disimpan setelah tab ditutup, jadi unduh kunci Anda. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru; pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Buka Buat pasangan kunci, isi nama, email, dan passphrase opsional, lalu unduh kunci publik dan kunci rahasia.',
+      'Untuk mengenkripsi, tempel kunci publik penerima, ketik pesan atau pilih file, lalu tekan Enkripsi.',
+      'Untuk mendekripsi atau menandatangani, tempel kunci rahasia dan passphrase Anda, tambahkan pesan, lalu tekan Dekripsi atau Tanda tangani.',
+      'Untuk memverifikasi, tempel kunci publik penanda tangan dan pesan bertanda tangan, lalu tekan Verifikasi tanda tangan.',
+    ],
+    faqs: [
+      { q: 'Apakah kunci saya diunggah?', a: 'Tidak. GnuPG berjalan di sistem Linux di dalam tab browser Anda, jadi kunci, passphrase, dan pesan tidak pernah dikirim ke server.' },
+      { q: 'Apakah kunci saya disimpan?', a: 'Tidak. Kunci hanya ada di halaman dan hilang saat tab ditutup atau dimuat ulang, jadi unduh kunci publik dan kunci rahasia segera setelah dibuat.' },
+      { q: 'Jenis kunci apa yang dibuat?', a: 'Kunci Ed25519 untuk menandatangani dan mensertifikasi, dengan subkunci Curve25519 untuk enkripsi, bawaan modern GnuPG. Kunci tidak kedaluwarsa.' },
     ],
   },
   'translator': {
