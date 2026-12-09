@@ -103,6 +103,17 @@ describe('REGISTRIES', () => {
     }
   });
 
+  it('lists the observed blob CDN hosts', () => {
+    expect(REGISTRIES['docker.io'].cdn).toContain('production.cloudfront.docker.com');
+    expect(REGISTRIES['public.ecr.aws'].cdn).toEqual(['d2glxqk2uabbnd.cloudfront.net']);
+    expect(REGISTRIES['registry.k8s.io'].cdn).toContain('cdn.registry.k8s.io');
+    expect(REGISTRIES['mcr.microsoft.com'].cdn).toContain('centralus.data.mcr.microsoft.com');
+  });
+
+  it('does not allow all of storage.googleapis.com', () => {
+    expect(isAllowedHost('storage.googleapis.com')).toBe(false);
+  });
+
   it('every cdn entry is a bare hostname', () => {
     for (const reg of Object.values(REGISTRIES)) {
       expect(Array.isArray(reg.cdn)).toBe(true);

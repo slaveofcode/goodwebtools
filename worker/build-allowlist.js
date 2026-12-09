@@ -11,14 +11,23 @@
 
 /**
  * Supported registries, keyed by registry name.
- * Blob CDN lists start from observed pulls and are extended in Task 4.
+ * `cdn` lists the hosts each registry redirects manifest and blob requests to,
+ * logged from real pulls on 2026-12-09 (and, where the registry picks a host
+ * by the client's region, every host its published configuration names).
+ * The registry's own host is always allowed and is not repeated here.
  * @type {Record<string, RegistryEntry>}
  */
 export const REGISTRIES = {
   'docker.io': {
     upstream: 'https://registry-1.docker.io',
     route: 'docker.io.reg.gwt',
-    cdn: ['production.cloudflare.docker.com'],
+    // Blob redirects: Cloudflare, CloudFront and R2 by client location
+    // (the R2 host is the one Docker's allowlist documentation names).
+    cdn: [
+      'production.cloudflare.docker.com',
+      'production.cloudfront.docker.com',
+      'docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com',
+    ],
   },
   'ghcr.io': {
     upstream: 'https://ghcr.io',
@@ -28,27 +37,68 @@ export const REGISTRIES = {
   'quay.io': {
     upstream: 'https://quay.io',
     route: 'quay.io.reg.gwt',
-    cdn: ['cdn01.quay.io', 'cdn02.quay.io', 'cdn03.quay.io'],
+    cdn: ['cdn.quay.io', 'cdn01.quay.io', 'cdn02.quay.io', 'cdn03.quay.io', 'cdn04.quay.io', 'cdn05.quay.io', 'cdn06.quay.io'],
   },
   'gcr.io': {
     upstream: 'https://gcr.io',
     route: 'gcr.io.reg.gwt',
-    cdn: ['storage.googleapis.com'],
+    // gcr.io is served by Artifact Registry: blobs redirect to
+    // https://gcr.io/artifacts-downloads/..., its own host (no
+    // storage.googleapis.com).
+    cdn: [],
   },
   'registry.k8s.io': {
     upstream: 'https://registry.k8s.io',
     route: 'registry.k8s.io.reg.gwt',
-    cdn: [],
+    // Blobs: cdn.registry.k8s.io. Manifests (and blobs it cannot serve
+    // from the CDN): the Artifact Registry region of the archeio instance
+    // that answered (kubernetes/k8s.io infra/gcp/terraform/modules/oci-proxy).
+    cdn: [
+      'cdn.registry.k8s.io',
+      'asia-east1-docker.pkg.dev',
+      'asia-northeast1-docker.pkg.dev',
+      'asia-northeast2-docker.pkg.dev',
+      'asia-south1-docker.pkg.dev',
+      'australia-southeast1-docker.pkg.dev',
+      'europe-north1-docker.pkg.dev',
+      'europe-southwest1-docker.pkg.dev',
+      'europe-west1-docker.pkg.dev',
+      'europe-west10-docker.pkg.dev',
+      'europe-west2-docker.pkg.dev',
+      'europe-west3-docker.pkg.dev',
+      'europe-west4-docker.pkg.dev',
+      'europe-west8-docker.pkg.dev',
+      'europe-west9-docker.pkg.dev',
+      'southamerica-west1-docker.pkg.dev',
+      'us-central1-docker.pkg.dev',
+      'us-east1-docker.pkg.dev',
+      'us-east4-docker.pkg.dev',
+      'us-east5-docker.pkg.dev',
+      'us-south1-docker.pkg.dev',
+      'us-west1-docker.pkg.dev',
+      'us-west2-docker.pkg.dev',
+    ],
   },
   'public.ecr.aws': {
     upstream: 'https://public.ecr.aws',
     route: 'public.ecr.aws.reg.gwt',
-    cdn: [],
+    cdn: ['d2glxqk2uabbnd.cloudfront.net'],
   },
   'mcr.microsoft.com': {
     upstream: 'https://mcr.microsoft.com',
     route: 'mcr.microsoft.com.reg.gwt',
-    cdn: [],
+    // Regional data endpoints (the ones that exist; <region>.data.mcr...).
+    cdn: [
+      'centralus.data.mcr.microsoft.com',
+      'eastus.data.mcr.microsoft.com',
+      'westus.data.mcr.microsoft.com',
+      'westus2.data.mcr.microsoft.com',
+      'westcentralus.data.mcr.microsoft.com',
+      'northeurope.data.mcr.microsoft.com',
+      'westeurope.data.mcr.microsoft.com',
+      'eastasia.data.mcr.microsoft.com',
+      'southeastasia.data.mcr.microsoft.com',
+    ],
   },
 };
 
