@@ -52,6 +52,13 @@ describe('contextFiles', () => {
     const r = contextFiles([f('a.txt'), f('src/b.ts'), f('./c')]);
     expect(r.ok && Object.keys(r.files)).toEqual(['ctx/a.txt', 'ctx/src/b.ts', 'ctx/c']);
   });
+  it('gives an empty context a placeholder .dockerignore so ctx/ exists', () => {
+    const r = contextFiles([]);
+    expect(r.ok && Object.keys(r.files)).toEqual(['ctx/.dockerignore']);
+    expect(r.ok && r.files['ctx/.dockerignore'].length).toBe(0);
+    const some = contextFiles([f('a')]);
+    expect(some.ok && Object.keys(some.files)).toEqual(['ctx/a']);
+  });
   it('refuses traversal, absolute and backslash names', () => {
     for (const p of ['../x', 'a/../../x', '/etc/passwd', 'a\\b', '', 'a/..']) {
       expect(contextFiles([f('ok'), f(p)])).toEqual({ ok: false, reason: 'traversal' });

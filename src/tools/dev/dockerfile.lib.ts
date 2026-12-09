@@ -71,6 +71,10 @@ export function contextFiles(files: { path: string; bytes: Uint8Array }[]): Cont
     if (total > MAX_CONTEXT_BYTES) return { ok: false, reason: 'too-big' };
     out[`ctx/${clean.join('/')}`] = f.bytes;
   }
+  // No context (or an empty folder): build.sh needs the ctx directory to exist, and
+  // the guest only creates directories for the files it is given. An empty
+  // .dockerignore is a no-op context file.
+  if (files.length === 0) out['ctx/.dockerignore'] = new Uint8Array(0);
   return { ok: true, files: out };
 }
 
