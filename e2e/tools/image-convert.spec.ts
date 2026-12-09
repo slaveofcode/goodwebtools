@@ -5,7 +5,7 @@ import { waitForHydration } from '../hydration';
 // Image Converter with RAW support (hybrid), DEV-only scripted engine (window.__E2E_UNKERNEL__).
 test.describe.configure({ timeout: 120_000 });
 
-type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]> };
+type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]>; delayMs?: number };
 
 async function open(page: Page, rules: Rule[], on: boolean, path = '/tools/image-convert/') {
   await page.addInitScript(([r, enabled]) => {
@@ -56,4 +56,19 @@ test('a failing LibRaw run shows its stderr tail', async ({ page }) => {
   await page.locator('input[type=file]').setInputFiles(dng);
   await page.getByRole('button', { name: 'Convert to PNG', exact: true }).click();
   await expect(page.getByTestId('imgconv-stderr')).toContainText('Cannot decode file');
+});
+
+test('an image dropped while a RAW develops never gets the RAW result', async ({ page }) => {
+  await open(page, [{ match: '^dcraw_emu -w shot\\.dng$', files: { 'shot.dng.ppm': ppm }, delayMs: 1_500 }], true);
+  await page.locator('input[type=file]').setInputFiles(dng);
+  await page.getByRole('button', { name: 'Convert to PNG', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toBeVisible();
+  const png = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4c80000000049454e44ae426082', 'hex');
+  await page.locator('input[type=file]').setInputFiles({ name: 'other.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toHaveCount(0);
+  await expect(page.getByText('other.png')).toBeVisible();
+  // Long enough for the old run to have finished had it not been superseded.
+  await page.waitForTimeout(2_500);
+  await expect(page.getByRole('button', { name: /download/i })).toHaveCount(0);
+  await expect(page.getByTestId('imgconv-status')).toHaveCount(0);
 });

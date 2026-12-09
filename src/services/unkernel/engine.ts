@@ -4,7 +4,8 @@
  * an in-memory file system mounted at /mnt/io.
  */
 import { UNKERNEL_IMAGE } from './image';
-import { stderrTail, walkFiles } from './engine.lib';
+import { isEngineToolPath, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
+import { abortError, createEnginePool } from './pool';
 import { createRunner, isRunPath, type RunnerVm } from './runner';
 
 export type EngineProgress = { phase: 'kernel' | 'boot' | 'image'; loaded: number; total?: number };
@@ -33,6 +34,11 @@ export interface RunIO {
   cwd?: string;
   /** Called with output (stdout and stderr, in arrival order) while the program runs. `input` is ignored then. */
   onOutput?: (chunk: string) => void;
+  /**
+   * Keep at most this many characters of each of stdout and stderr: past it the program
+   * is killed and the result has `truncated: true`. Runs on pipes, so `input` is ignored.
+   */
+  maxOutput?: number;
 }
 
 export interface RunResult {
@@ -40,6 +46,8 @@ export interface RunResult {
   stderr: string;
   exitCode: number;
   files: Record<string, Uint8Array>;
+  /** Set when `maxOutput` cut the output off (the program was killed). */
+  truncated?: boolean;
 }
 
 /** An interactive shell on a pty. */
@@ -84,6 +92,12 @@ export interface EngineOptions {
   serial?: boolean;
   usb?: boolean;
   onProgress?: (p: EngineProgress) => void;
+  /**
+   * Cancels this caller's wait (it rejects with an AbortError). When every caller
+   * waiting for a boot in progress has cancelled, the boot itself (download, compile,
+   * boot) is aborted, and an engine that finishes anyway is stopped.
+   */
+  signal?: AbortSignal;
 }
 
 export class UnkernelRunError extends Error {
@@ -105,10 +119,17 @@ export async function runOrThrow(engine: UnkernelEngine, cmd: string, args: stri
   return r;
 }
 
-let supportCache: Promise<{ ok: true } | { ok: false; reason: string }> | null = null;
+let supportCache: Promise<SupportResult> | null = null;
 
-export function unkernelSupport(): Promise<{ ok: true } | { ok: false; reason: string }> {
+/**
+ * The SDK's own `checkSupport()` (loads the SDK). Run before every boot; UI decisions
+ * use the cheap `quickSupport()` from engine.lib instead, so pages do not download the
+ * SDK just to render.
+ */
+export function unkernelSupport(): Promise<SupportResult> {
   supportCache ??= (async () => {
+    const quick = quickSupport();
+    if (!quick.ok) return quick;
     try {
       const { checkSupport } = await import('unkernel/web');
       const r = await checkSupport();
@@ -120,19 +141,44 @@ export function unkernelSupport(): Promise<{ ok: true } | { ok: false; reason: s
   return supportCache;
 }
 
-const engines = new Map<string, Promise<UnkernelEngine>>();
-let hideHooked = false;
+const pool = createEnginePool<UnkernelEngine, EngineProgress>((key, signal, onProgress) =>
+  boot({ serial: key.includes('s'), usb: key.includes('u') }, signal, onProgress, key));
 
-function hookPageHide() {
-  if (hideHooked || typeof window === 'undefined') return;
-  hideHooked = true;
-  window.addEventListener('pagehide', () => {
-    const all = [...engines.values()];
-    engines.clear();
-    for (const p of all) p.then((e) => e.stop()).catch(() => {});
+/**
+ * Aborted (and replaced) when the engines are stopped on navigation, so runs still in
+ * flight on the page being left end as cancelled (AbortError), not as failures.
+ */
+let pageRuns = new AbortController();
+
+/** Abort the runs in flight and stop every engine (booted or booting). */
+function stopAllEngines() {
+  const ac = pageRuns;
+  pageRuns = new AbortController();
+  ac.abort();
+  pool.stopAll();
+}
+
+let lifecycleHooked = false;
+
+/**
+ * Engines live as long as the page uses them: stopped on `pagehide` and, with the
+ * client router, on `astro:before-swap` unless the next page is another Linux-engine
+ * tool (it then reuses the VM). Chosen over an idle timeout: it frees the VM the
+ * moment the user leaves, never stops one a slow tool is still using, and needs no
+ * timer tuning. Islands also abort their own runs on unmount.
+ */
+function hookLifecycle() {
+  if (lifecycleHooked || typeof window === 'undefined') return;
+  lifecycleHooked = true;
+  window.addEventListener('pagehide', stopAllEngines);
+  document.addEventListener('astro:before-swap', (ev) => {
+    const to = (ev as Event & { to?: URL }).to;
+    if (to && isEngineToolPath(to.pathname)) return;
+    stopAllEngines();
   });
 }
 
+/** `a` and `b` combined: aborted as soon as either is. */
 interface E2EWindow {
   __E2E_UNKERNEL__?: import('./fake').FakeRule[];
   /** The commands the scripted engine ran, in order (latest engine). */
@@ -145,26 +191,30 @@ export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
   // it is tree-shaken from production.
   if (import.meta.env.DEV) {
     const rules = (window as unknown as E2EWindow).__E2E_UNKERNEL__;
-    if (rules) return import('./fake').then(({ createFakeEngine }) => {
-      const e = createFakeEngine(rules);
-      (window as unknown as E2EWindow).__E2E_UNKERNEL_CALLS__ = e.calls;
-      return e;
-    });
+    if (rules) {
+      if (opts.signal?.aborted) return Promise.reject(abortError());
+      return import('./fake').then(({ createFakeEngine }) => {
+        const e = createFakeEngine(rules);
+        (window as unknown as E2EWindow).__E2E_UNKERNEL_CALLS__ = e.calls;
+        return e;
+      });
+    }
   }
+  hookLifecycle();
   const key = `${opts.serial ? 's' : ''}${opts.usb ? 'u' : ''}`;
-  let p = engines.get(key);
-  if (!p) {
-    p = boot(opts, () => { if (engines.get(key) === p) engines.delete(key); });
-    engines.set(key, p);
-    // A failed boot must not poison later attempts.
-    p.catch(() => { if (engines.get(key) === p) engines.delete(key); });
-    hookPageHide();
-  }
-  return p;
+  return pool.get(key, { signal: opts.signal, onProgress: opts.onProgress });
 }
 
-async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEngine> {
+async function boot(
+  opts: { serial: boolean; usb: boolean },
+  signal: AbortSignal,
+  onProgress: (p: EngineProgress) => void,
+  key: string,
+): Promise<UnkernelEngine> {
+  const support = await unkernelSupport();
+  if (!support.ok) throw new Error(support.reason);
   const { createKernel, MemoryFs } = await import('unkernel/web');
+  if (signal.aborted) throw abortError();
   const memFs = new MemoryFs();
   const vm = await createKernel({
     distro: UNKERNEL_IMAGE,
@@ -172,12 +222,12 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     mounts: { '/mnt/io': memFs },
     serial: opts.serial,
     usb: opts.usb,
+    signal,
     onProgress: (p) => {
-      if (!opts.onProgress) return;
       if (p.stage === 'download') {
-        opts.onProgress({ phase: p.what === 'kernel' ? 'kernel' : 'image', loaded: p.loaded, total: p.total || undefined });
+        onProgress({ phase: p.what === 'kernel' ? 'kernel' : 'image', loaded: p.loaded, total: p.total || undefined });
       } else {
-        opts.onProgress({ phase: 'boot', loaded: 0 });
+        onProgress({ phase: 'boot', loaded: 0 });
       }
     },
   });
@@ -186,11 +236,15 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
   const stop = async () => {
     if (stopped) return;
     stopped = true;
-    reset();
+    pool.forget(key, engine);
     try { await vm.stop(); } catch { /* already gone */ }
   };
 
-  const run = createRunner(vm as unknown as RunnerVm, memFs, () => stopped);
+  const runner = createRunner(vm as unknown as RunnerVm, memFs, () => stopped);
+  const run = async (cmd: string, args: string[], io: RunIO = {}) => {
+    const [signal, release] = anySignal(pageRuns.signal, io.signal);
+    try { return await runner(cmd, args, { ...io, signal }); } finally { release(); }
+  };
 
   const attachSerial = async (port: unknown) => {
     if (!opts.serial) throw new Error('Serial was not enabled for this engine');
@@ -238,12 +292,12 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     return {
       output,
       write: async (d) => (await ptyP).write(d),
-      resize: (c, r) => { void ptyP.then((p) => p.resize(c, r)); },
+      resize: (c, r) => { ptyP.then((p) => p.resize(c, r)).catch(() => { /* the pty never started: output reports it */ }); },
       close: async () => { await (await ptyP).close(); },
     };
   };
 
-  return {
+  const engine: UnkernelEngine = {
     run,
     spawnShell,
     attachSerial,
@@ -254,6 +308,7 @@ async function boot(opts: EngineOptions, reset: () => void): Promise<UnkernelEng
     vm,
     stop,
   };
+  return engine;
 }
 
 // DEV-only: lets Playwright boot the real kernel and run a command (tree-shaken from

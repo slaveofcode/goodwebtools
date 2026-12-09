@@ -39,6 +39,7 @@ const TR: Record<Lang, {
   stderr: string;
   exitCode: (n: number) => string;
   killed: string;
+  truncated: string;
   noOutput: string;
 }> = {
   en: {
@@ -63,6 +64,7 @@ const TR: Record<Lang, {
     stderr: 'stderr',
     exitCode: (n) => `Exit code ${n}`,
     killed: 'Stopped (killed)',
+    truncated: 'The output passed 1 MB, so it was cut off here and the program was stopped.',
     noOutput: '(no output)',
     helper: (
       <>
@@ -94,6 +96,7 @@ const TR: Record<Lang, {
     stderr: 'stderr',
     exitCode: (n) => `Kode keluar ${n}`,
     killed: 'Dihentikan (dimatikan)',
+    truncated: 'Keluaran melebihi 1 MB, jadi dipotong di sini dan program dihentikan.',
     noOutput: '(tanpa keluaran)',
     helper: (
       <>
@@ -137,6 +140,9 @@ async function writeToHandle(h: FsFileHandle, content: string): Promise<void> {
 let counter = 0;
 const newId = () => `f${Date.now()}-${counter++}`;
 
+/** Characters of stdout (and of stderr) a run keeps (about 1 MB of text). */
+const MAX_OUTPUT = 1_000_000;
+
 function blankFile(): ScratchFile {
   return { id: newId(), name: 'untitled.txt', language: 'plaintext', content: '' };
 }
@@ -156,7 +162,7 @@ export default function CodeScratchpad({ lang = 'en' }: { lang?: Lang }) {
   const support = useUnkernelSupport();
   const [runState, setRunState] = useState<'idle' | 'starting' | 'running'>('idle');
   const [progress, setProgress] = useState<EngineProgress | null>(null);
-  const [runOut, setRunOut] = useState<{ stdout: string; stderr: string; exitCode: number } | null>(null);
+  const [runOut, setRunOut] = useState<{ stdout: string; stderr: string; exitCode: number; truncated: boolean } | null>(null);
   const [runError, setRunError] = useState('');
   const [runStatus, setRunStatus] = useState('');
   const abort = useRef<AbortController | null>(null);
@@ -313,13 +319,14 @@ export default function CodeScratchpad({ lang = 'en' }: { lang?: Lang }) {
     setRunStatus('');
     try {
       const { getEngine } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: (p) => { if (!ac.signal.aborted) setProgress(p); } });
+      const engine = await getEngine({ signal: ac.signal, onProgress: (p) => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       setRunState('running');
       // No onOutput: streaming merges stdout and stderr, and stderr is shown separately in red.
-      const r = await engine.run(cmd.cmd, cmd.args, { files: input, signal: ac.signal });
+      // maxOutput keeps a runaway loop from filling memory: past it the program is stopped.
+      const r = await engine.run(cmd.cmd, cmd.args, { files: input, signal: ac.signal, maxOutput: MAX_OUTPUT });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
-      setRunOut({ stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode });
+      setRunOut({ stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode, truncated: !!r.truncated });
     } catch (e) {
       const err = e as Error & { code?: string };
       if (ac.signal.aborted || err?.name === 'AbortError' || err?.code === 'ABORTED') setRunStatus(t.stopped);
@@ -400,6 +407,7 @@ export default function CodeScratchpad({ lang = 'en' }: { lang?: Lang }) {
           {runOut.stderr && (
             <pre data-testid="run-stderr" aria-label={t.stderr} className="overflow-auto whitespace-pre-wrap break-words text-sm text-red-600 dark:text-red-400">{runOut.stderr}</pre>
           )}
+          {runOut.truncated && <p data-testid="run-truncated" className="text-xs font-bold">{t.truncated}</p>}
           <p data-testid="run-exit" className="text-xs font-bold">{runOut.exitCode === -1 ? t.killed : t.exitCode(runOut.exitCode)}</p>
         </div>
       )}

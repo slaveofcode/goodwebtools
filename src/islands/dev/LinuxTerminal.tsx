@@ -40,6 +40,8 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
   const gen = useRef(0);
   /** The generation of the start still waiting for its engine, if any. */
   const booting = useRef<number | null>(null);
+  /** Cancels the wait for the engine (and the boot itself when nobody else waits). */
+  const bootAbort = useRef<AbortController | null>(null);
 
   /** The terminal, or null when this start went stale or the island unmounted meanwhile. */
   const ensureTerminal = async (id: number) => {
@@ -77,7 +79,10 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
       if (!terminal) return;
       const xt = terminal.term;
       const { getEngine } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: p => { if (id === gen.current) setProgress(p); } });
+      bootAbort.current?.abort();
+      const ac = new AbortController();
+      bootAbort.current = ac;
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (id === gen.current) setProgress(p); } });
       if (id !== gen.current) {
         // Abandoned (unmount or reset) mid-boot: stop the VM unless a newer start
         // waits for, or already runs on, the same cached engine.
@@ -115,6 +120,8 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
 
   const teardown = async () => {
     gen.current++;
+    bootAbort.current?.abort();
+    bootAbort.current = null;
     const s = session.current;
     session.current = null;
     if (!s) return;
@@ -140,7 +147,7 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
     const s = session.current;
     if (!s || !list?.length) return;
     const picked = [...list];
-    const tooBig = checkInputSize(picked.reduce((n, f) => n + f.size, 0), isMobileDevice());
+    const tooBig = checkInputSize(picked.reduce((n, f) => n + f.size, 0), isMobileDevice(), lang);
     if (tooBig) { setStatus(tooBig); return; }
     const names = uniqueNames(picked.map(f => f.name));
     for (let i = 0; i < picked.length; i++) s.engine.putFile(names[i], new Uint8Array(await picked[i].arrayBuffer()));

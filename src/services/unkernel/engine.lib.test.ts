@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles } from './engine.lib';
+import { describe, it, expect, vi } from 'vitest';
+import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, quickSupport, anySignal } from './engine.lib';
+import { tools } from '@/registry/tools';
 
 describe('stderrTail', () => {
   it('keeps short input unchanged', () => {
@@ -59,5 +60,82 @@ describe('walkFiles', () => {
   });
   it('returns nothing for an empty share', () => {
     expect(walkFiles({ list: () => [], stat: () => undefined })).toEqual([]);
+  });
+});
+
+describe('checkInputSize in Indonesian', () => {
+  it('localizes the message', () => {
+    expect(checkInputSize(151e6, true, 'id')).toBe('File terlalu besar untuk mesin Linux beta di perangkat ini (batas 150 MB).');
+    expect(checkInputSize(501e6, false, 'en')).toMatch(/^File is too large/);
+  });
+});
+
+describe('ENGINE_TOOL_IDS', () => {
+  it('lists every needsIsolation tool and only registered tools', () => {
+    const ids = new Set(tools.map(t => t.id));
+    for (const id of ENGINE_TOOL_IDS) expect(ids.has(id)).toBe(true);
+    for (const t of tools.filter(t => t.needsIsolation)) expect(ENGINE_TOOL_IDS).toContain(t.id);
+  });
+  it('matches EN and ID tool pages only', () => {
+    expect(isEngineToolPath('/tools/gpg-tool/')).toBe(true);
+    expect(isEngineToolPath('/id/tools/zip')).toBe(true);
+    expect(isEngineToolPath('/tools/json-formatter/')).toBe(false);
+    expect(isEngineToolPath('/')).toBe(false);
+    expect(isEngineToolPath('/tools/gpg-tool/extra/')).toBe(false);
+  });
+});
+
+describe('quickSupport', () => {
+  const fn = () => {};
+  it('is ok with WebAssembly, BigInt and JSPI', () => {
+    expect(quickSupport({ WebAssembly: { instantiate: fn, Suspending: fn, promising: fn }, BigInt: fn })).toEqual({ ok: true });
+  });
+  it('reports missing JSPI with the SDK wording', () => {
+    expect(quickSupport({ WebAssembly: { instantiate: fn }, BigInt: fn })).toEqual({
+      ok: false, reason: 'WebAssembly.Suspending and WebAssembly.promising not defined (no JSPI)',
+    });
+    expect(quickSupport({ WebAssembly: { instantiate: fn, Suspending: fn }, BigInt: fn })).toEqual({
+      ok: false, reason: 'WebAssembly.promising not defined (no JSPI)',
+    });
+  });
+  it('reports missing WebAssembly and BigInt', () => {
+    expect(quickSupport({})).toEqual({
+      ok: false, reason: 'WebAssembly is unavailable; BigInt is required for 64-bit WebAssembly values',
+    });
+  });
+});
+
+describe('anySignal', () => {
+  const withoutAny = <T>(f: () => T): T => {
+    const any = (AbortSignal as { any?: unknown }).any;
+    (AbortSignal as { any?: unknown }).any = undefined;
+    try { return f(); } finally { (AbortSignal as { any?: unknown }).any = any; }
+  };
+  it('returns the first signal when there is no second', () => {
+    const a = new AbortController();
+    expect(anySignal(a.signal)[0]).toBe(a.signal);
+  });
+  it('aborts on either signal', () => {
+    for (const useAny of [true, false]) {
+      const a = new AbortController(); const b = new AbortController();
+      const [s1] = useAny ? anySignal(a.signal, b.signal) : withoutAny(() => anySignal(a.signal, b.signal));
+      b.abort();
+      expect(s1.aborted).toBe(true);
+      const c = new AbortController(); const d = new AbortController();
+      const [s2] = useAny ? anySignal(c.signal, d.signal) : withoutAny(() => anySignal(c.signal, d.signal));
+      c.abort();
+      expect(s2.aborted).toBe(true);
+    }
+  });
+  it('the fallback drops its listener on the long-lived signal when released', () => {
+    const a = new AbortController();
+    const add = vi.spyOn(a.signal, 'addEventListener');
+    const remove = vi.spyOn(a.signal, 'removeEventListener');
+    const b = new AbortController();
+    const [s, release] = withoutAny(() => anySignal(a.signal, b.signal));
+    release();
+    expect(remove).toHaveBeenCalledWith('abort', add.mock.calls[0][1]);
+    a.abort();
+    expect(s.aborted).toBe(false);
   });
 });

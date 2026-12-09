@@ -51,7 +51,13 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
       const prefix = io.outputDir.replace(/^\/+|\/+$/g, '') + '/';
       for (const [name, bytes] of Object.entries(rule.files ?? {})) if (name.startsWith(prefix)) files[name.slice(prefix.length)] = bytes;
     }
-    return { stdout: rule.stdout ?? '', stderr: rule.stderr ?? '', exitCode: rule.exitCode ?? 0, files };
+    const max = io?.maxOutput ?? Infinity;
+    const stdout = rule.stdout ?? '';
+    const stderr = rule.stderr ?? '';
+    if (stdout.length > max || stderr.length > max) {
+      return { stdout: stdout.slice(0, max), stderr: stderr.slice(0, max), exitCode: -1, files, truncated: true };
+    }
+    return { stdout, stderr, exitCode: rule.exitCode ?? 0, files };
   };
 
   /** Output for one command line: `echo` and `ls` are built in, then the rules. */

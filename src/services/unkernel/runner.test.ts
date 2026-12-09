@@ -225,3 +225,39 @@ describe('createRunner', () => {
     });
   });
 });
+
+describe('maxOutput', () => {
+  const enc = new TextEncoder();
+  it('keeps at most maxOutput characters per stream, kills the program and flags truncation', async () => {
+    let ctl!: ReadableStreamDefaultController<Uint8Array>;
+    const stdout = new ReadableStream<Uint8Array>({ start(c) { ctl = c; c.enqueue(enc.encode('x'.repeat(6))); c.enqueue(enc.encode('y'.repeat(6))); } });
+    let end!: (v: { type: string; code?: number }) => void;
+    const p = {
+      stdout, stderr: new ReadableStream<Uint8Array>({ start(c) { c.close(); } }),
+      ended: new Promise<{ type: string; code?: number }>((r) => { end = r; }),
+      stdin: { getWriter: () => ({ close: async () => {} }) },
+      kill: vi.fn(() => { ctl.close(); end({ type: 'signal' }); }),
+      close: vi.fn(async () => {}),
+    };
+    const vm: RunnerVm = { exec: vi.fn(), spawn: vi.fn(async () => p) };
+    const r = await createRunner(vm, stubFs(), () => false)('python3', ['a.py'], { maxOutput: 10 });
+    expect(vm.exec).not.toHaveBeenCalled();
+    expect(r.stdout).toBe('xxxxxxyyyy');
+    expect(r.truncated).toBe(true);
+    expect(r.exitCode).toBe(-1);
+    expect(p.kill).toHaveBeenCalledWith('SIGKILL');
+  });
+
+  it('leaves short output alone', async () => {
+    const stream = (s: string) => new ReadableStream<Uint8Array>({ start(c) { if (s) c.enqueue(enc.encode(s)); c.close(); } });
+    const p = {
+      stdout: stream('hi'), stderr: stream(''), ended: Promise.resolve({ type: 'exit', code: 0 }),
+      stdin: { getWriter: () => ({ close: async () => {} }) }, kill: vi.fn(), close: vi.fn(async () => {}),
+    };
+    const vm: RunnerVm = { exec: vi.fn(), spawn: vi.fn(async () => p) };
+    const r = await createRunner(vm, stubFs(), () => false)('x', [], { maxOutput: 10 });
+    expect(r).toMatchObject({ stdout: 'hi', exitCode: 0 });
+    expect(r.truncated).toBeUndefined();
+    expect(p.kill).not.toHaveBeenCalled();
+  });
+});

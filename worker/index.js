@@ -26,6 +26,34 @@ export function parseRange(header) {
   return end < offset ? null : { offset, length: end - offset + 1 };
 }
 
+/**
+ * The byte range a ranged R2 get actually served, as `{offset, length}`, or null when it
+ * cannot be worked out. R2 may echo the requested shape (`{offset}` or `{suffix}`) in
+ * `object.range` rather than a normalized one, so missing values are derived from the
+ * request and the object's size: `content-range` must never read `undefined-NaN`.
+ */
+export function servedRange(requested, objectRange, size) {
+  if (!Number.isFinite(size) || size <= 0) return null;
+  const known = (x) => x && (Number.isFinite(x.offset) || Number.isFinite(x.suffix));
+  const r = known(objectRange) ? objectRange : requested;
+  let offset;
+  let length;
+  if (r && Number.isFinite(r.offset) && Number.isFinite(r.length)) {
+    offset = r.offset;
+    length = Math.min(r.length, size - r.offset);
+  } else if (r && Number.isFinite(r.suffix)) {
+    length = Math.min(r.suffix, size);
+    offset = size - length;
+  } else if (r && Number.isFinite(r.offset)) {
+    offset = r.offset;
+    length = requested && Number.isFinite(requested.length) ? Math.min(requested.length, size - offset) : size - offset;
+  } else {
+    return null;
+  }
+  if (!(offset >= 0) || !(length > 0) || offset + length > size) return null;
+  return { offset, length };
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -200,11 +228,18 @@ export default {
       headers.set('accept-ranges', 'bytes');
       // Models are immutable and versioned by filename — cache hard.
       headers.set('cache-control', 'public, max-age=31536000, immutable');
-      if (range && object.range) {
-        const { offset, length } = object.range;
-        headers.set('content-range', `bytes ${offset}-${offset + length - 1}/${object.size}`);
-        headers.set('content-length', String(length));
-        return new Response(object.body, { status: 206, headers });
+      if (range) {
+        const served = servedRange(range, object.range, object.size);
+        if (served) {
+          headers.set('content-range', `bytes ${served.offset}-${served.offset + served.length - 1}/${object.size}`);
+          headers.set('content-length', String(served.length));
+          return new Response(object.body, { status: 206, headers });
+        }
+        // Cannot tell which bytes were served: answer with the whole object instead.
+        await object.body.cancel().catch(() => {});
+        const whole = await env.MODELS.get(key);
+        if (!whole || !whole.body) return new Response('Model not found', { status: 404 });
+        return new Response(whole.body, { headers });
       }
       return new Response(object.body, { headers });
     }

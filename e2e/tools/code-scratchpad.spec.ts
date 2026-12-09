@@ -62,3 +62,12 @@ test('Stop aborts a running script', async ({ page }) => {
   await expect(page.getByTestId('run-output')).toHaveCount(0);
   await expect(runBtn(page)).toBeVisible();
 });
+
+test('runaway output is cut off at 1 MB with a note', async ({ page }) => {
+  await open(page, [{ match: '^python3 loop\\.py$', stdout: '1\n'.repeat(600_000) }], true);
+  await addFile(page, 'loop.py');
+  await runBtn(page).click();
+  await expect(page.getByTestId('run-truncated')).toHaveText('The output passed 1 MB, so it was cut off here and the program was stopped.');
+  expect((await page.getByTestId('run-stdout').textContent())?.length).toBe(1_000_000);
+  await expect(page.getByTestId('run-exit')).toContainText('Stopped (killed)');
+});
