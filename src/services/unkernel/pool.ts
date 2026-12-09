@@ -10,7 +10,7 @@
  * - A waiter without a signal never cancels; a boot it waits for always completes.
  * - Progress reaches every caller still waiting, not only the first.
  * - `stopAll` aborts every boot in progress (its waiters reject with AbortError) and
- *   stops every booted engine.
+ *   stops every booted engine; `stopWhere` does the same for the keys it selects.
  */
 export interface Stoppable {
   stop(): Promise<void>;
@@ -113,21 +113,28 @@ export function createEnginePool<E extends Stoppable, P>(
     if (e?.engine === engine) drop(key, e);
   };
 
-  /** Abort every boot in progress and stop every booted engine. */
-  const stopAll = () => {
-    const all = [...entries.entries()];
-    entries.clear();
-    for (const [key, e] of all) {
+  /**
+   * Abort every boot in progress and stop every booted engine whose key `pred` selects.
+   * Returns how many keys were stopped.
+   */
+  const stopWhere = (pred: (key: string) => boolean): number => {
+    const picked = [...entries.entries()].filter(([key]) => pred(key));
+    for (const [key, e] of picked) {
+      entries.delete(key);
       if (e.engine) { void e.engine.stop().catch(() => {}); continue; }
       const ws = [...e.waiters];
       e.waiters.clear();
       abandon(key, e);
       for (const w of ws) w.reject(abortError());
     }
+    return picked.length;
   };
+
+  /** Abort every boot in progress and stop every booted engine. */
+  const stopAll = () => { stopWhere(() => true); };
 
   /** Number of keys with an engine booted or booting (for tests). */
   const size = () => entries.size;
 
-  return { get, forget, stopAll, size };
+  return { get, forget, stopAll, stopWhere, size };
 }

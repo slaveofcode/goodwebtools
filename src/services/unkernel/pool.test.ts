@@ -148,4 +148,20 @@ describe('engine pool', () => {
     await flush();
     expect(late.stop).toHaveBeenCalledTimes(1);
   });
+
+  it('stopWhere stops only the selected keys and keeps the rest', async () => {
+    const { boot, boots } = stubBoot();
+    const pool = createEnginePool<FakeEngine, number>(boot);
+    const a = pool.get('');
+    const ea = boots[0].resolve();
+    await a;
+    const pending = pool.get('docker:');
+    expect(pool.stopWhere((k) => k.startsWith('docker:'))).toBe(1);
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    expect(boots[1].signal.aborted).toBe(true);
+    expect(ea.stop).not.toHaveBeenCalled();
+    expect(pool.size()).toBe(1);
+    expect(await pool.get('')).toBe(ea);
+    expect(boot).toHaveBeenCalledTimes(2);
+  });
 });

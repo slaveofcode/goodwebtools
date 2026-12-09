@@ -75,6 +75,19 @@ export function isEngineToolPath(pathname: string): boolean {
   return !!m && ENGINE_TOOL_IDS.includes(m[1]);
 }
 
+/**
+ * Whether the pooled engine under `key` (`docker:…` for the docker profile, else the
+ * default profile) should survive a client-side navigation to `toPathname`. Only a page
+ * that uses that profile keeps it: the Dockerfile Build page keeps `docker:` engines and
+ * every other engine tool keeps default ones, so a 2 GiB docker VM never outlives its page
+ * and an idle gwt-1 VM is not carried onto the docker page.
+ */
+export function keepEngineOnSwap(key: string, toPathname: string | undefined): boolean {
+  if (!toPathname || !isEngineToolPath(toPathname)) return false;
+  const dockerPage = /^(?:\/id)?\/tools\/dockerfile-build\/?$/.test(toPathname);
+  return key.startsWith('docker:') ? dockerPage : !dockerPage;
+}
+
 export type SupportResult = { ok: true } | { ok: false; reason: string };
 
 /**

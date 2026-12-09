@@ -4,7 +4,7 @@
  * has only the build relay network. Inputs/outputs go through an in-memory file system
  * mounted at /mnt/io.
  */
-import { isEngineToolPath, profileKernelOptions, type EngineProfile, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
+import { keepEngineOnSwap, profileKernelOptions, type EngineProfile, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
 import { abortError, createEnginePool } from './pool';
 import { createRunner, isRunPath, type RunnerVm } from './runner';
 
@@ -166,12 +166,20 @@ function stopAllEngines() {
   pool.stopAll();
 }
 
+/** Stop the engines the next page does not use (see keepEngineOnSwap). */
+function stopEnginesFor(toPathname: string | undefined) {
+  if (pool.stopWhere((key) => !keepEngineOnSwap(key, toPathname)) === 0) return;
+  const ac = pageRuns;
+  pageRuns = new AbortController();
+  ac.abort();
+}
+
 let lifecycleHooked = false;
 
 /**
  * Engines live as long as the page uses them: stopped on `pagehide` and, with the
  * client router, on `astro:before-swap` unless the next page is another Linux-engine
- * tool (it then reuses the VM). Chosen over an idle timeout: it frees the VM the
+ * tool using the same profile (it then reuses the VM; keepEngineOnSwap). Chosen over an idle timeout: it frees the VM the
  * moment the user leaves, never stops one a slow tool is still using, and needs no
  * timer tuning. Islands also abort their own runs on unmount.
  */
@@ -181,8 +189,7 @@ function hookLifecycle() {
   window.addEventListener('pagehide', stopAllEngines);
   document.addEventListener('astro:before-swap', (ev) => {
     const to = (ev as Event & { to?: URL }).to;
-    if (to && isEngineToolPath(to.pathname)) return;
-    stopAllEngines();
+    stopEnginesFor(to?.pathname);
   });
 }
 

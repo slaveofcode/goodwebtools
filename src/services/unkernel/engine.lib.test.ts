@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, quickSupport, anySignal, dockerNetSpec, profileKernelOptions } from './engine.lib';
+import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, keepEngineOnSwap, quickSupport, anySignal, dockerNetSpec, profileKernelOptions } from './engine.lib';
 import { UNKERNEL_IMAGE, UNKERNEL_DOCKER_IMAGE } from './image';
 import { tools } from '@/registry/tools';
 
@@ -166,5 +166,25 @@ describe('profileKernelOptions', () => {
   });
   it('docker: 1536 MiB on touch devices', () => {
     expect((profileKernelOptions('docker', { ...env, coarsePointer: true }) as { memoryMiB: number }).memoryMiB).toBe(1536);
+  });
+});
+
+describe('keepEngineOnSwap', () => {
+  it('keeps docker engines only for the Dockerfile Build page', () => {
+    expect(keepEngineOnSwap('docker:', '/tools/dockerfile-build/')).toBe(true);
+    expect(keepEngineOnSwap('docker:', '/id/tools/dockerfile-build')).toBe(true);
+    expect(keepEngineOnSwap('docker:', '/tools/gpg-tool/')).toBe(false);
+    expect(keepEngineOnSwap('docker:', '/tools/json-formatter/')).toBe(false);
+  });
+  it('keeps default engines for other engine tools but not the docker page', () => {
+    expect(keepEngineOnSwap('', '/tools/gpg-tool/')).toBe(true);
+    expect(keepEngineOnSwap('su', '/id/tools/esp-flasher/')).toBe(true);
+    expect(keepEngineOnSwap('', '/tools/dockerfile-build/')).toBe(false);
+    expect(keepEngineOnSwap('s', '/id/tools/dockerfile-build/')).toBe(false);
+  });
+  it('keeps nothing for a non-engine page or an unknown destination', () => {
+    expect(keepEngineOnSwap('', '/')).toBe(false);
+    expect(keepEngineOnSwap('', undefined)).toBe(false);
+    expect(keepEngineOnSwap('docker:', undefined)).toBe(false);
   });
 });
