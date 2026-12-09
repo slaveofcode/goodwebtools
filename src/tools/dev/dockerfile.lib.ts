@@ -106,6 +106,8 @@ const AUTH_RE = /unauthorized|authentication required|requested access to the re
 const RATE_RE = /toomanyrequests|429 Too Many Requests|invalid status code from registry 429|too many requests|:\s*429\b/i;
 const OOM_RE = /\bKilled\b|out of memory|\bOOM\b/i;
 const DISK_RE = /ENOSPC|no space left on device/i;
+/** A 502/503/504 from the relay's registry or npm routes: the relay is paused (`BUILD_RELAY=off`) or cannot reach upstream. */
+const GATEWAY_RE = /unexpected HTTP status: 50[234]\b|StatusCode: 50[234]\b|invalid status code from registry 50[234]\b|\b50[234] (Bad Gateway|Service Unavailable|Gateway Timeout)\b/i;
 
 const hostOf = (u: string): string => u.replace(/^https?:\/\//, '').replace(/[:/].*$/, '').toLowerCase();
 const blocked = (h: string): boolean => !isAllowedHost(h) && !h.endsWith('.gwt');
@@ -127,6 +129,7 @@ function resetHost(log: string): string | null {
  * Classify a failed build from its log and exit code. The driver's own codes win (4 engine, 6 context).
  * A reset against a non-allowlisted host is `blocked-host`; this includes registry.npmjs.org, which RUN steps
  * must reach through the `.pkg.gwt` route, so a reset there means the route was bypassed.
+ * A 502/503/504 from the relay's routes (paused relay, upstream down) is `network`.
  * `disk` (no space left) is separate from `oom` so the page can suggest a smaller context rather than less memory.
  */
 export function classifyFailure(log: string, exitCode: number): Failure {
@@ -138,6 +141,7 @@ export function classifyFailure(log: string, exitCode: number): Failure {
   }
   if (AUTH_RE.test(log)) return { kind: 'auth' };
   if (RATE_RE.test(log)) return { kind: 'rate' };
+  if (GATEWAY_RE.test(log)) return { kind: 'network' };
   if (DISK_RE.test(log)) return { kind: 'disk' };
   if (OOM_RE.test(log)) return { kind: 'oom' };
   return { kind: 'other' };

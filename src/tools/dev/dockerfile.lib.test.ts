@@ -114,6 +114,19 @@ describe('classifyFailure', () => {
     expect(classifyFailure('reading manifest latest: toomanyrequests: You have reached your pull rate limit', 125)).toEqual({ kind: 'rate' });
     expect(classifyFailure('invalid status code from registry 429 (Too Many Requests)', 125)).toEqual({ kind: 'rate' });
   });
+  it('maps the logs of real relay runs (wrangler dev, Task 8)', () => {
+    const pull = 'Error: creating build container: unable to copy from source docker://alpine:3.20: initializing source docker://alpine:3.20: fetching manifest 3.20 in docker.io.reg.gwt/library/alpine: ';
+    expect(classifyFailure('Error: creating build container: unable to copy from source docker://gwt-no-such-user/no-such-image:1: initializing source docker://gwt-no-such-user/no-such-image:1: reading manifest 1 in docker.io.reg.gwt/gwt-no-such-user/no-such-image: authentication required', 125)).toEqual({ kind: 'auth' });
+    expect(classifyFailure(`${pull}pinging container registry docker.io.reg.gwt: StatusCode: 429, "{\\"error\\":\\"rate\\"}"`, 125)).toEqual({ kind: 'rate' });
+    expect(classifyFailure('Connecting to example.com (198.18.0.2:443)\nssl_client: SSL_connect\nwget: error getting response: Connection reset by peer\nError: building at STEP "RUN wget https://example.com": exit status 1', 1)).toEqual({ kind: 'blocked-host', host: 'example.com' });
+  });
+  it('maps a relay that is paused or down (503, 502, 504 from the routes) to network', () => {
+    const pull = 'Error: creating build container: unable to copy from source docker://alpine:3.20: initializing source docker://alpine:3.20: fetching manifest 3.20 in docker.io.reg.gwt/library/alpine: ';
+    expect(classifyFailure(`${pull}pinging container registry docker.io.reg.gwt: received unexpected HTTP status: 503 Service Unavailable`, 125)).toEqual({ kind: 'network' });
+    expect(classifyFailure(`${pull}reading manifest 3.20 in docker.io.reg.gwt/library/alpine: received unexpected HTTP status: 502 Bad Gateway`, 125)).toEqual({ kind: 'network' });
+    expect(classifyFailure(`${pull}StatusCode: 504, ""`, 125)).toEqual({ kind: 'network' });
+    expect(classifyFailure('npm error 503 Service Unavailable - GET http://registry.npmjs.org.pkg.gwt/left-pad', 1)).toEqual({ kind: 'network' });
+  });
   it('detects oom and disk', () => {
     expect(classifyFailure('/bin/sh: line 1:  12 Killed   gcc big.c', 137)).toEqual({ kind: 'oom' });
     expect(classifyFailure('FATAL: out of memory', 1)).toEqual({ kind: 'oom' });
