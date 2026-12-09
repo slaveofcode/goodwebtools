@@ -47,7 +47,7 @@ export default function EspFlasher({ lang = 'en' }: { lang?: Lang }) {
     const added: Image[] = [];
     for (const f of files) {
       if (!/\.bin$/i.test(f.name)) { setError(t.notBin); continue; }
-      const tooBig = checkInputSize(f.size, isMobileDevice());
+      const tooBig = checkInputSize(f.size, isMobileDevice(), lang);
       if (tooBig) { setError(tooBig); continue; }
       added.push({ id: nextId.current++, file: f, offset: '' });
     }
@@ -118,6 +118,11 @@ export default function EspFlasher({ lang = 'en' }: { lang?: Lang }) {
           ) : (
             <Button variant="secondary" onClick={disconnect} disabled={busy !== null}>
               <Unplug className="h-4 w-4" aria-hidden="true" /> {t.disconnect}
+            </Button>
+          )}
+          {conn === 'connecting' && (
+            <Button variant="secondary" onClick={disconnect} data-testid="esp-connect-cancel">
+              <X className="h-4 w-4" aria-hidden="true" /> {t.cancel}
             </Button>
           )}
           <span data-testid="esp-conn" className="text-sm font-bold">

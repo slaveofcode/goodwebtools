@@ -45,6 +45,8 @@ export function useDeviceEngine<H>(transport: DeviceTransport<H>, messages: Seri
   /** Bumped by every connect/disconnect/unmount so a stale boot is dropped. */
   const gen = useRef(0);
   const booting = useRef<number | null>(null);
+  /** Cancels the wait for the engine (and the boot itself when nobody else waits). */
+  const bootAbort = useRef<AbortController | null>(null);
   const msgRef = useRef(messages);
   const cbRef = useRef(cb);
   msgRef.current = messages;
@@ -63,6 +65,7 @@ export function useDeviceEngine<H>(transport: DeviceTransport<H>, messages: Seri
 
   useEffect(() => () => {
     gen.current++;
+    bootAbort.current?.abort();
     abort.current?.abort();
     void closeSession(true);
   }, []);
@@ -83,7 +86,10 @@ export function useDeviceEngine<H>(transport: DeviceTransport<H>, messages: Seri
     setConn('connecting'); setProgress(null);
     try {
       const { getEngine } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ ...transport.engine, onProgress: p => { if (id === gen.current) setProgress(p); } });
+      bootAbort.current?.abort();
+      const ac = new AbortController();
+      bootAbort.current = ac;
+      const engine = await getEngine({ ...transport.engine, signal: ac.signal, onProgress: p => { if (id === gen.current) setProgress(p); } });
       if (id !== gen.current) {
         // Abandoned (disconnect or unmount) mid-boot: stop the VM unless a newer connect uses it.
         const newer = booting.current !== null && booting.current > id;
@@ -110,6 +116,7 @@ export function useDeviceEngine<H>(transport: DeviceTransport<H>, messages: Seri
 
   const disconnect = async () => {
     gen.current++;
+    bootAbort.current?.abort();
     abort.current?.abort();
     setConn('idle');
     await closeSession(false);

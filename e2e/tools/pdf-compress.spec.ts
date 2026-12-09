@@ -6,7 +6,7 @@ import { waitForHydration } from '../hydration';
 // Real Ghostscript on the real kernel is covered by scripts/unkernel/check-image.mjs.
 test.describe.configure({ timeout: 120_000 });
 
-type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]> };
+type Rule = { match: string; stdout?: string; stderr?: string; exitCode?: number; files?: Record<string, number[]>; delayMs?: number };
 
 async function open(page: Page, rules: Rule[], on: boolean, path = '/tools/pdf-compress/') {
   await page.addInitScript(([r, enabled]) => {
@@ -72,4 +72,19 @@ test('flipping the switch mid-session shows and hides the options without a relo
   await expect(page.getByLabel('Compression level')).toHaveCount(0);
   await page.getByRole('switch').check();
   await expect(page.getByLabel('Compression level')).toBeVisible();
+});
+
+test('a file dropped during a Ghostscript run never gets the old result', async ({ page }) => {
+  await open(page, [{ match: '^gs -dPDFSETTINGS=/screen .* old\\.pdf$', files: { 'old-compressed.pdf': bytes('%PDF-OLD') }, delayMs: 1_500 }], true);
+  await page.locator('input[type=file]').setInputFiles(bigPdf('old.pdf'));
+  await page.getByLabel('Compression level').selectOption('max');
+  await page.getByRole('button', { name: 'Compress PDF', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toBeVisible();
+  await page.locator('input[type=file]').setInputFiles(bigPdf('new.pdf'));
+  await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toHaveCount(0);
+  await expect(page.getByText('new.pdf')).toBeVisible();
+  // Long enough for the old run to have finished had it not been superseded.
+  await page.waitForTimeout(2_500);
+  await expect(page.getByText('Result', { exact: true })).toHaveCount(0);
+  await expect(page.getByTestId('pdfc-status')).toHaveText('');
 });

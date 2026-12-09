@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/Button';
 import { UnkernelToggle } from '@/components/unkernel/UnkernelToggle';
 import { useUnkernelSupport } from '@/components/unkernel/useSupport';
 import { useUnkernelEnabled } from '@/stores/unkernel.store';
-import { checkInputSize, safeName, stderrTail } from '@/services/unkernel/engine.lib';
+import { UnkernelBootProgress } from '@/components/unkernel/UnkernelBootProgress';
+import { checkInputSize, quickSupport, safeName, stderrTail } from '@/services/unkernel/engine.lib';
+import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { sevenExtractArgs, needsPassword } from '@/tools/files/sevenzip.lib';
 import { downloadService } from '@/services/download';
@@ -98,6 +100,7 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
   const [locked, setLocked] = useState<File | null>(null);
   const [password, setPassword] = useState('');
   const [unlockBusy, setUnlockBusy] = useState(false);
+  const [progress, setProgress] = useState<EngineProgress | null>(null);
   const abort = useRef<AbortController | null>(null);
   // Bumped for every opened archive, so a superseded run can tell its results are stale.
   const gen = useRef(0);
@@ -108,13 +111,11 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
 
   useEffect(() => () => abort.current?.abort(), []);
 
-  /** engineOn, but waits for the support check when a file is picked before it has finished. */
-  const engineAvailable = async () => {
-    if (!unkernelOn) return false;
-    if (support) return support.ok;
-    const { unkernelSupport } = await import('@/services/unkernel/engine');
-    return (await unkernelSupport()).ok;
-  };
+  /**
+   * Whether 7zz may be tried: the switch is on and the cheap local probe passes (the
+   * SDK's full check runs when the engine boots).
+   */
+  const engineAvailable = async () => unkernelOn && (support ?? quickSupport()).ok;
 
   const visible = (list: Entry[]) =>
     // Hide macOS archive cruft (__MACOSX/, AppleDouble ._ files).
@@ -126,13 +127,14 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
     const ac = new AbortController();
     abort.current = ac;
     try {
-      const tooBig = checkInputSize(file.size, isMobileDevice());
+      const tooBig = checkInputSize(file.size, isMobileDevice(), lang);
       if (tooBig) { setError(tooBig); return; }
       const inName = safeName(file.name);
       const bytes = new Uint8Array(await file.arrayBuffer());
       const { getEngine } = await import('@/services/unkernel/engine');
-      const engine = await getEngine();
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) return;
+      setProgress(null);
       const r = await engine.run('7zz', sevenExtractArgs(inName, pw), { files: { [inName]: bytes }, outputDir: 'out', signal: ac.signal });
       if (ac.signal.aborted) return;
       if (r.exitCode !== 0) {
@@ -158,7 +160,7 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
       if (ac.signal.aborted || (e as Error)?.name === 'AbortError') return;
       setError(t.couldNotRead);
     } finally {
-      if (abort.current === ac) abort.current = null;
+      if (abort.current === ac) { abort.current = null; setProgress(null); }
     }
   };
 
@@ -255,6 +257,7 @@ export default function ArchiveExtract({ lang = 'en' }: { lang?: Lang }) {
       </p>
 
       {busy && <p className="text-sm text-muted-foreground">{t.reading(archiveName || t.archiveWord)}</p>}
+      <UnkernelBootProgress lang={lang} progress={progress} />
 
       {archiveName && !busy && !error && (
         <p className="text-sm text-muted-foreground">

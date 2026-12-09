@@ -26,8 +26,55 @@ export function dcrawArgs(inName: string, opts: { half?: boolean; wb: 'camera' |
   return { args, outName: `${inName}.ppm` };
 }
 
-/** Decode a binary P6 PPM (maxval 255) into RGBA pixels. Throws `Not a PPM image` for anything else. */
-export function decodePpm(bytes: Uint8Array): ImageData {
+/**
+ * Pixels a phone may develop: a 24 MP photo needs about 72 MB of PPM, 96 MB of RGBA and
+ * a canvas of the same size on top of the RAW itself. Above it, phones develop at half
+ * size (a quarter of the pixels) or refuse.
+ */
+export const MOBILE_PIXEL_BUDGET = 24_000_000;
+
+export interface PixelSize { width: number; height: number }
+
+/** Arguments for LibRaw's `raw-identify`, which prints `name\tmake\tmodel\twidth\theight` (output size). */
+export const identifyArgs = (inName: string): string[] => ['-s', inName];
+
+/** Output size from `raw-identify -s` stdout, or null when it cannot be read. */
+export function parseIdentifySize(stdout: string): PixelSize | null {
+  const line = stdout.trim().split('\n').pop() ?? '';
+  const f = line.split('\t');
+  if (f.length < 3) return null;
+  const width = Number(f[f.length - 2]);
+  const height = Number(f[f.length - 1]);
+  return Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0 ? { width, height } : null;
+}
+
+/** Megapixels, one decimal (for messages). */
+export const megapixels = (s: PixelSize): number => Math.round((s.width * s.height) / 1e5) / 10;
+
+/**
+ * Whether to develop at half size: as the user chose, except that a phone switches to
+ * half size when the photo (from raw-identify; null when unknown) exceeds the budget.
+ */
+export function chooseHalf(size: PixelSize | null, mobile: boolean, half: boolean): { half: boolean; auto: boolean } {
+  if (half || !mobile || !size || size.width * size.height <= MOBILE_PIXEL_BUDGET) return { half, auto: false };
+  return { half: true, auto: true };
+}
+
+/** Whether a developed image of `size` is too large to turn into pixels on this device. */
+export const exceedsPixelBudget = (size: PixelSize, mobile: boolean): boolean =>
+  mobile && size.width * size.height > MOBILE_PIXEL_BUDGET;
+
+/** Width and height from a P6 PPM header without decoding it, or null when it is not one. */
+export function ppmSize(bytes: Uint8Array): PixelSize | null {
+  try {
+    const { width, height } = ppmHeader(bytes);
+    return { width, height };
+  } catch {
+    return null;
+  }
+}
+
+function ppmHeader(bytes: Uint8Array): { width: number; height: number; maxval: number; offset: number } {
   let p = 0;
   const isWs = (c: number) => c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d;
   const token = (): string => {
@@ -36,7 +83,7 @@ export function decodePpm(bytes: Uint8Array): ImageData {
       if (bytes[p] === 0x23) { while (p < bytes.length && bytes[p] !== 0x0a) p++; } else break;
     }
     const start = p;
-    while (p < bytes.length && !isWs(bytes[p])) p++;
+    while (p < bytes.length && !isWs(bytes[p]) && p - start < 32) p++;
     return String.fromCharCode(...bytes.subarray(start, p));
   };
   if (token() !== 'P6') throw new Error('Not a PPM image');
@@ -44,8 +91,13 @@ export function decodePpm(bytes: Uint8Array): ImageData {
   const height = Number(token());
   const maxval = Number(token());
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) throw new Error('Not a PPM image');
+  return { width, height, maxval, offset: p + 1 }; // the single whitespace byte after maxval
+}
+
+/** Decode a binary P6 PPM (maxval 255) into RGBA pixels. Throws `Not a PPM image` for anything else. */
+export function decodePpm(bytes: Uint8Array): ImageData {
+  const { width, height, maxval, offset: p } = ppmHeader(bytes);
   if (maxval !== 255) throw new Error('Unsupported PPM: only 8-bit images are supported');
-  p++; // the single whitespace byte after maxval
   const n = width * height;
   if (bytes.length - p < n * 3) throw new Error('The PPM image is truncated');
   const data = new Uint8ClampedArray(n * 4);
@@ -83,6 +135,10 @@ export interface RawCopy {
   starting: string; downloading: (pct: number) => string; converting: (i: number, n: number, name: string) => string;
   done: (n: number) => string; cancelled: string; notRaw: (n: number) => string; failed: (name: string) => string;
   stderr: string; noOutput: string; note: string;
+  /** A phone switched a large photo to half size. */
+  autoHalf: (name: string, mp: number) => string;
+  /** Too many pixels for this device even so. */
+  tooManyPixels: (name: string, mp: number) => string;
 }
 
 export const rawCopy: Record<Lang, RawCopy> = {
@@ -97,6 +153,8 @@ export const rawCopy: Record<Lang, RawCopy> = {
     notRaw: n => `${n} ${n === 1 ? 'file was' : 'files were'} skipped because it is not a supported Camera RAW file.`,
     failed: name => `Could not convert ${name}.`, stderr: 'LibRaw output', noOutput: 'LibRaw finished but produced no image.',
     note: 'A plain conversion with default settings; it is not a replacement for a RAW editor.',
+    autoHalf: (name, mp) => `${name} is a large photo (${mp} MP), so it was converted at half size to fit this device's memory.`,
+    tooManyPixels: (name, mp) => `${name} is too large to convert on this device (${mp} MP; the limit is ${MOBILE_PIXEL_BUDGET / 1e6} MP). Use a computer.`,
   },
   id: {
     intro: 'Konversi foto Camera RAW (DNG, ARW, CR2, CR3, NEF, ORF, RAF, RW2, dan lainnya) ke JPG atau PNG dengan LibRaw yang berjalan di sistem Linux di dalam tab browser Anda. File Anda tetap di perangkat.',
@@ -109,5 +167,54 @@ export const rawCopy: Record<Lang, RawCopy> = {
     notRaw: n => `${n} file dilewati karena bukan file Camera RAW yang didukung.`,
     failed: name => `Tidak bisa mengonversi ${name}.`, stderr: 'Keluaran LibRaw', noOutput: 'LibRaw selesai tetapi tidak menghasilkan gambar.',
     note: 'Konversi biasa dengan pengaturan bawaan; bukan pengganti editor RAW.',
+    autoHalf: (name, mp) => `${name} adalah foto besar (${mp} MP), jadi dikonversi setengah ukuran agar muat di memori perangkat ini.`,
+    tooManyPixels: (name, mp) => `${name} terlalu besar untuk dikonversi di perangkat ini (${mp} MP; batasnya ${MOBILE_PIXEL_BUDGET / 1e6} MP). Gunakan komputer.`,
   },
 };
+
+/** The developed image has more pixels than this device can hold (see MOBILE_PIXEL_BUDGET). */
+export class RawTooLargeError extends Error {
+  size: PixelSize;
+  constructor(size: PixelSize) {
+    super(`Too many pixels for this device (${megapixels(size)} MP)`);
+    this.name = 'RawTooLargeError';
+    this.size = size;
+  }
+}
+
+type RawRun = (cmd: string, args: string[], io: {
+  files: Record<string, Uint8Array>; outputs?: string[]; signal?: AbortSignal;
+}) => Promise<{ stdout: string; stderr: string; exitCode: number; files: Record<string, Uint8Array> }>;
+
+/**
+ * Develop one RAW with dcraw_emu. On a phone it first asks raw-identify for the size and
+ * switches to half size above the pixel budget; whatever the size, it reads the PPM
+ * header before decoding and throws RawTooLargeError rather than allocating pixels a
+ * phone cannot hold. `run` throws on a non-zero exit (runOrThrow). Returns null when
+ * dcraw_emu wrote no image (`stderr` says why).
+ */
+export async function developRaw(
+  run: RawRun,
+  inName: string,
+  bytes: Uint8Array,
+  opts: { half: boolean; wb: 'camera' | 'auto'; mobile: boolean; signal?: AbortSignal },
+): Promise<{ image: ImageData; autoHalf: number | null } | { image: null; stderr: string }> {
+  let size: PixelSize | null = null;
+  if (opts.mobile && !opts.half) {
+    try {
+      const id = await run('raw-identify', identifyArgs(inName), { files: { [inName]: bytes }, signal: opts.signal });
+      size = parseIdentifySize(id.stdout);
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') throw e;
+      /* unknown size: the PPM header check below still applies */
+    }
+  }
+  const choice = chooseHalf(size, opts.mobile, opts.half);
+  const { args, outName } = dcrawArgs(inName, { half: choice.half, wb: opts.wb });
+  const r = await run('dcraw_emu', args, { files: { [inName]: bytes }, outputs: [outName], signal: opts.signal });
+  const ppm = r.files[outName];
+  if (!ppm || ppm.length === 0) return { image: null, stderr: r.stderr };
+  const out = ppmSize(ppm);
+  if (out && exceedsPixelBudget(out, opts.mobile)) throw new RawTooLargeError(out);
+  return { image: decodePpm(ppm), autoHalf: choice.auto && size ? megapixels(size) : null };
+}

@@ -72,6 +72,9 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
   const [progress, setProgress] = useState<EngineProgress | null>(null);
   const [status, setStatus] = useState('');
   const abort = useRef<AbortController | null>(null);
+  // Bumped when a new file is dropped or the tool is cleared, so a run still in flight
+  // for the previous file drops its result instead of showing it under the new name.
+  const gen = useRef(0);
   // The Linux engine is offered only while the global switch is on AND this browser supports it.
   // Read at run time, so flipping the switch mid-session applies to the next run.
   const [unkernelOn] = useUnkernelEnabled();
@@ -81,7 +84,14 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
 
   useEffect(() => () => abort.current?.abort(), []);
 
+  /** A new file or a clear supersedes any run in flight: abort it and drop its result. */
+  const supersede = () => {
+    gen.current++;
+    abort.current?.abort();
+  };
+
   const onDrop = (files: File[]) => {
+    supersede();
     setFile(files.find(f => f.type === 'application/pdf' || f.name.endsWith('.pdf')) ?? null);
     setResult(null);
     setError('');
@@ -91,7 +101,7 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
   };
 
   // Maximum: Ghostscript in the Linux engine, loaded only here so the default path stays light.
-  const runGs = async (f: File) => {
+  const runGs = async (f: File, stale: () => boolean) => {
     const ac = new AbortController();
     abort.current = ac;
     setGsRunning(true);
@@ -100,15 +110,15 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
     try {
       const inName = safeName(f.name);
       const { args, outName } = gsCompressArgs(inName, GS_MAX_PRESET, gray);
-      const tooBig = checkInputSize(f.size, isMobileDevice());
+      const tooBig = checkInputSize(f.size, isMobileDevice(), lang);
       if (tooBig) { setError(tooBig); return; }
       const bytes = new Uint8Array(await f.arrayBuffer());
       const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       setGsConverting(true);
       const r = await runOrThrow(engine, 'gs', args, { files: { [inName]: bytes }, outputs: [outName], signal: ac.signal });
-      if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      if (ac.signal.aborted || stale()) throw new DOMException('Aborted', 'AbortError');
       const out = r.files[outName];
       if (!out || out.length === 0) { setError(g.noOutput); setStderr(stderrTail(r.stderr)); return; }
       if (pickSmaller(f.size, out.length) === 'original') {
@@ -118,6 +128,7 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
         setResult(new Blob([out as BlobPart], { type: 'application/pdf' }));
       }
     } catch (e) {
+      if (stale()) return;
       if (ac.signal.aborted || (e as Error)?.name === 'AbortError') { setStatus(g.cancelled); return; }
       setError(g.failed);
       setStderr((e as { stderrTail?: string }).stderrTail ?? ((e as Error).message || String(e)));
@@ -130,6 +141,8 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
 
   const run = async () => {
     if (!file) return;
+    const my = gen.current;
+    const stale = () => my !== gen.current;
     setBusy(true);
     setError('');
     setStderr('');
@@ -137,10 +150,13 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
     setResult(null);
     setKeptOriginal(false);
     try {
-      if (engineOn && level === 'max') await runGs(file);
-      else setResult(await compressPdf(file));
+      if (engineOn && level === 'max') await runGs(file, stale);
+      else {
+        const out = await compressPdf(file);
+        if (!stale()) setResult(out);
+      }
     } catch (e) {
-      setError(e instanceof Error ? e.message : t.compressionFailed);
+      if (!stale()) setError(e instanceof Error ? e.message : t.compressionFailed);
     } finally {
       setBusy(false);
     }
@@ -199,7 +215,7 @@ export default function PdfCompress({ lang = 'en' }: { lang?: Lang }) {
           {busy ? t.compressing : t.compressPdf}
         </Button>
         {gsRunning && <Button variant="secondary" onClick={() => abort.current?.abort()}>{g.cancel}</Button>}
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); setStderr(''); setStatus(''); setKeptOriginal(false); }} disabled={gsRunning}>
+        <Button variant="ghost" onClick={() => { supersede(); setFile(null); setResult(null); setError(''); setStderr(''); setStatus(''); setKeptOriginal(false); }} disabled={gsRunning}>
           {t.clear}
         </Button>
       </div>

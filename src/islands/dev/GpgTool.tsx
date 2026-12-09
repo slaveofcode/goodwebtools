@@ -14,7 +14,7 @@ import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { bootPercent } from '@/tools/dev/linux-terminal.lib';
 import {
-  GPG_COPY, GPG_SCRIPT, GPG_SCRIPT_NAME, decryptedName, encryptedName, gpgRunArgs, gpgUid,
+  GPG_COPY, GPG_EXIT_MANY_KEYS, GPG_EXIT_NO_VALID_SIG, GPG_EXIT_NOT_CLEARSIGNED, GPG_SCRIPT, GPG_SCRIPT_NAME, decryptedName, encryptedName, gpgRunArgs, gpgUid, gpgVerifyStatus,
   type GpgOp, type GpgOpts,
 } from '@/tools/dev/gpg.lib';
 import type { Lang } from '@/i18n/config';
@@ -66,7 +66,7 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
   // Verify
   const [verKey, setVerKey] = useState('');
   const [verText, setVerText] = useState('');
-  const [verRes, setVerRes] = useState<string | null>(null);
+  const [verRes, setVerRes] = useState<{ signed: string; log: string } | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
 
@@ -81,14 +81,19 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
   };
 
   /** One run of the shipped script. User values only travel as file contents. */
-  const exec = async (op: GpgOp, o: GpgOpts, files: Record<string, Uint8Array>, outputs: string[], fail: string, ok: string, then: (f: Record<string, Uint8Array>, stderr: string) => boolean) => {
+  const exec = async (
+    op: GpgOp, o: GpgOpts, files: Record<string, Uint8Array>, outputs: string[], fail: string, ok: string,
+    then: (f: Record<string, Uint8Array>, stderr: string) => boolean,
+    /** A more specific message for a failure (by the script's exit code), if any. */
+    failFor?: (exitCode: number) => string | undefined,
+  ) => {
     const ac = new AbortController();
     abort.current = ac;
     setError(''); setStderr(''); setStatus(''); setProgress(null);
     setRunning(true); setWorking(false);
     try {
       const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       setWorking(true);
       const r = await runOrThrow(engine, 'sh', gpgRunArgs(op, o), {
@@ -98,7 +103,8 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
       if (then(r.files, r.stderr)) setStatus(ok);
     } catch (e) {
       if (ac.signal.aborted || (e as Error)?.name === 'AbortError') { setStatus(t.cancelled); return; }
-      setError(fail);
+      const code = (e as { exitCode?: number }).exitCode;
+      setError((code !== undefined && failFor?.(code)) || fail);
       const tail = (e as { stderrTail?: string }).stderrTail;
       setStderr(tail ?? stderrTail((e as Error).message || String(e)));
     } finally {
@@ -145,7 +151,7 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
       if (isText) setEncRes({ text: dec.decode(out) });
       else setEncRes({ file: { name: encryptedName(safeName(encFile!.name)), blob: new Blob([out as BlobPart], { type: 'application/pgp-encrypted' }) } });
       return true;
-    });
+    }, code => (code === GPG_EXIT_MANY_KEYS ? t.oneKeyOnly : undefined));
   };
 
   const decrypt = async () => {
@@ -181,7 +187,19 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
     if (!verKey.trim()) { setError(t.needKey); setStderr(''); return; }
     if (!verText.trim()) { setError(t.needInput); setStderr(''); return; }
     setVerRes(null);
-    await exec('verify', {}, { 'pub.asc': enc.encode(verKey), 'signed.asc': enc.encode(verText) }, [], t.failedVerify, t.doneVerify, (_f, err) => { setVerRes(err.trim()); return true; });
+    // The script accepts one clear-signed message only if gpg's status shows exactly one good,
+    // valid signature; the page checks status.txt again and shows only verified.txt (the signed
+    // content), so neither unsigned data nor text added around the block can pass as signed.
+    await exec('verify', {}, { 'pub.asc': enc.encode(verKey), 'signed.asc': enc.encode(verText) }, ['verified.txt', 'status.txt'], t.failedVerify, t.doneVerify, (f, err) => {
+      const status = f['status.txt'];
+      if (!status || !gpgVerifyStatus(dec.decode(status)).ok) { setError(t.noValidSig); setStderr(err.trim()); return false; }
+      const signed = f['verified.txt'];
+      if (!signed) return noOutput();
+      setVerRes({ signed: dec.decode(signed), log: err.trim() });
+      return true;
+    }, code => (code === GPG_EXIT_NO_VALID_SIG ? t.noValidSig
+      : code === GPG_EXIT_NOT_CLEARSIGNED ? t.oneSignedBlock
+      : code === GPG_EXIT_MANY_KEYS ? t.oneSignerKey : undefined));
   };
 
   const save = async (n: string, blob: Blob) => {
@@ -323,9 +341,16 @@ export default function GpgTool({ lang = 'en' }: { lang?: Lang }) {
             <TextArea label={t.signedMessage} value={verText} onChange={e => setVerText(e.target.value)} rows={6} disabled={running} data-testid="gpg-ver-text" />
             <Button onClick={verify} disabled={running || blocked} data-testid="gpg-run"><KeyRound className="h-4 w-4" aria-hidden="true" /> {t.verify}</Button>
             {verRes !== null && (
-              <div className="space-y-1">
-                <p className="text-xs font-bold">{t.gpgOutput}</p>
-                <pre data-testid="gpg-ver-out" className="overflow-auto whitespace-pre-wrap break-words border-2 border-border bg-muted p-2 text-xs">{verRes}</pre>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <p className="text-xs font-bold">{t.signedText}</p>
+                  <p className="text-xs text-muted-foreground">{t.signedTextHelp}</p>
+                  <pre data-testid="gpg-ver-signed" className="overflow-auto whitespace-pre-wrap break-words border-2 border-border bg-background p-2 text-sm">{verRes.signed}</pre>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-bold">{t.gpgOutput}</p>
+                  <pre data-testid="gpg-ver-out" className="overflow-auto whitespace-pre-wrap break-words border-2 border-border bg-muted p-2 text-xs">{verRes.log}</pre>
+                </div>
               </div>
             )}
           </>

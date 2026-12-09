@@ -65,3 +65,44 @@ test('the recording has a real length and can be saved as MP4', async ({ page })
   expect(head.subarray(4, 8).toString('latin1')).toBe('ftyp');
 });
 
+// Chrome's "Translate this page" swaps every text node for <font><font>…</font></font>
+// behind React's back. Switching Pause ↔ Resume then made React insert the new icon
+// before a text node that was no longer in the button, and the whole tool crashed with
+// "NotFoundError: Failed to execute 'insertBefore' on 'Node'" (reported from a pt-BR browser).
+test('survives the browser translating the page mid-recording', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('/tools/video-recorder');
+  await page.waitForLoadState('networkidle').catch(() => {});
+  const record = page.getByRole('button', { name: 'Record', exact: true });
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Start camera' }).click();
+    await expect(record).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 30_000 });
+  await record.click();
+  const stop = page.getByRole('button', { name: 'Stop' });
+  await expect(stop).toBeVisible();
+
+  // Translate: same words, translator's wrapper structure.
+  await page.evaluate(() => {
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (n.nodeValue?.trim() && !n.parentElement?.closest('script,style')) nodes.push(n as Text);
+    }
+    for (const t of nodes) {
+      const outer = document.createElement('font'), inner = document.createElement('font');
+      inner.textContent = t.nodeValue;
+      outer.appendChild(inner);
+      t.parentNode!.replaceChild(outer, t);
+    }
+  });
+
+  const pauseResume = stop.locator('xpath=preceding-sibling::button[1]');
+  await pauseResume.click(); // → paused: icon swaps to Play
+  await expect(page.locator('span.bg-amber-400')).toBeVisible(); // paused dot
+  await pauseResume.click(); // → recording again: icon swaps back
+  await stop.click();
+  await expect(page.getByRole('button', { name: 'Download' })).toBeVisible({ timeout: 15_000 });
+  expect(errors).toEqual([]);
+});

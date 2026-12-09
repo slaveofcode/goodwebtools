@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dcrawArgs, decodePpm, rawOutName, isRawName } from './raw.lib';
+import { dcrawArgs, decodePpm, rawOutName, isRawName, parseIdentifySize, ppmSize, chooseHalf, exceedsPixelBudget, megapixels, developRaw, RawTooLargeError } from './raw.lib';
 
 const ascii = (s: string) => [...new TextEncoder().encode(s)];
 
@@ -37,5 +37,70 @@ describe('names', () => {
     expect(isRawName('photo.jpg')).toBe(false);
     expect(rawOutName('IMG_0001.CR2', 'jpg')).toBe('IMG_0001.jpg');
     expect(rawOutName('a.dng', 'png')).toBe('a.png');
+  });
+});
+
+describe('RAW pixel budget', () => {
+  const ppm = (w: number, h: number) => new Uint8Array([...ascii(`P6\n${w} ${h}\n255\n`), ...new Array(w * h * 3).fill(7)]);
+  const header = (w: number, h: number) => new Uint8Array(ascii(`P6\n${w} ${h}\n255\n`));
+
+  it('reads raw-identify -s output', () => {
+    expect(parseIdentifySize('b.dng\tGoodWebTools\tFixture\t64\t48\n')).toEqual({ width: 64, height: 48 });
+    expect(parseIdentifySize('Cannot decode x.dng: Input/output error')).toBeNull();
+    expect(parseIdentifySize('')).toBeNull();
+  });
+
+  it('reads the PPM header without decoding', () => {
+    expect(ppmSize(header(8000, 6000))).toEqual({ width: 8000, height: 6000 });
+    expect(ppmSize(new Uint8Array(ascii('nope')))).toBeNull();
+  });
+
+  it('switches phones to half size above 24 MP only', () => {
+    const big = { width: 8160, height: 6120 }; // 50 MP
+    const ok = { width: 6000, height: 4000 }; // 24 MP
+    expect(chooseHalf(big, true, false)).toEqual({ half: true, auto: true });
+    expect(chooseHalf(ok, true, false)).toEqual({ half: false, auto: false });
+    expect(chooseHalf(big, false, false)).toEqual({ half: false, auto: false });
+    expect(chooseHalf(big, true, true)).toEqual({ half: true, auto: false });
+    expect(chooseHalf(null, true, false)).toEqual({ half: false, auto: false });
+    expect(exceedsPixelBudget(big, true)).toBe(true);
+    expect(exceedsPixelBudget(ok, true)).toBe(false);
+    expect(exceedsPixelBudget(big, false)).toBe(false);
+    expect(megapixels(big)).toBe(49.9);
+  });
+
+  it('develops a large photo at half size on a phone', async () => {
+    const calls: string[][] = [];
+    const run = async (cmd: string, args: string[]) => {
+      calls.push([cmd, ...args]);
+      const files: Record<string, Uint8Array> = cmd === 'raw-identify' ? {} : { 'a.dng.ppm': ppm(2, 2) };
+      return { stdout: cmd === 'raw-identify' ? 'a.dng\tX\tY\t8160\t6120\n' : '', stderr: '', exitCode: 0, files };
+    };
+    const r = await developRaw(run, 'a.dng', new Uint8Array(1), { half: false, wb: 'camera', mobile: true });
+    expect(calls).toEqual([['raw-identify', '-s', 'a.dng'], ['dcraw_emu', '-w', '-h', 'a.dng']]);
+    expect(r.image?.width).toBe(2);
+    expect('autoHalf' in r && r.autoHalf).toBe(49.9);
+  });
+
+  it('skips identify on desktop and when half size is chosen', async () => {
+    const calls: string[] = [];
+    const run = async (cmd: string) => { calls.push(cmd); return { stdout: '', stderr: '', exitCode: 0, files: { 'a.dng.ppm': ppm(1, 1) } }; };
+    await developRaw(run, 'a.dng', new Uint8Array(1), { half: false, wb: 'camera', mobile: false });
+    await developRaw(run, 'a.dng', new Uint8Array(1), { half: true, wb: 'camera', mobile: true });
+    expect(calls).toEqual(['dcraw_emu', 'dcraw_emu']);
+  });
+
+  it('refuses a PPM over the budget on a phone before decoding it', async () => {
+    const run = async (cmd: string) => {
+      if (cmd === 'raw-identify') throw new Error('Cannot decode');
+      return { stdout: '', stderr: '', exitCode: 0, files: { 'a.dng.ppm': header(8000, 6000) } as Record<string, Uint8Array> };
+    };
+    await expect(developRaw(run, 'a.dng', new Uint8Array(1), { half: false, wb: 'camera', mobile: true }))
+      .rejects.toBeInstanceOf(RawTooLargeError);
+  });
+
+  it('returns stderr when no image was written', async () => {
+    const run = async () => ({ stdout: '', stderr: 'boom', exitCode: 0, files: {} });
+    expect(await developRaw(run, 'a.dng', new Uint8Array(1), { half: false, wb: 'auto', mobile: false })).toEqual({ image: null, stderr: 'boom' });
   });
 });

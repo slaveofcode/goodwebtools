@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { GPG_SCRIPT, GPG_HOME, gpgArgs, gpgRunArgs, gpgUid, decryptedName, encryptedName, GPG_COPY } from './gpg.lib';
+import { GPG_SCRIPT, GPG_HOME, gpgArgs, gpgRunArgs, gpgUid, decryptedName, encryptedName, GPG_COPY, GPG_EXIT_MANY_KEYS, GPG_EXIT_NO_VALID_SIG, GPG_EXIT_NOT_CLEARSIGNED, gpgVerifyStatus } from './gpg.lib';
 
 const BASE = ['--batch', '--yes', '--homedir', GPG_HOME, '--pinentry-mode', 'loopback'];
 
@@ -85,5 +85,74 @@ describe('GPG_COPY', () => {
   it('has the same keys in EN and ID and never says "alat"', () => {
     expect(Object.keys(GPG_COPY.id).sort()).toEqual(Object.keys(GPG_COPY.en).sort());
     expect(JSON.stringify(GPG_COPY.id).toLowerCase()).not.toMatch(/\balat\b/);
+  });
+});
+
+describe('GPG_SCRIPT safety checks', () => {
+  it('refuses a public key block with more than one key', () => {
+    expect(GPG_SCRIPT).toContain(`$1=="pub"{n++}`);
+    expect(GPG_SCRIPT).toContain(`return ${GPG_EXIT_MANY_KEYS}`);
+  });
+  it('verify needs one clear-signed block, one key and a good status from --decrypt and --verify', () => {
+    expect(GPG_SCRIPT).toContain('"2|-----BEGIN PGP SIGNED MESSAGE-----|-----BEGIN PGP SIGNATURE-----"');
+    expect(GPG_SCRIPT).toContain(`return ${GPG_EXIT_NOT_CLEARSIGNED}`);
+    expect(GPG_SCRIPT).toContain('--status-file status.txt --output verified.txt --decrypt signed.asc');
+    expect(GPG_SCRIPT).toContain('goodsig status.txt ||');
+    expect(GPG_SCRIPT).toContain('--status-file vstatus.txt --verify signed.asc');
+    expect(GPG_SCRIPT).toContain('goodsig vstatus.txt ||');
+    expect(GPG_SCRIPT).toContain(`return ${GPG_EXIT_NO_VALID_SIG}`);
+    const verify = GPG_SCRIPT.slice(GPG_SCRIPT.indexOf('    verify)'), GPG_SCRIPT.indexOf('    *)'));
+    expect(verify).toContain(`$1=="pub"{n++}`);
+    expect(verify).toContain(`return ${GPG_EXIT_MANY_KEYS}`);
+  });
+  it('the script and the page rule out the same status keywords', () => {
+    for (const k of ['BADSIG', 'ERRSIG', 'NO_PUBKEY', 'EXPSIG', 'EXPKEYSIG', 'REVKEYSIG', 'BADARMOR', 'NODATA', 'UNEXPECTED', 'BEGIN_DECRYPTION', 'DECRYPTION_FAILED', 'ENC_TO', 'FAILURE']) {
+      expect(GPG_SCRIPT).toMatch(new RegExp(`[(|]${k}[|)]`));
+      expect(gpgVerifyStatus(`${GOOD}[GNUPG:] ${k} x\n`).ok).toBe(false);
+    }
+  });
+  it('has the new copy in both languages', () => {
+    for (const l of ['en', 'id'] as const) {
+      expect(GPG_COPY[l].oneKeyOnly).toBeTruthy();
+      expect(GPG_COPY[l].signedText).toBeTruthy();
+      expect(GPG_COPY[l].signedTextHelp).toBeTruthy();
+      expect(GPG_COPY[l].oneSignerKey).toBeTruthy();
+      expect(GPG_COPY[l].oneSignedBlock).toBeTruthy();
+      expect(GPG_COPY[l].noValidSig).toBeTruthy();
+    }
+  });
+});
+
+// Status logs captured from GnuPG 2.4.4 (`--status-file`, `--decrypt`, only the signer's key).
+const GOOD = `[GNUPG:] NEWSIG
+[GNUPG:] KEY_CONSIDERED 04A83A04A6EBE978AE83843447186D72C5F04691 0
+[GNUPG:] SIG_ID 93ghoCZXzX4V8sgT7XxoDggT0UY 2026-12-08 1796764339
+[GNUPG:] GOODSIG 47186D72C5F04691 Alice <alice@example.com>
+[GNUPG:] VALIDSIG 04A83A04A6EBE978AE83843447186D72C5F04691 2026-12-08 1796764339 0 4 0 22 10 01 04A83A04A6EBE978AE83843447186D72C5F04691
+[GNUPG:] TRUST_UNDEFINED 0 pgp
+[GNUPG:] PLAINTEXT 74 0
+`;
+
+describe('gpgVerifyStatus', () => {
+  it('accepts exactly one good, valid signature and names the signer', () => {
+    expect(gpgVerifyStatus(GOOD)).toEqual({ ok: true, signer: 'Alice <alice@example.com>' });
+    expect(gpgVerifyStatus(GOOD.replace(/\n/g, '\r\n')).ok).toBe(true);
+  });
+  it('rejects unsigned literal data (gpg --store -a), which --decrypt passes with exit 0', () => {
+    expect(gpgVerifyStatus('[GNUPG:] PLAINTEXT 62 1796764339 \n[GNUPG:] PLAINTEXT_LENGTH 22\n').ok).toBe(false);
+    expect(gpgVerifyStatus('').ok).toBe(false);
+  });
+  it('rejects a forged unsigned block ahead of a signed one (two plaintexts)', () => {
+    expect(gpgVerifyStatus(`[GNUPG:] PLAINTEXT 62 0 \n${GOOD}`).ok).toBe(false);
+  });
+  it('rejects a bad signature, a missing key and more than one signature', () => {
+    expect(gpgVerifyStatus('[GNUPG:] NEWSIG\n[GNUPG:] BADSIG 47186D72C5F04691 Alice <alice@example.com>\n').ok).toBe(false);
+    expect(gpgVerifyStatus('[GNUPG:] NEWSIG\n[GNUPG:] ERRSIG 47186D72C5F04691 22 10 01 1796764339 9 -\n[GNUPG:] NO_PUBKEY 47186D72C5F04691\n').ok).toBe(false);
+    expect(gpgVerifyStatus(GOOD + GOOD).ok).toBe(false);
+    expect(gpgVerifyStatus(GOOD.replace(/^\[GNUPG:\] VALIDSIG.*\n/m, '')).ok).toBe(false);
+  });
+  it('ignores lines that are not status lines', () => {
+    expect(gpgVerifyStatus(`gpg: GOODSIG pretend\n${GOOD}`).ok).toBe(true);
+    expect(gpgVerifyStatus('GOODSIG x\nVALIDSIG y\n').ok).toBe(false);
   });
 });

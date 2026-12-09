@@ -11,7 +11,7 @@ import { checkInputSize, safeName, stderrTail, uniqueNames } from '@/services/un
 import type { EngineProgress } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
 import { createZip } from '@/tools/files/zip.lib';
-import { RAW_ACCEPT, dcrawArgs, decodePpm, encodeImageData, isRawName, rawCopy, rawOutName, type RawFormat } from '@/tools/image/raw.lib';
+import { RAW_ACCEPT, RawTooLargeError, developRaw, encodeImageData, isRawName, megapixels, rawCopy, rawOutName, type RawFormat } from '@/tools/image/raw.lib';
 import { bootPercent } from '@/tools/dev/linux-terminal.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -44,7 +44,7 @@ export default function RawToImage({ lang = 'en' }: { lang?: Lang }) {
     if (skipped > 0) problems.push(t.notRaw(skipped));
     const ok: File[] = [];
     for (const f of raws) {
-      const tooBig = checkInputSize(f.size, isMobileDevice());
+      const tooBig = checkInputSize(f.size, isMobileDevice(), lang);
       if (tooBig) problems.push(`${f.name}: ${tooBig}`); else ok.push(f);
     }
     setFiles(ok);
@@ -59,10 +59,12 @@ export default function RawToImage({ lang = 'en' }: { lang?: Lang }) {
     setPhase('running');
     const outs: Out[] = [];
     const problems: string[] = [];
+    const notes: string[] = [];
+    const mobile = isMobileDevice();
     let lastTail = '';
     try {
       const { getEngine, runOrThrow } = await import('@/services/unkernel/engine');
-      const engine = await getEngine({ onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
+      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (!ac.signal.aborted) setProgress(p); } });
       if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       const inNames = uniqueNames(files.map(f => f.name));
       const outNames = uniqueNames(files.map(f => rawOutName(safeName(f.name), format)));
@@ -70,23 +72,23 @@ export default function RawToImage({ lang = 'en' }: { lang?: Lang }) {
         const file = files[i];
         setCurrent({ i: i + 1, name: file.name });
         try {
-          const { args, outName } = dcrawArgs(inNames[i], { half, wb });
           const bytes = new Uint8Array(await file.arrayBuffer());
-          const r = await runOrThrow(engine, 'dcraw_emu', args, { files: { [inNames[i]]: bytes }, outputs: [outName], signal: ac.signal });
+          const r = await developRaw((cmd, args, io) => runOrThrow(engine, cmd, args, io), inNames[i], bytes, { half, wb, mobile, signal: ac.signal });
           if (ac.signal.aborted) throw new DOMException('Aborted', 'AbortError');
-          const ppm = r.files[outName];
-          if (!ppm || ppm.length === 0) { problems.push(`${t.failed(file.name)} ${t.noOutput}`); lastTail = stderrTail(r.stderr); continue; }
-          const blob = await encodeImageData(decodePpm(ppm), format);
+          if (!r.image) { problems.push(`${t.failed(file.name)} ${t.noOutput}`); lastTail = stderrTail(r.stderr); continue; }
+          if (r.autoHalf !== null) notes.push(t.autoHalf(file.name, r.autoHalf));
+          const blob = await encodeImageData(r.image, format);
           outs.push({ name: outNames[i], blob });
         } catch (e) {
           if (ac.signal.aborted || (e as Error)?.name === 'AbortError') throw e;
+          if (e instanceof RawTooLargeError) { problems.push(t.tooManyPixels(file.name, megapixels(e.size))); continue; }
           problems.push(t.failed(file.name));
           lastTail = (e as { stderrTail?: string }).stderrTail ?? ((e as Error).message || String(e));
         }
       }
       setResults(outs);
       if (problems.length) { setError(problems.join(' ')); setStderr(lastTail); }
-      if (outs.length) { setStatus(t.done(outs.length)); setPhase('done'); } else setPhase('idle');
+      if (outs.length) { setStatus([t.done(outs.length), ...notes].join(' ')); setPhase('done'); } else setPhase('idle');
     } catch (e) {
       setResults(outs);
       setPhase(outs.length ? 'done' : 'idle');

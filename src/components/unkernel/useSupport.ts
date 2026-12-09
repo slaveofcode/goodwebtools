@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
-import { unkernelSupport } from '@/services/unkernel/engine';
+import { quickSupport, type SupportResult } from '@/services/unkernel/engine.lib';
 
-export type Support = { ok: true } | { ok: false; reason: string } | null;
+export type Support = SupportResult | null;
 
-/** null until known. engine.ts only imports the SDK lazily, so this stays light. */
+/**
+ * null until known (the first client render; the server cannot tell). Uses the cheap
+ * local probe, so rendering a page never downloads the Linux SDK; the SDK's own
+ * checkSupport() runs before a real boot (engine.ts).
+ */
 export function useUnkernelSupport(): Support {
   const [s, setS] = useState<Support>(null);
-  useEffect(() => {
-    let live = true;
-    unkernelSupport().then(r => { if (live) setS(r); }, () => { if (live) setS({ ok: false, reason: 'Unsupported browser' }); });
-    return () => { live = false; };
-  }, []);
+  useEffect(() => { setS(quickSupport()); }, []);
   return s;
 }

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class {} }));
 
-const { default: worker, parseRange } = await import('./index.js');
+const { default: worker, parseRange, servedRange } = await import('./index.js');
 const { isolatedRoutes, headersFile } = await import('../scripts/stage-isolated-routes.mjs');
 
 const BYTES = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -85,6 +85,83 @@ describe('/models range requests', () => {
     const b = await call(env, '/models/m.bin', { range: 'bytes=-3' });
     expect(b.headers.get('content-range')).toBe('bytes 7-9/10');
     expect(b.headers.get('content-length')).toBe('3');
+  });
+});
+
+describe('R2 echoing the requested range shape', () => {
+  // Real R2 may report object.range as the request's own shape ({offset} or {suffix}).
+  function echoEnv() {
+    const size = BYTES.length;
+    const get = async (k, opts) => {
+      if (k !== 'm.bin') return null;
+      const r = opts && opts.range;
+      let start = 0;
+      let end = size;
+      if (r && r.suffix !== undefined) start = size - Math.min(r.suffix, size);
+      else if (r) { start = r.offset; end = r.length !== undefined ? Math.min(size, r.offset + r.length) : size; }
+      return {
+        body: new Blob([BYTES.slice(start, end)]).stream(),
+        size,
+        range: r,
+        httpEtag: '"e"',
+        writeHttpMetadata: (h) => h.set('content-type', 'application/octet-stream'),
+      };
+    };
+    return { MODELS: { head: async () => ({ size }), get }, ASSETS: { fetch: async () => new Response('') } };
+  }
+  it('derives content-range for a suffix range', async () => {
+    const res = await call(echoEnv(), '/models/m.bin', { range: 'bytes=-3' });
+    expect(res.status).toBe(206);
+    expect(res.headers.get('content-range')).toBe('bytes 7-9/10');
+    expect(res.headers.get('content-length')).toBe('3');
+    expect([...new Uint8Array(await res.arrayBuffer())]).toEqual([7, 8, 9]);
+  });
+  it('derives content-range for an open-ended range', async () => {
+    const res = await call(echoEnv(), '/models/m.bin', { range: 'bytes=7-' });
+    expect(res.status).toBe(206);
+    expect(res.headers.get('content-range')).toBe('bytes 7-9/10');
+    expect(res.headers.get('content-length')).toBe('3');
+  });
+  it('clamps a bounded range that runs past the end', async () => {
+    const res = await call(echoEnv(), '/models/m.bin', { range: 'bytes=8-20' });
+    expect(res.headers.get('content-range')).toBe('bytes 8-9/10');
+    expect(res.headers.get('content-length')).toBe('2');
+  });
+  it('a suffix longer than the object serves it all as a range', async () => {
+    const res = await call(echoEnv(), '/models/m.bin', { range: 'bytes=-50' });
+    expect(res.headers.get('content-range')).toBe('bytes 0-9/10');
+  });
+});
+
+describe('servedRange', () => {
+  it('never yields undefined or NaN bounds', () => {
+    expect(servedRange({ offset: 4 }, { offset: 4 }, 10)).toEqual({ offset: 4, length: 6 });
+    expect(servedRange({ suffix: 3 }, { suffix: 3 }, 10)).toEqual({ offset: 7, length: 3 });
+    expect(servedRange({ suffix: 3 }, undefined, 10)).toEqual({ offset: 7, length: 3 });
+    expect(servedRange({ offset: 2, length: 4 }, { offset: 2, length: 4 }, 10)).toEqual({ offset: 2, length: 4 });
+    expect(servedRange({ offset: 2, length: 4 }, { offset: 2 }, 10)).toEqual({ offset: 2, length: 4 });
+    expect(servedRange({ offset: 2 }, {}, 10)).toEqual({ offset: 2, length: 8 });
+    expect(servedRange({ offset: 2 }, undefined, undefined)).toBeNull();
+    expect(servedRange({ offset: 12 }, { offset: 12 }, 10)).toBeNull();
+  });
+  it('falls back to a whole 200 when the served bytes cannot be known', async () => {
+    const env = {
+      MODELS: {
+        head: async () => ({ size: 10 }),
+        get: async (_k, opts) => ({
+          body: new Blob([BYTES]).stream(),
+          size: opts ? undefined : 10,
+          range: opts && opts.range,
+          httpEtag: '"e"',
+          writeHttpMetadata: () => {},
+        }),
+      },
+      ASSETS: { fetch: async () => new Response('') },
+    };
+    const res = await call(env, '/models/m.bin', { range: 'bytes=2-5' });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-range')).toBeNull();
+    expect((await res.arrayBuffer()).byteLength).toBe(10);
   });
 });
 
