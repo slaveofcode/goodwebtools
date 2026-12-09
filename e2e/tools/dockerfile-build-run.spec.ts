@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { waitForHydration } from '../hydration';
-import { execArgv, stopArgv } from '../../src/tools/dev/dockerrun.lib';
+import { execArgv, requestArgv, stopArgv } from '../../src/tools/dev/dockerrun.lib';
 
 // Running the built image (RunPanel) with the DEV-only scripted engine. The real
 // driver on the real kernel is covered by scripts/unkernel/check-docker-run.mjs.
@@ -163,4 +163,115 @@ test('stop hides the tabs', async ({ page }) => {
   await page.getByTestId('dfr-stop').click();
   await expect(page.getByTestId('dfr-tab-run')).toHaveCount(0);
   expect(await calls(page)).toContain(['sh', ...stopArgv()].join(' '));
+});
+
+// --- Terminal and Server (pty sessions on the fake shell).
+const openShells = (page: Page) => page.evaluate(() => (window as unknown as { __E2E_UNKERNEL_ENGINE__: { engine: { openShells: () => number } } }).__E2E_UNKERNEL_ENGINE__.engine.openShells());
+const SERVE: Rule = { match: '^exec sh /usr/share/gwt/run\\.sh serve$', stdout: '127.0.0.1:41234: response:200\nlistening on :8080\n' };
+const reqRule = (match: string, response: object, headers: string, body: string): Rule => ({
+  match: `${RUN} request ${match}`,
+  stdout: `GWT-RESPONSE ${JSON.stringify(response)}\n`,
+  files: { 'out/headers': bytes(headers), 'out/body': bytes(body) },
+});
+const GET_OK = reqRule('GET http://localhost:8080/ out --timeout 30$', { status: 200, time: 0.012, size: 11, truncated: false, curl: 0 },
+  'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Served-By: busybox\r\n\r\n', '{"ok":true}');
+
+async function server(page: Page) {
+  await page.getByTestId('dfr-tab-server').click();
+  await page.getByTestId('dfr-serve-start').click();
+  await expect(page.getByTestId('dfr-serve-log')).toContainText('listening on :8080');
+}
+
+test('terminal opens a shell in the container and keeps it across tabs', async ({ page }) => {
+  await built(page, []);
+  await start(page);
+  await page.getByTestId('dfr-tab-terminal').click();
+  const term = page.getByTestId('dfr-term');
+  await expect(term.locator('.xterm-rows')).toContainText('/ #');
+  await term.locator('.xterm-helper-textarea').focus();
+  await page.keyboard.type('echo hi-there');
+  await page.keyboard.press('Enter');
+  await expect(term.locator('.xterm-rows')).toContainText('hi-there');
+  await page.getByTestId('dfr-tab-files').click();
+  await page.getByTestId('dfr-tab-terminal').click();
+  await expect(term.locator('.xterm-rows')).toContainText('echo hi-there');
+  expect(await openShells(page)).toBe(1);
+});
+
+test('server: start shows its log, a GET shows status, headers and the JSON body', async ({ page }) => {
+  await built(page, [SERVE, GET_OK]);
+  await start(page);
+  await server(page);
+  await expect(page.getByTestId('dfr-req-port')).toHaveValue('8080');
+  await page.getByTestId('dfr-req-send').click();
+  await expect(page.getByTestId('dfr-res-status')).toContainText('200');
+  await expect(page.getByTestId('dfr-res-status')).toContainText('OK');
+  await expect(page.getByTestId('dfr-res-headers')).toContainText('X-Served-By');
+  await expect(page.getByTestId('dfr-res-body')).toContainText('"ok": true');
+});
+
+test('a POST sends the JSON body and the header', async ({ page }) => {
+  await built(page, [SERVE, reqRule('POST ', { status: 201, time: 0.02, size: 2, truncated: false, curl: 0 }, 'HTTP/1.1 201 Created\r\n\r\n', '{}')]);
+  await start(page);
+  await server(page);
+  await page.getByTestId('dfr-req-method').selectOption('POST');
+  await page.getByTestId('dfr-req-path').fill('/api');
+  await page.getByTestId('dfr-req-header-add').click();
+  await page.getByTestId('dfr-req-header-name').last().fill('X-A');
+  await page.getByTestId('dfr-req-header-value').last().fill('1');
+  await page.getByTestId('dfr-req-body').fill('{"a":1}');
+  await page.getByTestId('dfr-req-json').check();
+  await page.getByTestId('dfr-req-send').click();
+  await expect(page.getByTestId('dfr-res-status')).toContainText('201');
+  expect(await calls(page)).toContain(['sh', ...requestArgv({
+    method: 'POST', port: 8080, path: '/api', outDir: 'out',
+    headers: [['Content-Type', 'application/json'], ['X-A', '1']], dataFile: 'req.body', timeoutS: 30,
+  })].join(' '));
+});
+
+test('a refused connection shows a clear message', async ({ page }) => {
+  await built(page, [reqRule('GET ', { status: 0, time: 0, size: 0, truncated: false, curl: 7 }, '', '')]);
+  await start(page);
+  await page.getByTestId('dfr-tab-server').click();
+  await page.getByTestId('dfr-req-send').click();
+  await expect(page.getByTestId('dfr-error')).toContainText('Nothing is listening on port 8080');
+});
+
+test('an invalid port is refused before sending', async ({ page }) => {
+  await built(page, [GET_OK]);
+  await start(page);
+  await page.getByTestId('dfr-tab-server').click();
+  await page.getByTestId('dfr-req-port').fill('0');
+  await page.getByTestId('dfr-req-send').click();
+  await expect(page.getByTestId('dfr-error')).toContainText('1 to 65535');
+  expect((await calls(page)).some(l => l.includes(' request '))).toBe(false);
+});
+
+test('history resend refills and sends again', async ({ page }) => {
+  await built(page, [GET_OK, reqRule('GET http://localhost:8080/other ', { status: 404, time: 0.01, size: 0, truncated: false, curl: 0 }, 'HTTP/1.1 404 Not Found\r\n\r\n', '')]);
+  await start(page);
+  await page.getByTestId('dfr-tab-server').click();
+  await page.getByTestId('dfr-req-send').click();
+  await expect(page.getByTestId('dfr-res-status')).toContainText('200');
+  await page.getByTestId('dfr-req-path').fill('/other');
+  await page.getByTestId('dfr-req-send').click();
+  await expect(page.getByTestId('dfr-res-status')).toContainText('404');
+  await expect(page.getByTestId('dfr-history-row')).toHaveCount(2);
+  // Newest first: the second row is the first GET /.
+  await page.getByTestId('dfr-history-row').nth(1).getByTestId('dfr-resend').click();
+  await expect(page.getByTestId('dfr-req-path')).toHaveValue('/');
+  await expect(page.getByTestId('dfr-res-status')).toContainText('200');
+  await expect(page.getByTestId('dfr-history-row')).toHaveCount(3);
+});
+
+test('stop closes the terminal and the server sessions', async ({ page }) => {
+  await built(page, [SERVE]);
+  await start(page);
+  await page.getByTestId('dfr-tab-terminal').click();
+  await expect(page.getByTestId('dfr-term').locator('.xterm-rows')).toContainText('/ #');
+  await server(page);
+  expect(await openShells(page)).toBe(2);
+  await page.getByTestId('dfr-stop').click();
+  await expect(page.getByTestId('dfr-tab-run')).toHaveCount(0);
+  await expect.poll(() => openShells(page)).toBe(0);
 });

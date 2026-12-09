@@ -23,13 +23,18 @@ export const FAKE_PROMPT = '/mnt/io # ';
 const enc = new TextEncoder();
 const crlf = (s: string) => s.replace(/\r?\n/g, '\r\n');
 
-export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPorts: unknown[]; usbDevices: unknown[]; calls: string[] } {
+/** The run driver's shell line (dockerrun.lib SHELL_LINE): the fake shell then shows a container prompt. */
+const CONTAINER_SHELL = /^exec sh \/usr\/share\/gwt\/run\.sh shell$/;
+export const FAKE_CONTAINER_PROMPT = '/ # ';
+
+export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPorts: unknown[]; usbDevices: unknown[]; calls: string[]; openShells: () => number } {
   const find = (line: string) => rules.find((r) => new RegExp(r.match).test(line));
   const share = new Map<string, Uint8Array>();
   const serialPorts: unknown[] = [];
   const usbDevices: unknown[] = [];
   /** Every `run`, as `cmd args`, in order. */
   const calls: string[] = [];
+  let shells = 0;
 
   const run = async (cmd: string, args: string[], io?: RunIO): Promise<RunResult> => {
     if (io?.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
@@ -84,10 +89,14 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
   /**
    * A line-mode shell like a pty in cooked mode: echoes what is typed (backspace
    * erases), and on Enter prints the command's output and a new prompt. `exit` ends it.
+   * The run driver's shell line switches to a container prompt; other lines (the
+   * driver's serve line among them) answer from the rules.
    */
   const spawnShell = (): ShellSession => {
     let ctl!: ReadableStreamDefaultController<Uint8Array>;
     let closed = false;
+    let prompt = FAKE_PROMPT;
+    shells++;
     const output = new ReadableStream<Uint8Array>({
       start: (c) => {
         ctl = c;
@@ -97,6 +106,7 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
     const close = async () => {
       if (closed) return;
       closed = true;
+      shells--;
       try { ctl.close(); } catch { /* already closed */ }
     };
     let line = '';
@@ -112,7 +122,8 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
             ctl.enqueue(enc.encode(out + '\r\n'));
             return close();
           }
-          out += '\r\n' + crlf(answer(cmd)) + FAKE_PROMPT;
+          if (CONTAINER_SHELL.test(cmd.trim())) prompt = FAKE_CONTAINER_PROMPT;
+          out += '\r\n' + crlf(CONTAINER_SHELL.test(cmd.trim()) ? '' : answer(cmd)) + prompt;
         } else if (ch === '\x7f' || ch === '\b') {
           if (line) { line = line.slice(0, -1); out += '\b \b'; }
         } else if (ch >= ' ') {
@@ -143,6 +154,7 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
     serialPorts,
     usbDevices,
     calls,
+    openShells: () => shells,
     putFile: (name, bytes) => { share.set(name, bytes); },
     readFile: (path) => {
       const b = share.get(path);

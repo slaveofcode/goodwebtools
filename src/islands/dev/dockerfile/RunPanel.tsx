@@ -11,6 +11,8 @@ import type { Lang } from '@/i18n/config';
 import { RunTab } from './RunTab';
 import { FilesTab } from './FilesTab';
 import { InspectTab } from './InspectTab';
+import { TerminalTab } from './TerminalTab';
+import { ServerTab } from './ServerTab';
 
 export interface Container { arch: string; config: ImageConfig | null; raw: string }
 type Tab = 'run' | 'terminal' | 'server' | 'files' | 'inspect';
@@ -60,11 +62,9 @@ export interface RunPanelProps {
   arch: string;
   /** Set to this panel's teardown (stop the container, close sessions); the page awaits it before a new build. */
   teardownRef: MutableRefObject<(() => Promise<void>) | null>;
-  /** Extra tabs' content (Task 5: terminal and server), keyed by tab. */
-  extraTabs?: Partial<Record<'terminal' | 'server', JSX.Element>>;
 }
 
-export default function RunPanel({ lang, imageTar, tag, arch, teardownRef, extraTabs }: RunPanelProps) {
+export default function RunPanel({ lang, imageTar, tag, arch, teardownRef }: RunPanelProps) {
   const t = (DOCKERFILE_COPY[lang] ?? DOCKERFILE_COPY.en).run;
   const [container, setContainer] = useState<Container | null>(null);
   const [starting, setStarting] = useState(false);
@@ -206,7 +206,8 @@ export default function RunPanel({ lang, imageTar, tag, arch, teardownRef, extra
                 {k === 'run' && <RunTab />}
                 {k === 'files' && <FilesTab />}
                 {k === 'inspect' && <InspectTab />}
-                {(k === 'terminal' || k === 'server') && (extraTabs?.[k] ?? null)}
+                {k === 'terminal' && <TerminalTab />}
+                {k === 'server' && <ServerTab />}
               </div>
             ))}
           </div>

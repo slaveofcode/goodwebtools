@@ -41,6 +41,7 @@ export interface RunCopy {
   inspectEntrypoint: string; inspectCmd: string; inspectEnv: string; inspectWorkdir: string; inspectPorts: string;
   inspectUser: string; inspectLabels: string; inspectLayers: string; inspectSize: string; none: string;
   env: string; envHelp: string; workdir: string; badEnv: string; goWorkdir: string; raw: string; link: (target: string) => string;
+  badTimeout: string; bodyFile: string; removeHeader: string; timeoutLabel: string; restartTerminal: string;
 }
 
 const PLATFORM_NOTE: Record<Lang, (p: string) => string> = {
@@ -127,6 +128,7 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       none: '(none)',
       env: 'Environment', envHelp: 'One per line, KEY=value', workdir: 'Working directory', badEnv: 'Each environment line must be KEY=value (letters, digits and _ in the key).',
       goWorkdir: 'Go to WORKDIR', raw: 'Raw JSON', link: t => `link to ${t}`,
+      badTimeout: 'The timeout must be 1 to 120 seconds.', bodyFile: 'Body from a file', removeHeader: 'Remove header', timeoutLabel: 'Timeout (s)', restartTerminal: 'Open a new shell',
     },
   },
   id: {
@@ -207,6 +209,7 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       none: '(tidak ada)',
       env: 'Variabel lingkungan', envHelp: 'Satu per baris, KEY=nilai', workdir: 'Direktori kerja', badEnv: 'Setiap baris variabel harus berbentuk KEY=nilai (huruf, angka, dan _ pada key).',
       goWorkdir: 'Ke WORKDIR', raw: 'JSON mentah', link: t => `tautan ke ${t}`,
+      badTimeout: 'Batas waktu harus 1 sampai 120 detik.', bodyFile: 'Body dari berkas', removeHeader: 'Hapus header', timeoutLabel: 'Batas waktu (dtk)', restartTerminal: 'Buka shell baru',
     },
   },
 };
