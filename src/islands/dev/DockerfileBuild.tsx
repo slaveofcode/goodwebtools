@@ -11,7 +11,7 @@ import { downloadService } from '@/services/download.service';
 import type { EngineProgress } from '@/services/unkernel/engine';
 import { bootPercent } from '@/tools/dev/linux-terminal.lib';
 import {
-  PLATFORMS, buildArgv, classifyFailure, contextFiles, parseResult, validateBuild,
+  MAX_CONTEXT_BYTES, PLATFORMS, buildArgv, classifyFailure, contextFiles, thrownKind, parseResult, validateBuild,
   type BuildResult, type Platform,
 } from '@/tools/dev/dockerfile.lib';
 import { DOCKERFILE_COPY } from '@/tools/dev/dockerfile.copy';
@@ -94,9 +94,12 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
     const onOutput = (chunk: string) => {
       if (ac.signal.aborted) return;
       collected = (collected + chunk).slice(-MAX_LOG_CHARS);
-      const parts = (partial + chunk).split(/\r?\n|\r/);
-      partial = parts.pop() ?? '';
-      lines.push(...parts);
+      // A bare \r rewinds the current line (progress bars), so only \n starts a new one.
+      for (const piece of chunk.split(/(\r?\n|\r)/)) {
+        if (piece === '\r') partial = '';
+        else if (piece === '\n' || piece === '\r\n') { lines.push(partial); partial = ''; }
+        else partial += piece;
+      }
       if (lines.length > MAX_LOG_LINES) lines.splice(0, lines.length - MAX_LOG_LINES);
       setLog(lines.concat(partial ? [partial] : []).join('\n'));
     };
@@ -104,6 +107,7 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
       const files: Record<string, Uint8Array> = { Dockerfile: new TextEncoder().encode(dockerfile) };
       let archive: string | undefined;
       if (ctx.kind === 'archive') {
+        if (ctx.file.size > MAX_CONTEXT_BYTES) { setError(t.tooBig); return; }
         archive = `ctx.${ctx.ext}`;
         files[archive] = new Uint8Array(await ctx.file.arrayBuffer());
       } else if (ctx.kind === 'files') {
@@ -134,8 +138,11 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
       setStatus(t.done);
     } catch (e) {
       if (ac.signal.aborted || (e as Error)?.name === 'AbortError') { setStatus(t.cancelled); return; }
-      // Boot failures are engine problems; a run that dies midway (for example a paused relay) is a network problem.
-      setError(t.fail(engineUp ? 'network' : 'engine'));
+      const msg = (e as Error)?.message || String(e);
+      console.error('dockerfile-build:', e);
+      lines.push(msg); partial = '';
+      setLog(lines.join('\n'));
+      setError(t.fail(thrownKind(msg, engineUp)));
     } finally {
       if (abort.current === ac) abort.current = null;
       setRunning(false); setWorking(false);
@@ -144,7 +151,7 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
 
   const save = async (bytes: Uint8Array, name: string) => {
     try { await downloadService.download(new Blob([bytes as BlobPart], { type: 'application/x-tar' }), name); }
-    catch (e) { setError((e as Error).message || String(e)); }
+    catch (e) { if ((e as Error)?.name !== 'AbortError') setError((e as Error).message || String(e)); }
   };
 
   const registries = Object.keys(REGISTRIES);

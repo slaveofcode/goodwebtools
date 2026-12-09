@@ -142,3 +142,11 @@ export function classifyFailure(log: string, exitCode: number): Failure {
   if (OOM_RE.test(log)) return { kind: 'oom' };
   return { kind: 'other' };
 }
+
+const RELAY_RE = /\b503\b|WebSocket|wisp|socket|network|connect|ECONN|fetch failed|Failed to fetch|paused/i;
+
+/** Failure kind for an exception thrown (not a non-zero exit): relay or socket wording is `network`, else `engine` before boot and `other` after. */
+export function thrownKind(message: string, engineUp: boolean): Failure['kind'] {
+  if (RELAY_RE.test(message)) return 'network';
+  return engineUp ? 'other' : 'engine';
+}

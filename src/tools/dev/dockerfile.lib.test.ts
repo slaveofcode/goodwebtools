@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { PLATFORMS, validateBuild, buildArgv, contextFiles, parseResult, classifyFailure, type ValidBuild } from './dockerfile.lib';
+import { PLATFORMS, validateBuild, buildArgv, contextFiles, parseResult, classifyFailure, thrownKind, type ValidBuild } from './dockerfile.lib';
 
 const base = { dockerfile: 'FROM alpine\n', tag: '', buildArgs: '', target: '', platform: 'linux/amd64' };
 const ok = (o: Partial<typeof base> = {}) => validateBuild({ ...base, ...o });
@@ -122,5 +122,16 @@ describe('classifyFailure', () => {
   });
   it('falls back to other', () => {
     expect(classifyFailure(step('exit 3', 3), 3)).toEqual({ kind: 'other' });
+  });
+});
+
+describe('thrownKind', () => {
+  it('maps relay and socket wording to network', () => {
+    expect(thrownKind('HTTP 503 from relay', true)).toBe('network');
+    expect(thrownKind('WebSocket closed', true)).toBe('network');
+  });
+  it('uses engine before boot and other after', () => {
+    expect(thrownKind('kernel panic', false)).toBe('engine');
+    expect(thrownKind('kernel panic', true)).toBe('other');
   });
 });

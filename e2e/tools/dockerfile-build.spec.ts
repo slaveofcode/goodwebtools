@@ -120,3 +120,21 @@ test('rejects an invalid tag before starting Linux', async ({ page }) => {
   await expect(page.getByTestId('dfb-error')).toContainText('image tag is not valid');
   expect(await calls(page) ?? []).toEqual([]);
 });
+
+test('refuses a single archive over 200 MB without reading it', async ({ page }) => {
+  await open(page, []);
+  await page.getByTestId('dfb-ack').check();
+  await page.evaluate(() => {
+    const f = new File(['x'], 'big.tar.gz');
+    Object.defineProperty(f, 'size', { value: 300 * 1024 * 1024 });
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    const input = document.getElementById('file-input') as HTMLInputElement;
+    input.files = dt.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page.getByTestId('dfb-context')).toContainText('big.tar.gz');
+  await page.getByTestId('dfb-run').click();
+  await expect(page.getByTestId('dfb-error')).toContainText('larger than 200 MB');
+  expect(await calls(page) ?? []).toEqual([]);
+});
