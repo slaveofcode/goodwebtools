@@ -4,7 +4,7 @@
  * has only the build relay network. Inputs/outputs go through an in-memory file system
  * mounted at /mnt/io.
  */
-import { keepEngineOnSwap, profileKernelOptions, type EngineProfile, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
+import { keepEngineOnSwap, profileKernelOptions, shellSpawnOptions, type EngineProfile, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
 import { abortError, createEnginePool } from './pool';
 import { createRunner, isRunPath, type RunnerVm } from './runner';
 
@@ -293,7 +293,7 @@ async function boot(
   };
 
   const spawnShell = (size?: { cols: number; rows: number }): ShellSession => {
-    const ptyP = vm.spawn(undefined, undefined, { cwd: '/mnt/io', ...size });
+    const ptyP = vm.spawn(undefined, undefined, shellSpawnOptions(opts.profile, size));
     const output = new ReadableStream<Uint8Array>({
       async start(ctl) {
         try {

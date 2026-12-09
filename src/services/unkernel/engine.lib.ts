@@ -160,3 +160,8 @@ export function profileKernelOptions(profile: EngineProfile, env: { origin: stri
     disks: [{ kind: 'data' as const, template: 'bundled' as const, mode: 'snapshot' as const, snapshotLimit: -1, name: 'gwt-docker-scratch' }],
   };
 }
+
+/** Options for a pty session: in /mnt/io, as root on the docker profile (buildah needs it). */
+export function shellSpawnOptions(profile: EngineProfile, size?: { cols: number; rows: number }): { cwd: string; user?: string; cols?: number; rows?: number } {
+  return { cwd: '/mnt/io', ...(profile === 'docker' ? { user: 'root' } : {}), ...size };
+}
