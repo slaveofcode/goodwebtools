@@ -71,11 +71,23 @@ describe('checkConnect', () => {
 });
 
 describe('isAllowedOrigin', () => {
-  it('accepts site, staging and localhost; rejects others and missing', () => {
-    for (const o of ['https://goodwebtools.com', 'https://www.goodwebtools.com', 'https://goodwebtools-staging.acct.workers.dev', 'http://localhost:4321', 'http://localhost'])
-      expect(isAllowedOrigin(o)).toBe(true);
-    for (const o of [null, '', 'https://evil.com', 'http://goodwebtools.com', 'https://goodwebtools.com.evil.com', 'http://localhost.evil.com'])
-      expect(isAllowedOrigin(o)).toBe(false);
+  it('defaults to production only; www and staging are not implied', () => {
+    expect(isAllowedOrigin('https://goodwebtools.com', {})).toBe(true);
+    for (const o of [null, '', 'https://www.goodwebtools.com', 'https://goodwebtools-staging.evil.workers.dev', 'http://goodwebtools.com', 'https://goodwebtools.com.evil.com', 'http://localhost:4321'])
+      expect(isAllowedOrigin(o, {})).toBe(false);
+  });
+  it('SITE_ORIGINS overrides the default with exact origins', () => {
+    const env = { SITE_ORIGINS: 'https://goodwebtools-staging.zeandcode.workers.dev, https://x.test' };
+    expect(isAllowedOrigin('https://goodwebtools-staging.zeandcode.workers.dev', env)).toBe(true);
+    expect(isAllowedOrigin('https://x.test', env)).toBe(true);
+    expect(isAllowedOrigin('https://goodwebtools.com', env)).toBe(false);
+    expect(isAllowedOrigin('https://goodwebtools-staging.other.workers.dev', env)).toBe(false);
+  });
+  it('localhost only with DEV_ORIGINS_LOCALHOST=1', () => {
+    expect(isAllowedOrigin('http://localhost:4321', { DEV_ORIGINS_LOCALHOST: '1' })).toBe(true);
+    expect(isAllowedOrigin('http://127.0.0.1:8787', { DEV_ORIGINS_LOCALHOST: '1' })).toBe(true);
+    expect(isAllowedOrigin('http://localhost.evil.com', { DEV_ORIGINS_LOCALHOST: '1' })).toBe(false);
+    expect(isAllowedOrigin('http://localhost:4321', { DEV_ORIGINS_LOCALHOST: '0' })).toBe(false);
   });
 });
 
@@ -94,6 +106,14 @@ describe('handleWisp gating', () => {
     const res = await handleWisp(req({ ...ws, 'CF-Connecting-IP': '9.9.9.9' }), { BUILD_LIMIT: { limit } }, {});
     expect(res.status).toBe(429);
     expect(limit).toHaveBeenCalledWith({ key: '9.9.9.9' });
+  });
+  it('fails closed: 503 unavailable when BUILD_LIMIT is missing or throws', async () => {
+    const r1 = await handleWisp(req(ws), {}, {});
+    expect(r1.status).toBe(503);
+    expect(await r1.json()).toEqual({ error: 'unavailable' });
+    const r2 = await handleWisp(req(ws), { BUILD_LIMIT: { limit: () => Promise.reject(new Error('x')) } }, {});
+    expect(r2.status).toBe(503);
+    expect(await r2.json()).toEqual({ error: 'unavailable' });
   });
   it('503 paused when BUILD_RELAY=off', async () => {
     const res = await handleWisp(req(ws), { BUILD_RELAY: 'off' }, {});
@@ -172,6 +192,37 @@ describe('session', () => {
     await tick();
     expect(sockets[0].closedCalled).toBe(true);
     expect(sent.some((p) => p.type === WISP.CLOSE && p.streamId === 1)).toBe(false);
+    session.close();
+  });
+
+  it('client ignoring credit: stream closed with 0x48, others unaffected', async () => {
+    const sent = [];
+    const fc = fakeConnect();
+    const hang = (h, p) => {
+      const s = fc.connect(h, p);
+      if (h === 'github.com') s.opened = new Promise(() => {});
+      return s;
+    };
+    const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: hang });
+    session.onMessage(connectPkt(1, 'github.com', 443));
+    session.onMessage(connectPkt(2, 'pypi.org', 443));
+    for (let i = 0; i < 200; i++) session.onMessage(dataPkt(1, 'x'));
+    session.onMessage(dataPkt(2, 'ok'));
+    await tick();
+    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 1).payload[0]).toBe(0x48);
+    expect(sent.some((p) => p.type === WISP.DATA && p.streamId === 2)).toBe(true);
+    session.close();
+  });
+
+  it('duplicate CONNECT on a live id closes the existing stream and frees the slot', async () => {
+    const { sent, session, sockets } = harness();
+    session.onMessage(connectPkt(1, 'pypi.org', 443));
+    await tick();
+    session.onMessage(connectPkt(1, 'pypi.org', 443));
+    await tick();
+    expect(sockets[0].closedCalled).toBe(true);
+    expect(session.streamCount).toBe(0);
+    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 1).payload[0]).toBe(0x41);
     session.close();
   });
 

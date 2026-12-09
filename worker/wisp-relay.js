@@ -102,9 +102,9 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
     try { st.socket?.close?.()?.catch?.(() => {}); } catch { /* ignore */ }
   }
 
-  function closeStream(id, reason, notify = true) {
+  function closeStream(id, reason, notify = true, only) {
     const st = streams.get(id);
-    if (!st) return;
+    if (!st || (only && st !== only)) return;
     streams.delete(id);
     killStream(st);
     if (notify) safeSend(closePacket(id, reason));
@@ -127,9 +127,9 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
           safeSend(encodeWispPacket(WISP.DATA, id, part));
         }
       }
-      if (!st.dead) closeStream(id, REASON.VOLUNTARY);
+      if (!st.dead) closeStream(id, REASON.VOLUNTARY, true, st);
     } catch {
-      if (!st.dead) closeStream(id, REASON.NETWORK);
+      if (!st.dead) closeStream(id, REASON.NETWORK, true, st);
     }
   }
 
@@ -146,7 +146,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
       pipeDown(id, st);
     } catch {
       // Includes Cloudflare-address refusals: only this stream dies.
-      closeStream(id, REASON.INVALID);
+      closeStream(id, REASON.INVALID, true, st);
     }
   }
 
@@ -160,12 +160,12 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
         st.drained = 0;
         safeSend(continuePacket(id, Math.max(0, lim.buffer - st.queued)));
       }
-    }).catch(() => closeStream(id, REASON.NETWORK));
+    }).catch(() => closeStream(id, REASON.NETWORK, true, st));
   }
 
   function onConnect(id, payload) {
     if (id === 0) return;
-    if (streams.has(id)) { safeSend(closePacket(id, REASON.INVALID)); return; }
+    if (streams.has(id)) { closeStream(id, REASON.INVALID); return; }
     if (payload.length < 4) { safeSend(closePacket(id, REASON.INVALID)); return; }
     const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
     const streamType = payload[0];
@@ -182,6 +182,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
     const st = streams.get(id);
     if (!st || st.dead) return;
     count(payload.length);
+    if (st.queued >= lim.buffer + 16) { st.pending.length = 0; closeStream(id, REASON.FORBIDDEN); return; }
     st.queued++;
     const chunk = payload.slice();
     if (st.ready) writeUp(id, st, chunk); else st.pending.push(chunk);
@@ -211,13 +212,23 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
 }
 
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const SITE_ORIGINS = new Set(['https://goodwebtools.com', 'https://www.goodwebtools.com']);
-const STAGING_ORIGIN = /^https:\/\/goodwebtools-staging(\.[a-z0-9-]+)?\.workers\.dev$/;
+const DEFAULT_ORIGINS = ['https://goodwebtools.com'];
 
-/** @param {string | null} origin */
-export function isAllowedOrigin(origin) {
+/**
+ * Allowed origins come from `env.SITE_ORIGINS` (comma-separated exact origins;
+ * set under env.staging in wrangler.jsonc), defaulting to production.
+ * localhost origins are accepted only when `env.DEV_ORIGINS_LOCALHOST === '1'`;
+ * for local dev pass it with `wrangler dev --var DEV_ORIGINS_LOCALHOST:1`.
+ * @param {string | null} origin
+ * @param {any} [env]
+ */
+export function isAllowedOrigin(origin, env = {}) {
   if (!origin) return false;
-  return SITE_ORIGINS.has(origin) || STAGING_ORIGIN.test(origin) || LOCAL_ORIGIN.test(origin);
+  const list = env?.SITE_ORIGINS
+    ? String(env.SITE_ORIGINS).split(',').map((o) => o.trim()).filter(Boolean)
+    : DEFAULT_ORIGINS;
+  if (list.includes(origin)) return true;
+  return env?.DEV_ORIGINS_LOCALHOST === '1' && LOCAL_ORIGIN.test(origin);
 }
 
 async function defaultConnect() {
@@ -241,13 +252,21 @@ export async function handleWisp(request, env, _ctx, opts = {}) {
   if (request.headers.get('Upgrade') !== 'websocket') {
     return new Response('Expected WebSocket', { status: 426 });
   }
-  if (!isAllowedOrigin(request.headers.get('Origin'))) {
+  if (!isAllowedOrigin(request.headers.get('Origin'), env)) {
     return new Response('Forbidden origin', { status: 403 });
   }
-  if (env?.BUILD_LIMIT) {
+  // Fail closed: no binding, or a limiter error, means no relay.
+  const unavailable = () => new Response(JSON.stringify({ error: 'unavailable' }), {
+    status: 503,
+    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+  });
+  if (!env?.BUILD_LIMIT) return unavailable();
+  try {
     const key = request.headers.get('CF-Connecting-IP') || 'unknown';
     const { success } = await env.BUILD_LIMIT.limit({ key });
     if (!success) return new Response('Too many sessions', { status: 429, headers: { 'retry-after': '60' } });
+  } catch {
+    return unavailable();
   }
 
   const connect = opts.connect ?? (await defaultConnect());

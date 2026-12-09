@@ -74,6 +74,8 @@
   "env": {
     "staging": {
       "name": "goodwebtools-staging",
+      // Origins the Wisp relay accepts (exact, comma-separated).
+      "vars": { "SITE_ORIGINS": "https://goodwebtools-staging.zeandcode.workers.dev" },
       "assets": {
         "directory": "./dist",
         "binding": "ASSETS",
