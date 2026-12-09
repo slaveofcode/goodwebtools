@@ -2,8 +2,10 @@
 import { ChevronRight } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
-// The same notice ships inside the Linux image (/usr/share/doc/gwt/NOTICE.md).
+// The same notices ship inside the Linux images (/usr/share/doc/gwt/NOTICE.md):
+// NOTICE.md in gwt-1, NOTICE-docker.md in gwt-docker-1 (Dockerfile Build).
 import { compiledContent } from '../../../../scripts/unkernel/NOTICE.md';
+import { compiledContent as dockerContent } from '../../../../scripts/unkernel/NOTICE-docker.md';
 
 export function getStaticPaths() {
   return LOCALES.map(lang => ({ params: { locale: localeParam(lang) }, props: { lang } }));
@@ -25,6 +27,11 @@ const T = {
 
 // The notice's own H1 is replaced by the page title above.
 const html = compiledContent().replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '');
+// Of the Dockerfile Build image's notice, only its own section onwards: its
+// intro and engine table repeat the ones above.
+const docker = dockerContent();
+const dockerAt = docker.search(/<h2[^>]*>The Dockerfile Build image<\/h2>/);
+const dockerHtml = dockerAt >= 0 ? docker.slice(dockerAt) : '';
 ---
 
 <Base title={T.title} description={T.meta} lang={lang} localized ads={false}>
@@ -38,7 +45,7 @@ const html = compiledContent().replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '');
     </nav>
     <h1 class="mb-4 text-4xl font-bold">{T.title}</h1>
     <p class="mb-6 text-muted-foreground">{T.intro}</p>
-    <div class="notice-body" data-testid="unkernel-notice" lang="en" set:html={html} />
+    <div class="notice-body" data-testid="unkernel-notice" lang="en" set:html={html + dockerHtml} />
   </main>
 </Base>
 

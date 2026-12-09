@@ -96,3 +96,20 @@ describe('fake shell', () => {
     expect(e.calls).toEqual(['a 1', 'slow']);
   });
 });
+
+describe('fake engine lines', () => {
+  it('delivers each line as its own chunk', async () => {
+    const e = createFakeEngine([{ match: '^build', lines: ['a\n', 'b\n', 'c\n'], delayMs: 30 }]);
+    const chunks: string[] = [];
+    await e.run('build', [], { onOutput: (c) => chunks.push(c) });
+    expect(chunks).toEqual(['a\n', 'b\n', 'c\n']);
+  });
+  it('stops streaming when aborted', async () => {
+    const e = createFakeEngine([{ match: '^build', lines: ['a\n', 'b\n', 'c\n'], delayMs: 300 }]);
+    const chunks: string[] = [];
+    const ac = new AbortController();
+    const p = e.run('build', [], { signal: ac.signal, onOutput: (c) => { chunks.push(c); ac.abort(); } });
+    await expect(p).rejects.toMatchObject({ name: 'AbortError' });
+    expect(chunks).toEqual(['a\n']);
+  });
+});
