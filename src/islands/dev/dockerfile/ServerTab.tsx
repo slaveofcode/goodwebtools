@@ -5,7 +5,7 @@ import { downloadService } from '@/services/download.service';
 import type { ShellSession } from '@/services/unkernel/engine';
 import {
   MAX_PREVIEW, MAX_REQUEST_BODY, MAX_TIMEOUT_S, METHODS, REQUEST_TIMEOUT_S, SERVE_LINE,
-  defaultPort, parseResponse, requestArgv, validatePath, validatePort, type HttpResponse, type Method,
+  defaultPort, parseResponse, ptyExitCode, requestArgv, validatePath, validatePort, type HttpResponse, type Method,
 } from '@/tools/dev/dockerrun.lib';
 import { useRun } from './RunPanel';
 import { appendLog } from './log';
@@ -72,13 +72,20 @@ export function ServerTab() {
       await shell.write(SERVE_LINE);
       void (async () => {
         const reader = shell.output.getReader();
+        let head = '';
         try {
           for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
-            setLog(appendLog(state, dec.decode(value, { stream: true }).replace(ANSI, '')));
+            const text = dec.decode(value, { stream: true });
+            if (head.length < 4096) head += text;
+            setLog(appendLog(state, text.replace(ANSI, '')));
           }
         } catch { /* the pty went away */ }
+        // run.sh could not start the server (no default command, no container): say why.
+        const code = ptyExitCode(head);
+        const failed = code === null ? null : failText(head.replace(/\r/g, ''), code);
+        if (failed) showError(failed);
         await close();
       })();
     } catch (e) {

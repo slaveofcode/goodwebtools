@@ -122,6 +122,12 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
             ctl.enqueue(enc.encode(out + '\r\n'));
             return close();
           }
+          // An `exec` line whose rule sets a failing exit code replaces the shell and ends it.
+          const failing = cmd.trim().startsWith('exec ') ? find(cmd.trim()) : undefined;
+          if (failing?.exitCode) {
+            ctl.enqueue(enc.encode(out + '\r\n' + crlf(answer(cmd))));
+            return close();
+          }
           if (CONTAINER_SHELL.test(cmd.trim())) prompt = FAKE_CONTAINER_PROMPT;
           out += '\r\n' + crlf(CONTAINER_SHELL.test(cmd.trim()) ? '' : answer(cmd)) + prompt;
         } else if (ch === '\x7f' || ch === '\b') {

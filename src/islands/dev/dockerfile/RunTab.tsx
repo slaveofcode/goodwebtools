@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { execArgv, splitCommand, testVerdict, validatePath } from '@/tools/dev/dockerrun.lib';
+import { RUN_MAX_OUTPUT, execArgv, outputMatcher, splitCommand, testVerdict, validatePath } from '@/tools/dev/dockerrun.lib';
 import { useRun } from './RunPanel';
 import { appendLog } from './log';
 
@@ -18,6 +18,7 @@ export function RunTab() {
   const [log, setLog] = useState('');
   const [exit, setExit] = useState<number | null>(null);
   const [verdict, setVerdict] = useState<'pass' | 'fail' | null>(null);
+  const [cut, setCut] = useState(false);
   const logEl = useRef<HTMLPreElement | null>(null);
 
   const cfg = container?.config;
@@ -38,13 +39,17 @@ export function RunTab() {
       pairs.push([m[1], m[2]]);
     }
     if (workdir.trim() && !validatePath(workdir.trim())) { showError(t.badPath); return; }
-    setLog(''); setExit(null); setVerdict(null);
+    setLog(''); setExit(null); setVerdict(null); setCut(false);
     const state = { lines: [] as string[], partial: '' };
-    let text = '';
+    // Only the last lines and a match for the expected text are kept, not the whole output.
+    const match = outputMatcher(test ? expect || undefined : undefined);
+    let streamed = false;
     const res = await runQueued((engine, signal) => engine.run('sh', execArgv({ cmd: words, workdir: workdir.trim() || undefined, env: pairs }), {
       signal,
+      maxOutput: RUN_MAX_OUTPUT,
       onOutput: chunk => {
-        text += chunk;
+        streamed = true;
+        match.feed(chunk);
         setLog(appendLog(state, chunk));
         const el = logEl.current;
         if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
@@ -53,9 +58,10 @@ export function RunTab() {
     if (!res) return;
     const failed = failText(res.stderr, res.exitCode);
     if (failed) { showError(failed); return; }
-    if (!text) { text = res.stdout + res.stderr; setLog(appendLog(state, text)); }
+    if (!streamed) { const text = res.stdout + res.stderr; match.feed(text); setLog(appendLog(state, text)); }
+    if (res.truncated) { setCut(true); if (test) setVerdict('fail'); return; }
     setExit(res.exitCode);
-    if (test) setVerdict(testVerdict(res.exitCode, text, expect || undefined));
+    if (test) setVerdict(testVerdict(res.exitCode, match.found()));
   };
 
   return (
@@ -104,6 +110,7 @@ export function RunTab() {
               </span>
             )}
           </div>
+          {cut && <p data-testid="dfr-run-cut" role="status" className="text-xs text-muted-foreground">{t.outputCut}</p>}
           <pre ref={logEl} data-testid="dfr-run-log" className="max-h-80 overflow-auto whitespace-pre-wrap break-words border-2 border-border bg-surface p-2 font-mono text-xs">{log}</pre>
         </div>
       )}

@@ -275,3 +275,49 @@ test('stop closes the terminal and the server sessions', async ({ page }) => {
   await expect(page.getByTestId('dfr-tab-run')).toHaveCount(0);
   await expect.poll(() => openShells(page)).toBe(0);
 });
+
+// --- Final review fixes.
+test('files: a failed first listing is not retried on its own', async ({ page }) => {
+  await built(page, [{ match: `${RUN} ls /$`, stderr: 'GWT-ERROR 5 no container\n', exitCode: 5 }]);
+  await start(page);
+  await page.getByTestId('dfr-tab-files').click();
+  await expect(page.getByTestId('dfr-error')).toBeVisible();
+  await page.waitForTimeout(1500);
+  expect((await calls(page)).filter(l => l === ['sh', '/usr/share/gwt/run.sh', 'ls', '/'].join(' '))).toHaveLength(1);
+});
+
+test('terminal on an image with no shell says so and offers no restart', async ({ page }) => {
+  await built(page, [{ match: '^exec sh /usr/share/gwt/run\\.sh shell$', stderr: 'GWT-ERROR 2 no shell in the image\n', exitCode: 2 }]);
+  await start(page);
+  await page.getByTestId('dfr-tab-terminal').click();
+  await expect(page.getByTestId('dfr-error')).toContainText('no shell');
+  await expect(page.getByTestId('dfr-term-restart')).toHaveCount(0);
+});
+
+test('a run that prints too much is stopped with a note', async ({ page }) => {
+  await built(page, [{ match: `${RUN} exec -- yes$`, stdout: 'y\n'.repeat(2.5 * 1024 * 1024) }]);
+  await start(page);
+  await page.getByTestId('dfr-cmd').fill('yes');
+  await page.getByTestId('dfr-run-cmd').click();
+  await expect(page.getByTestId('dfr-run-cut')).toBeVisible();
+});
+
+test('rebuild with the terminal and the server open closes both', async ({ page }) => {
+  await built(page, [SERVE]);
+  await start(page);
+  await page.getByTestId('dfr-tab-terminal').click();
+  await expect(page.getByTestId('dfr-term').locator('.xterm-rows')).toContainText('/ #');
+  await server(page);
+  expect(await openShells(page)).toBe(2);
+  await page.getByTestId('dfb-run').click();
+  await expect.poll(async () => (await calls(page)).filter(l => l.startsWith('sh /usr/share/gwt/build.sh')).length).toBe(2);
+  await expect.poll(() => openShells(page)).toBe(0);
+});
+
+test('server on an image with no default command says so', async ({ page }) => {
+  await built(page, [{ match: '^exec sh /usr/share/gwt/run\\.sh serve$', stderr: 'GWT-ERROR 2 the image has no default command\n', exitCode: 2 }]);
+  await start(page);
+  await page.getByTestId('dfr-tab-server').click();
+  await page.getByTestId('dfr-serve-start').click();
+  await expect(page.getByTestId('dfr-error')).toContainText('no default command');
+});

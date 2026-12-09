@@ -4,7 +4,7 @@ import type { Terminal } from '@xterm/xterm';
 import type { FitAddon } from '@xterm/addon-fit';
 import { Button } from '@/components/ui/Button';
 import type { ShellSession } from '@/services/unkernel/engine';
-import { SHELL_LINE } from '@/tools/dev/dockerrun.lib';
+import { SHELL_LINE, ptyExitCode, runErrorKind } from '@/tools/dev/dockerrun.lib';
 import { useRun } from './RunPanel';
 
 /**
@@ -12,12 +12,13 @@ import { useRun } from './RunPanel';
  * driver's (SHELL_LINE). Stays mounted while another tab shows, so the session lives on.
  */
 export function TerminalTab() {
-  const { t, getEngine, registerSession, showError } = useRun();
+  const { t, getEngine, registerSession, showError, failText } = useRun();
   const host = useRef<HTMLDivElement>(null);
   const term = useRef<{ term: Terminal; fit: FitAddon; ro: ResizeObserver } | null>(null);
   const session = useRef<{ shell: ShellSession; close: () => Promise<void> } | null>(null);
   const gen = useRef(0);
   const [ended, setEnded] = useState(false);
+  const [noShell, setNoShell] = useState(false);
 
   const close = async () => {
     gen.current++;
@@ -69,15 +70,27 @@ export function TerminalTab() {
       await shell.write(SHELL_LINE);
       void (async () => {
         const reader = shell.output.getReader();
+        // The start of the session, where run.sh prints its error line when it cannot open a shell.
+        const dec = new TextDecoder();
+        let head = '';
         try {
           for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
             xt.write(value);
+            if (head.length < 4096) head += dec.decode(value, { stream: true });
           }
         } catch { /* the pty went away */ }
         if (session.current?.shell === shell) { session.current = null; await closeShell(); }
-        if (id === gen.current) setEnded(true);
+        if (id !== gen.current) return;
+        const code = ptyExitCode(head);
+        const out = head.replace(/\r/g, '');
+        if (code !== null) {
+          const failed = failText(out, code);
+          if (failed) showError(failed);
+          if (runErrorKind(out, code) === 'no-shell') { setNoShell(true); return; }
+        }
+        setEnded(true);
       })();
       xt.focus();
     } catch (e) {
@@ -100,7 +113,7 @@ export function TerminalTab() {
     <div className="space-y-2">
       <p className="text-xs text-muted-foreground">{t.terminalHint}</p>
       <div ref={host} data-testid="dfr-term" className="h-80 w-full overflow-hidden border-2 border-border bg-black p-1" />
-      {ended && (
+      {ended && !noShell && (
         <Button variant="secondary" onClick={() => { term.current?.term.reset(); void open(); }} data-testid="dfr-term-restart">
           <RotateCcw className="h-4 w-4" aria-hidden="true" /> {t.restartTerminal}
         </Button>

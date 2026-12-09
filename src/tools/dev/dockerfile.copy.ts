@@ -37,7 +37,7 @@ export interface RunCopy {
   onlyLocal: string; relayOnly: string; emulated: (arch: string) => string;
   noShell: string; noDefaultCommand: string; noContainer: string; pathRefused: string; urlRefused: string; engine: string;
   download: string; preview: string; open: string; up: string; empty: string; tooBigToDownload: string; binary: string;
-  stopServerFirst: string; busy: string; terminalHint: string; terminalLimit: string;
+  stopServerFirst: string; busy: string; terminalHint: string; terminalLimit: string; outputCut: string;
   inspectEntrypoint: string; inspectCmd: string; inspectEnv: string; inspectWorkdir: string; inspectPorts: string;
   inspectUser: string; inspectLabels: string; inspectLayers: string; inspectSize: string; none: string;
   env: string; envHelp: string; workdir: string; badEnv: string; goWorkdir: string; raw: string; link: (target: string) => string;
@@ -120,6 +120,7 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       engine: 'The container could not be started. Reset it or reload the page.',
       download: 'Download', preview: 'Preview', open: 'Open', up: 'Up', empty: 'This folder is empty.',
       tooBigToDownload: 'Files over 100 MB cannot be downloaded.', binary: 'Binary file, no preview.',
+      outputCut: 'The command printed more than 4 MB, so it was stopped. Only the last lines are shown.',
       stopServerFirst: 'Stop the server first.', busy: 'Another action is running. Wait for it or cancel it.',
       terminalHint: 'A shell inside the container. Type exit to end it.',
       terminalLimit: 'Close another terminal or the server first (two sessions at most).',
@@ -201,6 +202,7 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       engine: 'Container tidak bisa dimulai. Ulang container atau muat ulang halaman.',
       download: 'Unduh', preview: 'Pratinjau', open: 'Buka', up: 'Naik', empty: 'Folder ini kosong.',
       tooBigToDownload: 'Berkas di atas 100 MB tidak bisa diunduh.', binary: 'Berkas biner, tanpa pratinjau.',
+      outputCut: 'Perintah ini mencetak lebih dari 4 MB, jadi dihentikan. Hanya baris terakhir yang ditampilkan.',
       stopServerFirst: 'Matikan server dulu.', busy: 'Ada aksi lain yang sedang berjalan. Tunggu atau batalkan.',
       terminalHint: 'Shell di dalam container. Ketik exit untuk mengakhirinya.',
       terminalLimit: 'Tutup terminal lain atau server dulu (maksimal dua sesi).',

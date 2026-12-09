@@ -16,6 +16,8 @@ export const MAX_RESPONSE_BODY = 5 * 1024 * 1024;
 export const MAX_FILE_DOWNLOAD = 100 * 1024 * 1024;
 /** How much of a file or response body is shown as text (256 KiB). */
 export const MAX_PREVIEW = 256 * 1024;
+/** Characters a Run-tab command may print before it is stopped (the page keeps only the last lines). */
+export const RUN_MAX_OUTPUT = 4 * 1024 * 1024;
 export const REQUEST_TIMEOUT_S = 30;
 export const MAX_TIMEOUT_S = 120;
 
@@ -239,9 +241,9 @@ export function parseLs(stdout: string): Entry[] {
   return out.sort((a, b) => (a.type === 'dir') !== (b.type === 'dir') ? (a.type === 'dir' ? -1 : 1) : a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 }
 
-/** Test mode: exit 0, and the expected text in the output when one is given. */
-export function testVerdict(exitCode: number, output: string, expect?: string): 'pass' | 'fail' {
-  return exitCode === 0 && (!expect || output.includes(expect)) ? 'pass' : 'fail';
+/** Test mode: exit 0, and the expected text was in the output (outputMatcher; always true when none is given). */
+export function testVerdict(exitCode: number, matched: boolean): 'pass' | 'fail' {
+  return exitCode === 0 && matched ? 'pass' : 'fail';
 }
 
 export type RunErrorKind = 'no-container' | 'no-shell' | 'no-default-command' | 'path-refused' | 'url-refused' | 'engine';
@@ -262,4 +264,31 @@ export function runErrorKind(stderr: string, exitCode: number): RunErrorKind | n
     case 7: return 'url-refused';
     default: return null;
   }
+}
+
+/**
+ * The exit code on a run.sh "GWT-ERROR <code> …" line in pty output (the terminal and
+ * server sessions), for runErrorKind. Null when the driver printed no such line.
+ */
+export function ptyExitCode(output: string): number | null {
+  const m = /^GWT-ERROR (\d+) /m.exec(output.replace(/\r/g, ''));
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Whether streamed output contains `expect`, keeping only a tail as long as `expect`
+ * instead of the whole output. Always found when nothing is expected.
+ */
+export function outputMatcher(expect?: string): { feed(chunk: string): void; found(): boolean } {
+  let hit = !expect;
+  let tail = '';
+  return {
+    feed(chunk) {
+      if (hit || !expect) return;
+      const s = tail + chunk;
+      if (s.includes(expect)) { hit = true; return; }
+      tail = expect.length > 1 ? s.slice(-(expect.length - 1)) : '';
+    },
+    found: () => hit,
+  };
 }

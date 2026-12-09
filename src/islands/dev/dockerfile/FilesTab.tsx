@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Eye, File as FileIcon, Folder, Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { downloadService } from '@/services/download.service';
@@ -13,6 +13,7 @@ export function FilesTab() {
   const [path, setPath] = useState('/');
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [preview, setPreview] = useState<{ name: string; text: string } | null>(null);
+  const tried = useRef(false);
 
   const list = async (p: string) => {
     const res = await runQueued((engine, signal) => engine.run('sh', lsArgv(p), { signal }));
@@ -24,8 +25,9 @@ export function FilesTab() {
   };
 
   // The first listing waits for a running action (opening the tab right after Cancel).
+  // It is tried once: after a failure or a Cancel the "/" crumb lists again.
   useEffect(() => {
-    if (!busy && entries === null) void list('/');
+    if (!busy && !tried.current) { tried.current = true; void list('/'); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [busy, entries]);
 

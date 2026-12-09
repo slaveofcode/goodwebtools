@@ -4,6 +4,7 @@ import {
   REQUEST_TIMEOUT_S, MAX_TIMEOUT_S,
   splitCommand, loadArgv, execArgv, requestArgv, lsArgv, getArgv, inspectArgv, stopArgv,
   validatePort, validatePath, parseLoad, parseResponse, parseInspect, defaultPort, parseLs, testVerdict, runErrorKind,
+  ptyExitCode, outputMatcher, RUN_MAX_OUTPUT,
 } from './dockerrun.lib';
 
 const enc = (s: string) => new TextEncoder().encode(s);
@@ -164,10 +165,9 @@ describe('parseLs', () => {
 
 describe('testVerdict', () => {
   it('passes on exit 0 and the expected output', () => {
-    expect(testVerdict(0, 'ok', 'ok')).toBe('pass');
-    expect(testVerdict(0, 'anything')).toBe('pass');
-    expect(testVerdict(0, 'no', 'ok')).toBe('fail');
-    expect(testVerdict(1, 'ok')).toBe('fail');
+    expect(testVerdict(0, true)).toBe('pass');
+    expect(testVerdict(0, false)).toBe('fail');
+    expect(testVerdict(1, true)).toBe('fail');
   });
 });
 
@@ -185,5 +185,34 @@ describe('runErrorKind', () => {
     expect(runErrorKind('', 0)).toBeNull();
     // A program's own exit 5 without the driver's line is the program's.
     expect(runErrorKind('some output', 5)).toBeNull();
+  });
+});
+
+describe('ptyExitCode', () => {
+  it('reads the code of the driver error line in pty output', () => {
+    expect(ptyExitCode('/ # exec sh /usr/share/gwt/run.sh shell\r\nGWT-ERROR 2 no shell in the image\r\n')).toBe(2);
+    expect(runErrorKind('GWT-ERROR 2 no shell in the image\r\n'.replace(/\r/g, ''), 2)).toBe('no-shell');
+  });
+  it('is null without one', () => {
+    expect(ptyExitCode('/ # ls\r\nbin  etc\r\n')).toBeNull();
+  });
+});
+
+describe('outputMatcher', () => {
+  it('finds the expected text across chunk boundaries without keeping the output', () => {
+    const m = outputMatcher('ready');
+    m.feed('...rea');
+    expect(m.found()).toBe(false);
+    m.feed('dy...');
+    expect(m.found()).toBe(true);
+  });
+  it('is found when nothing is expected', () => {
+    expect(outputMatcher(undefined).found()).toBe(true);
+  });
+});
+
+describe('RUN_MAX_OUTPUT', () => {
+  it('caps a run at a few MB', () => {
+    expect(RUN_MAX_OUTPUT).toBe(4 * 1024 * 1024);
   });
 });
