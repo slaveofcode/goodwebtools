@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, keepEngineOnSwap, quickSupport, anySignal, dockerNetSpec, profileKernelOptions } from './engine.lib';
+import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, keepEngineOnSwap, quickSupport, anySignal, dockerNetSpec, profileKernelOptions, shellSpawnOptions } from './engine.lib';
 import { UNKERNEL_IMAGE, UNKERNEL_DOCKER_IMAGE } from './image';
 import { tools } from '@/registry/tools';
 
@@ -186,5 +186,16 @@ describe('keepEngineOnSwap', () => {
     expect(keepEngineOnSwap('', '/')).toBe(false);
     expect(keepEngineOnSwap('', undefined)).toBe(false);
     expect(keepEngineOnSwap('docker:', undefined)).toBe(false);
+  });
+});
+
+describe('shellSpawnOptions', () => {
+  it('runs docker profile shells as root', () => {
+    expect(shellSpawnOptions('docker', { cols: 80, rows: 24 })).toEqual({ cwd: '/mnt/io', user: 'root', cols: 80, rows: 24 });
+  });
+  it('passes no user on the default profile', () => {
+    const o = shellSpawnOptions('default');
+    expect(o).toEqual({ cwd: '/mnt/io' });
+    expect('user' in o).toBe(false);
   });
 });

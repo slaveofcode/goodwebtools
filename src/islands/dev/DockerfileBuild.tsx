@@ -17,6 +17,7 @@ import {
 import { DOCKERFILE_COPY } from '@/tools/dev/dockerfile.copy';
 import { REGISTRIES, RUN_HOSTS } from '../../../worker/build-allowlist.js';
 import type { Lang } from '@/i18n/config';
+import RunPanel from './dockerfile/RunPanel';
 
 const ACK_KEY = 'gwt.dockerfile-build.ack';
 const DEFAULT_DOCKERFILE = 'FROM alpine:3.20\nRUN apk add --no-cache curl\nCMD ["curl", "--version"]';
@@ -57,6 +58,8 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
   const [status, setStatus] = useState('');
   const abort = useRef<AbortController | null>(null);
   const logEl = useRef<HTMLPreElement | null>(null);
+  /** The run panel's teardown: stops the container before a new build (build.sh removes it). */
+  const runTeardown = useRef<(() => Promise<void>) | null>(null);
 
   useEffect(() => {
     try { if (localStorage.getItem(ACK_KEY) === '1') setAck(true); } catch { /* storage unavailable */ }
@@ -85,6 +88,8 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
     if (!v.ok) { setError(t.bad[v.field]); setStatus(''); return; }
     const ac = new AbortController();
     abort.current = ac;
+    setRunning(true);
+    await runTeardown.current?.();
     setMade(null); setError(''); setStatus(''); setLog(''); setProgress(null);
     setRunning(true); setWorking(false);
     let collected = '';
@@ -275,6 +280,8 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
           </div>
         </div>
       )}
+
+      {made && !running && <RunPanel lang={lang} imageTar={made.docker} tag={made.tag} arch={made.arch} teardownRef={runTeardown} />}
     </div>
   );
 }

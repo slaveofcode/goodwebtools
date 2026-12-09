@@ -5,12 +5,12 @@
 #
 #   sudo scripts/unkernel/build-image.sh       (root: owners, setuid bits, apk)
 #
-# The Dockerfile Build image, gwt-docker-1.erofs, is the same base plus the
-# packages in packages-docker.txt (buildah, qemu-user), the build driver and
-# the containers config in docker/ and its own notice, NOTICE-docker.md (no
-# pip, no font.py):
+# The Dockerfile Build image, gwt-docker-2.erofs, is the same base plus the
+# packages in packages-docker.txt (buildah, qemu-user, curl), the build and
+# run drivers and the containers config in docker/ and its own notice,
+# NOTICE-docker.md (no pip, no font.py):
 #
-#   sudo IMAGE=gwt-docker-1 PACKAGES=packages-docker.txt scripts/unkernel/build-image.sh
+#   sudo IMAGE=gwt-docker-2 PACKAGES=packages-docker.txt scripts/unkernel/build-image.sh
 #
 # Needs: curl, GNU tar, python3 with pip, mkfs.erofs >= 1.7 (lz4hc, --tar),
 # npm and Node >= 24 (NODE='npx -y node@24' where node is older).
@@ -34,7 +34,7 @@ node=(${NODE:-node})
 host_arch="$(uname -m)"
 case "$IMAGE:$PACKAGES" in
 gwt-1:packages.txt) docker=0 ;;
-gwt-docker-1:packages-docker.txt) docker=1 ;;
+gwt-docker-2:packages-docker.txt) docker=1 ;;
 *) echo "unknown variant IMAGE=$IMAGE PACKAGES=$PACKAGES" >&2; exit 2 ;;
 esac
 
@@ -97,11 +97,13 @@ if [ "$docker" = 1 ]; then
 	printf '%s\n' gwtdocker > layer/usr/lib/kw-distro
 	install -D -m 644 "$here/NOTICE-docker.md" layer/usr/share/doc/gwt/NOTICE.md
 	install -D -m 755 "$here/docker/build.sh" layer/usr/share/gwt/build.sh
+	install -D -m 755 "$here/docker/run.sh" layer/usr/share/gwt/run.sh
+	install -D -m 644 "$here/docker/common.sh" layer/usr/share/gwt/common.sh
 	# Replace the package's own registries.conf / containers.conf (apk keeps
 	# no .apk-new for files the layer writes before mkfs).
 	install -D -m 644 "$here/docker/registries.conf" layer/etc/containers/registries.conf
 	install -D -m 644 "$here/docker/containers.conf" layer/etc/containers/containers.conf
-	printf '%s-%s\n' "$IMAGE" "$(cat layer/lib/apk/db/installed "$here/$PACKAGES" "$here/NOTICE-docker.md" "$here/docker/build.sh" "$here/docker/registries.conf" "$here/docker/containers.conf" | sha256sum | cut -c1-16)" > layer/usr/lib/kw-image
+	printf '%s-%s\n' "$IMAGE" "$(cat layer/lib/apk/db/installed "$here/$PACKAGES" "$here/NOTICE-docker.md" "$here/docker/build.sh" "$here/docker/run.sh" "$here/docker/common.sh" "$here/docker/registries.conf" "$here/docker/containers.conf" | sha256sum | cut -c1-16)" > layer/usr/lib/kw-image
 	rm -rf layer/var/cache/apk layer/tmp
 	chown -R 0:0 layer/usr/share/doc/gwt layer/usr/share/gwt layer/usr/lib/kw-distro layer/usr/lib/kw-image layer/etc/containers
 else
