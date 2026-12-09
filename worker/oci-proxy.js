@@ -5,7 +5,7 @@
 // fetch() here, and we go upstream over HTTPS, handling the anonymous token
 // dance ourselves (the guest could never reach the token realm).
 
-import { REGISTRIES, REGISTRY_AUTH_HOSTS, isAllowedHost } from './build-allowlist.js';
+import { REGISTRIES, REGISTRY_AUTH_HOSTS } from './build-allowlist.js';
 import { pausedGate, rateLimitGate } from './relay-gates.js';
 
 const NPM_UPSTREAM = 'https://registry.npmjs.org/';
@@ -68,11 +68,12 @@ function parseChallenge(header) {
   return out.realm ? out : null;
 }
 
-function realmAllowed(realm) {
+function realmAllowed(realm, reg) {
   let u;
   try { u = new URL(realm); } catch { return false; }
   if (u.protocol !== 'https:') return false;
-  return isAllowedHost(u.hostname) || REGISTRY_AUTH_HOSTS.includes(u.hostname.toLowerCase());
+  const host = u.hostname.toLowerCase();
+  return host === new URL(reg.upstream).hostname || REGISTRY_AUTH_HOSTS.includes(host);
 }
 
 /**
@@ -84,9 +85,9 @@ async function fetchFollow(fetchFn, url, init, allow) {
   let headers = new Headers(init.headers);
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
     const res = await fetchFn(cur, { ...init, headers, redirect: 'manual' });
-    if (res.status < 300 || res.status >= 400 || res.status === 304) return res;
+    if (res.status < 300 || res.status >= 400 || res.status === 304) return { res, url: cur };
     const loc = res.headers.get('location');
-    try { res.body?.cancel?.(); } catch { /* ignore */ }
+    drain(res);
     if (!loc) return null;
     let next;
     try { next = new URL(loc, cur); } catch { return null; }
@@ -100,13 +101,20 @@ async function fetchFollow(fetchFn, url, init, allow) {
   return null;
 }
 
-async function getToken(challenge, env, fetchFn) {
-  if (!realmAllowed(challenge.realm)) return { error: 'auth' };
+function drain(res) {
+  try { res.body?.cancel?.()?.catch?.(() => {}); } catch { /* ignore */ }
+}
+
+async function getToken(challenge, env, fetchFn, reg) {
+  if (!realmAllowed(challenge.realm, reg)) return { error: 'auth' };
   const u = new URL(challenge.realm);
   if (challenge.service) u.searchParams.set('service', challenge.service);
   if (challenge.scope) u.searchParams.set('scope', challenge.scope);
   const headers = new Headers({ accept: 'application/json' });
-  // Optional Docker Hub credentials ("user:access-token"), sent to the Hub token endpoint only.
+  // Optional Docker Hub credentials, sent to the Hub token endpoint only. Must be a
+  // personal access token with "Public Repo Read-only" scope, as "username:token":
+  // anonymous callers share this identity and the proxied responses are cached
+  // publicly, so it must not be able to read private repositories.
   if (env?.DOCKERHUB_TOKEN && u.hostname === 'auth.docker.io') {
     headers.set('authorization', 'Basic ' + btoa(String(env.DOCKERHUB_TOKEN)));
   }
@@ -242,29 +250,33 @@ export async function handleOci(request, env, ctx, deps = {}) {
   const nameMatch = /^\/v2\/(.+)\/(?:manifests|blobs|tags)\//.exec(rest);
   const guessScope = nameMatch ? `repository:${nameMatch[1]}:pull` : '';
   const tokenKey = `${registry}|${guessScope}`;
-  const allow = (host) => isAllowedHost(host);
+  const regHosts = new Set([new URL(reg.upstream).hostname, ...reg.cdn]);
+  const allow = (host) => regHosts.has(host.toLowerCase());
 
-  const send = (token) => {
+  const send = (token, to = target) => {
     const headers = new Headers();
     if (accept) headers.set('accept', accept);
     if (token) headers.set('authorization', `Bearer ${token}`);
-    return fetchFollow(fetchFn, target, { method: request.method, headers }, allow);
+    return fetchFollow(fetchFn, to, { method: request.method, headers }, allow);
   };
 
   let res;
   try {
     const cached = tokenCache.get(tokenKey);
     const fresh = cached && cached.exp > Date.now() ? cached.token : null;
-    res = await send(fresh);
+    let hop = await send(fresh);
+    res = hop?.res;
     if (res && res.status === 401) {
       const challenge = parseChallenge(res.headers.get('www-authenticate'));
-      try { res.body?.cancel?.(); } catch { /* ignore */ }
+      drain(res);
       if (!challenge) return jsonError('auth', 401);
-      const t = await getToken(challenge, env, fetchFn);
+      const t = await getToken(challenge, env, fetchFn, reg);
       if (t.error === 'rate') return jsonError('rate', 429);
       if (t.error) return jsonError('auth', 401);
       remember(tokenKey, t.token, t.ttl);
-      res = await send(t.token);
+      // Retry against the host that issued the challenge (it may be a redirect target).
+      hop = await send(t.token, hop.url);
+      res = hop?.res;
     }
   } catch {
     return jsonError('upstream', 502);
@@ -280,22 +292,6 @@ export async function handleOci(request, env, ctx, deps = {}) {
 }
 
 const NPM_PATH_RE = /^\/pkg\/npm\/((?:@[a-z0-9._~-]+(?:\/|%2[fF]))?[a-zA-Z0-9._~-]+(?:\/(?:-\/)?[a-zA-Z0-9._~@+-]+)*)$/;
-
-/**
- * Rewrite every `dist.tarball` in a packument to the guest-side route host.
- * @param {any} doc
- */
-function rewriteTarballs(doc) {
-  const versions = doc && typeof doc === 'object' ? doc.versions : null;
-  if (!versions || typeof versions !== 'object') return doc;
-  for (const v of Object.values(versions)) {
-    const t = v?.dist?.tarball;
-    if (typeof t === 'string' && t.startsWith(NPM_UPSTREAM)) {
-      v.dist.tarball = NPM_GUEST_PREFIX + t.slice(NPM_UPSTREAM.length);
-    }
-  }
-  return doc;
-}
 
 /**
  * @param {Request} request
@@ -328,8 +324,8 @@ export async function handleNpm(request, env, ctx, deps = {}) {
   if (accept) headers.set('accept', accept);
   let res;
   try {
-    res = await fetchFollow(fetchFn, NPM_UPSTREAM + m[1], { method: request.method, headers },
-      (h) => h === 'registry.npmjs.org');
+    res = (await fetchFollow(fetchFn, NPM_UPSTREAM + m[1], { method: request.method, headers },
+      (h) => h === 'registry.npmjs.org'))?.res;
   } catch {
     return jsonError('upstream', 502);
   }
@@ -341,7 +337,8 @@ export async function handleNpm(request, env, ctx, deps = {}) {
   if (!isTarball && /json/i.test(type) && request.method === 'GET') {
     let body;
     try {
-      body = JSON.stringify(rewriteTarballs(await res.json()));
+      body = (await res.text()).replaceAll(
+        `"tarball":"${NPM_UPSTREAM}`, `"tarball":"${NPM_GUEST_PREFIX}`);
     } catch {
       return jsonError('upstream', 502);
     }

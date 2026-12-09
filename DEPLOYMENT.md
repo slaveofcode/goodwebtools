@@ -223,6 +223,22 @@ curl -sI https://goodwebtools.com/models/lama/lama_fp32.onnx | head -1          
 
 Analytics: `SITE_GA_ID` is inlined in the production HTML and absent in staging.
 
+## Optional: Docker Hub credentials for the build relay
+
+The Dockerfile build tool pulls images through the Worker (`/oci/*`). Anonymous
+Docker Hub pulls are rate limited per IP; to raise the limit, set the optional
+secret `DOCKERHUB_TOKEN` as `username:token`:
+
+```bash
+npx wrangler secret put DOCKERHUB_TOKEN
+```
+
+The token **must** be a Docker Hub personal access token with the
+**Public Repo Read-only** scope. All visitors share this identity and proxied
+responses are cached publicly, so a token that can read private repositories
+would expose them. The secret is only ever sent to `auth.docker.io` and never
+to the browser. Leave it unset to pull anonymously.
+
 ## Notes & troubleshooting
 
 - **`wrangler deploy` needs the R2 bucket to exist** — create it first, or the

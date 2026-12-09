@@ -175,6 +175,36 @@ describe('handleOci upstream', () => {
     expect(evil).toHaveBeenCalledTimes(1);
   });
 
+  it('refuses a token realm on another registry\'s or a RUN host', async () => {
+    const f = vi.fn(async () => new Response('', { status: 401, headers: { 'www-authenticate': 'Bearer realm="https://github.com/token",service="x"' } }));
+    const res = await handleOci(req('/oci/docker.io/v2/library/nginx2/manifests/1'), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(401);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses a redirect to an allowlisted RUN host', async () => {
+    const f = vi.fn(async () => new Response(null, { status: 307, headers: { location: 'https://github.com/x' } }));
+    const res = await handleOci(req(`/oci/ghcr.io/v2/o/r/blobs/${SHA}`), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(502);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries a challenge against the redirect target that issued it', async () => {
+    const seen = [];
+    const f = vi.fn(async (u, init) => {
+      const url = String(u);
+      const auth = new Headers(init.headers).get('authorization');
+      seen.push([url, auth]);
+      if (url.startsWith('https://ghcr.io/v2/')) return new Response(null, { status: 307, headers: { location: 'https://pkg-containers.githubusercontent.com/v2/o/hop/manifests/1' } });
+      if (url.startsWith('https://ghcr.io/token')) return Response.json({ token: 'hoptok' });
+      if (auth === 'Bearer hoptok') return new Response('OK');
+      return new Response('', { status: 401, headers: { 'www-authenticate': 'Bearer realm="https://ghcr.io/token",service="ghcr.io",scope="repository:o/hop:pull"' } });
+    });
+    const res = await handleOci(req('/oci/ghcr.io/v2/o/hop/manifests/1'), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(200);
+    expect(seen.at(-1)).toEqual(['https://pkg-containers.githubusercontent.com/v2/o/hop/manifests/1', 'Bearer hoptok']);
+  });
+
   it('serves an immutable blob from cache without fetching, stores only 200s', async () => {
     const cache = memCache();
     const f = vi.fn(async () => new Response('DATA', { headers: { 'content-length': '4' } }));
