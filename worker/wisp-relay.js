@@ -5,6 +5,7 @@
 // (TCP, ports 443 and 80), so it cannot be used as an open proxy.
 
 import { isAllowedHost } from './build-allowlist.js';
+import { pausedGate, rateLimitGate } from './relay-gates.js';
 
 export const WISP = { CONNECT: 0x01, DATA: 0x02, CONTINUE: 0x03, CLOSE: 0x04 };
 export const REASON = { VOLUNTARY: 0x02, NETWORK: 0x03, INVALID: 0x41, FORBIDDEN: 0x48 };
@@ -243,12 +244,8 @@ async function defaultConnect() {
  * @param {{ connect?: (hostname: string, port: number) => any, limits?: Partial<typeof LIMITS> }} [opts]
  */
 export async function handleWisp(request, env, _ctx, opts = {}) {
-  if (env?.BUILD_RELAY === 'off') {
-    return new Response(JSON.stringify({ error: 'paused' }), {
-      status: 503,
-      headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
-    });
-  }
+  const paused = pausedGate(env);
+  if (paused) return paused;
   if (request.headers.get('Upgrade') !== 'websocket') {
     return new Response('Expected WebSocket', { status: 426 });
   }
@@ -256,18 +253,9 @@ export async function handleWisp(request, env, _ctx, opts = {}) {
     return new Response('Forbidden origin', { status: 403 });
   }
   // Fail closed: no binding, or a limiter error, means no relay.
-  const unavailable = () => new Response(JSON.stringify({ error: 'unavailable' }), {
-    status: 503,
-    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
-  });
-  if (!env?.BUILD_LIMIT) return unavailable();
-  try {
-    const key = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const { success } = await env.BUILD_LIMIT.limit({ key });
-    if (!success) return new Response('Too many sessions', { status: 429, headers: { 'retry-after': '60' } });
-  } catch {
-    return unavailable();
-  }
+  const refused = await rateLimitGate(env, 'BUILD_LIMIT', request,
+    () => new Response('Too many sessions', { status: 429, headers: { 'retry-after': '60' } }));
+  if (refused) return refused;
 
   const connect = opts.connect ?? (await defaultConnect());
   const pair = new WebSocketPair();
