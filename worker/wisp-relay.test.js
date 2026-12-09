@@ -1,0 +1,196 @@
+// worker/wisp-relay.test.js
+// @vitest-environment node
+import { describe, it, expect, vi } from 'vitest';
+import {
+  parseWispPacket, encodeWispPacket, checkConnect, handleWisp, createWispSession, isAllowedOrigin, WISP,
+} from './wisp-relay.js';
+
+const enc = new TextEncoder();
+const connectPayload = (host, port = 443, type = 1) => {
+  const h = enc.encode(host);
+  const p = new Uint8Array(3 + h.length);
+  p[0] = type;
+  new DataView(p.buffer).setUint16(1, port, true);
+  p.set(h, 3);
+  return p;
+};
+const connectPkt = (id, host, port, type) => encodeWispPacket(WISP.CONNECT, id, connectPayload(host, port, type));
+const dataPkt = (id, s) => encodeWispPacket(WISP.DATA, id, enc.encode(s));
+const tick = () => new Promise((r) => setTimeout(r, 5));
+
+/** Fake connect(): echoes written bytes back, records sockets. */
+function fakeConnect({ failFor } = {}) {
+  const sockets = [];
+  const connect = (hostname, port) => {
+    if (failFor && failFor(hostname)) throw new Error('proxy request failed, cannot connect to the specified address');
+    let ctl;
+    const readable = new ReadableStream({ start(c) { ctl = c; } });
+    const written = [];
+    const writable = new WritableStream({ write(c) { written.push(c); ctl.enqueue(new Uint8Array(c)); } });
+    const s = { hostname, port, readable, writable, written, opened: Promise.resolve({}), closed: new Promise(() => {}), closedCalled: false,
+      close() { s.closedCalled = true; try { ctl.close(); } catch { /* */ } return Promise.resolve(); } };
+    sockets.push(s);
+    return s;
+  };
+  return { connect, sockets };
+}
+
+function harness(opts = {}) {
+  const sent = [];
+  const fc = fakeConnect(opts);
+  const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: fc.connect, limits: opts.limits });
+  return { sent, session, ...fc };
+}
+
+describe('packets', () => {
+  it('round-trips', () => {
+    const p = encodeWispPacket(2, 0x01020304, Uint8Array.of(9, 8, 7));
+    expect(Array.from(p)).toEqual([2, 4, 3, 2, 1, 9, 8, 7]);
+    const q = parseWispPacket(p);
+    expect(q.type).toBe(2);
+    expect(q.streamId).toBe(0x01020304);
+    expect(Array.from(q.payload)).toEqual([9, 8, 7]);
+  });
+  it('rejects short packets', () => {
+    expect(() => parseWispPacket(Uint8Array.of(1, 2))).toThrow();
+  });
+});
+
+describe('checkConnect', () => {
+  const ok = (hostname, port, streamType = 1) => checkConnect({ streamType, port, hostname });
+  it('refuses non-allowlisted hosts, IP literals, odd ports, UDP', () => {
+    expect(ok('example.com', 443)).toEqual({ ok: false, reason: 0x48 });
+    expect(ok('1.2.3.4', 443)).toEqual({ ok: false, reason: 0x48 });
+    expect(ok('deb.debian.org', 25)).toEqual({ ok: false, reason: 0x48 });
+    expect(ok('deb.debian.org', 443, 2)).toEqual({ ok: false, reason: 0x48 });
+  });
+  it('allows allowlisted hosts on 443 and 80', () => {
+    expect(ok('deb.debian.org', 443)).toEqual({ ok: true });
+    expect(ok('deb.debian.org', 80)).toEqual({ ok: true });
+  });
+});
+
+describe('isAllowedOrigin', () => {
+  it('accepts site, staging and localhost; rejects others and missing', () => {
+    for (const o of ['https://goodwebtools.com', 'https://www.goodwebtools.com', 'https://goodwebtools-staging.acct.workers.dev', 'http://localhost:4321', 'http://localhost'])
+      expect(isAllowedOrigin(o)).toBe(true);
+    for (const o of [null, '', 'https://evil.com', 'http://goodwebtools.com', 'https://goodwebtools.com.evil.com', 'http://localhost.evil.com'])
+      expect(isAllowedOrigin(o)).toBe(false);
+  });
+});
+
+describe('handleWisp gating', () => {
+  const req = (headers = {}) => new Request('https://goodwebtools.com/api/wisp', { headers });
+  const ws = { Upgrade: 'websocket', Origin: 'https://goodwebtools.com' };
+  it('426 without upgrade', async () => {
+    expect((await handleWisp(req(), {}, {})).status).toBe(426);
+  });
+  it('403 on bad or missing origin', async () => {
+    expect((await handleWisp(req({ Upgrade: 'websocket', Origin: 'https://evil.com' }), {}, {})).status).toBe(403);
+    expect((await handleWisp(req({ Upgrade: 'websocket' }), {}, {})).status).toBe(403);
+  });
+  it('429 when rate limited', async () => {
+    const limit = vi.fn().mockResolvedValue({ success: false });
+    const res = await handleWisp(req({ ...ws, 'CF-Connecting-IP': '9.9.9.9' }), { BUILD_LIMIT: { limit } }, {});
+    expect(res.status).toBe(429);
+    expect(limit).toHaveBeenCalledWith({ key: '9.9.9.9' });
+  });
+  it('503 paused when BUILD_RELAY=off', async () => {
+    const res = await handleWisp(req(ws), { BUILD_RELAY: 'off' }, {});
+    expect(res.status).toBe(503);
+    expect(await res.json()).toEqual({ error: 'paused' });
+  });
+});
+
+describe('session', () => {
+  it('sends CONTINUE 128 for stream 0 on start', () => {
+    const { sent, session } = harness();
+    expect(sent[0].type).toBe(WISP.CONTINUE);
+    expect(sent[0].streamId).toBe(0);
+    expect(new DataView(sent[0].payload.buffer, sent[0].payload.byteOffset).getUint32(0, true)).toBe(128);
+    session.close();
+  });
+
+  it('relays data both ways and returns CONTINUE credit', async () => {
+    const { sent, session, sockets } = harness();
+    session.onMessage(connectPkt(1, 'deb.debian.org', 80));
+    session.onMessage(dataPkt(1, 'hello'));
+    await tick();
+    expect(sockets[0].hostname).toBe('deb.debian.org');
+    expect(new TextDecoder().decode(sockets[0].written[0])).toBe('hello');
+    expect(sent.some((p) => p.type === WISP.DATA && p.streamId === 1 && new TextDecoder().decode(p.payload) === 'hello')).toBe(true);
+    expect(sent.some((p) => p.type === WISP.CONTINUE && p.streamId === 1)).toBe(true);
+    session.close();
+  });
+
+  it('refused CONNECT closes only that stream with 0x48 and the session keeps working', async () => {
+    const { sent, session, sockets } = harness();
+    session.onMessage(connectPkt(1, 'example.com', 443));
+    session.onMessage(connectPkt(2, '1.2.3.4', 443));
+    session.onMessage(connectPkt(3, 'deb.debian.org', 25));
+    session.onMessage(connectPkt(4, 'deb.debian.org', 443, 2));
+    session.onMessage(connectPkt(5, 'pypi.org', 443));
+    session.onMessage(dataPkt(5, 'x'));
+    await tick();
+    for (const id of [1, 2, 3, 4]) {
+      const c = sent.find((p) => p.type === WISP.CLOSE && p.streamId === id);
+      expect(c.payload[0]).toBe(0x48);
+    }
+    expect(sockets).toHaveLength(1);
+    expect(sent.some((p) => p.type === WISP.DATA && p.streamId === 5)).toBe(true);
+    session.close();
+  });
+
+  it('9th concurrent stream is closed with 0x48 while others keep flowing', async () => {
+    const { sent, session, sockets } = harness();
+    for (let i = 1; i <= 9; i++) session.onMessage(connectPkt(i, 'pypi.org', 443));
+    await tick();
+    expect(sockets).toHaveLength(8);
+    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 9).payload[0]).toBe(0x48);
+    session.onMessage(dataPkt(3, 'still ok'));
+    await tick();
+    expect(sent.some((p) => p.type === WISP.DATA && p.streamId === 3)).toBe(true);
+    session.close();
+  });
+
+  it('connect() failure closes that stream with 0x41 only', async () => {
+    const { sent, session } = harness({ failFor: (h) => h === 'github.com' });
+    session.onMessage(connectPkt(1, 'github.com', 443));
+    session.onMessage(connectPkt(2, 'pypi.org', 443));
+    session.onMessage(dataPkt(2, 'y'));
+    await tick();
+    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 1).payload[0]).toBe(0x41);
+    expect(sent.some((p) => p.type === WISP.DATA && p.streamId === 2)).toBe(true);
+    session.close();
+  });
+
+  it('client CLOSE closes the upstream socket without echoing a CLOSE', async () => {
+    const { sent, session, sockets } = harness();
+    session.onMessage(connectPkt(1, 'pypi.org', 443));
+    await tick();
+    session.onMessage(encodeWispPacket(WISP.CLOSE, 1, Uint8Array.of(2)));
+    await tick();
+    expect(sockets[0].closedCalled).toBe(true);
+    expect(sent.some((p) => p.type === WISP.CLOSE && p.streamId === 1)).toBe(false);
+    session.close();
+  });
+
+  it('byte cap counts both directions and ends the session', async () => {
+    const onEnd = vi.fn();
+    const sent = [];
+    const fc = fakeConnect();
+    const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: fc.connect, limits: { maxBytes: 10 }, onEnd });
+    session.onMessage(connectPkt(1, 'pypi.org', 443));
+    await tick();
+    session.onMessage(dataPkt(1, '123456')); // 6 up + 6 echoed down = 12 > 10
+    await tick();
+    expect(onEnd).toHaveBeenCalled();
+  });
+
+  it('time cap ends the session', async () => {
+    const onEnd = vi.fn();
+    createWispSession({ send() {}, connect: fakeConnect().connect, limits: { maxMs: 10 }, onEnd });
+    await new Promise((r) => setTimeout(r, 30));
+    expect(onEnd).toHaveBeenCalled();
+  });
+});

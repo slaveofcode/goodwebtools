@@ -20,6 +20,14 @@
     { "binding": "REPORTS", "bucket_name": "goodwebtools-reports" }
   ],
 
+  // Dockerfile build relay limits (keyed by CF-Connecting-IP in the Worker):
+  // Wisp session opens, and /oci + /pkg registry requests. Repeated under
+  // `staging` because named environments don't inherit bindings.
+  "ratelimits": [
+    { "name": "BUILD_LIMIT", "namespace_id": "1101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "REGISTRY_LIMIT", "namespace_id": "1102", "simple": { "limit": 600, "period": 60 } }
+  ],
+
   // WebRTC signaling rendezvous for the P2P tools (file transfer, video call).
   // SQLite-backed Durable Object = free tier. Relays only the tiny SDP/ICE
   // handshake; media/files travel peer-to-peer.
@@ -74,6 +82,10 @@
       "r2_buckets": [
         { "binding": "MODELS", "bucket_name": "goodwebtools-models-staging" },
         { "binding": "REPORTS", "bucket_name": "goodwebtools-reports-staging" }
+      ],
+      "ratelimits": [
+        { "name": "BUILD_LIMIT", "namespace_id": "1201", "simple": { "limit": 10, "period": 60 } },
+        { "name": "REGISTRY_LIMIT", "namespace_id": "1202", "simple": { "limit": 600, "period": 60 } }
       ],
       "durable_objects": {
         "bindings": [
