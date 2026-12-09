@@ -14,9 +14,11 @@
 # On success OUTDIR has image.tar (docker-archive, tagged TAG) and
 # image.oci.tar (oci-archive), and the last line printed is
 #   GWT-RESULT {"size":<bytes of image.tar>,"digest":"sha256:<image id>","arch":"amd64","os":"linux","tag":"<TAG>"}
-# Exit codes: 0 ok; 2 bad arguments; 3 unsupported platform; 6 bad context
-# archive; otherwise buildah's (a buildah code of 2, 3 or 6 becomes 1). The
-# driver's own failures print "GWT-ERROR <code> <reason>" first.
+# Exit codes: 0 ok; 2 bad arguments (user input: argv, tag, missing files);
+# 3 unsupported platform; 4 engine setup failed (binfmt_misc, scratch mounts,
+# copying the context or Dockerfile to scratch, e.g. a full disk); 6 bad
+# context archive; otherwise buildah's (a buildah code of 2, 3, 4 or 6 becomes
+# 1). The driver's own failures print "GWT-ERROR <code> <reason>" first.
 #
 # Storage: container storage, the context copy and big temporary files live
 # on the scratch file system: the data disk at /data when one is attached
@@ -56,12 +58,15 @@ while [ "$n" -gt 0 ]; do
 	esac
 done
 
-[ -n "$tag" ] || die 2 "empty tag"
+# TAG: a lowercase docker reference, name[:tag] (no registry port, no digest).
+case "$tag" in *"
+"*) die 2 "bad tag (want a lowercase name[:tag])" ;; esac
+printf '%s\n' "$tag" | grep -Eqx '[a-z0-9]+([._-][a-z0-9]+)*(/[a-z0-9]+([._-][a-z0-9]+)*)*(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127})?' ||
+	die 2 "bad tag (want a lowercase name[:tag])"
 [ -f "$dockerfile" ] || die 2 "no Dockerfile at the given path"
 [ -e "$context" ] || die 2 "no build context at the given path"
 case "$outdir" in *:*) die 2 "the output directory name has a colon" ;; esac
 mkdir -p -- "$outdir" || die 2 "cannot create the output directory"
-case "$tag" in *[!A-Za-z0-9._/:@-]*) die 2 "bad tag" ;; esac
 
 # Platform -> the binfmt_misc entry it needs (arm64 runs natively).
 binfmt=
@@ -82,7 +87,7 @@ register_binfmt() {
 	# The base registers "$1" with its own launcher (/etc/kw-qemu, flag P),
 	# which is not inside the build's chroot; the kernel refuses a second
 	# entry with the same magic, so that one goes first.
-	[ ! -e "$bm/$1" ] || echo -1 > "$bm/$1" || die 3 "cannot replace the $1 binfmt_misc entry"
+	[ ! -e "$bm/$1" ] || echo -1 > "$bm/$1" || die 4 "engine setup failed: cannot replace the $1 binfmt_misc entry"
 	case "$1" in
 	x86_64) rule='\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x3e\x00:\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff' ;;
 	i386) rule='\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x03\x00:\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff' ;;
@@ -90,7 +95,7 @@ register_binfmt() {
 	esac
 	# One write(): the shell's printf writes in pieces, which register refuses.
 	echo ":qemu-$1:M::$rule:/usr/bin/qemu-$1:F" > "$bm/register" ||
-		die 3 "cannot register qemu-$1 with binfmt_misc"
+		die 4 "engine setup failed: cannot register qemu-$1 with binfmt_misc"
 }
 [ -z "$binfmt" ] || register_binfmt "$binfmt"
 
@@ -103,25 +108,30 @@ if grep -q ' /data ext4 ' /proc/mounts; then
 else
 	scratch=/run/gwt-build
 	if ! grep -q " $scratch tmpfs " /proc/mounts; then
-		mkdir -p "$scratch" && mount -t tmpfs -o mode=0700 gwt-build "$scratch" || die 2 "cannot mount the scratch tmpfs"
+		mkdir -p "$scratch" && mount -t tmpfs -o mode=0700 gwt-build "$scratch" || die 4 "engine setup failed: cannot mount the scratch tmpfs"
 	fi
 fi
 # overlay: kernel overlayfs on the scratch fs (vfs copies every layer: 3.6x
 # the space for node:22-slim, and no faster).
 driver=${GWT_STORAGE_DRIVER:-overlay}
-mkdir -p "$scratch/storage" "$scratch/tmp" /var/lib/containers /var/tmp
+mkdir -p "$scratch/storage" "$scratch/tmp" /var/lib/containers /var/tmp ||
+	die 4 "engine setup failed: cannot create the scratch directories"
 for pair in "$scratch/storage:/var/lib/containers" "$scratch/tmp:/var/tmp"; do
 	if ! grep -q " ${pair#*:} " /proc/mounts; then
-		mount --bind "${pair%%:*}" "${pair#*:}" || die 2 "cannot bind the scratch storage"
+		mount --bind "${pair%%:*}" "${pair#*:}" || die 4 "engine setup failed: cannot bind the scratch storage"
 	fi
 done
 export TMPDIR=/var/tmp BUILDAH_ISOLATION=chroot
 bah() { buildah --storage-driver "$driver" "$@"; }
 
-# Leftovers of a cancelled build: working containers and the context.
+# Leftovers of a cancelled build: working containers, built images that
+# were never exported, and the context.
 bah rm --all >/dev/null 2>&1
+for ref in $(bah images --noheading --format '{{.Name}}:{{.Tag}}' 2>/dev/null); do
+	case "$ref" in */gwt-build-*:* | gwt-build-*:*) bah rmi -f "$ref" >/dev/null 2>&1 ;; esac
+done
 rm -rf "$scratch/context" "$scratch/Dockerfile"
-mkdir -p "$scratch/context"
+mkdir -p "$scratch/context" || die 4 "engine setup failed: cannot create the scratch directories"
 
 # A full disk (base images of earlier builds in this session): start over.
 avail=$(df -k "$scratch" | awk 'NR == 2 { print $4 }')
@@ -133,7 +143,7 @@ fi
 # --- the build context: a directory, or an archive file (zip, tar, tar.gz:
 # bsdtar reads the format from the contents).
 if [ -d "$context" ]; then
-	cp -a -- "$context/." "$scratch/context/" || die 2 "cannot copy the build context"
+	cp -a -- "$context/." "$scratch/context/" || die 4 "engine setup failed: cannot copy the build context to scratch"
 else
 	[ -f "$context" ] || die 6 "the context archive is not a file"
 	names=$scratch/tmp/context-names
@@ -146,7 +156,7 @@ else
 	rm -f "$names"
 	bsdtar -xf "$context" -C "$scratch/context" --no-same-owner || die 6 "cannot unpack the context archive"
 fi
-cp -- "$dockerfile" "$scratch/Dockerfile" || die 2 "cannot read the Dockerfile"
+cp -- "$dockerfile" "$scratch/Dockerfile" || die 4 "engine setup failed: cannot copy the Dockerfile to scratch"
 
 # --- build, export.
 work=gwt-build-$$
@@ -164,14 +174,15 @@ bah build --platform "$platform" --network host --layers=false --jobs 1 \
 rc=$?
 if [ "$rc" -ne 0 ]; then
 	rm -rf "$scratch/context"
-	case "$rc" in 2 | 3 | 6) rc=1 ;; esac
+	case "$rc" in 2 | 3 | 4 | 6) rc=1 ;; esac
 	exit "$rc"
 fi
 rm -rf "$scratch/context" "$scratch/Dockerfile"
 
 finish() { # rc
 	bah rmi -f "$work" >/dev/null 2>&1
-	case "$1" in 0) ;; 2 | 3 | 6) exit 1 ;; *) exit "$1" ;; esac
+	[ "$1" -eq 0 ] || rm -f "$outdir/image.tar" "$outdir/image.oci.tar"
+	case "$1" in 0) ;; 2 | 3 | 4 | 6) exit 1 ;; *) exit "$1" ;; esac
 }
 echo "GWT-STEP export"
 rm -f "$outdir/image.tar" "$outdir/image.oci.tar"
@@ -184,6 +195,6 @@ os=$(bah inspect --type image --format '{{.OCIv1.OS}}' "$work") || finish $?
 size=$(wc -c < "$outdir/image.tar") || finish 1
 finish 0
 id=${id#sha256:}
-# tag passed the character check above, so it needs no JSON escaping.
+# TAG passed the reference check above, so it needs no JSON escaping.
 printf 'GWT-RESULT {"size":%s,"digest":"sha256:%s","arch":"%s","os":"%s","tag":"%s"}\n' \
 	"$size" "$id" "$arch" "$os" "$tag"

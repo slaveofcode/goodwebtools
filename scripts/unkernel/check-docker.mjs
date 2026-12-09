@@ -104,6 +104,16 @@ const cases = [
     want: { exit: 0, arch: 'amd64', output: ['pad=----x'], noEnv: 'npm_config_registry' },
   },
   {
+    name: 'leftovers of a cancelled build are removed at start',
+    platform: 'linux/arm64',
+    // A built-but-never-exported image, as a build cancelled during export leaves it.
+    before: 'buildah --storage-driver overlay tag docker.io/library/alpine:3.20 gwt-build-99999',
+    after: "buildah --storage-driver overlay images --noheading --format '{{.Name}}' | grep gwt-build- || echo no-leftovers",
+    dockerfile: 'FROM docker.io/library/alpine:3.20\nRUN true\n',
+    files: { 'ctx/.keep': '' },
+    want: { exit: 0, arch: 'arm64', output: [], afterOutput: 'no-leftovers' },
+  },
+  {
     name: 'context from a .tar.gz, --build-arg and --target',
     platform: 'linux/arm64',
     dockerfile: 'FROM docker.io/library/alpine:3.20 AS base\nARG GREETING\nCOPY sub/b.txt /b.txt\nRUN echo "greeting=$GREETING $(cat /b.txt)"\nFROM base AS other\nRUN false\n',
@@ -127,6 +137,14 @@ const cases = [
     files: { 'abs.tar': tar([['/etc/evil', 'x']]) },
     context: 'abs.tar',
     want: { exit: 6, output: ['GWT-ERROR 6'] },
+  },
+  {
+    name: 'tag that is not a lowercase name[:tag] is refused',
+    platform: 'linux/arm64',
+    tag: 'Bad/Tag:1',
+    dockerfile: 'FROM docker.io/library/alpine:3.20\n',
+    files: { 'ctx/.keep': '' },
+    want: { exit: 2, output: ['GWT-ERROR 2 bad tag'] },
   },
   {
     name: 'unsupported platform',
@@ -165,14 +183,18 @@ try {
     io.mkdirp(dir);
     io.writeFile(`${dir}/Dockerfile`, c.dockerfile);
     for (const [f, data] of Object.entries(c.files)) io.writeFile(`${dir}/${f}`, data);
-    const argv = ['/usr/share/gwt/build.sh', c.platform, 'gwt-check:1', 'Dockerfile', c.context ?? 'ctx', 'out', ...(c.args ?? [])];
+    const argv = ['/usr/share/gwt/build.sh', c.platform, c.tag ?? 'gwt-check:1', 'Dockerfile', c.context ?? 'ctx', 'out', ...(c.args ?? [])];
     const t = Date.now();
     let r;
     let problem = null;
+    if (c.before) {
+      const b = await vm.exec('sh', ['-c', c.before], { user: 'root', signal: AbortSignal.timeout(120_000) });
+      if (b.exitCode !== 0) problem = `before: exit ${b.exitCode} ${b.stderr}`;
+    }
     try {
       r = await vm.exec('sh', argv, { user: 'root', cwd: `/mnt/io/${dir}`, signal: AbortSignal.timeout(1_800_000) });
     } catch (e) {
-      problem = `threw ${e?.message ?? e}`;
+      problem ??= `threw ${e?.message ?? e}`;
     }
     const log = r ? `${r.stdout}${r.stderr}` : '';
     if (!problem && c.want.exit !== undefined && r.exitCode !== c.want.exit) problem = `exit ${r.exitCode}, want ${c.want.exit}`;
@@ -202,6 +224,10 @@ try {
         }
       }
     }
+    if (!problem && c.after) {
+      const a = await vm.exec('sh', ['-c', c.after], { user: 'root', signal: AbortSignal.timeout(120_000) });
+      if (!a.stdout.includes(c.want.afterOutput)) problem = `after: ${JSON.stringify(a.stdout.trim())}`;
+    }
     if (i === 0) firstUseMB = Math.ceil((vm.stats().block.bytesRead / MB) * 10) / 10;
     if (problem) failed++;
     console.log(`${problem ? 'FAIL' : 'PASS'}  ${c.name}  (exit ${r?.exitCode}, ${((Date.now() - t) / 1000).toFixed(0)} s)${problem ? `\n      ${problem}\n${log.slice(-3000).replace(/^/gm, '      | ')}` : ''}`);
@@ -220,7 +246,11 @@ if ((prev.sha256 && prev.sha256 !== sha256) || (prev.size && prev.size !== size)
   process.exit(1);
 }
 const out = { size, sha256, firstUseMB: { 'dockerfile-build': firstUseMB } };
-writeFileSync(jsonPath, `${JSON.stringify(out, null, 2)}\n`);
 console.log(`\n${cases.length - failed}/${cases.length} passed; ${size} bytes (${(size / MB).toFixed(1)} MiB), sha256 ${sha256}`);
-console.log(`${jsonPath}:\n${JSON.stringify(out, null, 2)}`);
+if (!failed) {
+  writeFileSync(jsonPath, `${JSON.stringify(out, null, 2)}\n`);
+  console.log(`${jsonPath}:\n${JSON.stringify(out, null, 2)}`);
+} else {
+  console.log(`${jsonPath} not written (failures)`);
+}
 process.exit(failed ? 1 : 0);

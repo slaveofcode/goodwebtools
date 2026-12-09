@@ -7,7 +7,8 @@
 #
 # The Dockerfile Build image, gwt-docker-1.erofs, is the same base plus the
 # packages in packages-docker.txt (buildah, qemu-user), the build driver and
-# the containers config in docker/ and the notice page (no pip, no font.py):
+# the containers config in docker/ and its own notice, NOTICE-docker.md (no
+# pip, no font.py):
 #
 #   sudo IMAGE=gwt-docker-1 PACKAGES=packages-docker.txt scripts/unkernel/build-image.sh
 #
@@ -94,13 +95,13 @@ if [ "$docker" = 1 ]; then
 	echo "== GoodWebTools files (Dockerfile Build)"
 	# Its own name: root changes kept on a data disk go to /data/distros/gwtdocker.
 	printf '%s\n' gwtdocker > layer/usr/lib/kw-distro
-	install -D -m 644 "$here/NOTICE.md" layer/usr/share/doc/gwt/NOTICE.md
+	install -D -m 644 "$here/NOTICE-docker.md" layer/usr/share/doc/gwt/NOTICE.md
 	install -D -m 755 "$here/docker/build.sh" layer/usr/share/gwt/build.sh
 	# Replace the package's own registries.conf / containers.conf (apk keeps
 	# no .apk-new for files the layer writes before mkfs).
 	install -D -m 644 "$here/docker/registries.conf" layer/etc/containers/registries.conf
 	install -D -m 644 "$here/docker/containers.conf" layer/etc/containers/containers.conf
-	printf '%s-%s\n' "$IMAGE" "$(cat layer/lib/apk/db/installed "$here/$PACKAGES" "$here/docker/build.sh" "$here/docker/registries.conf" "$here/docker/containers.conf" | sha256sum | cut -c1-16)" > layer/usr/lib/kw-image
+	printf '%s-%s\n' "$IMAGE" "$(cat layer/lib/apk/db/installed "$here/$PACKAGES" "$here/NOTICE-docker.md" "$here/docker/build.sh" "$here/docker/registries.conf" "$here/docker/containers.conf" | sha256sum | cut -c1-16)" > layer/usr/lib/kw-image
 	rm -rf layer/var/cache/apk layer/tmp
 	chown -R 0:0 layer/usr/share/doc/gwt layer/usr/share/gwt layer/usr/lib/kw-distro layer/usr/lib/kw-image layer/etc/containers
 else
