@@ -12,6 +12,12 @@
 // docker/run.sh and docker/common.sh from this checkout (copied into the run's
 // files) instead of the copies in the image. RELAY and ORIGIN as in
 // check-docker.mjs.
+//
+// The last part ("page flow") drives the same sequence the page does with the
+// page's own code: the engine's runner (src/services/unkernel/runner.ts, so
+// every action runs in a fresh working directory with its files), the argv
+// builders and parsers in src/tools/dev/dockerrun.lib.ts, and login-shell ptys
+// (shellSpawnOptions) into which the page's SERVE_LINE and SHELL_LINE are typed.
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,9 +25,25 @@ import {
   CowDisk, MemoryFs, SparseBase, bundledBoot, bundledKernelUrl, createKernel, fetchRoutes,
   loadKernelModule, readKwsparse, wispBackend,
 } from 'unkernel/node';
+import { build as esbuild } from 'esbuild';
 import { NPM_ROUTE_HOST, REGISTRIES } from '../../worker/build-allowlist.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '../..');
+// The page's own TypeScript, bundled for Node.
+const bundle = await esbuild({
+  stdin: {
+    contents: [
+      "export { createRunner } from './src/services/unkernel/runner.ts';",
+      "export { shellSpawnOptions } from './src/services/unkernel/engine.lib.ts';",
+      "export * from './src/tools/dev/dockerrun.lib.ts';",
+      "export { validateBuild, buildArgv, parseResult } from './src/tools/dev/dockerfile.lib.ts';",
+    ].join('\n'),
+    resolveDir: root, loader: 'ts',
+  },
+  bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'error',
+});
+const page = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const image = resolve(process.argv[2] ?? join(here, 'out/gwt-docker-2.erofs'));
 const relay = (process.env.RELAY ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
 const origin = process.env.ORIGIN ?? 'http://localhost:4321';
@@ -289,6 +311,116 @@ try {
     const r = await vm.exec('sh', ['/usr/share/gwt/build.sh', 'linux/arm64', 'gwt-scratch:1', 'Dockerfile', 'ctx', 'out'], opts({ cwd: '/mnt/io/scratch' }));
     if (r.exitCode !== 0) return `build ${r.stdout}${r.stderr}`;
     return expectExit(await run(['exec', '--', 'true']), 5);
+  });
+
+  // --- the page flow, with the page's runner, argv and parsers.
+  const runner = page.createRunner(vm, io, () => false, { user: 'root' });
+  const loginPty = async (line) => {
+    const p = await vm.spawn(undefined, undefined, page.shellSpawnOptions('docker', { cols: 200, rows: 50 }));
+    const s = { p, out: '' };
+    (async () => {
+      const reader = p.output.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        s.out += Buffer.from(value).toString();
+      }
+    })();
+    await p.write(line);
+    s.waitFor = async (text, ms = 30_000) => {
+      for (const end = Date.now() + ms; Date.now() < end; await new Promise((r) => setTimeout(r, 250))) if (s.out.includes(text)) return true;
+      return false;
+    };
+    return s;
+  };
+  const pageBuild = async (name) => {
+    const img = IMAGES[name];
+    const v = page.validateBuild({ dockerfile: img.dockerfile, tag: `gwt-${name}:2`, buildArgs: '', target: '', platform: img.platform });
+    if (!v.ok) throw new Error(`validateBuild ${v.field}`);
+    const files = { Dockerfile: new TextEncoder().encode(img.dockerfile) };
+    for (const [f, d] of Object.entries(img.files)) files[f] = new TextEncoder().encode(d);
+    const r = await runner('sh', page.buildArgv(v, img.platform), { files, outputs: ['out/image.tar'], signal: AbortSignal.timeout(1_800_000) });
+    const res = page.parseResult(r.stdout);
+    if (r.exitCode !== 0 || !res || !r.files['out/image.tar']) throw new Error(`build ${r.exitCode} ${r.stderr.slice(-500)}`);
+    return { tar: r.files['out/image.tar'], tag: v.tag };
+  };
+  let web;
+  let cfg = null;
+  let pageServer;
+  let shell;
+  await check('page: build (runner) and load, inspect', async () => {
+    web = await pageBuild('web');
+    const l = await runner('sh', page.loadArgv('image.tar', web.tag), { files: { 'image.tar': web.tar } });
+    const loaded = page.parseLoad(l.stdout);
+    if (!loaded || loaded.arch !== 'amd64') return `load ${l.exitCode} ${l.stdout}${l.stderr}`;
+    const i = await runner('sh', page.inspectArgv(), {});
+    cfg = page.parseInspect(i.stdout);
+    return cfg && page.defaultPort(cfg) === 8080 && cfg.workingDir === '/www' && cfg.cmd?.[0] === 'httpd' ? null : `inspect ${JSON.stringify(cfg)}`;
+  });
+  await check('page: run the default command is the server; a custom command streams its output', async () => {
+    let streamed = '';
+    const r = await runner('sh', page.execArgv({ cmd: page.splitCommand("sh -c 'cat index.html; exit 4'") }), { onOutput: (c) => { streamed += c; } });
+    return r.exitCode === 4 && streamed.includes('hi-from-the-image') && page.runErrorKind(r.stderr, r.exitCode) === null ? null : `exit ${r.exitCode} ${JSON.stringify(streamed)}`;
+  });
+  await check('page: SERVE_LINE in a login-shell pty, then GET and POST', async () => {
+    pageServer = await loginPty(page.SERVE_LINE);
+    let res = { error: 'none' };
+    for (let i = 0; i < 60 && 'error' in res; i++) {
+      const r = await runner('sh', page.requestArgv({ method: 'GET', port: page.defaultPort(cfg), path: '/', outDir: 'out', headers: [], timeoutS: 10 }), { outputDir: 'out' });
+      res = page.parseResponse(r.stdout, r.files.headers ?? new Uint8Array(), r.files.body ?? new Uint8Array());
+      if ('error' in res) await new Promise((ok) => setTimeout(ok, 1000));
+    }
+    if ('error' in res || res.status !== 200 || !new TextDecoder().decode(res.body).includes('hi-from-the-image')) return `GET ${JSON.stringify(res)}\n${pageServer.out}`;
+    const r = await runner('sh', page.requestArgv({
+      method: 'POST', port: 8080, path: '/api', outDir: 'out', headers: [['Content-Type', 'application/json'], ['X-A', '1']], dataFile: 'req.body', timeoutS: 30,
+    }), { files: { 'req.body': new TextEncoder().encode('{"a":1}') }, outputDir: 'out' });
+    const post = page.parseResponse(r.stdout, r.files.headers ?? new Uint8Array(), r.files.body ?? new Uint8Array());
+    return !('error' in post) && post.status === 501 && post.statusText ? null : `POST ${JSON.stringify(post)}`;
+  });
+  await check('page: a refused port maps to refused', async () => {
+    const r = await runner('sh', page.requestArgv({ method: 'GET', port: 9, path: '/', outDir: 'out', headers: [], timeoutS: 5 }), { outputDir: 'out' });
+    const res = page.parseResponse(r.stdout, r.files.headers ?? new Uint8Array(), r.files.body ?? new Uint8Array());
+    return res.error === 'refused' ? null : JSON.stringify(res);
+  });
+  await check('page: SHELL_LINE in a second pty while the server runs', async () => {
+    shell = await loginPty(page.SHELL_LINE);
+    await new Promise((ok) => setTimeout(ok, 2000));
+    await shell.p.write('echo PAGE-$((40+2)) $(pwd)\n');
+    return (await shell.waitFor('PAGE-42 /www')) ? null : JSON.stringify(shell.out.slice(-500));
+  });
+  await check('page: ls and get through the runner', async () => {
+    const l = await runner('sh', page.lsArgv('/www'), {});
+    const names = page.parseLs(l.stdout).map((e) => `${e.type}:${e.name}`);
+    if (!names.includes('file:index.html') || !names.includes('link:env')) return `ls ${names}`;
+    const g = await runner('sh', page.getArgv('/www/index.html', 'out/file'), { outputs: ['out/file'] });
+    const bad = await runner('sh', page.getArgv('/www/env', 'out/file'), { outputs: ['out/file'] });
+    return new TextDecoder().decode(g.files['out/file']) === 'hi-from-the-image\n' && page.runErrorKind(bad.stderr, bad.exitCode) === 'path-refused' ? null : `get ${g.exitCode} ${bad.exitCode} ${bad.stderr}`;
+  });
+  await check('page: Cancel (abort) of a never-ending command ends it and frees the runner', async () => {
+    const ac = new AbortController();
+    const t0 = Date.now();
+    const pending = runner('sh', page.execArgv({ cmd: ['sh', '-c', 'echo started; exec sleep 1000'] }), { signal: ac.signal, onOutput: () => {} }).catch((e) => e.name);
+    await new Promise((ok) => setTimeout(ok, 4000));
+    ac.abort();
+    const outcome = await pending;
+    const next = await runner('sh', page.execArgv({ cmd: ['true'] }), {});
+    await new Promise((ok) => setTimeout(ok, 1000));
+    const ps = await vm.exec('sh', ['-c', 'ps -o args | grep -c "[s]leep 1000" || true'], opts());
+    return outcome === 'AbortError' && next.exitCode === 0 && Date.now() - t0 < 60_000 && ps.stdout.trim() === '0' ? null : `outcome ${outcome}, next ${next.exitCode}, sleep left: ${ps.stdout.trim()}`;
+  });
+  await check('page: stop ends both pty sessions', async () => {
+    const r = await runner('sh', page.stopArgv(), {});
+    if (!r.stdout.includes('GWT-STOPPED')) return r.stdout + r.stderr;
+    const end = (p) => Promise.race([p.ended.then(() => 'ended'), new Promise((ok) => setTimeout(() => ok('running'), 20_000))]);
+    const [a, b] = await Promise.all([end(pageServer.p), end(shell.p)]);
+    return a === 'ended' && b === 'ended' ? null : `server ${a}, shell ${b}`;
+  });
+  await check('page: arm64 default command', async () => {
+    const arm = await pageBuild('arm');
+    const l = await runner('sh', page.loadArgv('image.tar', arm.tag), { files: { 'image.tar': arm.tar } });
+    if (page.parseLoad(l.stdout)?.arch !== 'arm64') return l.stdout + l.stderr;
+    const r = await runner('sh', page.execArgv({}), {});
+    return r.exitCode === 0 && r.stdout.includes('aarch64') ? null : `${r.exitCode} ${r.stdout}${r.stderr}`;
   });
 } finally {
   await vm.stop();
