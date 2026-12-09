@@ -168,6 +168,21 @@ also consent-gated — it only loads after the visitor accepts the cookie banner
 > the static output), so they must be **Build variables**, not Worker runtime
 > bindings. Changes take effect on the next push/redeploy.
 
+### 5. Docker Hub token for the build relay (production: effectively required)
+
+Set the Worker secret `DOCKERHUB_TOKEN` on the **production** Worker before
+launch (see [Dockerfile build relay](#dockerfile-build-relay) for what the token
+must be):
+
+```bash
+npx wrangler secret put DOCKERHUB_TOKEN
+```
+
+Without it every docker.io pull is anonymous, and Docker Hub's anonymous limit
+is counted per egress IP — Cloudflare's shared egress IPs, so other people's
+traffic uses it up and `FROM alpine` starts failing with "registry is busy".
+Staging can do without it (`--env staging` to set it there too).
+
 ## Everyday deploys
 
 Just push — Workers Builds does the rest:
@@ -223,11 +238,16 @@ curl -sI https://goodwebtools.com/models/lama/lama_fp32.onnx | head -1          
 
 Analytics: `SITE_GA_ID` is inlined in the production HTML and absent in staging.
 
-## Optional: Docker Hub credentials for the build relay
+## Dockerfile build relay
 
-The Dockerfile build tool pulls images through the Worker (`/oci/*`). Anonymous
-Docker Hub pulls are rate limited per IP; to raise the limit, set the optional
-secret `DOCKERHUB_TOKEN` as `username:token`:
+The Dockerfile build tool pulls images through the Worker (`/oci/*`, `/pkg/npm/*`)
+and relays its `RUN` network traffic over `/api/wisp`.
+
+### Docker Hub token
+
+Anonymous Docker Hub pulls are rate limited per (shared, Cloudflare) egress IP,
+so production needs the secret `DOCKERHUB_TOKEN` as `username:token`
+(one-time setup, step 5):
 
 ```bash
 npx wrangler secret put DOCKERHUB_TOKEN
@@ -237,7 +257,29 @@ The token **must** be a Docker Hub personal access token with the
 **Public Repo Read-only** scope. All visitors share this identity and proxied
 responses are cached publicly, so a token that can read private repositories
 would expose them. The secret is only ever sent to `auth.docker.io` and never
-to the browser. Leave it unset to pull anonymously.
+to the browser. If Docker Hub rejects it (wrong or revoked), the Worker falls
+back to an anonymous token, so pulls keep working at the anonymous limit —
+rotate it when you notice.
+
+### Kill switch: `BUILD_RELAY=off`
+
+To pause the build relay (abuse, cost, an upstream incident), set
+`BUILD_RELAY` to `off`. `/api/wisp`, `/oci/*` and `/pkg/npm/*` then answer
+503 `{ "error": "paused" }` and the page says building is paused. Use a
+**secret**, not a dashboard variable: `wrangler deploy` replaces the Worker's
+plain variables with the ones in `wrangler.jsonc`, so a variable set in the
+dashboard is dropped by the next deploy, while secrets survive deploys. The
+Worker reads `env.BUILD_RELAY` either way.
+
+```bash
+# Pause (applies as soon as the command finishes; no rebuild)
+npx wrangler secret put BUILD_RELAY                  # enter: off
+npx wrangler secret put BUILD_RELAY --env staging    # staging
+
+# Resume
+npx wrangler secret delete BUILD_RELAY
+npx wrangler secret delete BUILD_RELAY --env staging
+```
 
 ## Notes & troubleshooting
 

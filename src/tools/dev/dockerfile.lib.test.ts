@@ -148,3 +148,18 @@ describe('thrownKind', () => {
     expect(thrownKind('kernel panic', true)).toBe('other');
   });
 });
+
+describe('acknowledgement copy', () => {
+  it('says plainly what the relay and our server can see (EN and ID)', async () => {
+    const { DOCKERFILE_COPY } = await import('./dockerfile.copy');
+    const en = DOCKERFILE_COPY.en.ackPrivacy;
+    expect(en).not.toMatch(/not the contents/i);
+    expect(en).toMatch(/plain-HTTP/);
+    expect(en).toMatch(/image pulls and npm packages are fetched by our server in the clear/);
+    const id = DOCKERFILE_COPY.id.ackPrivacy;
+    expect(id).not.toMatch(/tidak isi lalu lintas/);
+    expect(id).toMatch(/HTTP biasa/);
+    expect(id).toMatch(/paket npm/);
+    expect(id).not.toMatch(/\balat\b/);
+  });
+});

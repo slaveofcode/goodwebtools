@@ -92,9 +92,13 @@ The Worker's `/oci/<registry>/v2/...` handler:
 - does the anonymous token dance itself (401 → `WWW-Authenticate` realm →
   token → retry), follows blob redirects, and streams the body;
 - caches blobs (content-addressed, immutable) and manifests by digest in the
-  Cache API; tag manifests briefly (5 min);
+  Cache API; tag manifests briefly (5 min). Only responses with a
+  `content-length` of at most 64 MB are cached; keys carry a version (`v1`), and
+  a by-digest response is cached only when upstream's `docker-content-digest`
+  (when sent) matches the requested digest;
 - optionally authenticates Docker Hub pulls with a `DOCKERHUB_TOKEN` secret
-  when set (raises the pull limit); never exposes it to the client.
+  when set (raises the pull limit; falls back to an anonymous token once if
+  Docker Hub rejects it); never exposes it to the client.
 
 **Build-step path (`RUN` network) — Wisp relay on the Worker.**
 `/api/wisp` upgrades to a WebSocket speaking Wisp v1. For each CONNECT stream
@@ -120,11 +124,14 @@ registries above + their blob CDNs; `dl-cdn.alpinelinux.org`, `deb.debian.org`,
 `rubygems.org`, `repo.maven.apache.org`, `github.com`, `codeload.github.com`,
 `objects.githubusercontent.com`, `raw.githubusercontent.com`.
 
-Caps per Wisp session: 8 concurrent streams, 2 GB total bytes, 30 min.
-Abuse limits (my call): Workers Rate Limiting binding keyed by client IP —
+Caps per Wisp session: 6 concurrent streams (the Workers limit on simultaneous
+outbound connections per invocation), DATA payloads of at most 64 KiB (a larger
+one closes the stream with 0x41), 2 GB total bytes, 30 min.
+Abuse limits (my call): Workers Rate Limiting binding keyed by client IP (IPv6
+by its /64) —
 Wisp session opens 10 per 10 min, `/oci` + `/pkg` requests 600 per minute;
-an env kill switch `BUILD_RELAY=off` turns both paths off (the page then says
-building is paused). `Origin` must be our site (stops browsers on other
+an env kill switch `BUILD_RELAY=off` (set as a Worker secret so deploys keep
+it; DEPLOYMENT.md) turns both paths off (the page then says building is paused). `Origin` must be our site (stops browsers on other
 sites; not a defence against scripts, which the rate limit covers). A Worker
 runtime rollover (~20 min) drops the session: the build fails with "network
 dropped, try again" — no resumable streams in v1.
@@ -153,8 +160,9 @@ dropped, try again" — no resumable streams in v1.
 
 - `<UnkernelInfo>` plus a network acknowledgement panel shown before the first
   build: what goes through the relay, the allowlisted hosts, that the relay
-  sees which hosts you reach (HTTPS contents stay encrypted), and that
-  registry pulls are cached on our side. Checkbox "I understand", remembered in
+  sees which hosts you reach (HTTPS from RUN steps stays encrypted; image
+  pulls, npm packages and plain-HTTP traffic are handled by our Worker in the
+  clear), and that registry pulls are cached on our side. Checkbox "I understand", remembered in
   localStorage; the Build button is disabled until checked.
 - Inputs: Dockerfile editor (prefilled example), build context (files, a
   folder, or a .zip/.tar; cap 200 MB), platform select (amd64 default with a
