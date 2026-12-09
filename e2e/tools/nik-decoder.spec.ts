@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForHydration } from '../hydration';
 
 // People land here looking for "cek NIK" and expect a lookup by name. The tool
 // says plainly that it only reads a NIK you already have.
@@ -13,7 +14,10 @@ test('the NIK decoder explains it can’t find a NIK from a name (EN + ID)', asy
 
 test('the NIK decoder still decodes a NIK', async ({ page }) => {
   await page.goto('/tools/nik-decoder/');
-  await page.getByRole('button', { name: 'Load example' }).click();
+  const example = page.getByRole('button', { name: 'Load example' });
+  // Server-rendered: a click before hydration reaches no handler and is lost.
+  await waitForHydration(example);
+  await example.click();
   await expect(page.getByText('Valid structure', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('DKI Jakarta').first()).toBeVisible();
 });
