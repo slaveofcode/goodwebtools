@@ -1,10 +1,10 @@
 /**
  * Browser Linux engine (unkernel: Linux compiled to wasm). Lazy-loaded; one VM per
- * page and option set. The VM never has a network device. Inputs/outputs go through
- * an in-memory file system mounted at /mnt/io.
+ * page and option set. The default profile has no network device; the `docker` profile
+ * has only the build relay network. Inputs/outputs go through an in-memory file system
+ * mounted at /mnt/io.
  */
-import { UNKERNEL_IMAGE } from './image';
-import { isEngineToolPath, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
+import { isEngineToolPath, profileKernelOptions, type EngineProfile, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
 import { abortError, createEnginePool } from './pool';
 import { createRunner, isRunPath, type RunnerVm } from './runner';
 
@@ -89,6 +89,11 @@ export interface UnkernelEngine {
 }
 
 export interface EngineOptions {
+  /**
+   * `docker` boots the Dockerfile Build image with the build relay network and a scratch
+   * disk, and runs programs as root. Default `default`: gwt-1, no network.
+   */
+  profile?: EngineProfile;
   serial?: boolean;
   usb?: boolean;
   onProgress?: (p: EngineProgress) => void;
@@ -141,8 +146,11 @@ export function unkernelSupport(): Promise<SupportResult> {
   return supportCache;
 }
 
-const pool = createEnginePool<UnkernelEngine, EngineProgress>((key, signal, onProgress) =>
-  boot({ serial: key.includes('s'), usb: key.includes('u') }, signal, onProgress, key));
+const pool = createEnginePool<UnkernelEngine, EngineProgress>((key, signal, onProgress) => {
+  const docker = key.startsWith('docker:');
+  const flags = docker ? key.slice('docker:'.length) : key;
+  return boot({ serial: flags.includes('s'), usb: flags.includes('u'), profile: docker ? 'docker' : 'default' }, signal, onProgress, key);
+});
 
 /**
  * Aborted (and replaced) when the engines are stopped on navigation, so runs still in
@@ -201,12 +209,12 @@ export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
     }
   }
   hookLifecycle();
-  const key = `${opts.serial ? 's' : ''}${opts.usb ? 'u' : ''}`;
+  const key = `${opts.profile === 'docker' ? 'docker:' : ''}${opts.serial ? 's' : ''}${opts.usb ? 'u' : ''}`;
   return pool.get(key, { signal: opts.signal, onProgress: opts.onProgress });
 }
 
 async function boot(
-  opts: { serial: boolean; usb: boolean },
+  opts: { serial: boolean; usb: boolean; profile: EngineProfile },
   signal: AbortSignal,
   onProgress: (p: EngineProgress) => void,
   key: string,
@@ -217,7 +225,10 @@ async function boot(
   if (signal.aborted) throw abortError();
   const memFs = new MemoryFs();
   const vm = await createKernel({
-    distro: UNKERNEL_IMAGE,
+    ...profileKernelOptions(opts.profile, {
+      origin: location.origin,
+      coarsePointer: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches,
+    }),
     worker: self.crossOriginIsolated,
     mounts: { '/mnt/io': memFs },
     serial: opts.serial,
@@ -240,7 +251,7 @@ async function boot(
     try { await vm.stop(); } catch { /* already gone */ }
   };
 
-  const runner = createRunner(vm as unknown as RunnerVm, memFs, () => stopped);
+  const runner = createRunner(vm as unknown as RunnerVm, memFs, () => stopped, opts.profile === 'docker' ? { user: 'root' } : {});
   const run = async (cmd: string, args: string[], io: RunIO = {}) => {
     const [signal, release] = anySignal(pageRuns.signal, io.signal);
     try { return await runner(cmd, args, { ...io, signal }); } finally { release(); }

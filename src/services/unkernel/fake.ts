@@ -11,6 +11,8 @@ export interface FakeRule {
   stderr?: string;
   exitCode?: number;
   files?: Record<string, Uint8Array>;
+  /** Delivered to `onOutput` one per call, with `delayMs` spread across them (a streaming log); stdout/stderr are then not re-sent. */
+  lines?: string[];
   /** Wait this long before answering (aborts with AbortError when io.signal fires). */
   delayMs?: number;
 }
@@ -34,17 +36,25 @@ export function createFakeEngine(rules: FakeRule[]): UnkernelEngine & { serialPo
     const line = [cmd, ...args].join(' ');
     calls.push(line);
     const rule = find(line);
-    if (rule?.delayMs) {
-      await new Promise<void>((resolve, reject) => {
-        const t = setTimeout(resolve, rule.delayMs);
-        io?.signal?.addEventListener('abort', () => { clearTimeout(t); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
-      });
-    }
+    const wait = (ms: number) => new Promise<void>((resolve, reject) => {
+      const t = setTimeout(resolve, ms);
+      io?.signal?.addEventListener('abort', () => { clearTimeout(t); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
+    });
+    if (rule?.lines && io?.onOutput) {
+      const step = (rule.delayMs ?? 0) / rule.lines.length;
+      for (const l of rule.lines) {
+        if (step) await wait(step);
+        if (io.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        io.onOutput(l);
+      }
+    } else if (rule?.delayMs) await wait(rule.delayMs);
     if (!rule) return { stdout: '', stderr: `fake engine: no rule for "${line}"`, exitCode: 127, files: {} };
     const files: Record<string, Uint8Array> = {};
     if (io?.onOutput) {
-      if (rule.stdout) io.onOutput(rule.stdout);
-      if (rule.stderr) io.onOutput(rule.stderr);
+      if (!rule.lines) {
+        if (rule.stdout) io.onOutput(rule.stdout);
+        if (rule.stderr) io.onOutput(rule.stderr);
+      }
     }
     for (const name of io?.outputs ?? []) if (rule.files?.[name]) files[name] = rule.files[name];
     if (io?.outputDir) {

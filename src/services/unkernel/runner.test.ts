@@ -261,3 +261,14 @@ describe('maxOutput', () => {
     expect(p.kill).not.toHaveBeenCalled();
   });
 });
+
+describe('createRunner user option', () => {
+  it('passes the user to exec only when set', async () => {
+    const exec = vi.fn(async (_c: string, _a: string[], _o: object) => ok);
+    const vm: RunnerVm = { exec };
+    await createRunner(vm, stubFs(), () => false)('x', []);
+    await createRunner(vm, stubFs(), () => false, { user: 'root' })('x', []);
+    expect(exec.mock.calls[0][2]).not.toHaveProperty('user');
+    expect(exec.mock.calls[1][2]).toMatchObject({ user: 'root' });
+  });
+});

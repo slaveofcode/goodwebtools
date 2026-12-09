@@ -26,10 +26,10 @@ export interface RunnerVm {
   exec(
     cmd: string,
     args: string[],
-    opts: { input?: string; encoding: 'utf8'; cwd: string; signal?: AbortSignal },
+    opts: { input?: string; encoding: 'utf8'; cwd: string; signal?: AbortSignal; user?: string },
   ): Promise<{ stdout: string; stderr: string; exitCode: number | null }>;
   /** Optional: a program on pipes, used for live output (`RunIO.onOutput`). */
-  spawn?(cmd: string, args: string[], opts: { pty: false; cwd: string; signal?: AbortSignal }): Promise<RunnerProc>;
+  spawn?(cmd: string, args: string[], opts: { pty: false; cwd: string; signal?: AbortSignal; user?: string }): Promise<RunnerProc>;
 }
 
 const abortError = () => new DOMException('Aborted', 'AbortError');
@@ -49,9 +49,9 @@ export const isRunPath = (rel: string): boolean => rel.startsWith(RUN_DIR_PREFIX
  */
 async function spawnStreaming(
   vm: RunnerVm, cmd: string, args: string[], cwd: string, signal: AbortSignal, onOutput: (chunk: string) => void,
-  maxOutput = Infinity,
+  maxOutput = Infinity, user?: string,
 ): Promise<{ stdout: string; stderr: string; exitCode: number | null; truncated: boolean }> {
-  const proc = await vm.spawn!(cmd, args, { pty: false, cwd, signal });
+  const proc = await vm.spawn!(cmd, args, { pty: false, cwd, signal, ...(user ? { user } : {}) });
   const kill = () => { try { proc.kill('SIGKILL'); } catch { /* gone */ } void proc.close().catch(() => {}); };
   if (signal.aborted) kill(); else signal.addEventListener('abort', kill, { once: true });
   let truncated = false;
@@ -100,9 +100,10 @@ async function spawnStreaming(
  *
  * Runs are serialized. An abort kills just the program (exec's `signal`) and rejects
  * immediately without waiting for exec to settle; the VM stays alive. `isStopped`
- * makes runs on a stopped engine fail clearly.
+ * makes runs on a stopped engine fail clearly. `opts.user` runs every program as that
+ * guest user (default: the guest's default user, `user`; the docker profile uses root).
  */
-export function createRunner(vm: RunnerVm, fs: RunnerFs, isStopped: () => boolean) {
+export function createRunner(vm: RunnerVm, fs: RunnerFs, isStopped: () => boolean, opts: { user?: string } = {}) {
   let queue: Promise<unknown> = Promise.resolve();
   let seq = 0;
   const sweep = () => {
@@ -132,8 +133,8 @@ export function createRunner(vm: RunnerVm, fs: RunnerFs, isStopped: () => boolea
       const stream = (io.onOutput || io.maxOutput !== undefined) && vm.spawn;
       const r: { stdout: string; stderr: string; exitCode: number | null; truncated?: boolean } = await Promise.race([
         stream
-          ? spawnStreaming(vm, cmd, args, cwd, ctl.signal, io.onOutput ?? (() => {}), io.maxOutput)
-          : vm.exec(cmd, args, { input: io.input, encoding: 'utf8', cwd, signal: ctl.signal }),
+          ? spawnStreaming(vm, cmd, args, cwd, ctl.signal, io.onOutput ?? (() => {}), io.maxOutput, opts.user)
+          : vm.exec(cmd, args, { input: io.input, encoding: 'utf8', cwd, signal: ctl.signal, ...(opts.user ? { user: opts.user } : {}) }),
         aborted,
       ]);
       if (io.onOutput && !vm.spawn) io.onOutput(r.stdout + r.stderr);

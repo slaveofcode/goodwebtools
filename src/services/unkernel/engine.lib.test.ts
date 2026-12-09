@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, quickSupport, anySignal } from './engine.lib';
+import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, quickSupport, anySignal, dockerNetSpec, profileKernelOptions } from './engine.lib';
+import { UNKERNEL_IMAGE, UNKERNEL_DOCKER_IMAGE } from './image';
 import { tools } from '@/registry/tools';
 
 describe('stderrTail', () => {
@@ -137,5 +138,33 @@ describe('anySignal', () => {
     expect(remove).toHaveBeenCalledWith('abort', add.mock.calls[0][1]);
     a.abort();
     expect(s.aborted).toBe(false);
+  });
+});
+
+describe('dockerNetSpec', () => {
+  it('points the relay and routes at the origin', () => {
+    const n = dockerNetSpec('https://goodwebtools.com');
+    expect(n.kind).toBe('net');
+    expect(n.backend.servers).toBe('wss://goodwebtools.com/api/wisp');
+    expect(n.backend.routes['docker.io.reg.gwt']).toBe('https://goodwebtools.com/oci/docker.io');
+    expect(n.backend.routes['registry.npmjs.org.pkg.gwt']).toBe('https://goodwebtools.com/pkg/npm');
+  });
+  it('uses ws:// for an http origin', () => {
+    expect(dockerNetSpec('http://localhost:4321').backend.servers).toBe('ws://localhost:4321/api/wisp');
+  });
+});
+
+describe('profileKernelOptions', () => {
+  const env = { origin: 'https://goodwebtools.com', coarsePointer: false };
+  it('default: gwt-1 image only, no net, no disks, no memory override', () => {
+    expect(profileKernelOptions('default', env)).toEqual({ distro: UNKERNEL_IMAGE });
+  });
+  it('docker: image, net, 2048 MiB and the scratch snapshot disk', () => {
+    const o = profileKernelOptions('docker', env);
+    expect(o).toMatchObject({ distro: UNKERNEL_DOCKER_IMAGE, memoryMiB: 2048, net: dockerNetSpec(env.origin) });
+    expect(o).toHaveProperty('disks', [{ kind: 'data', template: 'bundled', mode: 'snapshot', snapshotLimit: -1, name: 'gwt-docker-scratch' }]);
+  });
+  it('docker: 1536 MiB on touch devices', () => {
+    expect((profileKernelOptions('docker', { ...env, coarsePointer: true }) as { memoryMiB: number }).memoryMiB).toBe(1536);
   });
 });
