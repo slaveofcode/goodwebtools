@@ -62,7 +62,7 @@ export function walkFiles(fs: WalkFs, dir = ''): string[] {
  * pages for a page not in this list stops the engines (engine.ts).
  */
 export const ENGINE_TOOL_IDS: readonly string[] = [
-  'linux-terminal', 'gpg-tool', 'openssl-tool', 'ssh-keygen',
+  'linux-terminal', 'gpg-tool', 'openssl-tool', 'ssh-keygen', 'dockerfile-build',
   'esp-flasher', 'arduino-uploader', 'adb-fastboot',
   'document-convert', 'pdf-to-pdfa', 'raw-to-image', 'font-convert',
   // Hybrid: the built-in engine by default, Linux for some options.

@@ -784,6 +784,21 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Which languages are supported?", a: "English and Indonesian, in both directions. More languages may follow." },
     ],
   },
+  'dockerfile-build': {
+    title: 'Dockerfile Build Online — Build a Docker Image in Your Browser',
+    description: 'Build a Docker image from a Dockerfile without installing Docker and download it as a tar, free. buildah runs in your browser; your Dockerfile and files stay on your device.',
+    intro: 'Dockerfile Build runs buildah on a real Linux system inside your browser tab (unkernel, Linux compiled to WebAssembly). Paste a Dockerfile, optionally add a build context as files, a folder or one zip or tar archive, choose a platform (amd64, arm64, 386 or arm/v7), and download the image as a Docker tar or an OCI tar you can load with docker load. Base images and package downloads go through a network relay on our servers that only reaches registries and a short list of package hosts; it sees host names but not the contents of HTTPS traffic. This tool is in beta, non-native platforms are emulated and slower, and the first use downloads the Linux system once.',
+    howTo: [
+      'Tick the acknowledgement about the build relay, then paste or edit your Dockerfile.',
+      'Optionally drop a build context (files, a folder, or one .zip, .tar or .tar.gz), pick a platform and set a tag, build arguments or a target stage.',
+      'Press Build image, watch the log, then download the Docker tar or the OCI tar and run docker load -i on it.',
+    ],
+    faqs: [
+      { q: 'Are my files uploaded?', a: 'Your Dockerfile and build context stay in your browser. Only network connections made by the build itself, such as pulling a base image or running apk add, go through the relay, and only to allowed hosts.' },
+      { q: 'Why did my build fail with a host that is not allowed?', a: 'RUN steps can reach registries and a short list of package hosts. If a step downloads from somewhere else, copy that file into the build context and use COPY instead.' },
+      { q: 'Can I build private images?', a: 'No. The tool pulls anonymously, so images that need a login cannot be used. Pick a public base image.' },
+    ],
+  },
   'word-counter': {
     title: 'Free Word Counter — Count Words, Characters & Reading Time',
     description: 'A free online word counter: count words, characters (with and without spaces), sentences, paragraphs, lines and reading time as you type. Runs in your browser — nothing is uploaded.',
@@ -4664,6 +4679,21 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah bisa offline?", a: "Bisa, setelah terjemahan pertama untuk setiap arah. Modelnya disimpan oleh browser Anda." },
       { q: "Seberapa bagus hasil terjemahannya?", a: "Tool ini memakai OPUS-MT, model terjemahan terbuka yang dilatih untuk Inggris ⇄ Indonesia. Hasilnya baik untuk teks sehari-hari dan bisnis; periksa teks penting atau hukum dengan penerjemah manusia." },
       { q: "Bahasa apa saja yang didukung?", a: "Inggris dan Indonesia, dua arah. Bahasa lain mungkin menyusul." },
+    ],
+  },
+  'dockerfile-build': {
+    title: 'Build Dockerfile Online — Bangun Image Docker di Browser',
+    description: 'Bangun image Docker dari Dockerfile tanpa memasang Docker lalu unduh sebagai tar, gratis. buildah berjalan di browser; Dockerfile dan berkas Anda tetap di perangkat.',
+    intro: 'Build Dockerfile menjalankan buildah di sistem Linux sungguhan di dalam tab browser Anda (unkernel, yaitu Linux yang dikompilasi ke WebAssembly). Tempel Dockerfile, tambahkan konteks build jika perlu berupa berkas, folder, atau satu arsip zip atau tar, pilih platform (amd64, arm64, 386, atau arm/v7), lalu unduh image sebagai tar Docker atau tar OCI yang bisa dimuat dengan docker load. Image dasar dan unduhan paket melewati relay jaringan di server kami yang hanya menjangkau registry dan daftar singkat host paket; relay melihat nama host tetapi tidak isi lalu lintas HTTPS. Tool ini masih beta, platform non-native diemulasi dan lebih lambat, dan pemakaian pertama mengunduh sistem Linux sekali.',
+    howTo: [
+      'Centang persetujuan tentang relay build, lalu tempel atau ubah Dockerfile Anda.',
+      'Jika perlu, letakkan konteks build (berkas, folder, atau satu .zip, .tar, atau .tar.gz), pilih platform, dan isi tag, argumen build, atau tahap target.',
+      'Tekan Bangun image, pantau log, lalu unduh tar Docker atau tar OCI dan jalankan docker load -i padanya.',
+    ],
+    faqs: [
+      { q: 'Apakah berkas saya diunggah?', a: 'Dockerfile dan konteks build tetap di browser Anda. Hanya koneksi jaringan yang dibuat build itu sendiri, seperti menarik image dasar atau menjalankan apk add, yang melewati relay, dan hanya ke host yang diizinkan.' },
+      { q: 'Mengapa build gagal karena host tidak diizinkan?', a: 'Langkah RUN bisa menjangkau registry dan daftar singkat host paket. Jika sebuah langkah mengunduh dari tempat lain, salin berkas itu ke konteks build lalu pakai COPY.' },
+      { q: 'Bisakah membangun image privat?', a: 'Tidak. Tool ini menarik secara anonim, jadi image yang butuh login tidak bisa dipakai. Pilih image dasar publik.' },
     ],
   },
   'word-counter': {
