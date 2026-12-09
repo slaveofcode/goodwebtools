@@ -230,6 +230,72 @@ function digestMatches(parsed, res) {
   return sent.trim().toLowerCase() === parsed.rest.slice(parsed.rest.lastIndexOf('/') + 1);
 }
 
+const DOCKER_HUB = 'docker.io';
+const OFFICIAL_MIRROR = 'public.ecr.aws';
+
+/**
+ * ECR Public path of a Docker Hub official image (`library/<name>`), keeping the
+ * endpoint and reference; null for any other repository.
+ * @param {string} rest `/v2/<name>/(manifests|blobs|tags)/<ref>`
+ * @returns {string | null}
+ */
+export function officialMirrorPath(rest) {
+  const m = /^\/v2\/library\/([^/]+)\/(manifests|blobs)\/([^/]+)$/.exec(rest);
+  return m ? `/v2/docker/library/${m[1]}/${m[2]}/${m[3]}` : null;
+}
+
+/**
+ * One pull from a supported registry, with its token dance and redirect rules.
+ * Resolves to `{ res }` (a 200 response) or `{ error, rate }`: the error response
+ * to send, and whether upstream (registry or token endpoint) answered 429.
+ * @returns {Promise<{ res?: Response, error?: Response, rate?: boolean }>}
+ */
+async function pullUpstream(registry, pathAndQuery, method, accept, env, fetchFn) {
+  const reg = REGISTRIES[registry];
+  const target = reg.upstream + pathAndQuery;
+  const nameMatch = /^\/v2\/(.+)\/(?:manifests|blobs|tags)\//.exec(pathAndQuery);
+  const guessScope = nameMatch ? `repository:${nameMatch[1]}:pull` : '';
+  const tokenKey = `${registry}|${guessScope}`;
+  const regHosts = new Set([new URL(reg.upstream).hostname, ...reg.cdn]);
+  const allow = (host) => regHosts.has(host.toLowerCase());
+
+  const send = (token, to = target) => {
+    const headers = new Headers();
+    if (accept) headers.set('accept', accept);
+    if (token) headers.set('authorization', `Bearer ${token}`);
+    return fetchFollow(fetchFn, to, { method, headers }, allow);
+  };
+
+  let res;
+  try {
+    const cached = tokenCache.get(tokenKey);
+    const fresh = cached && cached.exp > Date.now() ? cached.token : null;
+    let hop = await send(fresh);
+    res = hop?.res;
+    if (res && res.status === 401) {
+      const challenge = parseChallenge(res.headers.get('www-authenticate'));
+      drain(res);
+      if (!challenge) return { error: jsonError('auth', 401) };
+      const t = await getToken(challenge, env, fetchFn, reg);
+      if (t.error === 'rate') return { error: jsonError('rate', 429), rate: true };
+      if (t.error) return { error: jsonError('auth', 401) };
+      remember(tokenKey, t.token, t.ttl);
+      // Retry against the host that issued the challenge (it may be a redirect target).
+      hop = await send(t.token, hop.url);
+      res = hop?.res;
+    }
+  } catch {
+    return { error: jsonError('upstream', 502) };
+  }
+  if (!res) return { error: jsonError('upstream', 502) };
+  if (res.status !== 200) {
+    const rate = res.status === 429;
+    if (rate) drain(res);
+    return { error: mapFailure(res), rate };
+  }
+  return { res };
+}
+
 /**
  * @param {Request} request
  * @param {any} env
@@ -248,7 +314,6 @@ export async function handleOci(request, env, ctx, deps = {}) {
   const fetchFn = deps.fetch ?? fetch;
   const cache = getCache(deps);
   const { registry, rest, kind, immutable } = parsed;
-  const reg = REGISTRIES[registry];
   const accept = kind === 'manifest' ? acceptOf(request) : null;
   const cacheable = kind === 'manifest' || kind === 'blob';
   const cacheKey = cacheable
@@ -271,43 +336,19 @@ export async function handleOci(request, env, ctx, deps = {}) {
     }
     search = q.size ? `?${q}` : '';
   }
-  const target = reg.upstream + rest + search;
-  const nameMatch = /^\/v2\/(.+)\/(?:manifests|blobs|tags)\//.exec(rest);
-  const guessScope = nameMatch ? `repository:${nameMatch[1]}:pull` : '';
-  const tokenKey = `${registry}|${guessScope}`;
-  const regHosts = new Set([new URL(reg.upstream).hostname, ...reg.cdn]);
-  const allow = (host) => regHosts.has(host.toLowerCase());
 
-  const send = (token, to = target) => {
-    const headers = new Headers();
-    if (accept) headers.set('accept', accept);
-    if (token) headers.set('authorization', `Bearer ${token}`);
-    return fetchFollow(fetchFn, to, { method: request.method, headers }, allow);
-  };
-
-  let res;
-  try {
-    const cached = tokenCache.get(tokenKey);
-    const fresh = cached && cached.exp > Date.now() ? cached.token : null;
-    let hop = await send(fresh);
-    res = hop?.res;
-    if (res && res.status === 401) {
-      const challenge = parseChallenge(res.headers.get('www-authenticate'));
-      drain(res);
-      if (!challenge) return jsonError('auth', 401);
-      const t = await getToken(challenge, env, fetchFn, reg);
-      if (t.error === 'rate') return jsonError('rate', 429);
-      if (t.error) return jsonError('auth', 401);
-      remember(tokenKey, t.token, t.ttl);
-      // Retry against the host that issued the challenge (it may be a redirect target).
-      hop = await send(t.token, hop.url);
-      res = hop?.res;
-    }
-  } catch {
-    return jsonError('upstream', 502);
+  let pulled = await pullUpstream(registry, rest + search, request.method, accept, env, fetchFn);
+  // Docker Hub rate-limits anonymous pulls per egress IP, and Workers share theirs.
+  // Official images are mirrored by ECR Public under docker/library/<name> with
+  // identical digests: serve those from there instead of failing the build.
+  const mirrored = pulled.rate && registry === DOCKER_HUB ? officialMirrorPath(rest) : null;
+  if (mirrored) {
+    const alt = await pullUpstream(OFFICIAL_MIRROR, mirrored + search, request.method, accept, env, fetchFn);
+    if (alt.res) pulled = alt;
+    else drain(alt.error);
   }
-  if (!res) return jsonError('upstream', 502);
-  if (res.status !== 200) return mapFailure(res);
+  if (pulled.error) return pulled.error;
+  const res = pulled.res;
 
   const out = new Response(res.body, { status: 200, headers: cleanHeaders(res, cacheControl) });
   if (cacheKey && request.method === 'GET' && digestMatches(parsed, res)) {

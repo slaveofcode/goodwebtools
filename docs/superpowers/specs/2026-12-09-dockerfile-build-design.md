@@ -98,7 +98,12 @@ The Worker's `/oci/<registry>/v2/...` handler:
   (when sent) matches the requested digest;
 - optionally authenticates Docker Hub pulls with a `DOCKERHUB_TOKEN` secret
   when set (raises the pull limit; falls back to an anonymous token once if
-  Docker Hub rejects it); never exposes it to the client.
+  Docker Hub rejects it); never exposes it to the client;
+- when Docker Hub answers 429 (registry or token endpoint) for an official
+  image (`library/<name>`), retries the same manifest or blob against ECR
+  Public's mirror `public.ecr.aws/docker/library/<name>` (identical digests,
+  ECR's own token dance and CDN hosts) and caches the result under the docker.io
+  key; non-library repositories keep the rate error.
 
 **Build-step path (`RUN` network) — Wisp relay on the Worker.**
 `/api/wisp` upgrades to a WebSocket speaking Wisp v1. For each CONNECT stream

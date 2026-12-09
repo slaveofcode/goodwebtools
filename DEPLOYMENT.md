@@ -261,6 +261,12 @@ to the browser. If Docker Hub rejects it (wrong or revoked), the Worker falls
 back to an anonymous token, so pulls keep working at the anonymous limit —
 rotate it when you notice.
 
+When Docker Hub still answers 429 (registry or token endpoint), official images
+(`library/<name>`, e.g. `alpine`, `node:22-slim`) are pulled from ECR Public's
+mirror `public.ecr.aws/docker/library/<name>` instead (same digests, cached
+under the docker.io key); other Docker Hub repositories still fail with the rate
+error. The token is never sent to ECR.
+
 ### Kill switch: `BUILD_RELAY=off`
 
 To pause the build relay (abuse, cost, an upstream incident), set
