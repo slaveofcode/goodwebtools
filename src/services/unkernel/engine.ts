@@ -198,6 +198,7 @@ interface E2EWindow {
   __E2E_UNKERNEL__?: import('./fake').FakeRule[];
   /** The commands the scripted engine ran, in order (latest engine). */
   __E2E_UNKERNEL_CALLS__?: string[];
+  __E2E_UNKERNEL_ENGINE__?: { rules: import('./fake').FakeRule[]; engine: UnkernelEngine };
   __gwtUnkernelSelfTest?: (opts?: { base?: boolean }) => Promise<{ stdout: string; exitCode: number | null; isolated: boolean }>;
 }
 
@@ -208,9 +209,16 @@ export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
     const rules = (window as unknown as E2EWindow).__E2E_UNKERNEL__;
     if (rules) {
       if (opts.signal?.aborted) return Promise.reject(abortError());
+      // One scripted engine per page and rule list, as the real pool keeps one VM
+      // per page and profile (so a page's calls land in one list).
+      const w = window as unknown as E2EWindow;
+      if (w.__E2E_UNKERNEL_ENGINE__?.rules === rules) return Promise.resolve(w.__E2E_UNKERNEL_ENGINE__.engine);
       return import('./fake').then(({ createFakeEngine }) => {
         const e = createFakeEngine(rules);
-        (window as unknown as E2EWindow).__E2E_UNKERNEL_CALLS__ = e.calls;
+        // A stopped engine leaves the pool, as a real one does (Reset boots afresh).
+        e.stop = async () => { if (w.__E2E_UNKERNEL_ENGINE__?.engine === e) delete w.__E2E_UNKERNEL_ENGINE__; };
+        w.__E2E_UNKERNEL_CALLS__ = e.calls;
+        w.__E2E_UNKERNEL_ENGINE__ = { rules, engine: e };
         return e;
       });
     }

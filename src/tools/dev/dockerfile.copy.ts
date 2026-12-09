@@ -40,6 +40,7 @@ export interface RunCopy {
   stopServerFirst: string; busy: string; terminalHint: string; terminalLimit: string;
   inspectEntrypoint: string; inspectCmd: string; inspectEnv: string; inspectWorkdir: string; inspectPorts: string;
   inspectUser: string; inspectLabels: string; inspectLayers: string; inspectSize: string; none: string;
+  env: string; envHelp: string; workdir: string; badEnv: string; goWorkdir: string; raw: string; link: (target: string) => string;
 }
 
 const PLATFORM_NOTE: Record<Lang, (p: string) => string> = {
@@ -124,6 +125,8 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       inspectEntrypoint: 'Entrypoint', inspectCmd: 'Command', inspectEnv: 'Environment', inspectWorkdir: 'Working directory',
       inspectPorts: 'Exposed ports', inspectUser: 'User', inspectLabels: 'Labels', inspectLayers: 'Layers', inspectSize: 'Size',
       none: '(none)',
+      env: 'Environment', envHelp: 'One per line, KEY=value', workdir: 'Working directory', badEnv: 'Each environment line must be KEY=value (letters, digits and _ in the key).',
+      goWorkdir: 'Go to WORKDIR', raw: 'Raw JSON', link: t => `link to ${t}`,
     },
   },
   id: {
@@ -202,6 +205,8 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       inspectEntrypoint: 'Entrypoint', inspectCmd: 'Perintah', inspectEnv: 'Variabel lingkungan', inspectWorkdir: 'Direktori kerja',
       inspectPorts: 'Port yang diekspos', inspectUser: 'Pengguna', inspectLabels: 'Label', inspectLayers: 'Layer', inspectSize: 'Ukuran',
       none: '(tidak ada)',
+      env: 'Variabel lingkungan', envHelp: 'Satu per baris, KEY=nilai', workdir: 'Direktori kerja', badEnv: 'Setiap baris variabel harus berbentuk KEY=nilai (huruf, angka, dan _ pada key).',
+      goWorkdir: 'Ke WORKDIR', raw: 'JSON mentah', link: t => `tautan ke ${t}`,
     },
   },
 };
