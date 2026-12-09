@@ -21,6 +21,25 @@ export interface DockerfileCopy {
   bad: Record<'dockerfile' | 'tag' | 'buildArgs' | 'target' | 'platform', string>;
   badContext: string; tooBig: string; noOutput: string;
   fail: (f: FailureKind) => string; blockedHost: (host: string) => string;
+  run: RunCopy;
+}
+
+/** Copy for running the built image (RunPanel and its tabs). */
+export interface RunCopy {
+  runTitle: string; runIntro: string; startContainer: string; starting: string; reset: string; stop: string; stopped: string;
+  tabRun: string; tabTerminal: string; tabServer: string; tabFiles: string; tabInspect: string;
+  runDefault: string; defaultIs: (cmd: string) => string; runCommand: string; commandPlaceholder: string; badCommand: string;
+  testMode: string; expectContains: string; pass: string; fail: string; exitCode: (n: number) => string; cancel: string; output: string;
+  startServer: string; stopServer: string; serverLog: string; send: string; method: string; port: string; path: string;
+  headers: string; headersHelp: string; body: string; status: string; time: string; history: string; resend: string;
+  truncated: string; badPort: string; badPath: string; badHeaders: string; bodyTooBig: string;
+  refused: (port: number) => string; timeout: (s: number) => string; requestFailed: (code: number) => string;
+  onlyLocal: string; relayOnly: string; emulated: (arch: string) => string;
+  noShell: string; noDefaultCommand: string; noContainer: string; pathRefused: string; urlRefused: string; engine: string;
+  download: string; preview: string; open: string; up: string; empty: string; tooBigToDownload: string; binary: string;
+  stopServerFirst: string; busy: string; terminalHint: string; terminalLimit: string;
+  inspectEntrypoint: string; inspectCmd: string; inspectEnv: string; inspectWorkdir: string; inspectPorts: string;
+  inspectUser: string; inspectLabels: string; inspectLayers: string; inspectSize: string; none: string;
 }
 
 const PLATFORM_NOTE: Record<Lang, (p: string) => string> = {
@@ -71,6 +90,41 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       context: 'The build context could not be read. Check the archive or files you added.',
       other: 'The build failed. See the log for details.',
     })[k],
+    run: {
+      runTitle: 'Run the image',
+      runIntro: 'Start the image you just built as a container in the same Linux system: run its command, open a shell in it, start its server and send it requests, and browse its files. Nothing leaves your browser; requests only reach the container.',
+      startContainer: 'Start container', starting: 'Starting the container…', reset: 'Reset container', stop: 'Stop container', stopped: 'The container is stopped.',
+      tabRun: 'Run', tabTerminal: 'Terminal', tabServer: 'Server', tabFiles: 'Files', tabInspect: 'Inspect',
+      runDefault: 'Run default command', defaultIs: c => `Default command: ${c}`, runCommand: 'Run command',
+      commandPlaceholder: 'e.g. ls -la /app or sh -c "node --version"', badCommand: 'The command has an unclosed quote.',
+      testMode: 'Test mode', expectContains: 'Output should contain (optional)', pass: 'Pass', fail: 'Fail',
+      exitCode: n => `Exit code ${n}`, cancel: 'Cancel', output: 'Output',
+      startServer: 'Start server', stopServer: 'Stop server', serverLog: 'Server log', send: 'Send',
+      method: 'Method', port: 'Port', path: 'Path', headers: 'Headers', headersHelp: 'One per line, Name: value',
+      body: 'Body', status: 'Status', time: 'Time', history: 'History', resend: 'Send again',
+      truncated: 'Only the first 5 MB of the response is shown.',
+      badPort: 'The port must be a number from 1 to 65535.', badPath: 'The path must start with / and have no spaces.',
+      badHeaders: 'Each header must be on its own line as Name: value.', bodyTooBig: 'The request body is bigger than 10 MB.',
+      refused: p => `Nothing is listening on port ${p}. Start the server first, or check the port it uses.`,
+      timeout: s => `No answer within ${s} seconds.`, requestFailed: c => `The request failed (curl exit code ${c}).`,
+      onlyLocal: 'Requests go to the container only (localhost inside the Linux system).',
+      relayOnly: 'From inside the container, only the build relay’s allowed hosts are reachable.',
+      emulated: a => `This ${a} image runs emulated, so it is slower than on a real machine.`,
+      noShell: 'This image has no shell (/bin/sh, /bin/bash or /busybox/sh), so there is no terminal. Run its command or browse its files instead.',
+      noDefaultCommand: 'This image has no default command (no ENTRYPOINT or CMD). Run a command instead.',
+      noContainer: 'The container is not running. Start it again.',
+      pathRefused: 'That path is outside the container, or not what was expected (a folder to list, a file to download).',
+      urlRefused: 'Only the container (localhost) can be requested.',
+      engine: 'The container could not be started. Reset it or reload the page.',
+      download: 'Download', preview: 'Preview', open: 'Open', up: 'Up', empty: 'This folder is empty.',
+      tooBigToDownload: 'Files over 100 MB cannot be downloaded.', binary: 'Binary file, no preview.',
+      stopServerFirst: 'Stop the server first.', busy: 'Another action is running. Wait for it or cancel it.',
+      terminalHint: 'A shell inside the container. Type exit to end it.',
+      terminalLimit: 'Close another terminal or the server first (two sessions at most).',
+      inspectEntrypoint: 'Entrypoint', inspectCmd: 'Command', inspectEnv: 'Environment', inspectWorkdir: 'Working directory',
+      inspectPorts: 'Exposed ports', inspectUser: 'User', inspectLabels: 'Labels', inspectLayers: 'Layers', inspectSize: 'Size',
+      none: '(none)',
+    },
   },
   id: {
     intro: 'Bangun image Docker dari Dockerfile di dalam tab browser Anda (buildah di sistem Linux yang dikompilasi ke WebAssembly) lalu unduh sebagai tar yang bisa dimuat dengan docker load. Beta: lebih lambat daripada build native.',
@@ -114,5 +168,40 @@ export const DOCKERFILE_COPY: Record<Lang, DockerfileCopy> = {
       context: 'Konteks build tidak bisa dibaca. Periksa arsip atau berkas yang Anda tambahkan.',
       other: 'Build gagal. Lihat log untuk detailnya.',
     })[k],
+    run: {
+      runTitle: 'Jalankan image',
+      runIntro: 'Jalankan image yang baru dibangun sebagai container di sistem Linux yang sama: jalankan perintahnya, buka shell di dalamnya, nyalakan servernya lalu kirim permintaan, dan jelajahi berkasnya. Tidak ada yang keluar dari browser Anda; permintaan hanya sampai ke container.',
+      startContainer: 'Mulai container', starting: 'Memulai container…', reset: 'Ulang container', stop: 'Hentikan container', stopped: 'Container sudah dihentikan.',
+      tabRun: 'Jalankan', tabTerminal: 'Terminal', tabServer: 'Server', tabFiles: 'Berkas', tabInspect: 'Inspeksi',
+      runDefault: 'Jalankan perintah bawaan', defaultIs: c => `Perintah bawaan: ${c}`, runCommand: 'Jalankan perintah',
+      commandPlaceholder: 'mis. ls -la /app atau sh -c "node --version"', badCommand: 'Ada tanda kutip yang belum ditutup.',
+      testMode: 'Mode uji', expectContains: 'Output harus memuat (opsional)', pass: 'Lulus', fail: 'Gagal',
+      exitCode: n => `Kode keluar ${n}`, cancel: 'Batal', output: 'Output',
+      startServer: 'Nyalakan server', stopServer: 'Matikan server', serverLog: 'Log server', send: 'Kirim',
+      method: 'Metode', port: 'Port', path: 'Path', headers: 'Header', headersHelp: 'Satu per baris, Nama: nilai',
+      body: 'Body', status: 'Status', time: 'Waktu', history: 'Riwayat', resend: 'Kirim lagi',
+      truncated: 'Hanya 5 MB pertama dari respons yang ditampilkan.',
+      badPort: 'Port harus berupa angka 1 sampai 65535.', badPath: 'Path harus diawali / dan tanpa spasi.',
+      badHeaders: 'Setiap header harus berada di barisnya sendiri dalam bentuk Nama: nilai.', bodyTooBig: 'Body permintaan lebih besar dari 10 MB.',
+      refused: p => `Tidak ada yang mendengarkan di port ${p}. Nyalakan server dulu, atau periksa port yang dipakainya.`,
+      timeout: s => `Tidak ada jawaban dalam ${s} detik.`, requestFailed: c => `Permintaan gagal (kode keluar curl ${c}).`,
+      onlyLocal: 'Permintaan hanya menuju container (localhost di dalam sistem Linux).',
+      relayOnly: 'Dari dalam container, hanya host yang diizinkan relay build yang bisa dijangkau.',
+      emulated: a => `Image ${a} ini berjalan lewat emulasi, jadi lebih lambat daripada di mesin sungguhan.`,
+      noShell: 'Image ini tidak punya shell (/bin/sh, /bin/bash, atau /busybox/sh), jadi tidak ada terminal. Jalankan perintahnya atau jelajahi berkasnya.',
+      noDefaultCommand: 'Image ini tidak punya perintah bawaan (tanpa ENTRYPOINT atau CMD). Jalankan perintah lain.',
+      noContainer: 'Container tidak berjalan. Mulai lagi.',
+      pathRefused: 'Path itu berada di luar container, atau bukan yang diharapkan (folder untuk dilihat, berkas untuk diunduh).',
+      urlRefused: 'Hanya container (localhost) yang bisa diminta.',
+      engine: 'Container tidak bisa dimulai. Ulang container atau muat ulang halaman.',
+      download: 'Unduh', preview: 'Pratinjau', open: 'Buka', up: 'Naik', empty: 'Folder ini kosong.',
+      tooBigToDownload: 'Berkas di atas 100 MB tidak bisa diunduh.', binary: 'Berkas biner, tanpa pratinjau.',
+      stopServerFirst: 'Matikan server dulu.', busy: 'Ada aksi lain yang sedang berjalan. Tunggu atau batalkan.',
+      terminalHint: 'Shell di dalam container. Ketik exit untuk mengakhirinya.',
+      terminalLimit: 'Tutup terminal lain atau server dulu (maksimal dua sesi).',
+      inspectEntrypoint: 'Entrypoint', inspectCmd: 'Perintah', inspectEnv: 'Variabel lingkungan', inspectWorkdir: 'Direktori kerja',
+      inspectPorts: 'Port yang diekspos', inspectUser: 'Pengguna', inspectLabels: 'Label', inspectLayers: 'Layer', inspectSize: 'Ukuran',
+      none: '(tidak ada)',
+    },
   },
 };
