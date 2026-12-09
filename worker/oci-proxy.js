@@ -13,7 +13,12 @@ const NPM_GUEST_PREFIX = 'http://registry.npmjs.org.pkg.gwt/';
 const KEEP_HEADERS = ['content-type', 'content-length', 'docker-content-digest', 'etag'];
 const IMMUTABLE = 'public, max-age=31536000, immutable';
 const MAX_REDIRECTS = 5;
-const MAX_CACHE_BYTES = 400 * 1024 * 1024;
+// cache.put() reads a clone of the response we stream to the client; when the client is
+// slower than upstream, the gap between the two is buffered in Worker memory. Keep the
+// cached size small enough that this can never exhaust it.
+const MAX_CACHE_BYTES = 64 * 1024 * 1024;
+// Bump when the cached representation changes, so old entries are never served.
+const CACHE_VERSION = 'v1';
 const DEFAULT_TOKEN_TTL = 60;
 
 const NAME_RE = /^[a-z0-9]+(?:[._-][a-z0-9]+)*(?:\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*$/;
@@ -121,6 +126,13 @@ async function getToken(challenge, env, fetchFn, reg) {
   let res;
   try {
     res = await fetchFn(u.toString(), { headers, redirect: 'manual' });
+    // A wrong or revoked DOCKERHUB_TOKEN must not turn every docker.io pull into
+    // "needs a login": fall back to an anonymous token once.
+    if ((res.status === 401 || res.status === 403) && headers.has('authorization')) {
+      drain(res);
+      headers.delete('authorization');
+      res = await fetchFn(u.toString(), { headers, redirect: 'manual' });
+    }
   } catch {
     return { error: 'auth' };
   }
@@ -199,10 +211,23 @@ async function cacheLookup(cache, key, method) {
 
 function cacheStore(cache, ctx, key, response) {
   if (!cache || response.status !== 200) return;
-  const len = Number(response.headers.get('content-length'));
-  if (Number.isFinite(len) && len > MAX_CACHE_BYTES) return;
+  // No content-length: the size is unknown, so it could be anything; do not cache.
+  const raw = response.headers.get('content-length');
+  const len = raw === null ? NaN : Number(raw);
+  if (!Number.isFinite(len) || len > MAX_CACHE_BYTES) return;
   const p = Promise.resolve().then(() => cache.put(new Request(key), response)).catch(() => {});
   if (ctx?.waitUntil) ctx.waitUntil(p);
+}
+
+/**
+ * A by-digest blob or manifest is cached forever, so cache it only when upstream's
+ * `docker-content-digest` (when sent) names the digest that was asked for.
+ */
+function digestMatches(parsed, res) {
+  if (!parsed.immutable) return true;
+  const sent = res.headers.get('docker-content-digest');
+  if (!sent) return true;
+  return sent.trim().toLowerCase() === parsed.rest.slice(parsed.rest.lastIndexOf('/') + 1);
 }
 
 /**
@@ -227,7 +252,7 @@ export async function handleOci(request, env, ctx, deps = {}) {
   const accept = kind === 'manifest' ? acceptOf(request) : null;
   const cacheable = kind === 'manifest' || kind === 'blob';
   const cacheKey = cacheable
-    ? `https://oci-cache.gwt.invalid/${registry}${rest}?accept=${encodeURIComponent(accept || '')}`
+    ? `https://oci-cache.gwt.invalid/${CACHE_VERSION}/${registry}${rest}?accept=${encodeURIComponent(accept || '')}`
     : null;
   const cacheControl = kind === 'blob' || immutable ? IMMUTABLE
     : kind === 'manifest' ? 'public, max-age=300' : 'no-store';
@@ -285,7 +310,7 @@ export async function handleOci(request, env, ctx, deps = {}) {
   if (res.status !== 200) return mapFailure(res);
 
   const out = new Response(res.body, { status: 200, headers: cleanHeaders(res, cacheControl) });
-  if (cacheKey && request.method === 'GET') {
+  if (cacheKey && request.method === 'GET' && digestMatches(parsed, res)) {
     cacheStore(cache, ctx, cacheKey, out.clone());
   }
   return out;
@@ -343,7 +368,7 @@ export async function handleNpm(request, env, ctx, deps = {}) {
       return jsonError('upstream', 502);
     }
     const h = cleanHeaders(res, cacheControl);
-    h.delete('content-length');
+    h.set('content-length', String(new TextEncoder().encode(body).byteLength));
     h.delete('etag');
     out = new Response(body, { status: 200, headers: h });
   } else {

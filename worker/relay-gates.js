@@ -15,8 +15,30 @@ export function pausedGate(env) {
 export const unavailableResponse = () => json({ error: 'unavailable' }, 503);
 
 /**
- * Rate limit by CF-Connecting-IP. Fails CLOSED: a missing binding or a
- * rejected limit() call yields 503 `{ "error": "unavailable" }`.
+ * The rate-limit key for a client IP: an IPv4 address as is, an IPv6 address by its
+ * /64 prefix (one subscriber usually holds a whole /64 and can rotate through it).
+ * @param {string | null} ip
+ */
+export function rateLimitKey(ip) {
+  if (!ip) return 'unknown';
+  if (!ip.includes(':')) return ip;
+  let s = ip.trim().toLowerCase().split('%')[0];
+  // An embedded IPv4 tail (::ffff:1.2.3.4) is two hextets; only the first four matter.
+  if (s.includes('.')) s = s.slice(0, s.lastIndexOf(':') + 1) + '0:0';
+  const parts = s.split('::');
+  if (parts.length > 2) return ip;
+  const head = parts[0] ? parts[0].split(':') : [];
+  const tail = parts.length === 2 && parts[1] ? parts[1].split(':') : [];
+  const fill = parts.length === 2 ? 8 - head.length - tail.length : 0;
+  if (fill < 0) return ip;
+  const groups = [...head, ...Array(fill).fill('0'), ...tail];
+  if (groups.length !== 8 || !groups.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return ip;
+  return groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(':') + '::/64';
+}
+
+/**
+ * Rate limit by CF-Connecting-IP (IPv6 by its /64, see rateLimitKey). Fails CLOSED: a
+ * missing binding or a rejected limit() call yields 503 `{ "error": "unavailable" }`.
  * @param {any} env
  * @param {string} binding  name of the Workers Rate Limiting binding
  * @param {Request} request
@@ -26,7 +48,7 @@ export const unavailableResponse = () => json({ error: 'unavailable' }, 503);
 export async function rateLimitGate(env, binding, request, limited) {
   if (!env?.[binding]) return unavailableResponse();
   try {
-    const key = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const key = rateLimitKey(request.headers.get('CF-Connecting-IP'));
     const { success } = await env[binding].limit({ key });
     if (success) return null;
     return limited ? limited() : json({ error: 'rate' }, 429, { 'retry-after': '60' });

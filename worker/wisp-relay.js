@@ -11,7 +11,9 @@ export const WISP = { CONNECT: 0x01, DATA: 0x02, CONTINUE: 0x03, CLOSE: 0x04 };
 export const REASON = { VOLUNTARY: 0x02, NETWORK: 0x03, INVALID: 0x41, FORBIDDEN: 0x48, THROTTLED: 0x49 };
 
 export const LIMITS = {
-  maxStreams: 8,
+  // Workers allow about 6 simultaneous outbound connections per invocation; more would
+  // just queue inside the runtime.
+  maxStreams: 6,
   maxBytes: 2 * 1024 * 1024 * 1024,
   maxMs: 30 * 60 * 1000,
   buffer: 128, // per-stream packet credit advertised to the client
@@ -24,6 +26,8 @@ export const LIMITS = {
 };
 
 const ALLOWED_PORTS = new Set([80, 443]);
+// Largest DATA payload, both ways. Credit counts packets, not bytes, so an unbounded
+// payload would let one packet buffer arbitrary memory; a larger one closes the stream.
 const MAX_CHUNK = 64 * 1024;
 const dec = new TextDecoder('utf-8', { fatal: true });
 
@@ -206,6 +210,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
   function onData(id, payload) {
     const st = streams.get(id);
     if (!st || st.dead) return;
+    if (payload.length > MAX_CHUNK) { st.pending.length = 0; closeStream(id, REASON.INVALID); return; }
     count(payload.length);
     st.last = now();
     if (st.queued >= lim.buffer + 16) { st.pending.length = 0; closeStream(id, REASON.FORBIDDEN); return; }

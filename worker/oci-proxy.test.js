@@ -224,7 +224,7 @@ describe('handleOci upstream', () => {
 
   it('keys manifest cache by Accept and supports HEAD', async () => {
     const cache = memCache();
-    const f = vi.fn(async () => new Response('M', { headers: { 'content-type': 'x/y' } }));
+    const f = vi.fn(async () => new Response('M', { headers: { 'content-type': 'x/y', 'content-length': '1' } }));
     await handleOci(req('/oci/ghcr.io/v2/o/m/manifests/1', { headers: { accept: 'a/1' } }), env(), ctx(), { fetch: f, cache });
     await handleOci(req('/oci/ghcr.io/v2/o/m/manifests/1', { headers: { accept: 'a/2' } }), env(), ctx(), { fetch: f, cache });
     expect(f).toHaveBeenCalledTimes(2);
@@ -233,6 +233,64 @@ describe('handleOci upstream', () => {
     expect(head.status).toBe(200);
     expect(head.headers.get('content-type')).toBe('x/y');
     expect(f).not.toHaveBeenCalled();
+  });
+});
+
+describe('handleOci hardening', () => {
+  const challenge = (repo) => `Bearer realm="https://auth.docker.io/token",service="registry.docker.io",scope="repository:library/${repo}:pull"`;
+
+  it('retries the token request anonymously when DOCKERHUB_TOKEN is rejected', async () => {
+    const tokenAuth = [];
+    const f = vi.fn(async (u, init) => {
+      const auth = new Headers(init.headers).get('authorization');
+      if (String(u).startsWith('https://auth.docker.io/')) {
+        tokenAuth.push(auth);
+        return auth ? new Response('denied', { status: 401 }) : Response.json({ token: 'anon' });
+      }
+      if (auth === 'Bearer anon') return new Response('ok');
+      return new Response('', { status: 401, headers: { 'www-authenticate': challenge('revoked') } });
+    });
+    const res = await handleOci(req('/oci/docker.io/v2/library/revoked/manifests/1'), env({ DOCKERHUB_TOKEN: 'user:bad' }), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(200);
+    expect(tokenAuth).toEqual(['Basic ' + btoa('user:bad'), null]);
+  });
+
+  it('does not retry an anonymous token request that is refused', async () => {
+    let tokenCalls = 0;
+    const f = vi.fn(async (u) => {
+      if (String(u).startsWith('https://auth.docker.io/')) { tokenCalls++; return new Response('no', { status: 403 }); }
+      return new Response('', { status: 401, headers: { 'www-authenticate': challenge('anonref') } });
+    });
+    const res = await handleOci(req('/oci/docker.io/v2/library/anonref/manifests/1'), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(401);
+    expect(tokenCalls).toBe(1);
+  });
+
+  it('caches only responses with a content-length of at most 64 MB', async () => {
+    const cache = memCache();
+    const blob = (n) => `/oci/ghcr.io/v2/o/size${n}/blobs/${SHA}`;
+    await handleOci(req(blob(1)), env(), ctx(), { fetch: vi.fn(async () => new Response('DATA')), cache });
+    expect(cache.put).not.toHaveBeenCalled();
+    const big = String(64 * 1024 * 1024 + 1);
+    await handleOci(req(blob(2)), env(), ctx(), { fetch: vi.fn(async () => new Response('DATA', { headers: { 'content-length': big } })), cache });
+    expect(cache.put).not.toHaveBeenCalled();
+    await handleOci(req(blob(3)), env(), ctx(), { fetch: vi.fn(async () => new Response('DATA', { headers: { 'content-length': String(64 * 1024 * 1024) } })), cache });
+    expect(cache.put).toHaveBeenCalledTimes(1);
+  });
+
+  it('versions the cache key and caches a by-digest response only when its digest matches', async () => {
+    const cache = memCache();
+    const other = 'sha256:' + 'b'.repeat(64);
+    const send = (digest) => vi.fn(async () => new Response('D', { headers: { 'content-length': '1', 'docker-content-digest': digest } }));
+    await handleOci(req(`/oci/ghcr.io/v2/o/dg/blobs/${SHA}`), env(), ctx(), { fetch: send(other), cache });
+    await handleOci(req(`/oci/ghcr.io/v2/o/dg/manifests/${SHA}`), env(), ctx(), { fetch: send(other), cache });
+    expect(cache.put).not.toHaveBeenCalled();
+    await handleOci(req(`/oci/ghcr.io/v2/o/dg/blobs/${SHA}`), env(), ctx(), { fetch: send(SHA), cache });
+    expect(cache.put).toHaveBeenCalledTimes(1);
+    expect([...cache.m.keys()][0]).toBe(`https://oci-cache.gwt.invalid/v1/ghcr.io/v2/o/dg/blobs/${SHA}?accept=`);
+    // A tag manifest's digest is whatever the tag points at: cached regardless.
+    await handleOci(req('/oci/ghcr.io/v2/o/dg/manifests/latest'), env(), ctx(), { fetch: send(other), cache });
+    expect(cache.put).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -245,6 +303,7 @@ describe('handleNpm', () => {
     const body = await res.json();
     expect(body.versions['1.0.0'].dist.tarball).toBe('http://registry.npmjs.org.pkg.gwt/left-pad/-/left-pad-1.0.0.tgz');
     expect(res.headers.get('cache-control')).toBe('public, max-age=300');
+    expect(Number(res.headers.get('content-length'))).toBe(new TextEncoder().encode(JSON.stringify(body)).byteLength);
   });
   it('streams tarballs untouched and caches them immutable', async () => {
     const cache = memCache();

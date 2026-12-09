@@ -20,7 +20,7 @@
     { "binding": "REPORTS", "bucket_name": "goodwebtools-reports" }
   ],
 
-  // Dockerfile build relay limits (keyed by CF-Connecting-IP in the Worker):
+  // Dockerfile build relay limits (keyed by CF-Connecting-IP, IPv6 by its /64):
   // Wisp session opens, and /oci + /pkg registry requests. Repeated under
   // `staging` because named environments don't inherit bindings.
   "ratelimits": [
