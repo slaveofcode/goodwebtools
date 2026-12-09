@@ -1,7 +1,7 @@
-# GoodWebTools Linux engine (image gwt-docker-1): licences and source code
+# GoodWebTools Linux engine (image gwt-docker-2): licences and source code
 
-The Dockerfile Build tool on GoodWebTools runs a real Linux system in your browser tab and
-builds container images in it. Your browser downloads the parts below from goodwebtools.com
+The Dockerfile Build tool on GoodWebTools runs a real Linux system in your browser tab,
+builds container images in it and runs them there. Your browser downloads the parts below from goodwebtools.com
 and runs them on your device. Base images and packages your Dockerfile asks for are fetched
 through GoodWebTools' build relay; your Dockerfile and build context stay in your browser.
 Each part keeps its own licence. For the GPL, LGPL and AGPL programs, the corresponding
@@ -17,7 +17,7 @@ package was built from, and the upstream project.
 
 ## The Dockerfile Build image
 
-`gwt-docker-1.erofs`, used only by the Dockerfile Build tool, is the Alpine Linux 3.24 image
+`gwt-docker-2.erofs`, used only by the Dockerfile Build tool, is the Alpine Linux 3.24 image
 released with unkernel `0.3.0-261208-e33fa0c` plus the programs below, installed unmodified from Alpine's aarch64 packages (branch
 `v3.24`), with Buildah's dependencies (among them slirp4netns, GPL-2.0-or-later; GPGME and
 GnuPG, LGPL-2.1-or-later and GPL-3.0-or-later; GLib, LGPL-2.1-or-later). `qemu-i386` and
@@ -31,8 +31,9 @@ GnuPG, LGPL-2.1-or-later and GPL-3.0-or-later; GLib, LGPL-2.1-or-later). `qemu-i
 | netavark 1.17 | Container networking Buildah depends on | Apache-2.0 | [netavark 1.17.2-r0](https://pkgs.alpinelinux.org/package/v3.24/community/aarch64/netavark) | [aports `community/netavark` @ `a1db819e67`](https://gitlab.alpinelinux.org/alpine/aports/-/tree/a1db819e677ab67750b8d7c005ab37a368a46676/community/netavark); upstream <https://github.com/containers/netavark> |
 | QEMU 11.0 user mode (`qemu-x86_64`, `qemu-i386`, `qemu-arm`) | Runs `RUN` steps for linux/amd64, linux/386 and linux/arm/v7 | GPL-2.0-only AND LGPL-2.1-only | [qemu-x86_64 11.0.5-r0](https://pkgs.alpinelinux.org/package/v3.24/community/aarch64/qemu-x86_64) | [aports `community/qemu` @ `3614ae84de`](https://gitlab.alpinelinux.org/alpine/aports/-/tree/3614ae84de5c96cee8470cc11640ee1b208c1bf1/community/qemu); upstream <https://www.qemu.org/> |
 | bsdtar (libarchive 3.8) | Unpacks a .zip / .tar build context | BSD-2-Clause AND BSD-3-Clause | [libarchive-tools 3.8.11-r0](https://pkgs.alpinelinux.org/package/v3.24/main/aarch64/libarchive-tools) | [aports `main/libarchive` @ `931582d4d8`](https://gitlab.alpinelinux.org/alpine/aports/-/tree/931582d4d89b89606f5dbecc5d3824efcd2fb8a1/main/libarchive); upstream <https://www.libarchive.org/> |
+| curl 8.23 | Sends the requests you make to a server running in your built image | curl | [curl 8.23.0-r0](https://pkgs.alpinelinux.org/package/v3.24/main/aarch64/curl) | [aports `main/curl` @ `c65a7b3f6d`](https://gitlab.alpinelinux.org/alpine/aports/-/tree/c65a7b3f6d6bc4b3c0a8a6fff759d8fd05a167ce/main/curl); upstream <https://curl.se/> |
 
-GoodWebTools' own files in this image, `/usr/share/gwt/build.sh` and the Buildah settings in
+GoodWebTools' own files in this image, `/usr/share/gwt/build.sh`, `run.sh` and `common.sh` and the Buildah settings in
 `/etc/containers/registries.conf` and `/etc/containers/containers.conf`, are part of GoodWebTools
 (<https://github.com/slaveofcode/goodwebtools>, MIT). Images you build are pulled through
 GoodWebTools' registry relay and built in your browser tab.

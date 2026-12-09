@@ -1,4 +1,4 @@
-// End-to-end check of the Dockerfile Build network path: boots gwt-docker-1
+// End-to-end check of the Dockerfile Build network path: boots gwt-docker-2
 // on the real unkernel kernel with the `docker` engine profile's own options
 // (profileKernelOptions('docker') from src/services/unkernel/engine.lib.ts, so
 // the guest network is dockerNetSpec(RELAY): the Wisp relay at /api/wisp and
@@ -9,7 +9,7 @@
 //   npx wrangler dev --var DEV_ORIGINS_LOCALHOST:1      (the relay, port 8787)
 //   npx -y node@24 scripts/unkernel/check-docker-relay.mjs [IMAGE]
 //
-// IMAGE defaults to scripts/unkernel/out/gwt-docker-1.erofs. RELAY (default
+// IMAGE defaults to scripts/unkernel/out/gwt-docker-2.erofs. RELAY (default
 // http://127.0.0.1:8787) and ORIGIN (default http://localhost:4321, sent as the
 // WebSocket's Origin header, which a browser sets itself) point it at another
 // relay. ONLY=name,name runs some cases; the `missing-image`, `rate` and `paused`
@@ -35,7 +35,7 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
-const image = resolve(process.argv[2] ?? join(here, 'out/gwt-docker-1.erofs'));
+const image = resolve(process.argv[2] ?? join(here, 'out/gwt-docker-2.erofs'));
 const relay = (process.env.RELAY ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
 const origin = process.env.ORIGIN ?? 'http://localhost:4321';
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;

@@ -147,7 +147,7 @@ export function dockerNetSpec(origin: string): { kind: 'net'; backend: { kind: '
 
 /**
  * The kernel options that differ by profile. The default profile has no network and the
- * gwt-1 image (and sets nothing else); `docker` boots gwt-docker-1 with the build relay
+ * gwt-1 image (and sets nothing else); `docker` boots gwt-docker-2 with the build relay
  * network, 2 GiB of memory (1.5 GiB on touch devices) and an in-memory scratch disk
  * (no `size`: the bundled template is large enough, measured in Task 4).
  */
@@ -159,4 +159,9 @@ export function profileKernelOptions(profile: EngineProfile, env: { origin: stri
     net: dockerNetSpec(env.origin),
     disks: [{ kind: 'data' as const, template: 'bundled' as const, mode: 'snapshot' as const, snapshotLimit: -1, name: 'gwt-docker-scratch' }],
   };
+}
+
+/** Options for a pty session: in /mnt/io, as root on the docker profile (buildah needs it). */
+export function shellSpawnOptions(profile: EngineProfile, size?: { cols: number; rows: number }): { cwd: string; user?: string; cols?: number; rows?: number } {
+  return { cwd: '/mnt/io', ...(profile === 'docker' ? { user: 'root' } : {}), ...size };
 }

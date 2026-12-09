@@ -1,4 +1,4 @@
-// Boots gwt-docker-1.erofs on the real unkernel kernel and runs the Dockerfile
+// Boots gwt-docker-2.erofs on the real unkernel kernel and runs the Dockerfile
 // Build driver (/usr/share/gwt/build.sh) the way the browser engine does: the
 // guest network is the SDK's fetchRoutes() over wispBackend() against the
 // build relay (worker/wisp-relay.js at /api/wisp, worker/oci-proxy.js at
@@ -7,10 +7,11 @@
 // run's files are in a MemoryFs at /mnt/io.
 //
 //   npx wrangler dev --var DEV_ORIGINS_LOCALHOST:1      (the relay, port 8787)
-//   node check-docker.mjs [IMAGE] [JSON]   (Node >= 24; default out/gwt-docker-1.erofs)
+//   node check-docker.mjs [IMAGE] [JSON]   (Node >= 24; default out/gwt-docker-2.erofs)
 //
 // RELAY (default http://127.0.0.1:8787) and ORIGIN (default
-// http://localhost:4321) point it at another relay. The image bytes the first
+// http://localhost:4321) point it at another relay. ONLY=name,name runs some
+// cases by name (no JSON is written then). The image bytes the first
 // build reads (boot included) become firstUseMB in the JSON.
 //
 // The fixtures' RUN steps fetch Alpine packages over plain HTTP: HTTPS from
@@ -28,7 +29,7 @@ import {
 import { NPM_ROUTE_HOST, REGISTRIES } from '../../worker/build-allowlist.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const image = resolve(process.argv[2] ?? join(here, 'out/gwt-docker-1.erofs'));
+const image = resolve(process.argv[2] ?? join(here, 'out/gwt-docker-2.erofs'));
 const jsonPath = resolve(process.argv[3] ?? image.replace(/\.erofs$/, '.json'));
 const relay = (process.env.RELAY ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
 const origin = process.env.ORIGIN ?? 'http://localhost:4321';
@@ -88,7 +89,7 @@ const alpineDockerfile = (extra = '') => [
   'CMD ["cat", "/a.txt"]',
 ].filter(Boolean).join('\n') + '\n';
 
-const cases = [
+const allCases = [
   ...Object.entries(PLATFORMS).map(([platform, want]) => ({
     name: `alpine ${platform}`,
     platform,
@@ -161,6 +162,10 @@ const cases = [
     want: { exitNot: 0, output: ['Connecting to example.com (198.18.', 'Connection reset by peer'] },
   },
 ];
+
+// ONLY=name,name runs some cases (the JSON is then not written).
+const only = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
+const cases = only ? allCases.filter((c) => only.has(c.name)) : allCases;
 
 // The guest's network, as the browser engine's NetSpec describes it.
 const routes = Object.fromEntries(Object.entries(REGISTRIES).map(([name, r]) => [r.route, `${relay}/oci/${name}`]));
@@ -246,8 +251,8 @@ if ((prev.sha256 && prev.sha256 !== sha256) || (prev.size && prev.size !== size)
   process.exit(1);
 }
 const out = { size, sha256, firstUseMB: { 'dockerfile-build': firstUseMB } };
-console.log(`\n${cases.length - failed}/${cases.length} passed; ${size} bytes (${(size / MB).toFixed(1)} MiB), sha256 ${sha256}`);
-if (!failed) {
+console.log(`\n${cases.length - failed}/${cases.length} passed; first use ${firstUseMB} MB; ${size} bytes (${(size / MB).toFixed(1)} MiB), sha256 ${sha256}`);
+if (!failed && !only) {
   writeFileSync(jsonPath, `${JSON.stringify(out, null, 2)}\n`);
   console.log(`${jsonPath}:\n${JSON.stringify(out, null, 2)}`);
 } else {
