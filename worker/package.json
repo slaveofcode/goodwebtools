@@ -1,0 +1,4 @@
+{
+  "//": "The Worker sources are ES modules (lets Node scripts such as scripts/unkernel/check-docker.mjs import them without a module-type warning).",
+  "type": "module"
+}

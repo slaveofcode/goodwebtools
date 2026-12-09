@@ -28,6 +28,7 @@ function fakeConnect({ failFor } = {}) {
     const written = [];
     const writable = new WritableStream({ write(c) { written.push(c); ctl.enqueue(new Uint8Array(c)); } });
     const s = { hostname, port, readable, writable, written, opened: Promise.resolve({}), closed: new Promise(() => {}), closedCalled: false,
+      push(bytes) { ctl.enqueue(bytes); },
       close() { s.closedCalled = true; try { ctl.close(); } catch { /* */ } return Promise.resolve(); } };
     sockets.push(s);
     return s;
@@ -189,6 +190,71 @@ describe('session', () => {
     expect(fc.sockets).toHaveLength(9);
     expect(fc.sockets[1].closedCalled).toBe(true);
     expect(session.streamCount).toBe(8);
+    session.close();
+  });
+
+  it('at the cap, a stream still connecting is not evicted (oldest ready one is)', async () => {
+    const sent = [];
+    let t = 0;
+    const fc = fakeConnect();
+    const hang = (h, p) => {
+      const s = fc.connect(h, p);
+      if (h === 'github.com') s.opened = new Promise(() => {}); // never connects
+      return s;
+    };
+    const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: hang, now: () => t });
+    session.onMessage(connectPkt(1, 'github.com', 443)); // pending connect
+    for (let i = 2; i <= 8; i++) session.onMessage(connectPkt(i, 'pypi.org', 443));
+    await tick();
+    t = 10_000;
+    session.onMessage(connectPkt(9, 'pypi.org', 443));
+    await tick();
+    // Stream 1 (connect pending) is the oldest but skipped; 2 is the oldest ready one.
+    const closed = sent.filter((p) => p.type === WISP.CLOSE).map((p) => p.streamId);
+    expect(closed).toEqual([2]);
+    session.close();
+  });
+
+  it('a stream whose writes are still queued is never the one evicted', async () => {
+    const sent = [];
+    let t = 0;
+    const fc = fakeConnect();
+    const slow = (h, p) => {
+      const s = fc.connect(h, p);
+      if (h === 'github.com') s.writable = new WritableStream({ write: () => new Promise(() => {}) });
+      return s;
+    };
+    const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: slow, now: () => t });
+    session.onMessage(connectPkt(1, 'github.com', 443));
+    await tick();
+    session.onMessage(dataPkt(1, 'stuck')); // queued = 1 forever, last = 0
+    t = 100;
+    for (let i = 2; i <= 8; i++) session.onMessage(connectPkt(i, 'pypi.org', 443));
+    await tick();
+    t = 10_000;
+    session.onMessage(connectPkt(9, 'pypi.org', 443));
+    await tick();
+    const closed = sent.filter((p) => p.type === WISP.CLOSE).map((p) => p.streamId);
+    expect(closed).toEqual([2]);
+    session.close();
+  });
+
+  it('upstream data refreshes a stream\'s idle time', async () => {
+    const sent = [];
+    let t = 0;
+    const fc = fakeConnect();
+    const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: fc.connect, now: () => t });
+    for (let i = 1; i <= 8; i++) session.onMessage(connectPkt(i, 'pypi.org', 443));
+    await tick();
+    t = 5000;
+    // Server sends on stream 1 only (no client data): pipeDown sets last.
+    const ctlSock = fc.sockets[0];
+    ctlSock.push(new TextEncoder().encode('from upstream'));
+    await tick();
+    session.onMessage(connectPkt(9, 'pypi.org', 443));
+    await tick();
+    const closed = sent.filter((p) => p.type === WISP.CLOSE).map((p) => p.streamId);
+    expect(closed).toEqual([2]);
     session.close();
   });
 

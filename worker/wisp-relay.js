@@ -172,12 +172,16 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
     }).catch(() => closeStream(id, REASON.NETWORK, true, st));
   }
 
-  /** Close the longest-idle stream if it has been idle for idleEvictMs. */
+  /**
+   * Close the longest-idle stream if it has been idle for idleEvictMs. Streams
+   * still connecting, or with client data not yet written upstream, are busy.
+   */
   function evictIdle() {
     let oldId = null;
     let oldest = now() - lim.idleEvictMs;
     for (const [id, st] of streams) {
-      if (st.last <= oldest) { oldest = st.last; oldId = id; }
+      if (!st.ready || st.queued > 0) continue;
+      if (st.last < oldest || (oldId === null && st.last === oldest)) { oldest = st.last; oldId = id; }
     }
     if (oldId === null) return false;
     closeStream(oldId, REASON.VOLUNTARY);
