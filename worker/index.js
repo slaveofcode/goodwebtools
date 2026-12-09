@@ -13,6 +13,8 @@
  */
 export { SignalRoom } from './signal-room.js';
 import { handleReport } from './report.js';
+import { handleWisp } from './wisp-relay.js';
+import { handleOci, handleNpm } from './oci-proxy.js';
 
 /** Parse a single `Range: bytes=…` header into an R2 range (`{offset,length}`, `{offset}`
  *  or `{suffix}`), or null when absent/unsupported (served as a whole GET). */
@@ -67,6 +69,19 @@ export default {
         return new Response('Bad room id', { status: 400 });
       }
       return env.SIGNAL.getByName(roomId).fetch(request);
+    }
+
+    if (url.pathname === '/api/wisp') {
+      return handleWisp(request, env, ctx);
+    }
+
+    // Registry pull proxy and npm route for the in-browser Dockerfile build
+    // (the SDK's routes map <registry>.reg.gwt / *.pkg.gwt to these paths).
+    if (url.pathname.startsWith('/oci/')) {
+      return handleOci(request, env, ctx);
+    }
+    if (url.pathname.startsWith('/pkg/npm/')) {
+      return handleNpm(request, env, ctx);
     }
 
     if (url.pathname === '/api/report') {

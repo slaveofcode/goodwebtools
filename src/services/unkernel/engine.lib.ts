@@ -1,4 +1,6 @@
 /** Pure helpers for the unkernel engine (no browser APIs, unit-tested). */
+import { NPM_ROUTE_HOST, REGISTRIES } from '../../../worker/build-allowlist.js';
+import { UNKERNEL_DOCKER_IMAGE, UNKERNEL_IMAGE } from './image';
 
 /** Last `max` characters of stderr, prefixed with an ellipsis when truncated. */
 export function stderrTail(s: string, max = 600): string {
@@ -60,7 +62,7 @@ export function walkFiles(fs: WalkFs, dir = ''): string[] {
  * pages for a page not in this list stops the engines (engine.ts).
  */
 export const ENGINE_TOOL_IDS: readonly string[] = [
-  'linux-terminal', 'gpg-tool', 'openssl-tool', 'ssh-keygen',
+  'linux-terminal', 'gpg-tool', 'openssl-tool', 'ssh-keygen', 'dockerfile-build',
   'esp-flasher', 'arduino-uploader', 'adb-fastboot',
   'document-convert', 'pdf-to-pdfa', 'raw-to-image', 'font-convert',
   // Hybrid: the built-in engine by default, Linux for some options.
@@ -71,6 +73,19 @@ export const ENGINE_TOOL_IDS: readonly string[] = [
 export function isEngineToolPath(pathname: string): boolean {
   const m = /^(?:\/id)?\/tools\/([^/]+)\/?$/.exec(pathname);
   return !!m && ENGINE_TOOL_IDS.includes(m[1]);
+}
+
+/**
+ * Whether the pooled engine under `key` (`docker:…` for the docker profile, else the
+ * default profile) should survive a client-side navigation to `toPathname`. Only a page
+ * that uses that profile keeps it: the Dockerfile Build page keeps `docker:` engines and
+ * every other engine tool keeps default ones, so a 2 GiB docker VM never outlives its page
+ * and an idle gwt-1 VM is not carried onto the docker page.
+ */
+export function keepEngineOnSwap(key: string, toPathname: string | undefined): boolean {
+  if (!toPathname || !isEngineToolPath(toPathname)) return false;
+  const dockerPage = /^(?:\/id)?\/tools\/dockerfile-build\/?$/.test(toPathname);
+  return key.startsWith('docker:') ? dockerPage : !dockerPage;
 }
 
 export type SupportResult = { ok: true } | { ok: false; reason: string };
@@ -113,4 +128,35 @@ export function anySignal(a: AbortSignal, b?: AbortSignal): [AbortSignal, () => 
     b.addEventListener('abort', fire, { once: true });
   }
   return [ac.signal, release];
+}
+
+export type EngineProfile = 'default' | 'docker';
+
+/**
+ * The guest network of the `docker` profile: a Wisp relay at `<origin>/api/wisp`, and
+ * the registry and npm route hosts answered by the same-origin proxies (/oci/<registry>,
+ * /pkg/npm). Plain HTTP from a RUN step goes through the relay's allowlist.
+ */
+export function dockerNetSpec(origin: string): { kind: 'net'; backend: { kind: 'wisp'; servers: string; routes: Record<string, string> } } {
+  const routes: Record<string, string> = {};
+  for (const [name, r] of Object.entries(REGISTRIES)) routes[(r as { route: string }).route] = `${origin}/oci/${name}`;
+  routes[NPM_ROUTE_HOST] = `${origin}/pkg/npm`;
+  const servers = `${origin.replace(/^http/, 'ws')}/api/wisp`;
+  return { kind: 'net', backend: { kind: 'wisp', servers, routes } };
+}
+
+/**
+ * The kernel options that differ by profile. The default profile has no network and the
+ * gwt-1 image (and sets nothing else); `docker` boots gwt-docker-1 with the build relay
+ * network, 2 GiB of memory (1.5 GiB on touch devices) and an in-memory scratch disk
+ * (no `size`: the bundled template is large enough, measured in Task 4).
+ */
+export function profileKernelOptions(profile: EngineProfile, env: { origin: string; coarsePointer: boolean }) {
+  if (profile !== 'docker') return { distro: UNKERNEL_IMAGE };
+  return {
+    distro: UNKERNEL_DOCKER_IMAGE,
+    memoryMiB: env.coarsePointer ? 1536 : 2048,
+    net: dockerNetSpec(env.origin),
+    disks: [{ kind: 'data' as const, template: 'bundled' as const, mode: 'snapshot' as const, snapshotLimit: -1, name: 'gwt-docker-scratch' }],
+  };
 }

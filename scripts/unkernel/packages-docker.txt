@@ -1,0 +1,8 @@
+# gwt-docker-1: Dockerfile builds (build-image.sh IMAGE=gwt-docker-1 PACKAGES=packages-docker.txt)
+buildah
+netavark
+crun
+qemu-x86_64
+qemu-i386
+qemu-arm
+libarchive-tools
