@@ -1,7 +1,7 @@
 // worker/oci-proxy.test.js
 // @vitest-environment node
 import { describe, it, expect, vi } from 'vitest';
-import { parseOciPath, handleOci, handleNpm } from './oci-proxy.js';
+import { parseOciPath, handleOci, handleNpm, officialMirrorPath } from './oci-proxy.js';
 
 const SHA = 'sha256:' + 'a'.repeat(64);
 const limiter = (success = true) => ({ limit: vi.fn(async () => ({ success })) });
@@ -291,6 +291,105 @@ describe('handleOci hardening', () => {
     // A tag manifest's digest is whatever the tag points at: cached regardless.
     await handleOci(req('/oci/ghcr.io/v2/o/dg/manifests/latest'), env(), ctx(), { fetch: send(other), cache });
     expect(cache.put).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('handleOci Docker Hub rate-limit fallback', () => {
+  const hubChallenge = (repo) => `Bearer realm="https://auth.docker.io/token",service="registry.docker.io",scope="repository:${repo}:pull"`;
+  const ecrChallenge = (repo) => `Bearer realm="https://public.ecr.aws/token/",service="public.ecr.aws",scope="aws:repository:${repo}:pull"`;
+
+  /** Docker Hub answers `hubStatus` (or 429 from the token endpoint); ECR does its own token dance. */
+  const upstream = ({ hubStatus = 429, tokenRate = false, ecr = () => new Response('M', { headers: { 'content-type': 'x/y', 'content-length': '1', 'docker-content-digest': SHA, 'set-cookie': 'a=b' } }) } = {}) => {
+    const seen = [];
+    const f = vi.fn(async (u, init) => {
+      const url = String(u);
+      const auth = new Headers(init.headers).get('authorization');
+      seen.push([url, auth]);
+      if (url.startsWith('https://auth.docker.io/')) return tokenRate ? new Response('', { status: 429 }) : Response.json({ token: 'hub' });
+      if (url.startsWith('https://registry-1.docker.io/')) {
+        if (tokenRate && !auth) return new Response('', { status: 401, headers: { 'www-authenticate': hubChallenge('library/x') } });
+        return new Response('{"errors":[]}', { status: hubStatus, headers: { 'content-type': 'application/json' } });
+      }
+      if (url.startsWith('https://public.ecr.aws/token/')) return Response.json({ token: 'ecr' });
+      if (url.startsWith('https://public.ecr.aws/v2/')) {
+        if (auth !== 'Bearer ecr') return new Response('', { status: 401, headers: { 'www-authenticate': ecrChallenge('docker/library/x') } });
+        return ecr(url);
+      }
+      if (url.startsWith('https://d2glxqk2uabbnd.cloudfront.net/')) return new Response('BLOB', { headers: { 'content-length': '4' } });
+      return new Response('', { status: 599 });
+    });
+    return { f, seen };
+  };
+
+  it('maps official images to the ECR Public mirror path only', () => {
+    expect(officialMirrorPath('/v2/library/node/manifests/22-slim')).toBe('/v2/docker/library/node/manifests/22-slim');
+    expect(officialMirrorPath(`/v2/library/node/blobs/${SHA}`)).toBe(`/v2/docker/library/node/blobs/${SHA}`);
+    expect(officialMirrorPath('/v2/bitnami/redis/manifests/7')).toBeNull();
+    expect(officialMirrorPath('/v2/library/a/b/manifests/1')).toBeNull();
+    expect(officialMirrorPath('/v2/library/node/tags/list')).toBeNull();
+  });
+
+  it('serves a rate-limited library manifest from ECR Public and caches it under the docker.io key', async () => {
+    const cache = memCache();
+    const { f, seen } = upstream();
+    const res = await handleOci(req('/oci/docker.io/v2/library/fbm/manifests/3.20', { headers: { accept: 'x/y' } }),
+      env({ DOCKERHUB_TOKEN: 'user:secret' }), ctx(), { fetch: f, cache });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('M');
+    expect(res.headers.get('set-cookie')).toBeNull();
+    expect(res.headers.get('cache-control')).toBe('public, max-age=300');
+    expect(seen.at(-1)).toEqual(['https://public.ecr.aws/v2/docker/library/fbm/manifests/3.20', 'Bearer ecr']);
+    // DOCKERHUB_TOKEN never leaves for ECR.
+    expect(seen.filter(([u]) => u.includes('ecr.aws')).every(([, a]) => !a || a === 'Bearer ecr')).toBe(true);
+    expect([...cache.m.keys()]).toEqual(['https://oci-cache.gwt.invalid/v1/docker.io/v2/library/fbm/manifests/3.20?accept=x%2Fy']);
+    f.mockClear();
+    const again = await handleOci(req('/oci/docker.io/v2/library/fbm/manifests/3.20', { headers: { accept: 'x/y' } }), env(), ctx(), { fetch: f, cache });
+    expect(await again.text()).toBe('M');
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it('falls back when the Docker Hub token endpoint answers 429', async () => {
+    const { f, seen } = upstream({ tokenRate: true });
+    const res = await handleOci(req('/oci/docker.io/v2/library/fbtok/manifests/1'), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(200);
+    expect(seen.at(-1)[0]).toBe('https://public.ecr.aws/v2/docker/library/fbtok/manifests/1');
+  });
+
+  it('falls back for blobs and follows only ECR Public\'s CDN redirect', async () => {
+    const { f, seen } = upstream({ ecr: () => new Response(null, { status: 307, headers: { location: 'https://d2glxqk2uabbnd.cloudfront.net/blob?sig=1' } }) });
+    const res = await handleOci(req(`/oci/docker.io/v2/library/fbblob/blobs/${SHA}`), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('BLOB');
+    expect(res.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
+    expect(seen.at(-1)).toEqual(['https://d2glxqk2uabbnd.cloudfront.net/blob?sig=1', null]);
+
+    const evil = upstream({ ecr: () => new Response(null, { status: 307, headers: { location: 'https://production.cloudflare.docker.com/x' } }) });
+    const bad = await handleOci(req(`/oci/docker.io/v2/library/fbevil/blobs/${SHA}`), env(), ctx(), { fetch: evil.f, cache: null });
+    expect(bad.status).toBe(429);
+    expect(evil.seen.some(([u]) => u.startsWith('https://production.cloudflare.docker.com/'))).toBe(false);
+  });
+
+  it('keeps the rate error for non-library repositories', async () => {
+    const { f, seen } = upstream();
+    const res = await handleOci(req('/oci/docker.io/v2/bitnami/redis/manifests/7'), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(429);
+    expect(await res.json()).toEqual({ error: 'rate' });
+    expect(seen.some(([u]) => u.includes('ecr.aws'))).toBe(false);
+  });
+
+  it('does not fall back on 404 or 401', async () => {
+    for (const hubStatus of [404, 401]) {
+      const { f, seen } = upstream({ hubStatus });
+      const res = await handleOci(req(`/oci/docker.io/v2/library/fb${hubStatus}/manifests/1`), env(), ctx(), { fetch: f, cache: null });
+      expect(res.status).toBe(hubStatus);
+      expect(seen.some(([u]) => u.includes('ecr.aws'))).toBe(false);
+    }
+  });
+
+  it('returns the rate error when the mirror does not have the image either', async () => {
+    const { f } = upstream({ ecr: () => new Response('', { status: 404 }) });
+    const res = await handleOci(req('/oci/docker.io/v2/library/fbmissing/manifests/1'), env(), ctx(), { fetch: f, cache: null });
+    expect(res.status).toBe(429);
   });
 });
 

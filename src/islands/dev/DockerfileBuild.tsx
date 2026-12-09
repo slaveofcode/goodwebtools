@@ -110,8 +110,11 @@ export default function DockerfileBuild({ lang = 'en' }: { lang?: Lang }) {
         if (ctx.file.size > MAX_CONTEXT_BYTES) { setError(t.tooBig); return; }
         archive = `ctx.${ctx.ext}`;
         files[archive] = new Uint8Array(await ctx.file.arrayBuffer());
-      } else if (ctx.kind === 'files') {
-        const read = await Promise.all(ctx.files.map(async f => ({ path: relPath(f), bytes: new Uint8Array(await f.arrayBuffer()) })));
+      } else {
+        // No context still yields a (placeholder) ctx/ directory: see contextFiles.
+        const read = ctx.kind === 'files'
+          ? await Promise.all(ctx.files.map(async f => ({ path: relPath(f), bytes: new Uint8Array(await f.arrayBuffer()) })))
+          : [];
         const c = contextFiles(read);
         if (!c.ok) { setError(c.reason === 'too-big' ? t.tooBig : t.badContext); return; }
         Object.assign(files, c.files);
