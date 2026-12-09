@@ -38,15 +38,18 @@ test('a client-router visit from a normal page ends cross-origin isolated after 
   // Only the reloaded document is isolated, so true means the reload happened.
   await expect.poll(() => page.evaluate(() => self.crossOriginIsolated).catch(() => false), { timeout: 30_000 }).toBe(true);
   await page.waitForLoadState('load');
-  await expect(page.getByRole('button', { name: 'Start Linux', exact: true })).toBeVisible();
-  const seen = await page.evaluate(() => ({
+  const start = page.getByRole('button', { name: 'Start Linux', exact: true });
+  await expect(start).toBeVisible();
+  // The button is server-rendered; ToolHost clears the reload marker only once it has
+  // hydrated, which on a slow runner is seconds after the markup appears.
+  await waitForHydration(start);
+  // Home page, then exactly one reload of the tool page after the client-router swap;
+  // the reloaded page is isolated, so the reload marker has been cleared again.
+  await expect.poll(() => page.evaluate(() => ({
     docs: sessionStorage.getItem('e2e-docs'),
     swaps: sessionStorage.getItem('e2e-swaps'),
     reloaded: sessionStorage.getItem('gwt-iso-reload'),
-  }));
-  // Home page, then exactly one reload of the tool page after the client-router swap;
-  // the reloaded page is isolated, so the reload marker has been cleared again.
-  expect(seen).toEqual({ docs: '2', swaps: '1', reloaded: null });
+  })), { timeout: 10_000 }).toEqual({ docs: '2', swaps: '1', reloaded: null });
 });
 
 // The terminal UI on the real kernel with the GoodWebTools image, when it has been built
