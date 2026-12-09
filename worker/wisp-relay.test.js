@@ -161,15 +161,48 @@ describe('session', () => {
     session.close();
   });
 
-  it('9th concurrent stream is closed with 0x48 while others keep flowing', async () => {
+  it('9th concurrent stream is closed with 0x49 (throttled) while others keep flowing', async () => {
     const { sent, session, sockets } = harness();
     for (let i = 1; i <= 9; i++) session.onMessage(connectPkt(i, 'pypi.org', 443));
     await tick();
     expect(sockets).toHaveLength(8);
-    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 9).payload[0]).toBe(0x48);
+    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 9).payload[0]).toBe(0x49);
     session.onMessage(dataPkt(3, 'still ok'));
     await tick();
     expect(sent.some((p) => p.type === WISP.DATA && p.streamId === 3)).toBe(true);
+    session.close();
+  });
+
+  it('at the cap, a new stream replaces the longest-idle stream (idle >= idleEvictMs, 500 ms)', async () => {
+    const sent = [];
+    let t = 0;
+    const fc = fakeConnect();
+    const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: fc.connect, now: () => t });
+    for (let i = 1; i <= 8; i++) { session.onMessage(connectPkt(i, 'dl-cdn.alpinelinux.org', 80)); t += 100; }
+    await tick();
+    t = 5000;
+    session.onMessage(dataPkt(1, 'busy')); // stream 1 is active again; 2 is now the longest idle
+    session.onMessage(connectPkt(9, 'dl-cdn.alpinelinux.org', 80));
+    await tick();
+    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 2).payload[0]).toBe(0x02);
+    expect(sent.some((p) => p.type === WISP.CLOSE && p.streamId === 9)).toBe(false);
+    expect(fc.sockets).toHaveLength(9);
+    expect(fc.sockets[1].closedCalled).toBe(true);
+    expect(session.streamCount).toBe(8);
+    session.close();
+  });
+
+  it('at the cap with every stream recently active, the new stream is refused', async () => {
+    const sent = [];
+    let t = 0;
+    const fc = fakeConnect();
+    const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: fc.connect, now: () => t });
+    for (let i = 1; i <= 8; i++) session.onMessage(connectPkt(i, 'pypi.org', 443));
+    t = 499;
+    session.onMessage(connectPkt(9, 'pypi.org', 443));
+    await tick();
+    expect(sent.find((p) => p.type === WISP.CLOSE && p.streamId === 9).payload[0]).toBe(0x49);
+    expect(session.streamCount).toBe(8);
     session.close();
   });
 

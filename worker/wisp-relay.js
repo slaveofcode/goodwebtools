@@ -8,13 +8,19 @@ import { isAllowedHost } from './build-allowlist.js';
 import { pausedGate, rateLimitGate } from './relay-gates.js';
 
 export const WISP = { CONNECT: 0x01, DATA: 0x02, CONTINUE: 0x03, CLOSE: 0x04 };
-export const REASON = { VOLUNTARY: 0x02, NETWORK: 0x03, INVALID: 0x41, FORBIDDEN: 0x48 };
+export const REASON = { VOLUNTARY: 0x02, NETWORK: 0x03, INVALID: 0x41, FORBIDDEN: 0x48, THROTTLED: 0x49 };
 
 export const LIMITS = {
   maxStreams: 8,
   maxBytes: 2 * 1024 * 1024 * 1024,
   maxMs: 30 * 60 * 1000,
   buffer: 128, // per-stream packet credit advertised to the client
+  // A stream with no data either way for this long may be closed to make room
+  // for a new one at the stream cap. The SDK's Wisp client never closes a
+  // stream on the guest's FIN (Wisp v1 has no half-close), so a guest that
+  // drops HTTP keep-alive connections (apk does, one per package) leaves
+  // them open until the server's idle timeout.
+  idleEvictMs: 500,
 };
 
 const ALLOWED_PORTS = new Set([80, 443]);
@@ -72,9 +78,10 @@ export function checkConnect({ streamType, port, hostname }) {
  *   connect: (hostname: string, port: number) => any,
  *   limits?: Partial<typeof LIMITS>,
  *   onEnd?: () => void,
+ *   now?: () => number,
  * }} opts
  */
-export function createWispSession({ send, connect, limits = {}, onEnd = () => {} }) {
+export function createWispSession({ send, connect, limits = {}, onEnd = () => {}, now = Date.now }) {
   const lim = { ...LIMITS, ...limits };
   /** @type {Map<number, any>} */
   const streams = new Map();
@@ -125,6 +132,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
         for (let o = 0; o < value.length; o += MAX_CHUNK) {
           const part = value.subarray(o, o + MAX_CHUNK);
           count(part.length);
+          st.last = now();
           safeSend(encodeWispPacket(WISP.DATA, id, part));
         }
       }
@@ -135,7 +143,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
   }
 
   async function open(id, hostname, port) {
-    const st = { socket: null, writer: null, reader: null, dead: false, queued: 0, drained: 0, chain: Promise.resolve(), pending: [] };
+    const st = { socket: null, writer: null, reader: null, dead: false, queued: 0, drained: 0, chain: Promise.resolve(), pending: [], last: now() };
     streams.set(id, st);
     try {
       st.socket = connect(hostname, port);
@@ -164,6 +172,18 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
     }).catch(() => closeStream(id, REASON.NETWORK, true, st));
   }
 
+  /** Close the longest-idle stream if it has been idle for idleEvictMs. */
+  function evictIdle() {
+    let oldId = null;
+    let oldest = now() - lim.idleEvictMs;
+    for (const [id, st] of streams) {
+      if (st.last <= oldest) { oldest = st.last; oldId = id; }
+    }
+    if (oldId === null) return false;
+    closeStream(oldId, REASON.VOLUNTARY);
+    return true;
+  }
+
   function onConnect(id, payload) {
     if (id === 0) return;
     if (streams.has(id)) { closeStream(id, REASON.INVALID); return; }
@@ -175,7 +195,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
     try { hostname = dec.decode(payload.subarray(3)); } catch { safeSend(closePacket(id, REASON.INVALID)); return; }
     const verdict = checkConnect({ streamType, port, hostname });
     if (!verdict.ok) { safeSend(closePacket(id, verdict.reason)); return; }
-    if (streams.size >= lim.maxStreams) { safeSend(closePacket(id, REASON.FORBIDDEN)); return; }
+    if (streams.size >= lim.maxStreams && !evictIdle()) { safeSend(closePacket(id, REASON.THROTTLED)); return; }
     open(id, hostname.toLowerCase().replace(/\.$/, ''), port);
   }
 
@@ -183,6 +203,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
     const st = streams.get(id);
     if (!st || st.dead) return;
     count(payload.length);
+    st.last = now();
     if (st.queued >= lim.buffer + 16) { st.pending.length = 0; closeStream(id, REASON.FORBIDDEN); return; }
     st.queued++;
     const chunk = payload.slice();
