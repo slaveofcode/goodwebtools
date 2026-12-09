@@ -129,6 +129,14 @@ artifact, and put `gwt-1.erofs` in `public/models/unkernel/` (gitignored like th
 other models), then run `npm run sync:r2`. Until it is in R2, the Linux-powered
 tools can't boot.
 
+The Dockerfile Build tool boots its own image, `gwt-docker-2.erofs` (buildah,
+qemu-user, curl and the build and run drivers in `scripts/unkernel/docker/`),
+built locally with
+`sudo IMAGE=gwt-docker-2 PACKAGES=packages-docker.txt scripts/unkernel/build-image.sh`
+and uploaded to `unkernel/gwt-docker-2.erofs` in both buckets with
+`npx wrangler r2 object put <bucket>/unkernel/gwt-docker-2.erofs --file … --remote`.
+`/models/*` is served immutable, so a changed image gets a new name.
+
 > **Local dev:** `npm run stage:models` also lets `npm run dev` serve the models
 > from `public/models/**`. `public/models/` is gitignored, so CI never uploads it.
 

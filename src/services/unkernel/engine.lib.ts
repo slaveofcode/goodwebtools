@@ -147,7 +147,7 @@ export function dockerNetSpec(origin: string): { kind: 'net'; backend: { kind: '
 
 /**
  * The kernel options that differ by profile. The default profile has no network and the
- * gwt-1 image (and sets nothing else); `docker` boots gwt-docker-1 with the build relay
+ * gwt-1 image (and sets nothing else); `docker` boots gwt-docker-2 with the build relay
  * network, 2 GiB of memory (1.5 GiB on touch devices) and an in-memory scratch disk
  * (no `size`: the bundled template is large enough, measured in Task 4).
  */
