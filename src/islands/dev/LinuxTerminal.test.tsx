@@ -47,8 +47,8 @@ describe('LinuxTerminal start sequencing', () => {
   it('stops an engine whose boot finishes after the island unmounted', async () => {
     const { unmount } = render(<LinuxTerminal lang="en" />);
     fireEvent.click(await screen.findByRole('button', { name: 'Start Linux' }));
-    await flush();
-    expect(getEngine).toHaveBeenCalledTimes(1);
+    // The terminal module loads on demand first, so wait for the boot to begin.
+    await vi.waitFor(() => expect(getEngine).toHaveBeenCalledTimes(1));
     unmount();
     const engine = fakeEngine();
     await act(async () => { resolveEngine(engine); });
@@ -60,7 +60,7 @@ describe('LinuxTerminal start sequencing', () => {
   it('keeps the engine running when the boot is current', async () => {
     render(<LinuxTerminal lang="en" />);
     fireEvent.click(await screen.findByRole('button', { name: 'Start Linux' }));
-    await flush();
+    await vi.waitFor(() => expect(getEngine).toHaveBeenCalledTimes(1));
     const engine = fakeEngine();
     await act(async () => { resolveEngine(engine); });
     await flush();

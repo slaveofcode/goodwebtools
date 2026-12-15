@@ -702,7 +702,7 @@ const en: Record<string, ToolSeoContent> = {
     ],
     faqs: [
       { q: 'Is my file uploaded?', a: 'No. Upload only copies the file into the Linux system running in your browser tab. Nothing is sent to a server, and everything is cleared when you leave the page.' },
-      { q: 'Can I install packages or use the internet?', a: 'Yes. With Network set to Package sources (the default), apk update and apk add work, and the buttons on the page add Alpine edge or testing and set up pip or npm. Choose Open web to reach any public website with curl or wget, or Off for no network at all. Private and local addresses are always blocked.' },
+      { q: 'Can I install packages or use the internet?', a: 'Yes. With Network set to Package sources (the default), apk update and apk add work, and the buttons on the page add Alpine edge or testing and set up pip or npm. Choose Open web to reach public websites with curl or wget (sites hosted on Cloudflare can't be reached), or Off for no network at all. Private and local addresses are always blocked.' },
       { q: 'Is it a real Linux?', a: 'Yes. It runs the real Linux kernel, compiled to WebAssembly, with an Alpine Linux system on top. Programs are the normal Alpine builds.' },
     ],
   },
@@ -4599,7 +4599,7 @@ const id: Record<string, ToolSeoContent> = {
     ],
     faqs: [
       { q: 'Apakah file saya diunggah?', a: 'Tidak. Unggah hanya menyalin file ke sistem Linux yang berjalan di tab browser Anda. Tidak ada yang dikirim ke server, dan semuanya dihapus saat Anda meninggalkan halaman.' },
-      { q: 'Bisakah memasang paket atau memakai internet?', a: 'Bisa. Dengan Jaringan diatur ke Sumber paket (bawaannya), apk update dan apk add berfungsi, dan tombol di halaman menambahkan Alpine edge atau testing serta menyiapkan pip atau npm. Pilih Web terbuka untuk menjangkau situs web publik mana pun dengan curl atau wget, atau Mati agar tanpa jaringan sama sekali. Alamat privat dan lokal selalu diblokir.' },
+      { q: 'Bisakah memasang paket atau memakai internet?', a: 'Bisa. Dengan Jaringan diatur ke Sumber paket (bawaannya), apk update dan apk add berfungsi, dan tombol di halaman menambahkan Alpine edge atau testing serta menyiapkan pip atau npm. Pilih Web terbuka untuk menjangkau situs web publik dengan curl atau wget (situs yang di-hosting di Cloudflare tidak bisa dijangkau), atau Mati agar tanpa jaringan sama sekali. Alamat privat dan lokal selalu diblokir.' },
       { q: 'Apakah ini Linux sungguhan?', a: 'Ya. Yang berjalan adalah kernel Linux asli yang dikompilasi ke WebAssembly, dengan sistem Alpine Linux di atasnya. Programnya adalah build Alpine biasa.' },
     ],
   },

@@ -114,10 +114,14 @@ test('package sources are on by default: banner, source buttons, and a hint for 
 test('Open web restarts Linux with the open relay, warns, and is not remembered', async ({ page }) => {
   await open(page);
   await page.getByRole('radio', { name: 'Open web' }).check();
+  await page.getByTestId('terminal').scrollIntoViewIfNeeded();
   await expect(page.getByText(/Traffic goes through goodwebtools.com, up to 512 MB per session/)).toBeVisible();
   await expect(page.locator('.xterm-rows')).toContainText('Open web is on: curl, wget and apk');
   await expect(page.locator('.xterm-rows')).not.toContainText('Package sources are on');
   expect(await profile(page)).toBe('net-web');
+  await page.locator('.xterm-helper-textarea').focus();
+  await type(page, 'curl -s https://example.com');
+  await expect(page.locator('.xterm-rows')).toContainText('sites hosted on Cloudflare');
   await page.reload();
   await expect(page.getByRole('radio', { name: 'Package sources' })).toBeChecked();
 });
@@ -130,4 +134,27 @@ test('Off is remembered and hides the package sources, in Indonesian', async ({ 
   await expect(page.getByRole('button', { name: 'Siapkan npm' })).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('radio', { name: 'Mati' })).toBeChecked();
+});
+
+const termText = (page: Page) => page.evaluate(() => (window as unknown as { __GWT_TERMINAL_TEXT__?: () => string }).__GWT_TERMINAL_TEXT__?.() ?? '');
+
+test('the Ghostty renderer runs the shell, and the choice is remembered', async ({ page }) => {
+  await open(page);
+  await page.getByRole('radio', { name: 'Ghostty (beta)' }).check();
+  await expect(page.getByTestId('terminal')).toHaveAttribute('data-renderer', 'ghostty');
+  await expect(page.getByTestId('terminal').locator('canvas')).toBeVisible();
+  await expect(page.locator('.xterm-rows')).toHaveCount(0);
+  await expect.poll(() => termText(page)).toContain('/mnt/io #');
+  await expect.poll(() => termText(page)).toContain('Package sources are on');
+  await page.getByTestId('terminal').click();
+  await type(page, 'echo hi');
+  await expect.poll(() => termText(page)).toMatch(/^hi$/m);
+  await page.getByRole('button', { name: 'Set up npm' }).click();
+  await expect.poll(() => termText(page)).toContain('npm config set registry');
+
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Ghostty (beta)' })).toBeChecked();
+  await page.getByRole('radio', { name: 'Standard' }).check();
+  await page.getByRole('button', { name: 'Start Linux', exact: true }).click();
+  await expect(page.locator('.xterm-rows')).toContainText('/mnt/io #');
 });
