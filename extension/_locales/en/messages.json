@@ -220,5 +220,8 @@
   },
   "notifyNoField": {
     "message": "Click into a text field first, then right-click it."
+  },
+  "commandRemoteStop": {
+    "message": "Stop a Screen Share viewer controlling your tab"
   }
 }

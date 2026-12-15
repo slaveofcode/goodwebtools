@@ -3200,7 +3200,7 @@ const en: Record<string, ToolSeoContent> = {
       'Chat while you share, and click Stop sharing (or the browser’s own stop button) to end. A session ends by itself after two hours.',
     ],
     faqs: [
-      { q: 'Can the viewer control my computer?', a: 'No. The viewer only sees what you picked and can send chat messages. Nothing they do reaches your mouse or keyboard.' },
+      { q: 'Can the viewer control my computer?', a: 'Not your computer. By default the viewer only sees what you picked and can chat. With the GoodWebTools browser extension you can share one browser tab instead and, if you choose, let them click and type in that tab only; you can take control back at any time, or press Esc twice in the tab.' },
       { q: 'What is the verification code for?', a: 'Each browser makes the code from both sides’ encryption keys. If the codes match, the two of you are connected directly with nobody in between, not even our server. If they differ, decline.' },
       { q: 'Does my screen go through your server?', a: 'No. A small signaling server only introduces the two browsers (a few kilobytes). The screen travels directly, peer-to-peer. On very strict networks you can add your own TURN server under Advanced connection settings.' },
       { q: 'Someone on the phone asked me to share my screen. Should I?', a: 'Only if you know them and you started the conversation. Banks, support desks and GoodWebTools never ask you to share your screen; scammers often do.' },
@@ -7115,7 +7115,7 @@ const id: Record<string, ToolSeoContent> = {
       'Chat selama berbagi, lalu klik Berhenti berbagi (atau tombol berhenti dari browser) untuk mengakhiri. Sesi berakhir otomatis setelah dua jam.',
     ],
     faqs: [
-      { q: 'Bisakah penonton mengendalikan komputer saya?', a: 'Tidak. Penonton hanya melihat yang Anda pilih dan bisa mengirim pesan chat. Tidak ada tindakan mereka yang sampai ke mouse atau keyboard Anda.' },
+      { q: 'Bisakah penonton mengendalikan komputer saya?', a: 'Tidak untuk komputer Anda. Secara bawaan penonton hanya melihat yang Anda pilih dan bisa chat. Dengan ekstensi browser GoodWebTools Anda bisa membagikan satu tab browser dan, jika mau, mengizinkan mereka klik dan mengetik hanya di tab itu; Anda bisa mengambil kembali kendali kapan saja, atau tekan Esc dua kali di tab itu.' },
       { q: 'Untuk apa kode verifikasi?', a: 'Setiap browser membuat kode dari kunci enkripsi kedua sisi. Jika kodenya sama, kalian terhubung langsung tanpa pihak lain di tengah, termasuk server kami. Jika berbeda, tolak.' },
       { q: 'Apakah layar saya melewati server Anda?', a: 'Tidak. Signaling server kecil hanya mempertemukan kedua browser (beberapa kilobyte). Layar dikirim langsung, peer-to-peer. Di jaringan yang sangat ketat Anda bisa menambahkan server TURN sendiri di Pengaturan koneksi lanjutan.' },
       { q: 'Seseorang di telepon meminta saya membagikan layar. Haruskah saya?', a: 'Hanya jika Anda mengenalnya dan Anda yang memulai percakapan. Bank, layanan bantuan, dan GoodWebTools tidak pernah meminta Anda membagikan layar; penipu sering melakukannya.' },

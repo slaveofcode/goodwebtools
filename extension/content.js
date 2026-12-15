@@ -6,6 +6,10 @@
 //
 // Page → us:   { source: 'gwt-page', type: 'ping' | 'capture' | 'handoff-get', id }
 // Us → page:   { source: 'gwt-ext',  type: 'pong' | 'capture-result' | 'handoff-result', id, ... }
+//
+// Remote tab (Screen Share): the page sends remote-wait / remote-control /
+// remote-input / remote-end; the worker answers with remote-stream /
+// remote-revoked / remote-ended, which we pass on to the page.
 
 const PAGE = 'gwt-page';
 const EXT = 'gwt-ext';
@@ -32,6 +36,17 @@ window.addEventListener('message', (event) => {
     return;
   }
 
+  if (data.type === 'remote-wait' || data.type === 'remote-control' || data.type === 'remote-input' || data.type === 'remote-end') {
+    const msg = { type: data.type };
+    if (data.type === 'remote-control') msg.on = !!data.on;
+    if (data.type === 'remote-input') msg.input = data.input;
+    chrome.runtime.sendMessage(msg, (res) => {
+      const ok = !chrome.runtime.lastError && !!res?.ok;
+      if (data.id) post({ type: `${data.type}-result`, id: data.id, ok });
+    });
+    return;
+  }
+
   if (data.type === 'capture') {
     chrome.runtime.sendMessage({ type: 'capture' }, (res) => {
       if (chrome.runtime.lastError) {
@@ -41,6 +56,12 @@ window.addEventListener('message', (event) => {
       post({ type: 'capture-result', id: data.id, ...res });
     });
   }
+});
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg?.target !== 'gwt-page-bridge') return;
+  if (msg.type === 'remote-stream') post({ type: 'remote-stream', streamId: String(msg.streamId), title: String(msg.title || '') });
+  else if (msg.type === 'remote-revoked' || msg.type === 'remote-ended') post({ type: msg.type, reason: msg.reason ? String(msg.reason) : undefined });
 });
 
 // Announce presence so a tool mounted after us can detect the extension without polling.

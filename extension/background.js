@@ -9,6 +9,8 @@
 //      overlay so the user can crop / download / copy, even while another app is
 //      focused. This is the capability a web page cannot have.
 //   4. Bridge for the web app: content.js relays "capture" and "handoff-get".
+//   5. Remote tab for Screen Share (lib/remote.js): capture one tab the user picks
+//      and relay a viewer's input to it while the sharer allows control.
 //
 // The actual pixel grab needs a DOM (getUserMedia + canvas), which a service
 // worker doesn't have — so we run it in an offscreen document.
@@ -18,6 +20,7 @@ import { createHandoffStore, bytesToBase64 } from './lib/handoff-store.js';
 import { colorPickerOverlay, collectPageImages, collectPageMedia, pageMetrics, scrollForCapture, restoreAfterCapture, pageText, collectPageLinks, insertIntoField } from './lib/inject.js';
 import { capturePlan, strongPassword } from './lib/page-helpers.js';
 import { saveShot } from './lib/recordings-db.js';
+import { handleRemote, handleRevoke, registerRemoteListeners, stopRemoteControl } from './lib/remote.js';
 
 const handoffs = createHandoffStore(chrome.storage.session);
 const MAX_HANDOFF_BYTES = 50 * 1024 * 1024;
@@ -79,6 +82,7 @@ function notify(title, message, id = '') {
 
 // --- Global hotkey → capture → open the crop overlay -------------------------
 chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command === 'stop-remote-control') { await stopRemoteControl(); return; }
   if (command === 'toggle-recording') {
     const res = (await recState()) ? await stopRecording() : await startRecording('tab', tab);
     if (!res.ok && res.error !== 'cancelled') notify(msg('notifyRecFailedTitle'), res.error);
@@ -318,6 +322,11 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 // --- Handoff + launcher messages (content.js / popup) --------------------------
 chrome.runtime.onMessage.addListener((m, sender, sendResponse) => {
   if (m?.target === 'offscreen') return; // meant for the offscreen document
+  if (m?.type === 'remote-revoke') { handleRevoke(sender); return; }
+  if (typeof m?.type === 'string' && m.type.startsWith('remote-')) {
+    handleRemote(m, sender).then((r) => sendResponse(r ?? { ok: false }));
+    return true;
+  }
   if (m?.type === 'handoff-get') {
     handoffs.take(m.handoffId).then((payload) => sendResponse({ ok: !!payload, payload }));
     return true;
@@ -511,3 +520,5 @@ async function syncJsonTabs(enabled) {
   }
 }
 chrome.permissions.onRemoved.addListener(() => { void syncJsonTabs(); });
+
+registerRemoteListeners();
