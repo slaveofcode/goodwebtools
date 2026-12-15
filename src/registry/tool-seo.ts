@@ -186,7 +186,7 @@ const en: Record<string, ToolSeoContent> = {
     howTo: [
       'Choose the language (JavaScript, TypeScript, CSS, HTML, JSON, Markdown, or YAML).',
       'Paste your code into the input box.',
-      'Click Beautify to format it.',
+      'The formatted code appears as you type or change the language.',
       'Copy the formatted result.',
     ],
     faqs: [
@@ -203,7 +203,7 @@ const en: Record<string, ToolSeoContent> = {
     howTo: [
       'Choose a direction — vCard → CSV or CSV → vCard (use Swap to flip).',
       'Drop a .vcf/.csv file or paste its contents into the input box.',
-      'Click Convert.',
+      'The converted result appears right away as you type.',
       'Copy the result or download it as a file.',
     ],
     faqs: [
@@ -237,7 +237,7 @@ const en: Record<string, ToolSeoContent> = {
     howTo: [
       'Pick HTML, CSS or JavaScript.',
       'Paste your source code into the box.',
-      'Click Minify to compress it.',
+      'The minified output appears as you type.',
       'See how many bytes you saved, then copy or download the result.',
     ],
     faqs: [
@@ -955,7 +955,7 @@ const en: Record<string, ToolSeoContent> = {
     howTo: [
       'Choose a direction — HTML → Markdown or Markdown → HTML (use Swap to flip).',
       'Paste your HTML or Markdown into the input box.',
-      'Click Convert to generate the result on the right.',
+      'The result on the right updates as you type.',
       'Copy the output for your README, CMS or docs.',
     ],
     faqs: [
@@ -972,7 +972,7 @@ const en: Record<string, ToolSeoContent> = {
     howTo: [
       'Choose the amount and whether you want paragraphs, sentences or words.',
       'Optionally start with the classic "Lorem ipsum…" opener.',
-      'Click Generate — press again for fresh text.',
+      'The text updates as you change the options — press New text for a fresh variation.',
       'Copy the result into your design or document.',
     ],
     faqs: [
@@ -1587,7 +1587,7 @@ const en: Record<string, ToolSeoContent> = {
       'Drop your PDF — its pages appear as thumbnails.',
       'Drag pages to reorder them, or click ✕ to delete a page.',
       'Optionally turn on page numbers and choose their position.',
-      'Click Apply and download the reorganized PDF.',
+      'The reorganized PDF updates as you go — download it when it looks right.',
     ],
     faqs: [
       { q: 'Is my PDF uploaded?', a: 'No. The PDF is rendered and rebuilt entirely in your browser, so it never leaves your device.' },
@@ -2127,7 +2127,7 @@ const en: Record<string, ToolSeoContent> = {
     intro: 'This free JWT decoder tool takes any JSON Web Token you paste in and splits it into its readable header and payload JSON so you can inspect claims like sub, exp and iat. Decoding happens entirely on your device, so even tokens from production never leave your browser.',
     howTo: [
       'Paste your JWT into the input box — it looks like three dot-separated segments.',
-      'Click Decode to expand the token.',
+      'The header and payload are decoded as soon as you paste the token.',
       'Read the Header and Payload panels shown as formatted JSON.',
       'Use the copy button on either panel to grab the JSON, or Clear to start over.',
     ],
@@ -2332,7 +2332,7 @@ const en: Record<string, ToolSeoContent> = {
     description: 'A free timestamp converter tool to turn Unix epoch time into readable dates and back — all in your browser. Nothing is uploaded, so your data stays private.',
     intro: 'This free timestamp converter tool turns a Unix epoch value or a date string into readable dates across ISO 8601, UTC, local and any time zone — and back again. It all runs on your device, so nothing you paste is sent anywhere.',
     howTo: [
-      'Paste a Unix timestamp or a date string, then click Convert — or click Now for the current moment.',
+      'Paste a Unix timestamp or a date string and every format updates right away — or click Now for the current moment.',
       'Alternatively use the date & time picker and choose whether to read it as Local or UTC.',
       'Read the results: Unix seconds and millis, ISO 8601, UTC and local time.',
       'Pick any zone from \'Convert to time zone\' to add that view, and copy any row you need.',
@@ -2506,7 +2506,7 @@ const en: Record<string, ToolSeoContent> = {
     howTo: [
       'Drop a PDF onto the box or click to browse for one.',
       'Choose how far to turn it: 90°, 180° or 270°.',
-      'Click Rotate PDF and check the preview of the result.',
+      'The preview updates as you pick a rotation — check it, then download.',
       'Download the rotated PDF — the file never leaves your browser.',
     ],
     faqs: [
@@ -2800,7 +2800,7 @@ const en: Record<string, ToolSeoContent> = {
       'Drop an image on the box, click to browse, or paste one with Ctrl/Cmd V.',
       'Choose an output format — WebP for the smallest file, or JPEG.',
       'Drag the Quality slider (10-100%) to trade size against sharpness.',
-      'Click Compress, then download the result and compare it to the original size.',
+      'The result updates as you change the format or quality — compare it to the original size, then download it.',
     ],
     faqs: [
       { q: 'Is my image uploaded to a server?', a: 'No. The image is decoded and re-encoded locally in your browser using a canvas. It never leaves your device, so private photos and screenshots stay private.' },
@@ -2817,7 +2817,7 @@ const en: Record<string, ToolSeoContent> = {
       'Drop an image onto the box, click to browse, or paste one with Ctrl/Cmd+V.',
       'Drag the corner handle to resize live, or type an exact Width and Height.',
       'Keep Lock aspect ratio on to scale proportionally, or turn it off to stretch freely.',
-      'Click Resize, then download the result in its original PNG, JPG, or WebP format.',
+      'The resized image updates as you change the size — download it in its original PNG, JPG, or WebP format.',
     ],
     faqs: [
       { q: 'Is my image uploaded to a server?', a: 'No. Resizing is done locally in your browser on a canvas, so the image never leaves your device — safe for private photos and screenshots.' },
@@ -2868,7 +2868,7 @@ const en: Record<string, ToolSeoContent> = {
       'Drop or paste an image, or click to browse for one.',
       'Type your watermark text and choose a layout: Diagonal, Tiled or Corner.',
       'Adjust the scale, opacity and color sliders to taste.',
-      'Click Add watermark, then download the finished image.',
+      'The watermark updates as you change the options — download the finished image.',
     ],
     faqs: [
       { q: 'Is my image uploaded to add the watermark?', a: 'No. The watermark is drawn onto your image locally in your browser using a canvas, so the photo never leaves your device.' },
@@ -2921,7 +2921,7 @@ const en: Record<string, ToolSeoContent> = {
     howTo: [
       'Drop several photos onto the box (or click to select multiple).',
       'Choose the number of columns, the gap, output width and background color.',
-      'Click Make collage.',
+      'The collage updates as you add photos or change the options.',
       'Preview and download the PNG.',
     ],
     faqs: [
@@ -2957,7 +2957,7 @@ const en: Record<string, ToolSeoContent> = {
       'Drop or paste an image, or click to browse for one.',
       'Pick a preset like CONFIDENTIAL or PAID, or type your own stamp text.',
       'Choose placement, font and style, and set a color; adjust the Scale and Opacity sliders.',
-      'Click Apply stamp, then download the stamped image — it never leaves your browser.',
+      'The stamp updates as you change the options — download the stamped image; it never leaves your browser.',
     ],
     faqs: [
       { q: 'Is my image uploaded when I add a stamp?', a: 'No. The stamp is drawn onto the image directly in your browser, so the file never leaves your device. That keeps sensitive documents and photos private.' },
@@ -2974,7 +2974,7 @@ const en: Record<string, ToolSeoContent> = {
       'Drop an image, click to browse, or paste one with ⌘V / Ctrl+V.',
       'Type the text or URL the QR code should encode.',
       'Pick a corner, drag the Size slider, and toggle the White card backing on or off.',
-      'Click Add QR, then download the finished image — it never leaves your browser.',
+      'The QR code updates as you change the options — download the finished image; it never leaves your browser.',
     ],
     faqs: [
       { q: 'Is my image or QR content uploaded anywhere?', a: 'No. Both the QR code and the combined image are generated locally in your browser, so your picture and the link or text you encode stay on your device.' },
@@ -2992,7 +2992,7 @@ const en: Record<string, ToolSeoContent> = {
       'Reorder the list with the up and down arrows, and remove any you don\'t want.',
       'Choose a direction — Vertical, Horizontal or Grid — and for Grid pick the number of columns.',
       'Set the gap, match widths or heights, and pick a background color or Transparent.',
-      'Click Merge and download the combined PNG — your images never leave your browser.',
+      'The merged image updates as you reorder or change the options — download the combined PNG; your images never leave your browser.',
     ],
     faqs: [
       { q: 'Are my images uploaded to merge them?', a: 'No. The images are combined on a canvas in your browser, so they never leave your device — safe for private or unpublished pictures.' },
@@ -4083,7 +4083,7 @@ const id: Record<string, ToolSeoContent> = {
     howTo: [
       'Pilih bahasa (JavaScript, TypeScript, CSS, HTML, JSON, Markdown, atau YAML).',
       'Tempel kode Anda ke kotak masukan.',
-      'Klik Percantik untuk memformatnya.',
+      'Kode yang diformat muncul saat Anda mengetik atau mengganti bahasa.',
       'Salin hasil yang terformat.',
     ],
     faqs: [
@@ -4100,7 +4100,7 @@ const id: Record<string, ToolSeoContent> = {
     howTo: [
       'Pilih arah — vCard → CSV atau CSV → vCard (pakai Tukar untuk membalik).',
       'Jatuhkan file .vcf/.csv atau tempel isinya ke kotak masukan.',
-      'Klik Konversi.',
+      'Hasil konversi langsung muncul saat Anda mengetik.',
       'Salin hasilnya atau unduh sebagai file.',
     ],
     faqs: [
@@ -4134,7 +4134,7 @@ const id: Record<string, ToolSeoContent> = {
     howTo: [
       'Pilih HTML, CSS, atau JavaScript.',
       'Tempel kode sumber Anda ke dalam kotak.',
-      'Klik Minify untuk memampatkannya.',
+      'Hasil minify muncul saat Anda mengetik.',
       'Lihat berapa byte yang dihemat, lalu salin atau unduh hasilnya.',
     ],
     faqs: [
@@ -4852,7 +4852,7 @@ const id: Record<string, ToolSeoContent> = {
     howTo: [
       'Pilih arah — HTML → Markdown atau Markdown → HTML (pakai Tukar untuk membalik).',
       'Tempel HTML atau Markdown Anda ke kotak masukan.',
-      'Klik Konversi untuk menghasilkan hasil di sebelah kanan.',
+      'Hasil di sebelah kanan diperbarui saat Anda mengetik.',
       'Salin keluaran untuk README, CMS, atau dokumen Anda.',
     ],
     faqs: [
@@ -4869,7 +4869,7 @@ const id: Record<string, ToolSeoContent> = {
     howTo: [
       'Pilih jumlah dan apakah Anda ingin paragraf, kalimat, atau kata.',
       'Opsional: mulai dengan pembuka klasik "Lorem ipsum…".',
-      'Klik Buat — tekan lagi untuk teks baru.',
+      'Teks diperbarui saat Anda mengubah opsi — tekan Teks baru untuk variasi lain.',
       'Salin hasilnya ke desain atau dokumen Anda.',
     ],
     faqs: [
@@ -5484,7 +5484,7 @@ const id: Record<string, ToolSeoContent> = {
       'Letakkan PDF Anda — halamannya muncul sebagai thumbnail.',
       'Seret halaman untuk menyusun ulang, atau klik ✕ untuk menghapus halaman.',
       'Opsional aktifkan nomor halaman dan pilih posisinya.',
-      'Klik Terapkan dan unduh PDF yang telah disusun ulang.',
+      'PDF yang disusun ulang diperbarui seiring Anda bekerja — unduh setelah sesuai.',
     ],
     faqs: [
       { q: 'Apakah PDF saya diunggah?', a: 'Tidak. PDF dirender dan dibangun ulang sepenuhnya di browser Anda, jadi tidak pernah meninggalkan perangkat.' },
@@ -6024,7 +6024,7 @@ const id: Record<string, ToolSeoContent> = {
     intro: 'Tool decoder JWT gratis ini mengambil JSON Web Token apa pun yang Anda tempelkan dan memecahnya menjadi JSON header dan payload yang mudah dibaca, sehingga Anda dapat memeriksa klaim seperti sub, exp, dan iat. Proses decode berlangsung sepenuhnya di perangkat Anda, jadi token dari lingkungan produksi sekalipun tidak pernah meninggalkan browser Anda.',
     howTo: [
       'Tempelkan JWT Anda ke kotak input — bentuknya tiga segmen yang dipisahkan oleh titik.',
-      'Klik Decode untuk membuka token.',
+      'Header dan payload langsung didekode begitu token ditempel.',
       'Baca panel Header dan Payload yang ditampilkan sebagai JSON terformat.',
       'Gunakan tombol salin pada salah satu panel untuk mengambil JSON, atau Clear untuk memulai ulang.',
     ],
@@ -6229,7 +6229,7 @@ const id: Record<string, ToolSeoContent> = {
     description: 'Tool konversi timestamp gratis untuk mengubah waktu Unix epoch menjadi tanggal yang mudah dibaca dan sebaliknya — semuanya di browser Anda. Tidak ada yang diunggah, jadi data Anda tetap privat.',
     intro: 'Tool konversi timestamp gratis ini mengubah nilai Unix epoch atau string tanggal menjadi tanggal yang mudah dibaca dalam format ISO 8601, UTC, waktu lokal, dan zona waktu apa pun — serta sebaliknya. Semuanya berjalan di perangkat Anda, jadi apa pun yang Anda tempel tidak dikirim ke mana pun.',
     howTo: [
-      'Tempel Unix timestamp atau string tanggal, lalu klik Convert — atau klik Now untuk waktu saat ini.',
+      'Tempel Unix timestamp atau string tanggal dan semua format langsung diperbarui — atau klik Now untuk waktu saat ini.',
       'Anda juga bisa menggunakan pemilih tanggal & waktu dan menentukan apakah dibaca sebagai Local atau UTC.',
       'Baca hasilnya: Unix detik dan milidetik, ISO 8601, waktu UTC, dan waktu lokal.',
       'Pilih zona apa pun dari \'Convert to time zone\' untuk menambahkan tampilan tersebut, dan salin baris mana pun yang Anda butuhkan.',
@@ -6403,7 +6403,7 @@ const id: Record<string, ToolSeoContent> = {
     howTo: [
       'Jatuhkan PDF ke kotak atau klik untuk menelusuri berkas.',
       'Pilih seberapa jauh diputar: 90°, 180°, atau 270°.',
-      'Klik Rotate PDF dan periksa pratinjau hasilnya.',
+      'Pratinjau diperbarui saat Anda memilih rotasi — periksa, lalu unduh.',
       'Unduh PDF yang telah diputar — berkas tidak pernah meninggalkan browser Anda.',
     ],
     faqs: [
@@ -6697,7 +6697,7 @@ const id: Record<string, ToolSeoContent> = {
       'Letakkan gambar ke dalam kotak, klik untuk menelusuri, atau tempel dengan Ctrl/Cmd V.',
       'Pilih format keluaran — WebP untuk berkas terkecil, atau JPEG.',
       'Geser penggeser Quality (10-100%) untuk mengatur keseimbangan antara ukuran dan ketajaman.',
-      'Klik Compress, lalu unduh hasilnya dan bandingkan dengan ukuran aslinya.',
+      'Hasil diperbarui saat Anda mengubah format atau kualitas — bandingkan dengan ukuran aslinya, lalu unduh.',
     ],
     faqs: [
       { q: 'Apakah gambar saya diunggah ke server?', a: 'Tidak. Gambar didekode dan di-enkode ulang secara lokal di browser Anda menggunakan canvas. Gambar tidak pernah meninggalkan perangkat Anda, sehingga foto dan tangkapan layar pribadi tetap privat.' },
@@ -6714,7 +6714,7 @@ const id: Record<string, ToolSeoContent> = {
       'Jatuhkan gambar ke dalam kotak, klik untuk memilih, atau tempel dengan Ctrl/Cmd+V.',
       'Seret pegangan sudut untuk mengubah ukuran secara langsung, atau ketik Width dan Height yang presisi.',
       'Biarkan Lock aspect ratio aktif untuk menskalakan secara proporsional, atau matikan untuk meregangkan secara bebas.',
-      'Klik Resize, lalu unduh hasilnya dalam format asli PNG, JPG, atau WebP.',
+      'Gambar diperbarui saat Anda mengubah ukuran — unduh dalam format asli PNG, JPG, atau WebP.',
     ],
     faqs: [
       { q: 'Apakah gambar saya diunggah ke server?', a: 'Tidak. Pengubahan ukuran dilakukan secara lokal di browser Anda pada sebuah canvas, jadi gambar tidak pernah meninggalkan perangkat Anda — aman untuk foto pribadi dan tangkapan layar.' },
@@ -6765,7 +6765,7 @@ const id: Record<string, ToolSeoContent> = {
       'Jatuhkan atau tempelkan gambar, atau klik untuk menelusurinya.',
       'Ketik teks watermark Anda dan pilih tata letak: Diagonal, Tiled, atau Corner.',
       'Sesuaikan penggeser scale, opacity, dan color sesuai selera.',
-      'Klik Add watermark, lalu unduh gambar yang telah selesai.',
+      'Watermark diperbarui saat Anda mengubah opsi — unduh gambar yang telah selesai.',
     ],
     faqs: [
       { q: 'Apakah gambar saya diunggah untuk menambahkan watermark?', a: 'Tidak. Watermark digambar ke gambar Anda secara lokal di browser menggunakan canvas, jadi foto tersebut tidak pernah meninggalkan perangkat Anda.' },
@@ -6818,7 +6818,7 @@ const id: Record<string, ToolSeoContent> = {
     howTo: [
       'Jatuhkan beberapa foto ke kotak (atau klik untuk memilih beberapa).',
       'Pilih jumlah kolom, jarak, lebar output, dan warna latar.',
-      'Klik Buat kolase.',
+      'Kolase diperbarui saat Anda menambah foto atau mengubah opsi.',
       'Pratinjau dan unduh PNG.',
     ],
     faqs: [
@@ -6854,7 +6854,7 @@ const id: Record<string, ToolSeoContent> = {
       'Jatuhkan atau tempel gambar, atau klik untuk menelusuri satu berkas.',
       'Pilih preset seperti CONFIDENTIAL atau PAID, atau ketik teks stempel Anda sendiri.',
       'Pilih penempatan, font, dan gaya, lalu atur warna; sesuaikan slider Scale dan Opacity.',
-      'Klik Apply stamp, lalu unduh gambar yang telah distempel — gambar tidak pernah meninggalkan browser Anda.',
+      'Stempel diperbarui saat Anda mengubah opsi — unduh gambar yang telah distempel; gambar tidak pernah meninggalkan browser Anda.',
     ],
     faqs: [
       { q: 'Apakah gambar saya diunggah saat menambahkan stempel?', a: 'Tidak. Stempel digambar langsung ke gambar di browser Anda, sehingga berkas tidak pernah meninggalkan perangkat. Hal ini menjaga dokumen dan foto sensitif tetap privat.' },
@@ -6871,7 +6871,7 @@ const id: Record<string, ToolSeoContent> = {
       'Jatuhkan gambar, klik untuk menjelajah, atau tempel dengan ⌘V / Ctrl+V.',
       'Ketik teks atau URL yang harus dikodekan oleh kode QR.',
       'Pilih sudut, geser penggeser Size, dan aktifkan atau nonaktifkan latar White card.',
-      'Klik Add QR, lalu unduh gambar akhir — gambar tidak pernah meninggalkan browser Anda.',
+      'Kode QR diperbarui saat Anda mengubah opsi — unduh gambar akhir; gambar tidak pernah meninggalkan browser Anda.',
     ],
     faqs: [
       { q: 'Apakah gambar atau konten QR saya diunggah ke mana pun?', a: 'Tidak. Baik kode QR maupun gambar gabungan dihasilkan secara lokal di browser Anda, jadi foto Anda serta tautan atau teks yang Anda kodekan tetap berada di perangkat Anda.' },
@@ -6889,7 +6889,7 @@ const id: Record<string, ToolSeoContent> = {
       'Atur ulang daftar dengan panah atas dan bawah, serta hapus gambar yang tidak Anda inginkan.',
       'Pilih arah — Vertical, Horizontal, atau Grid — dan untuk Grid pilih jumlah kolom.',
       'Tetapkan jarak, samakan lebar atau tinggi, dan pilih warna latar belakang atau Transparent.',
-      'Klik Merge dan unduh PNG gabungan — gambar Anda tidak pernah meninggalkan browser.',
+      'Gambar gabungan diperbarui saat Anda mengurutkan ulang atau mengubah opsi — unduh PNG gabungan; gambar Anda tidak pernah meninggalkan browser.',
     ],
     faqs: [
       { q: 'Apakah gambar saya diunggah untuk digabungkan?', a: 'Tidak. Gambar digabungkan pada kanvas di browser Anda, jadi tidak pernah meninggalkan perangkat — aman untuk gambar privat atau yang belum dipublikasikan.' },

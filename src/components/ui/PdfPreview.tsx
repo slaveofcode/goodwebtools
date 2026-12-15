@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { openPdfRenderer, type PdfRenderer } from '@/tools/pdf/render.lib';
+import { useUi } from '@/i18n/shared';
 
 const WINDOW = 5; // thumbnails shown per page of the preview
 
@@ -9,6 +10,10 @@ interface PdfPreviewProps {
   source: Blob | Uint8Array | null;
   scale?: number;
   label?: string;
+  /** A newer source is being computed (live preview): keep showing this one, dimmed. */
+  updating?: boolean;
+  /** Append "— pages x–y of n" to the label (off when the label already says it). */
+  showCount?: boolean;
 }
 
 interface Thumb {
@@ -20,7 +25,8 @@ interface Thumb {
  * Paginated PDF preview: renders up to 5 page thumbnails at a time with
  * prev/next navigation. The pdf.js document stays open so paging is fast.
  */
-export function PdfPreview({ source, scale = 1, label = 'Preview' }: PdfPreviewProps) {
+export function PdfPreview({ source, scale = 1, label = 'Preview', updating = false, showCount = true }: PdfPreviewProps) {
+  const ui = useUi();
   const rendererRef = useRef<PdfRenderer | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [windowStart, setWindowStart] = useState(1);
@@ -126,18 +132,23 @@ export function PdfPreview({ source, scale = 1, label = 'Preview' }: PdfPreviewP
   const windowEnd = Math.min(windowStart + WINDOW - 1, pageCount);
   const canPrev = windowStart > 1;
   const canNext = windowEnd < pageCount;
+  // Dim the current thumbnails while a newer source is computed or rendered.
+  const stale = updating || (loading && thumbs.length > 0);
 
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
           {label}
-          {pageCount > 0 && (
+          {showCount && pageCount > 0 && (
             <span className="ml-1 normal-case">
               {' '}
               — {pageCount === 1 ? '1 page' : `pages ${windowStart}–${windowEnd} of ${pageCount}`}
             </span>
           )}
+          <span role="status" aria-live="polite" className="ml-2 text-xs normal-case" data-testid="pdf-preview-status">
+            {updating ? ui.updating : ''}
+          </span>
         </span>
         {pageCount > WINDOW && (
           <div className="flex gap-1">
@@ -161,7 +172,10 @@ export function PdfPreview({ source, scale = 1, label = 'Preview' }: PdfPreviewP
         )}
       </div>
 
-      <div className="border-2 border-border bg-muted p-2 shadow-brutal-sm">
+      <div
+        aria-busy={stale}
+        className={`border-2 border-border bg-muted p-2 shadow-brutal-sm transition-opacity ${stale ? 'opacity-60' : ''}`}
+      >
         {thumbs.length === 0 && loading && (
           <p className="py-10 text-center text-sm text-muted-foreground">Rendering preview…</p>
         )}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { TextArea } from '@/components/ui/TextArea';
 import { Button } from '@/components/ui/Button';
 import { CopyButton } from '@/components/ui/CopyButton';
@@ -18,7 +18,6 @@ const TIME_ZONES = listTimeZones();
 
 const TR: Record<Lang, {
   inputLabel: string;
-  convert: string;
   now: string;
   orPick: string;
   local: string;
@@ -36,7 +35,6 @@ const TR: Record<Lang, {
 }> = {
   en: {
     inputLabel: 'Unix timestamp or date string',
-    convert: 'Convert',
     now: 'Now',
     orPick: 'Or pick date & time',
     local: 'Local',
@@ -54,7 +52,6 @@ const TR: Record<Lang, {
   },
   id: {
     inputLabel: 'Timestamp Unix atau string tanggal',
-    convert: 'Konversi',
     now: 'Sekarang',
     orPick: 'Atau pilih tanggal & waktu',
     local: 'Lokal',
@@ -75,44 +72,32 @@ const TR: Record<Lang, {
 export default function Timestamp({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [input, setInput] = useState('');
-  const [date, setDate] = useState<Date | null>(null);
   const [timeZone, setTimeZone] = useState(() => getLocalTimeZone());
-  const [error, setError] = useState('');
-  const [detectedUnit, setDetectedUnit] = useState('');
   const [pickerValue, setPickerValue] = useState('');
   const [pickerZone, setPickerZone] = useState<'local' | 'utc'>('local');
 
-  // Apply the date/time picker (interpreted as local or UTC) to the result.
+  // Typed input wins; otherwise the date/time picker (interpreted as local or UTC).
+  const { date, error, detectedUnit } = useMemo(() => {
+    const trimmed = input.trim();
+    if (trimmed) {
+      const parsed = parseTimestamp(trimmed);
+      if (parsed === null) return { date: null, error: t.parseError, detectedUnit: '' };
+      // Surface how an all-digits value was interpreted (seconds/ms/µs/ns).
+      return { date: parsed, error: '', detectedUnit: /^\d+$/.test(trimmed) ? detectNumericUnit(trimmed) : '' };
+    }
+    const picked = pickerValue ? parseDateTimeLocal(pickerValue, pickerZone) : null;
+    return { date: picked, error: '', detectedUnit: '' };
+  }, [input, pickerValue, pickerZone, t]);
+
   const applyPicker = (value: string, zone: 'local' | 'utc') => {
     setPickerValue(value);
     setPickerZone(zone);
-    setError('');
-    setDetectedUnit('');
-    if (!value) return;
-    const parsed = parseDateTimeLocal(value, zone);
-    if (parsed) setDate(parsed);
-  };
-
-  const convert = () => {
-    setError('');
-    setDate(null);
-    setDetectedUnit('');
-    const trimmed = input.trim();
-    if (!trimmed) return;
-    const parsed = parseTimestamp(trimmed);
-    if (parsed === null) {
-      setError(t.parseError);
-      return;
-    }
-    setDate(parsed);
-    // Surface how an all-digits value was interpreted (seconds/ms/µs/ns).
-    if (/^\d+$/.test(trimmed)) setDetectedUnit(detectNumericUnit(trimmed));
+    if (value) setInput('');
   };
 
   const now = () => {
-    setError('');
-    setDetectedUnit('');
-    setDate(new Date());
+    setPickerValue('');
+    setInput(new Date().toISOString());
   };
 
   const described = date ? describeDate(date) : null;
@@ -139,7 +124,6 @@ export default function Timestamp({ lang = 'en' }: { lang?: Lang }) {
       />
 
       <div className="flex flex-wrap items-end gap-3">
-        <Button onClick={convert}>{t.convert}</Button>
         <Button variant="secondary" onClick={now}>
           {t.now}
         </Button>
@@ -178,7 +162,7 @@ export default function Timestamp({ lang = 'en' }: { lang?: Lang }) {
           </div>
         </div>
 
-        <Button variant="ghost" onClick={() => { setInput(''); setDate(null); setError(''); setDetectedUnit(''); setPickerValue(''); }}>
+        <Button variant="ghost" onClick={() => { setInput(''); setPickerValue(''); }}>
           {t.clear}
         </Button>
       </div>

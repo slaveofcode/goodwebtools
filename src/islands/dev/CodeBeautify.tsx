@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { Button } from '@/components/ui/Button';
 import { TextArea } from '@/components/ui/TextArea';
 import { CopyButton } from '@/components/ui/CopyButton';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { beautify, BEAUTIFY_LANGS, type BeautifyLang } from '@/tools/dev/code-beautify.lib';
 import type { Lang } from '@/i18n/config';
 
 const TR: Record<Lang, Record<string, string>> = {
   en: {
     intro: 'Beautify and format code — JavaScript, TypeScript, CSS, HTML, JSON, Markdown and YAML — with Prettier, entirely in your browser. Nothing is uploaded.',
-    language: 'Language', input: 'Input', output: 'Output', run: 'Beautify', copy: 'Copy',
+    language: 'Language', input: 'Input', output: 'Output', copy: 'Copy',
     placeholder: 'Paste your code…', failed: 'Could not format — check the syntax.',
   },
   id: {
     intro: 'Percantik dan format kode — JavaScript, TypeScript, CSS, HTML, JSON, Markdown, dan YAML — dengan Prettier, sepenuhnya di browser Anda. Tidak ada yang diunggah.',
-    language: 'Bahasa', input: 'Masukan', output: 'Keluaran', run: 'Percantik', copy: 'Salin',
+    language: 'Bahasa', input: 'Masukan', output: 'Keluaran', copy: 'Salin',
     placeholder: 'Tempel kode Anda…', failed: 'Tidak dapat memformat — periksa sintaksnya.',
   },
 };
@@ -22,20 +22,14 @@ export default function CodeBeautify({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [codeLang, setCodeLang] = useState<BeautifyLang>('js');
   const [src, setSrc] = useState('const greet=(name)=>{return "hi "+name}\nconsole.log(greet("world"))');
-  const [out, setOut] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
-  const run = async () => {
-    setBusy(true); setError(''); setOut('');
-    try {
-      setOut(await beautify(src, codeLang));
-    } catch {
-      setError(t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  const { result, busy, error } = useLivePreview(
+    src.trim() ? () => beautify(src, codeLang) : null,
+    [src, codeLang],
+    { delay: 300 },
+  );
+  // Keep the last good output while a new one is pending; drop it once a run fails.
+  const out = error ? '' : result ?? '';
 
   return (
     <div className="space-y-4">
@@ -55,15 +49,14 @@ export default function CodeBeautify({ lang = 'en' }: { lang?: Lang }) {
         </div>
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.output}</span>
+            <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.output}{busy && ' …'}</span>
             <CopyButton value={out} label={t.copy} disabled={!out} />
           </div>
-          <textarea readOnly value={out} rows={14} className="w-full border-2 border-border bg-muted p-2 font-mono text-sm" />
+          <textarea readOnly value={out} rows={14} aria-label={t.output} data-testid="beautify-output" className="w-full border-2 border-border bg-muted p-2 font-mono text-sm" />
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button onClick={run} disabled={busy || !src.trim()}>{busy ? '…' : t.run}</Button>
+      {error && <p className="text-sm text-red-600">{t.failed}</p>}
     </div>
   );
 }

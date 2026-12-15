@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -32,8 +33,7 @@ const TR: Record<Lang, {
   drop: string; dropSub: string; presets: string; stampText: string;
   placement: string; placements: Record<StampPlacement, string>;
   font: string; style: string; bold: string; italic: string; borderBox: string;
-  color: string; scale: string; opacity: string;
-  apply: string; stamping: string; clear: string; failed: string;
+  color: string; scale: string; opacity: string; clear: string;
 }> = {
   en: {
     drop: 'Drop an image or click to browse',
@@ -56,10 +56,7 @@ const TR: Record<Lang, {
     color: 'Color',
     scale: 'Scale',
     opacity: 'Opacity',
-    apply: 'Apply stamp',
-    stamping: 'Stamping…',
     clear: 'Clear',
-    failed: 'Stamp failed',
   },
   id: {
     drop: 'Letakkan gambar atau klik untuk telusuri',
@@ -82,10 +79,7 @@ const TR: Record<Lang, {
     color: 'Warna',
     scale: 'Skala',
     opacity: 'Opasitas',
-    apply: 'Terapkan stempel',
-    stamping: 'Menstempel…',
     clear: 'Bersihkan',
-    failed: 'Gagal menstempel',
   },
 };
 
@@ -101,14 +95,9 @@ export default function ImageStamp({ lang = 'en' }: { lang?: Lang }) {
   const [placement, setPlacement] = useState<StampPlacement>('center');
   const [scale, setScale] = useState(40);
   const [opacity, setOpacity] = useState(85);
-  const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
   const onDrop = (files: File[]) => {
     setFile(files.find(f => f.type.startsWith('image/')) ?? null);
-    setResult(null);
-    setError('');
   };
 
   usePasteImage(f => onDrop([f]));
@@ -116,37 +105,29 @@ export default function ImageStamp({ lang = 'en' }: { lang?: Lang }) {
   const applyPreset = (label: string, presetColor: string) => {
     setText(label.toUpperCase());
     setColor(presetColor);
-    setResult(null);
   };
 
   const outName = file
     ? file.name.replace(/\.[^.]+$/, '') + '-stamped.' + keepFormat(file.type).ext
     : 'stamped.png';
 
-  const run = async () => {
-    if (!file || !text.trim()) return;
-    setBusy(true);
-    setError('');
-    setResult(null);
-    try {
-      const { blob } = await stampImage(file, {
-        text: text.trim(),
-        color,
-        bold,
-        italic,
-        font,
-        bordered,
-        placement,
-        scale,
-        opacity,
-      });
-      setResult(blob);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // The result follows every option change (debounced); no button to press.
+  const { result, busy, error } = useLivePreview(
+    file && text.trim()
+      ? async () => (await stampImage(file, {
+          text: text.trim(),
+          color,
+          bold,
+          italic,
+          font,
+          bordered,
+          placement,
+          scale,
+          opacity,
+        })).blob
+      : null,
+    [file, text, color, font, bold, italic, bordered, placement, scale, opacity],
+  );
 
   return (
     <div className="space-y-4">
@@ -282,16 +263,13 @@ export default function ImageStamp({ lang = 'en' }: { lang?: Lang }) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={run} disabled={!file || !text.trim() || busy}>
-          {busy ? t.stamping : t.apply}
-        </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); }}>
+        <Button variant="ghost" onClick={() => setFile(null)}>
           {t.clear}
         </Button>
       </div>
 
       {error && <Alert variant="error">{error}</Alert>}
-      {result && <ImageResult blob={result} filename={outName} />}
+      {result && <ImageResult blob={result} filename={outName} updating={busy} />}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowLeftRight, Download } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { TextArea } from '@/components/ui/TextArea';
@@ -10,16 +10,18 @@ import type { Lang } from '@/i18n/config';
 
 type Dir = 'v2c' | 'c2v';
 
-const TR: Record<Lang, Record<string, string>> = {
+type Strings = Record<'intro' | 'v2c' | 'c2v' | 'swap' | 'drop' | 'input' | 'output' | 'copy' | 'download', string> & { count: (n: number) => string };
+
+const TR: Record<Lang, Strings> = {
   en: {
     intro: 'Convert contacts between vCard (.vcf) and CSV — export your phone contacts to a spreadsheet, or build a .vcf to import. Runs in your browser; nothing is uploaded.',
     v2c: 'vCard → CSV', c2v: 'CSV → vCard', swap: 'Swap', drop: 'Drop a .vcf/.csv file or paste below',
-    input: 'Input', output: 'Output', convert: 'Convert', copy: 'Copy', download: 'Download', count: (n: number) => `${n} contact${n === 1 ? '' : 's'}`,
+    input: 'Input', output: 'Output', copy: 'Copy', download: 'Download', count: (n: number) => `${n} contact${n === 1 ? '' : 's'}`,
   },
   id: {
     intro: 'Konversi kontak antara vCard (.vcf) dan CSV — ekspor kontak ponsel ke spreadsheet, atau buat .vcf untuk diimpor. Berjalan di browser Anda; tidak ada yang diunggah.',
     v2c: 'vCard → CSV', c2v: 'CSV → vCard', swap: 'Tukar', drop: 'Letakkan file .vcf/.csv atau tempel di bawah',
-    input: 'Masukan', output: 'Keluaran', convert: 'Konversi', copy: 'Salin', download: 'Unduh', count: (n: number) => `${n} kontak`,
+    input: 'Masukan', output: 'Keluaran', copy: 'Salin', download: 'Unduh', count: (n: number) => `${n} kontak`,
   },
 };
 
@@ -27,28 +29,20 @@ export default function VcardCsv({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [dir, setDir] = useState<Dir>('v2c');
   const [src, setSrc] = useState('');
-  const [out, setOut] = useState('');
-  const [count, setCount] = useState(0);
 
-  const convert = () => {
-    if (dir === 'v2c') {
-      const contacts = parseVcards(src);
-      setOut(contactsToCsv(contacts));
-      setCount(contacts.length);
-    } else {
-      const contacts = csvToContacts(src);
-      setOut(buildVcards(contacts));
-      setCount(contacts.length);
-    }
-  };
+  const { out, count } = useMemo(() => {
+    if (!src.trim()) return { out: '', count: 0 };
+    const contacts = dir === 'v2c' ? parseVcards(src) : csvToContacts(src);
+    return { out: dir === 'v2c' ? contactsToCsv(contacts) : buildVcards(contacts), count: contacts.length };
+  }, [src, dir]);
 
-  const swap = () => { setDir(d => (d === 'v2c' ? 'c2v' : 'v2c')); setSrc(out || src); setOut(''); setCount(0); };
+  // Swap direction and feed the current output back in as the new input.
+  const swap = () => { setDir(d => (d === 'v2c' ? 'c2v' : 'v2c')); if (out) setSrc(out); };
 
   const onDrop = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
     setSrc(await f.text());
-    setOut('');
   };
 
   const download = () => {
@@ -83,12 +77,11 @@ export default function VcardCsv({ lang = 'en' }: { lang?: Lang }) {
             <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.output}{count > 0 && ` · ${t.count(count)}`}</span>
             <CopyButton value={out} label={t.copy} disabled={!out} />
           </div>
-          <textarea readOnly value={out} rows={10} className="w-full border-2 border-border bg-muted p-2 font-mono text-xs" />
+          <textarea readOnly value={out} rows={10} aria-label={t.output} data-testid="vcard-output" className="w-full border-2 border-border bg-muted p-2 font-mono text-xs" />
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={convert} disabled={!src.trim()}>{t.convert}</Button>
         <Button variant="secondary" onClick={download} disabled={!out}><Download className="h-4 w-4" />{t.download}</Button>
       </div>
     </div>

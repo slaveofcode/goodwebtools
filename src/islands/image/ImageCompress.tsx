@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -22,8 +23,6 @@ const TR: Record<Lang, {
   dropHint: string;
   format: string;
   quality: string;
-  compressing: string;
-  compress: string;
   clear: string;
   failed: string;
   errors: Record<DecodeFailure, string>;
@@ -34,8 +33,6 @@ const TR: Record<Lang, {
     dropHint: 'Shrink an image by re-encoding it · or paste (⌘V)',
     format: 'Format',
     quality: 'Quality',
-    compressing: 'Compressing…',
-    compress: 'Compress',
     clear: 'Clear',
     failed: 'Compression failed',
     errors: {
@@ -53,8 +50,6 @@ const TR: Record<Lang, {
     dropHint: 'Perkecil ukuran gambar dengan mengode ulang · atau tempel (⌘V)',
     format: 'Format',
     quality: 'Kualitas',
-    compressing: 'Mengompres…',
-    compress: 'Kompres',
     clear: 'Bersihkan',
     failed: 'Kompresi gagal',
     errors: {
@@ -74,10 +69,6 @@ export default function ImageCompress({ lang = 'en' }: { lang?: Lang }) {
   const [file, setFile] = useState<File | null>(null);
   const [mime, setMime] = useState('image/webp');
   const [quality, setQuality] = useState(75);
-  const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [scaledTo, setScaledTo] = useState<{ w: number; h: number } | null>(null);
 
   useReportable({ toolId: 'image-compress', file });
 
@@ -87,31 +78,29 @@ export default function ImageCompress({ lang = 'en' }: { lang?: Lang }) {
   const onDrop = (files: File[]) => {
     // HEIC often arrives with an empty MIME type; let the decoder judge anything that isn't clearly non-image.
     setFile(files.find(f => f.type.startsWith('image/')) ?? files.find(f => f.type === '' || isLikelyHeic(f)) ?? null);
-    setResult(null);
-    setScaledTo(null);
-    setError('');
     breadcrumb('image-compress:file-selected', { type: files[0]?.type, size: files[0]?.size });
   };
 
   usePasteImage(f => onDrop([f]));
 
-  const run = async () => {
-    if (!file) return;
-    setBusy(true);
-    setError('');
-    setResult(null);
-    setScaledTo(null);
-    try {
-      const { blob, width, height, scaled } = await processImage(file, { mimeType: mime, quality: quality / 100 });
-      setResult(blob);
-      if (scaled) setScaledTo({ w: width, h: height });
-    } catch (e) {
-      setLastError(e instanceof Error ? e : new Error(String(e)));
-      setError(e instanceof ImageDecodeError ? t.errors[e.kind] : e instanceof Error ? e.message : t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // Re-encodes as the format and quality change (debounced), so the size shows right away.
+  const live = useLivePreview(
+    file
+      ? async () => {
+          try {
+            const { blob, width, height, scaled } = await processImage(file, { mimeType: mime, quality: quality / 100 });
+            return { blob, scaledTo: scaled ? { w: width, h: height } : null };
+          } catch (e) {
+            setLastError(e instanceof Error ? e : new Error(String(e)));
+            throw new Error(e instanceof ImageDecodeError ? t.errors[e.kind] : e instanceof Error && e.message ? e.message : t.failed);
+          }
+        }
+      : null,
+    [file, mime, quality],
+  );
+  const result = live.result?.blob ?? null;
+  const scaledTo = live.result?.scaledTo ?? null;
+  const { busy, error } = live;
 
   return (
     <div className="space-y-4">
@@ -162,17 +151,14 @@ export default function ImageCompress({ lang = 'en' }: { lang?: Lang }) {
       </label>
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={run} disabled={!file || busy}>
-          {busy ? t.compressing : t.compress}
-        </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setScaledTo(null); setError(''); }}>
+        <Button variant="ghost" onClick={() => setFile(null)}>
           {t.clear}
         </Button>
       </div>
 
       {error && <Alert variant="error">{error}</Alert>}
       {result && scaledTo && <p className="text-sm text-muted-foreground" data-testid="scaled-note">{t.scaled(scaledTo.w, scaledTo.h)}</p>}
-      {result && <ImageResult blob={result} filename={outName} originalSize={file?.size} />}
+      {result && <ImageResult blob={result} filename={outName} originalSize={file?.size} updating={busy} />}
     </div>
   );
 }

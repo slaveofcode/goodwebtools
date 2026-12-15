@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { TextArea } from '@/components/ui/TextArea';
-import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { DownloadTextButton } from '@/components/ui/DownloadTextButton';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { minifyHtml, minifyCss, minifyJs, type MinifyLang } from '@/tools/dev/minify.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -16,29 +16,23 @@ const LANGS: { key: MinifyLang; label: string; ext: string; mime: string }[] = [
 const TR: Record<Lang, {
   intro: string;
   input: string;
-  minify: string;
   working: string;
   output: string;
   saved: (pct: number, from: number, to: number) => string;
-  failed: string;
 }> = {
   en: {
     intro: 'Minify HTML, CSS or JavaScript to shrink file size — runs entirely in your browser, nothing is uploaded.',
     input: 'Source',
-    minify: 'Minify',
     working: 'Minifying…',
     output: 'Minified',
     saved: (pct, from, to) => `${from} → ${to} bytes · saved ${pct}%`,
-    failed: 'Could not minify — check the syntax.',
   },
   id: {
     intro: 'Minify HTML, CSS, atau JavaScript untuk memperkecil ukuran berkas — berjalan sepenuhnya di browser Anda, tidak ada yang diunggah.',
     input: 'Sumber',
-    minify: 'Minify',
     working: 'Memproses…',
     output: 'Hasil minify',
     saved: (pct, from, to) => `${from} → ${to} bytes · hemat ${pct}%`,
-    failed: 'Tidak dapat minify — periksa sintaksnya.',
   },
 };
 
@@ -46,25 +40,18 @@ export default function Minifier({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [kind, setKind] = useState<MinifyLang>('css');
   const [input, setInput] = useState('');
-  const [output, setOutput] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
   const active = LANGS.find(l => l.key === kind)!;
 
-  const run = async () => {
-    setBusy(true);
-    setError('');
-    setOutput('');
-    try {
-      const out = kind === 'html' ? minifyHtml(input) : kind === 'css' ? await minifyCss(input) : await minifyJs(input);
-      setOutput(out);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  const live = useLivePreview(
+    input.trim()
+      ? async () => (kind === 'html' ? minifyHtml(input) : kind === 'css' ? await minifyCss(input) : await minifyJs(input))
+      : null,
+    [input, kind],
+    { delay: 300 },
+  );
+  const { busy, error } = live;
+  const output = error ? '' : live.result ?? '';
 
   const fromBytes = new Blob([input]).size;
   const toBytes = new Blob([output]).size;
@@ -79,7 +66,7 @@ export default function Minifier({ lang = 'en' }: { lang?: Lang }) {
 
       <div className="flex flex-wrap gap-1">
         {LANGS.map(l => (
-          <button key={l.key} onClick={() => { setKind(l.key); setOutput(''); setError(''); }}
+          <button key={l.key} onClick={() => setKind(l.key)}
             aria-pressed={kind === l.key} className={segClass(kind === l.key)}>{l.label}</button>
         ))}
       </div>
@@ -89,7 +76,7 @@ export default function Minifier({ lang = 'en' }: { lang?: Lang }) {
         <TextArea value={input} onChange={e => setInput(e.target.value)} rows={8} spellCheck={false} />
       </div>
 
-      <Button onClick={run} disabled={!input.trim() || busy}>{busy ? t.working : t.minify}</Button>
+      {busy && !output && <p className="text-sm text-muted-foreground">{t.working}</p>}
 
       {error && <Alert variant="error">{error}</Alert>}
 
@@ -103,7 +90,7 @@ export default function Minifier({ lang = 'en' }: { lang?: Lang }) {
               <CopyButton value={output} />
             </div>
           </div>
-          <TextArea value={output} readOnly rows={8} spellCheck={false} />
+          <TextArea value={output} readOnly rows={8} spellCheck={false} aria-label={t.output} data-testid="minify-output" />
         </div>
       )}
     </div>

@@ -23,13 +23,13 @@ const SHARED = {
     copy: 'Copy', copied: 'Copied', copyImage: 'Copy image', copyFailed: 'Copy failed',
     download: 'Download', loadFile: 'Load file', editAnnotator: 'Edit in Annotator',
     dropzone: 'Drop files here or click to browse', result: 'Result', resultAlt: 'Result preview',
-    smaller: 'smaller', larger: 'larger',
+    smaller: 'smaller', larger: 'larger', updating: 'Updating…',
   },
   id: {
     copy: 'Salin', copied: 'Tersalin', copyImage: 'Salin gambar', copyFailed: 'Gagal menyalin',
     download: 'Unduh', loadFile: 'Muat file', editAnnotator: 'Edit di Anotator',
     dropzone: 'Letakkan file di sini atau klik untuk menelusuri', result: 'Hasil', resultAlt: 'Pratinjau hasil',
-    smaller: 'lebih kecil', larger: 'lebih besar',
+    smaller: 'lebih kecil', larger: 'lebih besar', updating: 'Memperbarui…',
   },
 } satisfies Record<Lang, Record<string, string>>;
 
