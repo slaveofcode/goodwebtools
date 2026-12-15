@@ -54,6 +54,13 @@ Record the current tab with its sound (no picker) or a screen/window, optionally
 your microphone. Alt+Shift+R starts and stops. Then download the video (seekable WebM),
 an MP4 made on your device, or an animated GIF.
 
+LET SOMEONE HELP IN ONE TAB (REMOTE TAB)
+With the GoodWebTools Screen Share tool, share one browser tab and, when you choose,
+let the person you share with click and type in that tab only — never elsewhere on
+your computer. You approve the viewer with a matching code, control is off until you
+grant it, and Esc twice in the tab (or Alt+Shift+X anywhere) takes it back at once. Nothing goes through our
+servers: the picture and input travel directly between the two browsers.
+
 GRAB WHAT YOU NEED FROM A PAGE
 • Save the page's images — pick, convert to WebP/PNG/JPG, download as one zip.
 • Save the page's video and audio files — preview, download, or open them in the
@@ -95,6 +102,13 @@ KLIK KANAN → TOOL YANG TEPAT
 • Pada halaman: bacakan, jumlah kata dan waktu baca, daftar semua tautan (salin atau
   CSV), palet warnanya, atau kode QR.
 Tool terbuka dengan gambar atau teks Anda sudah dimuat.
+
+BIARKAN SESEORANG MEMBANTU DI SATU TAB (TAB JARAK JAUH)
+Dengan tool Berbagi Layar GoodWebTools, bagikan satu tab browser dan, saat Anda mau,
+izinkan orang yang Anda ajak berbagi untuk klik dan mengetik hanya di tab itu — tidak
+di bagian lain komputer Anda. Anda menyetujui penonton dengan kode yang cocok, kendali
+mati sampai Anda mengizinkan, dan Esc dua kali di tab itu (atau Alt+Shift+X di mana saja) langsung mengambilnya kembali.
+Tidak ada yang melewati server kami: gambar dan input berjalan langsung antar kedua browser.
 
 CARI SEMUA TOOL
 Popup di toolbar mencari semua tool GoodWebTools dalam Bahasa Indonesia dan Inggris.
@@ -143,11 +157,11 @@ and side panel.
 | Permission | Justification |
 |---|---|
 | `contextMenus` | Adds the GoodWebTools right-click menu on images, selected text, text fields, links and pages. |
-| `activeTab` | Reads the selected text or image the user right-clicked, and runs "this page" actions (color picker, save images & media, full-page screenshot, read aloud, word count, list links, color palette, record this tab, insert a password into the field the user right-clicked) on the tab where the user invoked the extension. |
-| `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, and registers the optional data-file detector (JSON, YAML, TOML, Markdown) — only after a user action. |
+| `activeTab` | Reads the selected text or image the user right-clicked, and runs "this page" actions (color picker, save images & media, full-page screenshot, read aloud, word count, list links, color palette, record this tab, insert a password into the field the user right-clicked, share this tab for remote control) on the tab where the user invoked the extension. |
+| `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, injects the Remote tab agent (shows who is in control and replays the viewer's clicks and keys) into the one tab the user chose to share, and registers the optional data-file detector (JSON, YAML, TOML, Markdown) — only after a user action. |
 | `storage` | Stores settings (language, favorites, recent and pinned tools, microphone choice) and passes a payload to the tool page for up to 5 minutes. |
 | `notifications` | Tells the user when an action couldn't run (e.g. an image that can't be read, a capture that failed). |
-| `tabCapture` | "Record this tab" — records the tab the user invoked the extension on, with its sound. |
+| `tabCapture` | "Record this tab" — records the tab the user invoked the extension on, with its sound. "Share this tab for remote control" — hands that one tab's picture to the user's own GoodWebTools Screen Share tab. |
 | `offscreen` | Shows Chrome's screen/window picker (getDisplayMedia) for the screenshot and "Record screen", captures frames, runs the MediaRecorder and plays a captured tab's sound back — these need a document, which a service worker lacks. |
 | `sidePanel` | Shows GoodWebTools tools in Chrome's side panel. |
 | Host: `https://goodwebtools.com/*` | Hands data to GoodWebTools tool pages and refreshes the tool list (`/tools-index.json`). |

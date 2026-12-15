@@ -11,6 +11,7 @@ const T = {
     star: 'Add to favorites', unstar: 'Remove from favorites', panel: 'Open side panel', inPanel: 'Open in the side panel',
     page: 'This page', pgColor: 'Pick a color', pgImages: 'Save images & media', pgShot: 'Full-page screenshot', pgRead: 'Read aloud', pgCount: 'Word count', pgLinks: 'All links', pgPalette: 'Color palette of this page', prod: 'Productivity — opens in the side panel', jsonTabs: 'Open data files (JSON, YAML, TOML, Markdown) in GoodWebTools', dataAuto: 'Open them automatically',
     rec: 'Record', recTab: 'Record this tab', recScreen: 'Record screen…', recMic: 'Include my microphone', recStop: (t) => `■ Stop recording · ${t}`,
+    remote: (o) => `GoodWebTools Screen Share (${o}) is waiting for a tab. Share this one? The viewer can only control it after you allow that on the Screen Share page.`, remoteStop: 'Stop remote control', remoteActive: 'A Screen Share viewer may be controlling a tab.', remoteShare: 'Share this tab for remote control', remoteErr: 'This tab can’t be shared (browser pages and the Web Store can’t be captured).',
     access: 'Allow the Companion to read images on websites so right-click image actions work everywhere.', grant: 'Allow images from websites',
   },
   id: {
@@ -19,6 +20,7 @@ const T = {
     star: 'Tambah ke favorit', unstar: 'Hapus dari favorit', panel: 'Buka panel samping', inPanel: 'Buka di panel samping',
     page: 'Halaman ini', pgColor: 'Ambil warna', pgImages: 'Simpan gambar & media', pgShot: 'Tangkapan layar penuh', pgRead: 'Bacakan', pgCount: 'Jumlah kata', pgLinks: 'Semua tautan', pgPalette: 'Palet warna halaman ini', prod: 'Produktivitas — terbuka di panel samping', jsonTabs: 'Buka berkas data (JSON, YAML, TOML, Markdown) di GoodWebTools', dataAuto: 'Buka otomatis',
     rec: 'Rekam', recTab: 'Rekam tab ini', recScreen: 'Rekam layar…', recMic: 'Sertakan mikrofon saya', recStop: (t) => `■ Hentikan rekaman · ${t}`,
+    remote: (o) => `Berbagi Layar GoodWebTools (${o}) sedang menunggu sebuah tab. Bagikan tab ini? Penonton hanya bisa mengendalikannya setelah Anda mengizinkan di halaman Berbagi Layar.`, remoteStop: 'Hentikan kendali jarak jauh', remoteActive: 'Penonton Berbagi Layar mungkin sedang mengendalikan sebuah tab.', remoteShare: 'Bagikan tab ini untuk kendali jarak jauh', remoteErr: 'Tab ini tidak bisa dibagikan (halaman browser dan Web Store tidak bisa direkam).',
     access: 'Izinkan Companion membaca gambar di situs web agar aksi klik kanan pada gambar berfungsi di mana saja.', grant: 'Izinkan gambar dari situs web',
   },
 };
@@ -142,6 +144,9 @@ function render() {
   renderHotkeys();
   $('shortcuts').textContent = t.shortcuts;
   $('accessText').textContent = t.access;
+  $('remoteText').textContent = state.remote?.active ? t.remoteActive : t.remote(state.remote?.pageOrigin || '');
+  $('remoteShare').textContent = state.remote?.active ? t.remoteStop : t.remoteShare;
+  $('remoteErr').textContent = t.remoteErr;
   $('grant').textContent = t.grant;
 }
 
@@ -257,6 +262,18 @@ async function init() {
   });
   chrome.commands.getAll((cmds) => { state.commands = cmds; renderHotkeys(); });
   $('shortcuts').addEventListener('click', (e) => { e.preventDefault(); chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }); });
+
+  // Remote tab: offered only while a Screen Share page waits for a tab.
+  state.remote = await chrome.runtime.sendMessage({ type: 'remote-status' }).catch(() => null);
+  $('remote').hidden = !state.remote?.waiting && !state.remote?.active;
+  render();
+  $('remoteShare').addEventListener('click', async () => {
+    if (state.remote?.active) { await chrome.runtime.sendMessage({ type: 'remote-stop' }).catch(() => {}); window.close(); return; }
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const res = await chrome.runtime.sendMessage({ type: 'remote-share-tab', tabId: tab?.id }).catch(() => null);
+    if (res?.ok) window.close();
+    else $('remoteErr').hidden = false;
+  });
 
   const granted = await chrome.permissions.contains({ origins: ['<all_urls>'] });
   $('access').hidden = granted;

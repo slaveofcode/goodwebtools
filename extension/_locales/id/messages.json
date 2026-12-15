@@ -220,5 +220,8 @@
   },
   "notifyNoField": {
     "message": "Klik ke kolom teks dulu, lalu klik kanan di situ."
+  },
+  "commandRemoteStop": {
+    "message": "Hentikan penonton Berbagi Layar mengendalikan tab Anda"
   }
 }

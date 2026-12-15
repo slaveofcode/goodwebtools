@@ -6,7 +6,9 @@ import { encodeChat, decodeChat } from '@/tools/webrtc/chat.lib';
 import { SCREEN_CAPTURE, screenScaleFor, videoCodecFromSdp } from '@/tools/webrtc/screen-share.lib';
 import {
   verificationCode, encodeControl, decodeControl, SESSION_LIMIT_MS, type ControlKind,
+  makeNonce, commitTo, encodeHandshake, decodeHandshake,
 } from '@/tools/webrtc/screen-session.lib';
+import { encodeInput, decodeInput, type RemoteInput } from '@/tools/webrtc/remote-input.lib';
 
 /**
  * One-way screen sharing between two browsers.
@@ -18,6 +20,11 @@ import {
  *
  * Viewer: opens the link, joins, reads the code to the sharer, and sees the
  * screen once allowed.
+ *
+ * Remote tab: when the shared stream is a tab the extension captured, the sharer
+ * can also grant control. Only then is the viewer's input passed to `onInput`
+ * (which hands it to the extension); taking control back, or the viewer going,
+ * calls `onControl(false)`.
  */
 export type ShareStatus =
   | 'idle'        // nothing started
@@ -40,7 +47,17 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 type DisplayMedia = MediaDevices & { getDisplayMedia?: (c: MediaStreamConstraints) => Promise<MediaStream> };
 
-export function useScreenShare() {
+export interface ScreenShareOptions {
+  /** Sharer: validated viewer input, delivered only while control is granted. */
+  onInput?: (input: RemoteInput) => void;
+  /** Sharer: control was granted or taken back (also when the viewer goes). */
+  onControl?: (on: boolean) => void;
+}
+
+export function useScreenShare(options: ScreenShareOptions = {}) {
+  const optsRef = useRef(options);
+  useEffect(() => { optsRef.current = options; });
+  const controlRef = useRef(false);
   const roleRef = useRef<'sharer' | 'viewer' | null>(null);
   const roomRef = useRef('');
   const iceRef = useRef<RTCIceServer[] | undefined>(undefined);
@@ -60,6 +77,7 @@ export function useScreenShare() {
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   const [liveSince, setLiveSince] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [control, setControl] = useState(false);
 
   const clearTimer = (k: 'reconnect' | 'grace' | 'limit') => {
     const t = timersRef.current[k];
@@ -73,6 +91,11 @@ export function useScreenShare() {
   };
 
   const closePeer = useCallback(() => {
+    if (controlRef.current) {
+      controlRef.current = false;
+      if (roleRef.current === 'sharer') optsRef.current.onControl?.(false);
+    }
+    setControl(false);
     clearTimer('grace');
     clearTimer('limit');
     peerRef.current?.close();
@@ -108,25 +131,78 @@ export function useScreenShare() {
     openSignalingRef.current();
   }, [closePeer]);
 
+  /**
+   * Verification code handshake on the data channel (see verificationCode):
+   * sharer → commit(sharerNonce); viewer → its nonce; sharer → reveal. Each
+   * side computes the code once it has both nonces; the viewer only after the
+   * revealed nonce matches the commitment.
+   */
+  const handshakeRef = useRef<{ sharer?: string; viewer?: string; commit?: string; done?: boolean }>({});
+
+  const finishHandshake = useCallback(async (pc: RTCPeerConnection, sharerNonce: string, viewerNonce: string) => {
+    const c = await verificationCode(pc.localDescription?.sdp, pc.remoteDescription?.sdp, sharerNonce, viewerNonce);
+    if (pc === peerRef.current?.pc) setCode(c);
+  }, []);
+
   const onChannel = useCallback((channel: RTCDataChannel) => {
     channelRef.current = channel;
-    channel.onmessage = e => {
+    handshakeRef.current = {};
+    if (roleRef.current === 'sharer') {
+      const begin = async () => {
+        if (handshakeRef.current.sharer) return;
+        const nonce = makeNonce();
+        handshakeRef.current.sharer = nonce;
+        const commit = await commitTo(nonce);
+        try { channel.send(encodeHandshake('commit', commit)); } catch { /* */ }
+      };
+      if (channel.readyState === 'open') void begin(); else channel.onopen = () => { void begin(); };
+    }
+    channel.onmessage = async e => {
       if (typeof e.data !== 'string') return;
-      const control = decodeControl(e.data);
-      if (control) {
+      const hs = decodeHandshake(e.data);
+      if (hs) {
+        const st = handshakeRef.current;
+        // The sharer's channel is made inside createPeer, before peerRef is set: look it up now.
+        const pc = peerRef.current?.pc;
+        if (!pc || channelRef.current !== channel || st.done) return;
+        if (roleRef.current === 'viewer' && hs.step === 'commit' && !st.commit) {
+          st.commit = hs.value;
+          st.viewer = makeNonce();
+          channel.send(encodeHandshake('nonce', st.viewer));
+        } else if (roleRef.current === 'viewer' && hs.step === 'reveal' && st.commit && st.viewer) {
+          st.done = true;
+          if ((await commitTo(hs.value)) !== st.commit) { lostRef.current(); return; }
+          await finishHandshake(pc, hs.value, st.viewer);
+        } else if (roleRef.current === 'sharer' && hs.step === 'nonce' && st.sharer && !st.viewer) {
+          st.viewer = hs.value;
+          st.done = true;
+          channel.send(encodeHandshake('reveal', st.sharer));
+          await finishHandshake(pc, st.sharer, hs.value);
+        }
+        return;
+      }
+      const kind = decodeControl(e.data);
+      if (kind) {
         if (roleRef.current === 'viewer') {
-          if (control === 'allow') { setStatus('live'); setLiveSince(Date.now()); }
-          else { closeAll(); setStatus(control === 'deny' ? 'declined' : 'ended'); }
-        } else if (control === 'bye') {
+          if (kind === 'allow') { setStatus('live'); setLiveSince(Date.now()); }
+          else if (kind === 'control-on' || kind === 'control-off') { controlRef.current = kind === 'control-on'; setControl(controlRef.current); }
+          else { closeAll(); setStatus(kind === 'deny' ? 'declined' : 'ended'); }
+        } else if (kind === 'bye') {
           backToWaiting();
         }
         return;
       }
+      if (roleRef.current === 'sharer') {
+        // Input counts only while the sharer has granted control.
+        const input = controlRef.current ? decodeInput(e.data) : null;
+        if (input) { optsRef.current.onInput?.(input); return; }
+      }
       const text = decodeChat(e.data);
       if (text) setMessages(m => [...m, { id: uid(), mine: false, text, at: Date.now() }]);
     };
-  }, [closeAll, backToWaiting]);
+  }, [closeAll, backToWaiting, finishHandshake]);
 
+  const lostRef = useRef<() => void>(() => {});
   const lost = useCallback(() => {
     if (stoppedRef.current) return;
     if (roleRef.current === 'sharer') { backToWaiting(); return; }
@@ -134,6 +210,7 @@ export function useScreenShare() {
     setError('lost');
     setStatus('error');
   }, [backToWaiting, closeAll]);
+  useEffect(() => { lostRef.current = lost; }, [lost]);
 
   const onState = useCallback((pc: RTCPeerConnection, state: RTCPeerConnectionState) => {
     if (pc !== peerRef.current?.pc) return; // a replaced connection
@@ -142,9 +219,6 @@ export function useScreenShare() {
       if (connectedRef.current) return;
       connectedRef.current = true;
       setStatus(s => (s === 'live' ? s : 'request'));
-      void verificationCode(pc.localDescription?.sdp, pc.remoteDescription?.sdp).then(c => {
-        if (pc === peerRef.current?.pc) setCode(c);
-      });
     } else if (state === 'disconnected') {
       clearTimer('grace');
       timersRef.current.grace = setTimeout(lost, DISCONNECT_GRACE_MS);
@@ -228,17 +302,18 @@ export function useScreenShare() {
   useEffect(() => { openSignalingRef.current = openSignaling; }, [openSignaling]);
 
   /** Sharer: pick a screen and open a room. Returns the room id, or null. */
-  const startSharing = useCallback(async (iceServers?: RTCIceServer[]): Promise<string | null> => {
+  const startSharing = useCallback(async (iceServers?: RTCIceServer[], provided?: MediaStream): Promise<string | null> => {
     setError('');
     const md = (typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined) as DisplayMedia | undefined;
-    if (!md?.getDisplayMedia) { setError('unsupported'); setStatus('error'); return null; }
+    if (!provided && !md?.getDisplayMedia) { setError('unsupported'); setStatus('error'); return null; }
     let stream: MediaStream;
-    try {
-      stream = await md.getDisplayMedia({ video: SCREEN_CAPTURE, audio: true });
+    if (provided) stream = provided;
+    else try {
+      stream = await md!.getDisplayMedia!({ video: SCREEN_CAPTURE, audio: true });
     } catch (err) {
       const name = err instanceof Error ? err.name : '';
       if (name === 'TypeError' || name === 'OverconstrainedError') {
-        try { stream = await md.getDisplayMedia({ video: true }); } catch { return null; }
+        try { stream = await md!.getDisplayMedia!({ video: true }); } catch { return null; }
       } else {
         return null; // the picker was cancelled
       }
@@ -317,6 +392,22 @@ export function useScreenShare() {
     openSignaling();
   }, [openSignaling]);
 
+  /** Sharer: let the viewer control the shared tab, or take control back. */
+  const setRemoteControl = useCallback((on: boolean) => {
+    if (roleRef.current !== 'sharer' || (on && !connectedRef.current)) return;
+    controlRef.current = on;
+    setControl(on);
+    sendControl(on ? 'control-on' : 'control-off');
+    optsRef.current.onControl?.(on);
+  }, []);
+
+  /** Viewer: send input to the shared tab (ignored unless control was granted). */
+  const sendInput = useCallback((input: RemoteInput) => {
+    const ch = channelRef.current;
+    if (!controlRef.current || ch?.readyState !== 'open') return;
+    try { ch.send(encodeInput(input)); } catch { /* */ }
+  }, []);
+
   const sendChat = useCallback((text: string) => {
     const encoded = encodeChat(text);
     const ch = channelRef.current;
@@ -327,5 +418,8 @@ export function useScreenShare() {
 
   useEffect(() => () => closeAll(), [closeAll]);
 
-  return { status, error, code, display, remoteStream, liveSince, messages, startSharing, allow, decline, stop, join, sendChat };
+  return {
+    status, error, code, display, remoteStream, liveSince, messages, control,
+    startSharing, allow, decline, stop, join, sendChat, setRemoteControl, sendInput,
+  };
 }
