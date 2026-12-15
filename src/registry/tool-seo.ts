@@ -702,7 +702,7 @@ const en: Record<string, ToolSeoContent> = {
     ],
     faqs: [
       { q: 'Is my file uploaded?', a: 'No. Upload only copies the file into the Linux system running in your browser tab. Nothing is sent to a server, and everything is cleared when you leave the page.' },
-      { q: 'Can I install packages or use the internet?', a: 'Yes. With Network set to Package sources (the default), apk update and apk add work, and the buttons on the page add Alpine edge or testing and set up pip or npm. Choose Open web to reach public websites with curl or wget (sites hosted on Cloudflare can't be reached), or Off for no network at all. Private and local addresses are always blocked.' },
+      { q: 'Can I install packages or use the internet?', a: 'Yes. With Network set to Package sources (the default), apk update and apk add work, and the buttons on the page add Alpine edge or testing and set up pip or npm. Choose Open web to reach public websites with curl or wget (sites hosted on Cloudflare can’t be reached), or Off for no network at all. Private and local addresses are always blocked.' },
       { q: 'Is it a real Linux?', a: 'Yes. It runs the real Linux kernel, compiled to WebAssembly, with an Alpine Linux system on top. Programs are the normal Alpine builds.' },
     ],
   },
