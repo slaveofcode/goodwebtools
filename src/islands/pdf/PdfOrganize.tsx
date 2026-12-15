@@ -19,7 +19,7 @@ const LIVE_MAX_PAGES = 500;
 const TR: Record<Lang, {
   intro: string; drop: string; dropSub: string; loading: string; failed: string;
   reorderHint: string; pageNumbers: string; position: string; startAt: string;
-  apply: string; working: string; largeHint: string; remove: string; empty: string;
+  apply: string; working: string; largeHint: string; remove: string; empty: string; restore: string;
 }> = {
   en: {
     intro: 'Reorder or delete PDF pages by dragging the thumbnails, and optionally add page numbers. Everything runs in your browser — the PDF is never uploaded.',
@@ -28,7 +28,7 @@ const TR: Record<Lang, {
     reorderHint: 'Drag pages to reorder · click ✕ to delete',
     pageNumbers: 'Add page numbers', position: 'Position', startAt: 'Start at',
     apply: 'Apply & download', working: 'Building…',
-    largeHint: 'Large file: the preview updates when you press Apply & download.', remove: 'Remove', empty: 'All pages removed — add at least one back.',
+    largeHint: 'Large file: the preview updates when you press Apply & download.', remove: 'Remove', empty: 'All pages removed. Restore them to start again.', restore: 'Restore all pages',
   },
   id: {
     intro: 'Susun ulang atau hapus halaman PDF dengan menyeret thumbnail, dan opsional tambahkan nomor halaman. Semuanya berjalan di browser Anda — PDF tidak pernah diunggah.',
@@ -37,7 +37,7 @@ const TR: Record<Lang, {
     reorderHint: 'Seret halaman untuk menyusun ulang · klik ✕ untuk menghapus',
     pageNumbers: 'Tambahkan nomor halaman', position: 'Posisi', startAt: 'Mulai dari',
     apply: 'Terapkan & unduh', working: 'Membuat…',
-    largeHint: 'Berkas besar: pratinjau diperbarui saat Anda menekan Terapkan & unduh.', remove: 'Hapus', empty: 'Semua halaman dihapus — tambahkan minimal satu.',
+    largeHint: 'Berkas besar: pratinjau diperbarui saat Anda menekan Terapkan & unduh.', remove: 'Hapus', empty: 'Semua halaman dihapus. Pulihkan untuk memulai lagi.', restore: 'Pulihkan semua halaman',
   },
 };
 
@@ -102,6 +102,7 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
   };
 
   const removePage = (pos: number) => setOrder(prev => prev.filter((_, i) => i !== pos));
+  const restoreAll = () => setOrder(Array.from({ length: pageCount }, (_, i) => i));
 
   const numberOpts = numbers
     ? { enabled: true, position, startAt, fontSize: 11, margin: 24 }
@@ -153,6 +154,13 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
       {loading && <p className="text-sm text-muted-foreground">{t.loading}</p>}
       {shownError && <Alert variant="error">{shownError}</Alert>}
 
+      {pageCount > 0 && order.length === 0 && (
+        <div className="space-y-2">
+          <Alert variant="error">{t.empty}</Alert>
+          <Button variant="secondary" onClick={restoreAll}>{t.restore}</Button>
+        </div>
+      )}
+
       {order.length > 0 && (
         <>
           <p className="text-xs text-muted-foreground">{t.reorderHint}</p>
@@ -199,8 +207,6 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
               </>
             )}
           </div>
-
-          {order.length === 0 && <Alert variant="error">{t.empty}</Alert>}
 
           {large && (
             <>

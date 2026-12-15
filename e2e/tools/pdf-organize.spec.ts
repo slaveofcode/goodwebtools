@@ -61,3 +61,20 @@ test('the output follows deletes, drags and page-number options without a button
   await settled(page);
   expect(await downloadedWidths(page)).toEqual([400, 300]);
 });
+
+test('removing every page warns, clears the result, and Restore all pages brings them back', async ({ page }) => {
+  await open(page);
+  await page.locator('input[type=file]').setInputFiles(await threePages());
+  await expect(page.getByAltText('page 3', { exact: true })).toBeVisible({ timeout: 30_000 });
+  for (let i = 0; i < 3; i++) await page.getByTitle('Remove').first().click();
+
+  await expect(page.getByRole('alert')).toHaveText('All pages removed. Restore them to start again.');
+  await expect(page.getByRole('button', { name: 'Download organized.pdf' })).toHaveCount(0);
+  await expect(page.getByTitle('Remove')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Restore all pages' }).click();
+  await expect(page.getByTitle('Remove')).toHaveCount(3);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await settled(page);
+  expect(await downloadedWidths(page)).toEqual([200, 300, 400]);
+});
