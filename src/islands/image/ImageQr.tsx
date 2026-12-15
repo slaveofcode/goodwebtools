@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -18,8 +19,7 @@ const CORNERS: { value: QrCorner; label: string }[] = [
 const TR: Record<Lang, {
   drop: string; dropSub: string; qrContent: string;
   corner: string; corners: Record<QrCorner, string>;
-  size: string; backing: string; whiteCard: string;
-  add: string; adding: string; clear: string; failed: string;
+  size: string; backing: string; whiteCard: string; clear: string;
 }> = {
   en: {
     drop: 'Drop an image or click to browse',
@@ -35,10 +35,7 @@ const TR: Record<Lang, {
     size: 'Size',
     backing: 'Backing',
     whiteCard: 'White card',
-    add: 'Add QR',
-    adding: 'Adding…',
     clear: 'Clear',
-    failed: 'Could not add the QR code',
   },
   id: {
     drop: 'Letakkan gambar atau klik untuk telusuri',
@@ -54,10 +51,7 @@ const TR: Record<Lang, {
     size: 'Ukuran',
     backing: 'Alas',
     whiteCard: 'Kartu putih',
-    add: 'Tambah QR',
-    adding: 'Menambahkan…',
     clear: 'Bersihkan',
-    failed: 'Tidak dapat menambahkan kode QR',
   },
 };
 
@@ -68,14 +62,9 @@ export default function ImageQr({ lang = 'en' }: { lang?: Lang }) {
   const [corner, setCorner] = useState<QrCorner>('bottom-right');
   const [sizePercent, setSizePercent] = useState(18);
   const [card, setCard] = useState(true);
-  const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
   const onDrop = (files: File[]) => {
     setFile(files.find(f => f.type.startsWith('image/')) ?? null);
-    setResult(null);
-    setError('');
   };
 
   usePasteImage(f => onDrop([f]));
@@ -84,25 +73,18 @@ export default function ImageQr({ lang = 'en' }: { lang?: Lang }) {
     ? file.name.replace(/\.[^.]+$/, '') + '-qr.' + keepFormat(file.type).ext
     : 'image-qr.png';
 
-  const run = async () => {
-    if (!file || !content.trim()) return;
-    setBusy(true);
-    setError('');
-    setResult(null);
-    try {
-      const { blob } = await overlayQr(file, {
-        content: content.trim(),
-        corner,
-        sizePercent,
-        card,
-      });
-      setResult(blob);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // The result follows every option change (debounced); no button to press.
+  const { result, busy, error } = useLivePreview(
+    file && content.trim()
+      ? async () => (await overlayQr(file, {
+          content: content.trim(),
+          corner,
+          sizePercent,
+          card,
+        })).blob
+      : null,
+    [file, content, corner, sizePercent, card],
+  );
 
   return (
     <div className="space-y-4">
@@ -170,16 +152,13 @@ export default function ImageQr({ lang = 'en' }: { lang?: Lang }) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={run} disabled={!file || !content.trim() || busy}>
-          {busy ? t.adding : t.add}
-        </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); }}>
+        <Button variant="ghost" onClick={() => setFile(null)}>
           {t.clear}
         </Button>
       </div>
 
       {error && <Alert variant="error">{error}</Alert>}
-      {result && <ImageResult blob={result} filename={outName} />}
+      {result && <ImageResult blob={result} filename={outName} updating={busy} />}
     </div>
   );
 }

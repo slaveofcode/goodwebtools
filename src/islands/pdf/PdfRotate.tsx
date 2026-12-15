@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { ResultActions } from '@/components/ui/ResultActions';
 import { PdfPreview } from '@/components/ui/PdfPreview';
 import { Alert } from '@/components/ui/Alert';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { rotatePdf } from '@/tools/pdf/pdf.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -13,11 +14,15 @@ const TURNS = [
   { deg: 270, label: '270° ↺' },
 ];
 
+/** Above this size the rotation is only rebuilt on request, not on every option change. */
+const LIVE_MAX_BYTES = 50 * 1024 * 1024;
+
 const TR: Record<Lang, {
   dropTitle: string;
   dropHint: string;
   rotating: string;
   rotateBtn: string;
+  largeHint: string;
   clear: string;
   rotateFailed: string;
 }> = {
@@ -26,6 +31,7 @@ const TR: Record<Lang, {
     dropHint: 'Rotate every page clockwise',
     rotating: 'Rotating…',
     rotateBtn: 'Rotate PDF',
+    largeHint: 'Large file: the preview updates when you press Rotate PDF.',
     clear: 'Clear',
     rotateFailed: 'Rotate failed',
   },
@@ -34,6 +40,7 @@ const TR: Record<Lang, {
     dropHint: 'Putar setiap halaman searah jarum jam',
     rotating: 'Memutar…',
     rotateBtn: 'Putar PDF',
+    largeHint: 'Berkas besar: pratinjau diperbarui saat Anda menekan Putar PDF.',
     clear: 'Bersihkan',
     rotateFailed: 'Gagal memutar',
   },
@@ -43,29 +50,42 @@ export default function PdfRotate({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [file, setFile] = useState<File | null>(null);
   const [turn, setTurn] = useState(90);
-  const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  // Huge files: rebuilding on every click would be slow, so keep an explicit button.
+  const large = !!file && file.size > LIVE_MAX_BYTES;
+
+  // Normal files: the rotated PDF follows the selected turn (debounced); no button.
+  const live = useLivePreview(
+    file && !large ? () => rotatePdf(file, turn) : null,
+    [file, turn],
+    { delay: 600 },
+  );
+
+  const [manual, setManual] = useState<{ blob: Blob; turn: number } | null>(null);
+  const [manualBusy, setManualBusy] = useState(false);
+  const [manualError, setManualError] = useState('');
 
   const onDrop = (files: File[]) => {
     setFile(files[0] ?? null);
-    setResult(null);
-    setError('');
+    setManual(null);
+    setManualError('');
   };
 
   const rotate = async () => {
     if (!file) return;
-    setBusy(true);
-    setError('');
-    setResult(null);
+    setManualBusy(true);
+    setManualError('');
     try {
-      setResult(await rotatePdf(file, turn));
+      setManual({ blob: await rotatePdf(file, turn), turn });
     } catch (e) {
-      setError(e instanceof Error ? e.message : t.rotateFailed);
+      setManualError(e instanceof Error ? e.message : t.rotateFailed);
     } finally {
-      setBusy(false);
+      setManualBusy(false);
     }
   };
+
+  const result = large ? (manual && manual.turn === turn ? manual.blob : null) : live.result;
+  const busy = large ? manualBusy : live.busy;
+  const error = large ? manualError : live.error;
 
   return (
     <div className="space-y-4">
@@ -93,11 +113,15 @@ export default function PdfRotate({ lang = 'en' }: { lang?: Lang }) {
         ))}
       </div>
 
+      {large && <p className="text-xs text-muted-foreground">{t.largeHint}</p>}
+
       <div className="flex flex-wrap gap-2">
-        <Button onClick={rotate} disabled={!file || busy}>
-          {busy ? t.rotating : t.rotateBtn}
-        </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); }}>
+        {large && (
+          <Button onClick={rotate} disabled={manualBusy}>
+            {manualBusy ? t.rotating : t.rotateBtn}
+          </Button>
+        )}
+        <Button variant="ghost" onClick={() => { setFile(null); setManual(null); setManualError(''); }}>
           {t.clear}
         </Button>
       </div>
@@ -105,7 +129,7 @@ export default function PdfRotate({ lang = 'en' }: { lang?: Lang }) {
       {error && <Alert variant="error">{error}</Alert>}
       {result && (
         <>
-          <PdfPreview source={result} />
+          <PdfPreview source={result} updating={busy} />
           <ResultActions blob={result} filename="rotated.pdf" disabled={busy} />
         </>
       )}

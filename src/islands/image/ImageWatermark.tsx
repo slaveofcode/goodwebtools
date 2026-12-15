@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -22,10 +23,7 @@ const TR: Record<Lang, {
   scale: string;
   opacity: string;
   color: string;
-  stamping: string;
-  addWatermark: string;
   clear: string;
-  watermarkFailed: string;
 }> = {
   en: {
     dropTitle: 'Drop an image or click to browse',
@@ -36,10 +34,7 @@ const TR: Record<Lang, {
     scale: 'Scale',
     opacity: 'Opacity',
     color: 'Color',
-    stamping: 'Stamping…',
-    addWatermark: 'Add watermark',
     clear: 'Clear',
-    watermarkFailed: 'Watermark failed',
   },
   id: {
     dropTitle: 'Jatuhkan gambar atau klik untuk memilih',
@@ -50,10 +45,7 @@ const TR: Record<Lang, {
     scale: 'Skala',
     opacity: 'Opasitas',
     color: 'Warna',
-    stamping: 'Membubuhkan…',
-    addWatermark: 'Tambah watermark',
     clear: 'Bersihkan',
-    watermarkFailed: 'Gagal membuat watermark',
   },
 };
 
@@ -65,14 +57,9 @@ export default function ImageWatermark({ lang = 'en' }: { lang?: Lang }) {
   const [scale, setScale] = useState(30);
   const [opacity, setOpacity] = useState(60);
   const [color, setColor] = useState('#808080');
-  const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
   const onDrop = (files: File[]) => {
     setFile(files.find(f => f.type.startsWith('image/')) ?? null);
-    setResult(null);
-    setError('');
   };
 
   usePasteImage(f => onDrop([f]));
@@ -81,26 +68,20 @@ export default function ImageWatermark({ lang = 'en' }: { lang?: Lang }) {
     ? file.name.replace(/\.[^.]+$/, '') + '-watermarked.' + keepFormat(file.type).ext
     : 'watermarked.png';
 
-  const run = async () => {
-    if (!file || !text.trim()) return;
-    setBusy(true);
-    setError('');
-    setResult(null);
-    try {
-      const { blob } = await watermarkImage(file, {
-        text: text.trim(),
-        layout,
-        fontScale: scaleToFontScale(scale),
-        opacity: opacity / 100,
-        color,
-      });
-      setResult(blob);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.watermarkFailed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // The watermark follows every option change (debounced); no button to press.
+  const trimmed = text.trim();
+  const { result, busy, error } = useLivePreview(
+    file && trimmed
+      ? async () => (await watermarkImage(file, {
+          text: trimmed,
+          layout,
+          fontScale: scaleToFontScale(scale),
+          opacity: opacity / 100,
+          color,
+        })).blob
+      : null,
+    [file, trimmed, layout, scale, opacity, color],
+  );
 
   return (
     <div className="space-y-4">
@@ -185,17 +166,16 @@ export default function ImageWatermark({ lang = 'en' }: { lang?: Lang }) {
         </label>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button onClick={run} disabled={!file || !text.trim() || busy}>
-          {busy ? t.stamping : t.addWatermark}
-        </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setResult(null); setError(''); }}>
-          {t.clear}
-        </Button>
-      </div>
+      {file && (
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" onClick={() => setFile(null)}>
+            {t.clear}
+          </Button>
+        </div>
+      )}
 
       {error && <Alert variant="error">{error}</Alert>}
-      {result && <ImageResult blob={result} filename={outName} />}
+      {result && <ImageResult blob={result} filename={outName} updating={busy} />}
     </div>
   );
 }

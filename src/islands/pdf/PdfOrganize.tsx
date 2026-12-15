@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { ResultActions } from '@/components/ui/ResultActions';
 import { PdfPreview } from '@/components/ui/PdfPreview';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { openPdfRenderer } from '@/tools/pdf/render.lib';
 import { organizePdf } from '@/tools/pdf/pdf.lib';
 import type { PageNumberPosition } from '@/tools/pdf/layout.lib';
@@ -11,10 +12,14 @@ import type { Lang } from '@/i18n/config';
 
 const POSITIONS: PageNumberPosition[] = ['bottom-center', 'bottom-right', 'bottom-left', 'top-center', 'top-right', 'top-left'];
 
+// Above these the output is only rebuilt on request, not on every drag or option change.
+const LIVE_MAX_BYTES = 50 * 1024 * 1024;
+const LIVE_MAX_PAGES = 500;
+
 const TR: Record<Lang, {
   intro: string; drop: string; dropSub: string; loading: string; failed: string;
   reorderHint: string; pageNumbers: string; position: string; startAt: string;
-  apply: string; working: string; remove: string; empty: string;
+  apply: string; working: string; largeHint: string; remove: string; empty: string;
 }> = {
   en: {
     intro: 'Reorder or delete PDF pages by dragging the thumbnails, and optionally add page numbers. Everything runs in your browser — the PDF is never uploaded.',
@@ -22,7 +27,8 @@ const TR: Record<Lang, {
     loading: 'Loading pages…', failed: 'Could not open this PDF.',
     reorderHint: 'Drag pages to reorder · click ✕ to delete',
     pageNumbers: 'Add page numbers', position: 'Position', startAt: 'Start at',
-    apply: 'Apply & download', working: 'Building…', remove: 'Remove', empty: 'All pages removed — add at least one back.',
+    apply: 'Apply & download', working: 'Building…',
+    largeHint: 'Large file: the preview updates when you press Apply & download.', remove: 'Remove', empty: 'All pages removed — add at least one back.',
   },
   id: {
     intro: 'Susun ulang atau hapus halaman PDF dengan menyeret thumbnail, dan opsional tambahkan nomor halaman. Semuanya berjalan di browser Anda — PDF tidak pernah diunggah.',
@@ -30,7 +36,8 @@ const TR: Record<Lang, {
     loading: 'Memuat halaman…', failed: 'Tidak dapat membuka PDF ini.',
     reorderHint: 'Seret halaman untuk menyusun ulang · klik ✕ untuk menghapus',
     pageNumbers: 'Tambahkan nomor halaman', position: 'Posisi', startAt: 'Mulai dari',
-    apply: 'Terapkan & unduh', working: 'Membuat…', remove: 'Hapus', empty: 'Semua halaman dihapus — tambahkan minimal satu.',
+    apply: 'Terapkan & unduh', working: 'Membuat…',
+    largeHint: 'Berkas besar: pratinjau diperbarui saat Anda menekan Terapkan & unduh.', remove: 'Hapus', empty: 'Semua halaman dihapus — tambahkan minimal satu.',
   },
 };
 
@@ -42,10 +49,11 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
   const [numbers, setNumbers] = useState(false);
   const [position, setPosition] = useState<PageNumberPosition>('bottom-center');
   const [startAt, setStartAt] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [result, setResult] = useState<Blob | null>(null);
+  const [manual, setManual] = useState<{ blob: Blob; key: string } | null>(null);
+  const [manualBusy, setManualBusy] = useState(false);
   const dragFrom = useRef<number | null>(null);
   const urlsRef = useRef<Record<number, string>>({});
 
@@ -56,7 +64,8 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
     const f = files.find(x => x.type === 'application/pdf' || x.name.toLowerCase().endsWith('.pdf'));
     if (!f) return;
     setFile(f);
-    setResult(null);
+    setManual(null);
+    setPageCount(0);
     setError('');
     setLoading(true);
     Object.values(urlsRef.current).forEach(URL.revokeObjectURL);
@@ -71,6 +80,7 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
       }
       renderer.destroy();
       setUrls(next);
+      setPageCount(renderer.pageCount);
       setOrder(Array.from({ length: renderer.pageCount }, (_, i) => i));
     } catch (e) {
       setError(e instanceof Error ? e.message : t.failed);
@@ -93,21 +103,39 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
 
   const removePage = (pos: number) => setOrder(prev => prev.filter((_, i) => i !== pos));
 
+  const numberOpts = numbers
+    ? { enabled: true, position, startAt, fontSize: 11, margin: 24 }
+    : undefined;
+  const build = (f: File) => organizePdf(f, order, numberOpts);
+  // Identifies the options a result was built for, so a stale manual build is hidden.
+  const key = JSON.stringify(numbers ? [order, position, startAt] : [order]);
+
+  // Huge files: rebuilding on every drag would be slow, so keep an explicit button.
+  const large = !!file && (file.size > LIVE_MAX_BYTES || pageCount > LIVE_MAX_PAGES);
+
+  // Normal files: the organized PDF follows every reorder/option change (debounced).
+  const live = useLivePreview(
+    file && !large && order.length > 0 ? () => build(file) : null,
+    [file, key],
+    { delay: 600 },
+  );
+
   const apply = async () => {
     if (!file || order.length === 0) return;
-    setBusy(true);
+    setManualBusy(true);
     setError('');
     try {
-      const out = await organizePdf(file, order, numbers
-        ? { enabled: true, position, startAt, fontSize: 11, margin: 24 }
-        : undefined);
-      setResult(out);
+      setManual({ blob: await build(file), key });
     } catch (e) {
       setError(e instanceof Error ? e.message : t.failed);
     } finally {
-      setBusy(false);
+      setManualBusy(false);
     }
   };
+
+  const result = large ? (manual && manual.key === key ? manual.blob : null) : live.result;
+  const busy = large ? manualBusy : live.busy;
+  const shownError = error || (large ? '' : live.error);
 
   return (
     <div className="space-y-4">
@@ -123,7 +151,7 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
       )}
 
       {loading && <p className="text-sm text-muted-foreground">{t.loading}</p>}
-      {error && <Alert variant="error">{error}</Alert>}
+      {shownError && <Alert variant="error">{shownError}</Alert>}
 
       {order.length > 0 && (
         <>
@@ -174,14 +202,19 @@ export default function PdfOrganize({ lang = 'en' }: { lang?: Lang }) {
 
           {order.length === 0 && <Alert variant="error">{t.empty}</Alert>}
 
-          <Button onClick={apply} disabled={busy || order.length === 0}>{busy ? t.working : t.apply}</Button>
+          {large && (
+            <>
+              <p className="text-xs text-muted-foreground">{t.largeHint}</p>
+              <Button onClick={apply} disabled={manualBusy || order.length === 0}>{manualBusy ? t.working : t.apply}</Button>
+            </>
+          )}
         </>
       )}
 
       {result && (
         <div className="space-y-2">
           <ResultActions blob={result} filename="organized.pdf" disabled={busy} />
-          <PdfPreview source={result} />
+          <PdfPreview source={result} updating={busy} />
         </div>
       )}
     </div>

@@ -37,9 +37,9 @@ function solidPng(width: number, height: number): Buffer {
 
 async function compressWide(page: Page, format: 'WebP (smaller)' | 'JPEG') {
   await open(page);
-  await page.locator('input[type=file]').setInputFiles({ name: 'panorama.png', mimeType: 'image/png', buffer: solidPng(40000, 200) });
+  // Pick the format first: the result follows the options live.
   await page.getByRole('button', { name: format }).click();
-  await page.getByRole('button', { name: 'Compress', exact: true }).click();
+  await page.locator('input[type=file]').setInputFiles({ name: 'panorama.png', mimeType: 'image/png', buffer: solidPng(40000, 200) });
   await expect(resultImage(page)).not.toHaveJSProperty('naturalWidth', 0, { timeout: 60_000 });
   return resultImage(page).evaluate((img: HTMLImageElement) => ({ w: img.naturalWidth, h: img.naturalHeight }));
 }
@@ -48,27 +48,23 @@ test('compresses a HEIC photo, even when it is named .jpg', async ({ page }) => 
   test.setTimeout(90_000);
   await open(page);
   await page.locator('input[type=file]').setInputFiles(heic);
-  await page.getByRole('button', { name: 'Compress', exact: true }).click();
   await expect(resultImage(page)).toHaveJSProperty('naturalWidth', 64, { timeout: 30_000 });
 
   await open(page);
   const fs = await import('node:fs');
   await page.locator('input[type=file]').setInputFiles({ name: 'IMG_0001.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(heic) });
-  await page.getByRole('button', { name: 'Compress', exact: true }).click();
   await expect(resultImage(page)).toHaveJSProperty('naturalWidth', 64, { timeout: 30_000 });
 });
 
 test('compresses an SVG', async ({ page }) => {
   await open(page);
   await page.locator('input[type=file]').setInputFiles({ name: 'logo.svg', mimeType: 'image/svg+xml', buffer: SVG });
-  await page.getByRole('button', { name: 'Compress', exact: true }).click();
   await expect(resultImage(page)).toHaveJSProperty('naturalWidth', 40, { timeout: 30_000 });
 });
 
 test('explains an empty file instead of a raw browser error', async ({ page }) => {
   await open(page);
   await page.locator('input[type=file]').setInputFiles({ name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(0) });
-  await page.getByRole('button', { name: 'Compress', exact: true }).click();
   await expect(page.getByText('This file is empty — pick the image again.')).toBeVisible();
 });
 
@@ -90,6 +86,16 @@ test('explains that camera RAW files (Samsung Expert RAW .dng) can’t be opened
   await open(page);
   // DNG is TIFF-based; a TIFF header is enough to stand in for one.
   await page.locator('input[type=file]').setInputFiles({ name: 'GALAXY_RAW.dng', mimeType: 'image/x-adobe-dng', buffer: Buffer.from([0x49, 0x49, 0x2a, 0x00, 8, 0, 0, 0]) });
-  await page.getByRole('button', { name: 'Compress', exact: true }).click();
   await expect(page.getByText(/Camera RAW files \(such as Samsung Expert RAW \.dng\)/)).toBeVisible();
+});
+
+test('the result follows the quality slider without a button', async ({ page }) => {
+  await open(page);
+  await page.locator('input[type=file]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: solidPng(400, 300) });
+  await expect(resultImage(page)).toHaveJSProperty('naturalWidth', 400, { timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Compress', exact: true })).toHaveCount(0);
+  const size = () => page.getByText(/^[\d.]+ (B|KB|MB)$/).first().innerText();
+  const before = await size();
+  await page.getByRole('slider').fill('10');
+  await expect.poll(size, { timeout: 30_000 }).not.toBe(before);
 });

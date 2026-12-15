@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { TextArea } from '@/components/ui/TextArea';
 import { Button } from '@/components/ui/Button';
 import { CopyButton } from '@/components/ui/CopyButton';
@@ -9,7 +9,6 @@ import type { Lang } from '@/i18n/config';
 
 const TR: Record<Lang, {
   jwt: string;
-  decode: string;
   clear: string;
   errInvalid: string;
   errDecode: string;
@@ -21,7 +20,6 @@ const TR: Record<Lang, {
 }> = {
   en: {
     jwt: 'JWT',
-    decode: 'Decode',
     clear: 'Clear',
     errInvalid: 'Not a valid JWT — expected at least two dot-separated segments.',
     errDecode: 'Failed to decode token segments.',
@@ -33,7 +31,6 @@ const TR: Record<Lang, {
   },
   id: {
     jwt: 'JWT',
-    decode: 'Dekode',
     clear: 'Bersihkan',
     errInvalid: 'Bukan JWT yang valid — diharapkan setidaknya dua segmen yang dipisahkan titik.',
     errDecode: 'Gagal mendekode segmen token.',
@@ -48,30 +45,18 @@ const TR: Record<Lang, {
 export default function JwtDecode({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [input, setInput] = useState('');
-  const [header, setHeader] = useState('');
-  const [payload, setPayload] = useState('');
-  const [error, setError] = useState('');
 
-  const decode = () => {
-    setError('');
-    setHeader('');
-    setPayload('');
+  const { header, payload, error } = useMemo(() => {
+    const empty = { header: '', payload: '', error: '' };
     const token = input.trim();
-    if (!token) return;
-
-    const parts = token.split('.');
-    if (parts.length < 2) {
-      setError(t.errInvalid);
-      return;
-    }
+    if (!token) return empty;
+    if (token.split('.').length < 2) return { ...empty, error: t.errInvalid };
     try {
-      const { header, payload } = decodeJwt(token);
-      setHeader(header);
-      setPayload(payload);
+      return { ...decodeJwt(token), error: '' };
     } catch {
-      setError(t.errDecode);
+      return { ...empty, error: t.errDecode };
     }
-  };
+  }, [input, t]);
 
   return (
     <div className="space-y-4">
@@ -84,8 +69,7 @@ export default function JwtDecode({ lang = 'en' }: { lang?: Lang }) {
       />
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={decode}>{t.decode}</Button>
-        <Button variant="ghost" onClick={() => { setInput(''); setHeader(''); setPayload(''); setError(''); }}>
+        <Button variant="ghost" onClick={() => setInput('')} disabled={!input}>
           {t.clear}
         </Button>
       </div>

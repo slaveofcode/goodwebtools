@@ -3,6 +3,7 @@ import { ArrowLeftRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { TextArea } from '@/components/ui/TextArea';
 import { CopyButton } from '@/components/ui/CopyButton';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { htmlToMarkdown, markdownToHtml } from '@/tools/dev/htmlmd.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -12,12 +13,12 @@ const TR: Record<Lang, Record<string, string>> = {
   en: {
     intro: 'Convert HTML to Markdown or Markdown to HTML, entirely in your browser. Nothing is uploaded.',
     h2m: 'HTML → Markdown', m2h: 'Markdown → HTML', swap: 'Swap',
-    input: 'Input', output: 'Output', convert: 'Convert', copy: 'Copy', failed: 'Could not convert.',
+    input: 'Input', output: 'Output', copy: 'Copy', failed: 'Could not convert.',
   },
   id: {
     intro: 'Konversi HTML ke Markdown atau Markdown ke HTML, sepenuhnya di browser Anda. Tidak ada yang diunggah.',
     h2m: 'HTML → Markdown', m2h: 'Markdown → HTML', swap: 'Tukar',
-    input: 'Masukan', output: 'Keluaran', convert: 'Konversi', copy: 'Salin', failed: 'Tidak dapat mengonversi.',
+    input: 'Masukan', output: 'Keluaran', copy: 'Salin', failed: 'Tidak dapat mengonversi.',
   },
 };
 
@@ -25,25 +26,18 @@ export default function HtmlMarkdown({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [dir, setDir] = useState<Dir>('h2m');
   const [src, setSrc] = useState('<h1>Hello</h1>\n<p>A <strong>quick</strong> demo.</p>');
-  const [out, setOut] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
-  const convert = async () => {
-    setBusy(true); setError('');
-    try {
-      setOut(dir === 'h2m' ? await htmlToMarkdown(src) : await markdownToHtml(src));
-    } catch {
-      setError(t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  const { result, busy, error } = useLivePreview(
+    src.trim() ? () => (dir === 'h2m' ? htmlToMarkdown(src) : markdownToHtml(src)) : null,
+    [src, dir],
+    { delay: 300 },
+  );
+  const out = error ? '' : result ?? '';
 
+  // Swap direction and feed the current output back in as the new input.
   const swap = () => {
     setDir(d => (d === 'h2m' ? 'm2h' : 'h2m'));
-    setSrc(out || src);
-    setOut('');
+    if (out) setSrc(out);
   };
 
   return (
@@ -64,15 +58,14 @@ export default function HtmlMarkdown({ lang = 'en' }: { lang?: Lang }) {
         </div>
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.output}</span>
+            <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.output}{busy && ' …'}</span>
             <CopyButton value={out} label={t.copy} disabled={!out} />
           </div>
-          <textarea readOnly value={out} rows={12} className="w-full border-2 border-border bg-muted p-2 font-mono text-sm" />
+          <textarea readOnly value={out} rows={12} aria-label={t.output} data-testid="htmlmd-output" className="w-full border-2 border-border bg-muted p-2 font-mono text-sm" />
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button onClick={convert} disabled={busy || !src.trim()}>{busy ? '…' : t.convert}</Button>
+      {error && <p className="text-sm text-red-600">{t.failed}</p>}
     </div>
   );
 }

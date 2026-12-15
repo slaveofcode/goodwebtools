@@ -4,7 +4,7 @@
  * has only the build relay network. Inputs/outputs go through an in-memory file system
  * mounted at /mnt/io.
  */
-import { keepEngineOnSwap, profileKernelOptions, shellSpawnOptions, type EngineProfile, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
+import { engineKey, parseEngineKey, profileIsRoot, keepEngineOnSwap, profileKernelOptions, shellSpawnOptions, type EngineProfile, quickSupport, stderrTail, walkFiles, anySignal, type SupportResult } from './engine.lib';
 import { abortError, createEnginePool } from './pool';
 import { createRunner, isRunPath, type RunnerVm } from './runner';
 
@@ -147,9 +147,7 @@ export function unkernelSupport(): Promise<SupportResult> {
 }
 
 const pool = createEnginePool<UnkernelEngine, EngineProgress>((key, signal, onProgress) => {
-  const docker = key.startsWith('docker:');
-  const flags = docker ? key.slice('docker:'.length) : key;
-  return boot({ serial: flags.includes('s'), usb: flags.includes('u'), profile: docker ? 'docker' : 'default' }, signal, onProgress, key);
+  return boot(parseEngineKey(key), signal, onProgress, key);
 });
 
 /**
@@ -199,6 +197,8 @@ interface E2EWindow {
   /** The commands the scripted engine ran, in order (latest engine). */
   __E2E_UNKERNEL_CALLS__?: string[];
   __E2E_UNKERNEL_ENGINE__?: { rules: import('./fake').FakeRule[]; engine: UnkernelEngine };
+  /** The profile of the latest getEngine call (the scripted engine ignores it). */
+  __E2E_UNKERNEL_PROFILE__?: EngineProfile;
   __gwtUnkernelSelfTest?: (opts?: { base?: boolean }) => Promise<{ stdout: string; exitCode: number | null; isolated: boolean }>;
 }
 
@@ -209,6 +209,7 @@ export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
     const rules = (window as unknown as E2EWindow).__E2E_UNKERNEL__;
     if (rules) {
       if (opts.signal?.aborted) return Promise.reject(abortError());
+      (window as unknown as E2EWindow).__E2E_UNKERNEL_PROFILE__ = opts.profile ?? 'default';
       // One scripted engine per page and rule list, as the real pool keeps one VM
       // per page and profile (so a page's calls land in one list).
       const w = window as unknown as E2EWindow;
@@ -224,7 +225,7 @@ export function getEngine(opts: EngineOptions = {}): Promise<UnkernelEngine> {
     }
   }
   hookLifecycle();
-  const key = `${opts.profile === 'docker' ? 'docker:' : ''}${opts.serial ? 's' : ''}${opts.usb ? 'u' : ''}`;
+  const key = engineKey({ profile: opts.profile ?? 'default', serial: !!opts.serial, usb: !!opts.usb });
   return pool.get(key, { signal: opts.signal, onProgress: opts.onProgress });
 }
 
@@ -266,7 +267,7 @@ async function boot(
     try { await vm.stop(); } catch { /* already gone */ }
   };
 
-  const runner = createRunner(vm as unknown as RunnerVm, memFs, () => stopped, opts.profile === 'docker' ? { user: 'root' } : {});
+  const runner = createRunner(vm as unknown as RunnerVm, memFs, () => stopped, profileIsRoot(opts.profile) ? { user: 'root' } : {});
   const run = async (cmd: string, args: string[], io: RunIO = {}) => {
     const [signal, release] = anySignal(pageRuns.signal, io.signal);
     try { return await runner(cmd, args, { ...io, signal }); } finally { release(); }

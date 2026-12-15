@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { ArrowUp, ArrowDown, X, MoveVertical, MoveHorizontal, LayoutGrid, ChevronDown } from 'lucide-react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
@@ -26,9 +27,8 @@ const TR: Record<Lang, {
   chooseGridColumns: string; gap: string;
   match: (horizontal: boolean) => string;
   transparent: string; background: string;
-  gridSummary: (cols: number, rows: number) => string; change: string;
-  merging: string; mergeBtn: (n: number) => string; clear: string;
-  errMin: string; failed: string;
+  gridSummary: (cols: number, rows: number) => string; change: string; clear: string;
+  errMin: string;
 }> = {
   en: {
     columns: 'Columns',
@@ -42,9 +42,8 @@ const TR: Record<Lang, {
     match: horizontal => `Match ${horizontal ? 'heights' : 'widths'}`,
     transparent: 'Transparent', background: 'Background',
     gridSummary: (cols, rows) => `${cols} column${cols > 1 ? 's' : ''} × ${rows} rows —`,
-    change: 'change',
-    merging: 'Merging…', mergeBtn: n => `Merge ${n || ''} images`.trim(), clear: 'Clear',
-    errMin: 'Add at least two images to merge.', failed: 'Merge failed',
+    change: 'change', clear: 'Clear',
+    errMin: 'Add at least two images to merge.',
   },
   id: {
     columns: 'Kolom',
@@ -58,9 +57,8 @@ const TR: Record<Lang, {
     match: horizontal => `Samakan ${horizontal ? 'tinggi' : 'lebar'}`,
     transparent: 'Transparan', background: 'Latar belakang',
     gridSummary: (cols, rows) => `${cols} kolom × ${rows} baris —`,
-    change: 'ubah',
-    merging: 'Menggabungkan…', mergeBtn: n => `Gabungkan ${n || ''} gambar`.trim(), clear: 'Bersihkan',
-    errMin: 'Tambahkan minimal dua gambar untuk digabungkan.', failed: 'Gagal menggabungkan',
+    change: 'ubah', clear: 'Bersihkan',
+    errMin: 'Tambahkan minimal dua gambar untuk digabungkan.',
   },
 };
 
@@ -117,9 +115,6 @@ export default function ImageMerge({ lang = 'en' }: { lang?: Lang }) {
   const directionRef = useRef<HTMLDivElement>(null);
   const [transparent, setTransparent] = useState(false);
   const [background, setBackground] = useState('#ffffff');
-  const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
 
   useEffect(() => () => { items.forEach(i => URL.revokeObjectURL(i.url)); }, [items]);
 
@@ -136,8 +131,6 @@ export default function ImageMerge({ lang = 'en' }: { lang?: Lang }) {
   const addFiles = (files: File[]) => {
     const images = files.filter(f => f.type.startsWith('image/'));
     if (!images.length) return;
-    setResult(null);
-    setError('');
     setItems(prev => [...prev, ...images.map(file => ({ id: `img-${counter++}`, file, url: URL.createObjectURL(file) }))]);
   };
 
@@ -154,29 +147,20 @@ export default function ImageMerge({ lang = 'en' }: { lang?: Lang }) {
   };
   const remove = (id: string) => setItems(prev => prev.filter(i => i.id !== id));
 
-  const run = async () => {
-    if (items.length < 2) {
-      setError(t.errMin);
-      return;
-    }
-    setBusy(true);
-    setError('');
-    setResult(null);
-    try {
-      const { blob } = await mergeImages(items.map(i => i.file), {
-        direction,
-        gap,
-        match,
-        columns,
-        background: transparent ? 'transparent' : background,
-      });
-      setResult(blob);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // The merged image follows the order and every option (debounced); no button to press.
+  const { result, busy, error } = useLivePreview(
+    items.length >= 2
+      ? async () => (await mergeImages(items.map(i => i.file), {
+          direction,
+          gap,
+          match,
+          columns,
+          background: transparent ? 'transparent' : background,
+        })).blob
+      : null,
+    [items, direction, gap, match, columns, transparent, background],
+    { delay: 400 },
+  );
 
   return (
     <div className="space-y-4">
@@ -316,16 +300,14 @@ export default function ImageMerge({ lang = 'en' }: { lang?: Lang }) {
       )}
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={run} disabled={items.length < 2 || busy}>
-          {busy ? t.merging : t.mergeBtn(items.length)}
-        </Button>
-        <Button variant="ghost" onClick={() => { setItems([]); setResult(null); setError(''); }}>
+        <Button variant="ghost" onClick={() => setItems([])}>
           {t.clear}
         </Button>
       </div>
 
+      {items.length === 1 && <p className="text-sm text-muted-foreground" data-testid="merge-need-more">{t.errMin}</p>}
       {error && <Alert variant="error">{error}</Alert>}
-      {result && <ImageResult blob={result} filename="merged.png" />}
+      {result && <ImageResult blob={result} filename="merged.png" updating={busy} />}
     </div>
   );
 }

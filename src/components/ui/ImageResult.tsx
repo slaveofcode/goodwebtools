@@ -8,10 +8,12 @@ interface ImageResultProps {
   filename: string;
   /** Original file size, to show the size delta. */
   originalSize?: number;
+  /** A newer result is being computed (live preview): dims this one and says so. */
+  updating?: boolean;
 }
 
 /** Shows an image result: preview, output size (and % change), download. */
-export function ImageResult({ blob, filename, originalSize }: ImageResultProps) {
+export function ImageResult({ blob, filename, originalSize, updating = false }: ImageResultProps) {
   const ui = useUi();
   const [url, setUrl] = useState('');
 
@@ -40,12 +42,14 @@ export function ImageResult({ blob, filename, originalSize }: ImageResultProps) 
             {reduction >= 0 ? `−${reduction}% ${ui.smaller}` : `+${-reduction}% ${ui.larger}`}
           </span>
         )}
+        <span role="status" aria-live="polite" className="text-xs text-muted-foreground">{updating ? ui.updating : ''}</span>
       </div>
       {url && (
         <img
           src={url}
           alt={ui.resultAlt}
-          className="max-h-[70vh] w-auto border-2 border-border bg-white"
+          aria-busy={updating}
+          className={`max-h-[70vh] w-auto border-2 border-border bg-white transition-opacity ${updating ? 'opacity-60' : ''}`}
         />
       )}
       <ResultActions blob={blob} filename={filename} />

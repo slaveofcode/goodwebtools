@@ -74,6 +74,10 @@ export default {
     if (url.pathname === '/api/wisp') {
       return handleWisp(request, env, ctx);
     }
+    // Linux Terminal, "Open web" network: any public host on 80/443 (see wisp-relay.js).
+    if (url.pathname === '/api/wisp-web') {
+      return handleWisp(request, env, ctx, { policy: 'web' });
+    }
 
     // Registry pull proxy and npm route for the in-browser Dockerfile build
     // (the SDK's routes map <registry>.reg.gwt / *.pkg.gwt to these paths).
