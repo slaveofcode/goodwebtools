@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { TextArea } from '@/components/ui/TextArea';
 import { CopyButton } from '@/components/ui/CopyButton';
@@ -6,7 +6,7 @@ import { generateLorem, type LoremUnit } from '@/tools/dev/lorem.lib';
 import type { Lang } from '@/i18n/config';
 
 const TR: Record<Lang, {
-  intro: string; amount: string; unit: string; startWith: string; generate: string; output: string;
+  intro: string; amount: string; unit: string; startWith: string; regenerate: string; output: string;
   units: Record<LoremUnit, string>;
 }> = {
   en: {
@@ -14,7 +14,7 @@ const TR: Record<Lang, {
     amount: 'Amount',
     unit: 'Type',
     startWith: 'Start with "Lorem ipsum…"',
-    generate: 'Generate',
+    regenerate: 'New text',
     output: 'Result',
     units: { paragraphs: 'Paragraphs', sentences: 'Sentences', words: 'Words' },
   },
@@ -23,7 +23,7 @@ const TR: Record<Lang, {
     amount: 'Jumlah',
     unit: 'Tipe',
     startWith: 'Mulai dengan "Lorem ipsum…"',
-    generate: 'Buat',
+    regenerate: 'Teks baru',
     output: 'Hasil',
     units: { paragraphs: 'Paragraf', sentences: 'Kalimat', words: 'Kata' },
   },
@@ -37,14 +37,12 @@ export default function LoremIpsum({ lang = 'en' }: { lang?: Lang }) {
   const [count, setCount] = useState(3);
   const [startWithLorem, setStartWithLorem] = useState(true);
   const [seed, setSeed] = useState(1);
-  const [output, setOutput] = useState('');
 
-  const generate = () => {
-    const nextSeed = seed + 1;
-    setSeed(nextSeed);
-    const safe = Math.min(Math.max(count, 1), 1000);
-    setOutput(generateLorem({ unit, count: safe, startWithLorem, seed: nextSeed }));
-  };
+  // Options update the text live with the same seed; "New text" draws a fresh seed.
+  const output = useMemo(() => {
+    const safe = Math.min(Math.max(Number.isFinite(count) ? Math.round(count) : 1, 1), 1000);
+    return generateLorem({ unit, count: safe, startWithLorem, seed });
+  }, [unit, count, startWithLorem, seed]);
 
   return (
     <div className="space-y-4">
@@ -76,7 +74,7 @@ export default function LoremIpsum({ lang = 'en' }: { lang?: Lang }) {
           <input type="checkbox" checked={startWithLorem} onChange={e => setStartWithLorem(e.target.checked)} className="h-4 w-4 accent-accent" />
           {t.startWith}
         </label>
-        <Button onClick={generate}>{t.generate}</Button>
+        <Button onClick={() => setSeed(s => s + 1)}>{t.regenerate}</Button>
       </div>
 
       {output && (
@@ -85,7 +83,7 @@ export default function LoremIpsum({ lang = 'en' }: { lang?: Lang }) {
             <span className="text-sm font-semibold">{t.output}</span>
             <CopyButton value={output} />
           </div>
-          <TextArea value={output} readOnly rows={10} monospace={false} />
+          <TextArea value={output} readOnly rows={10} monospace={false} aria-label={t.output} data-testid="lorem-output" />
         </div>
       )}
     </div>

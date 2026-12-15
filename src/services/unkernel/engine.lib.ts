@@ -84,8 +84,12 @@ export function isEngineToolPath(pathname: string): boolean {
  */
 export function keepEngineOnSwap(key: string, toPathname: string | undefined): boolean {
   if (!toPathname || !isEngineToolPath(toPathname)) return false;
-  const dockerPage = /^(?:\/id)?\/tools\/dockerfile-build\/?$/.test(toPathname);
-  return key.startsWith('docker:') ? dockerPage : !dockerPage;
+  const page = /^(?:\/id)?\/tools\/([^/]+)\/?$/.exec(toPathname)?.[1];
+  const { profile } = parseEngineKey(key);
+  if (profile === 'docker') return page === 'dockerfile-build';
+  // A networked terminal VM (its relay session open) never outlives the terminal page.
+  if (profile === 'net-pkg' || profile === 'net-web') return page === 'linux-terminal';
+  return page !== 'dockerfile-build';
 }
 
 export type SupportResult = { ok: true } | { ok: false; reason: string };
@@ -130,19 +134,50 @@ export function anySignal(a: AbortSignal, b?: AbortSignal): [AbortSignal, () => 
   return [ac.signal, release];
 }
 
-export type EngineProfile = 'default' | 'docker';
+/**
+ * `default`: gwt-1, no network. `docker`: the Dockerfile Build image and relay.
+ * `net-pkg` / `net-web`: gwt-1 for the Linux Terminal with a network: the package
+ * allowlist relay (/api/wisp) or any public web host on ports 80/443 (/api/wisp-web).
+ */
+export type EngineProfile = 'default' | 'docker' | 'net-pkg' | 'net-web';
+const PROFILES: readonly EngineProfile[] = ['docker', 'net-pkg', 'net-web'];
+
+/** The engine pool key: `<profile>:` for a non-default profile, then `s` (serial) and `u` (USB). */
+export function engineKey(o: { profile: EngineProfile; serial: boolean; usb: boolean }): string {
+  return `${o.profile === 'default' ? '' : o.profile + ':'}${o.serial ? 's' : ''}${o.usb ? 'u' : ''}`;
+}
+
+/** The inverse of engineKey. */
+export function parseEngineKey(key: string): { profile: EngineProfile; serial: boolean; usb: boolean } {
+  const i = key.indexOf(':');
+  const p = i < 0 ? 'default' : key.slice(0, i);
+  const profile = (PROFILES as readonly string[]).includes(p) ? (p as EngineProfile) : 'default';
+  const flags = i < 0 ? key : key.slice(i + 1);
+  return { profile, serial: flags.includes('s'), usb: flags.includes('u') };
+}
 
 /**
  * The guest network of the `docker` profile: a Wisp relay at `<origin>/api/wisp`, and
  * the registry and npm route hosts answered by the same-origin proxies (/oci/<registry>,
  * /pkg/npm). Plain HTTP from a RUN step goes through the relay's allowlist.
  */
-export function dockerNetSpec(origin: string): { kind: 'net'; backend: { kind: 'wisp'; servers: string; routes: Record<string, string> } } {
+type WispNet = { kind: 'net'; backend: { kind: 'wisp'; servers: string; routes: Record<string, string> } };
+
+export function dockerNetSpec(origin: string): WispNet {
   const routes: Record<string, string> = {};
   for (const [name, r] of Object.entries(REGISTRIES)) routes[(r as { route: string }).route] = `${origin}/oci/${name}`;
   routes[NPM_ROUTE_HOST] = `${origin}/pkg/npm`;
   const servers = `${origin.replace(/^http/, 'ws')}/api/wisp`;
   return { kind: 'net', backend: { kind: 'wisp', servers, routes } };
+}
+
+/**
+ * The Linux Terminal's guest network: the Wisp relay (allowlist for `net-pkg`, any public
+ * web host for `net-web`), plus the npm route host so `npm` works through /pkg/npm.
+ */
+export function terminalNetSpec(origin: string, profile: 'net-pkg' | 'net-web'): WispNet {
+  const servers = `${origin.replace(/^http/, 'ws')}/api/${profile === 'net-web' ? 'wisp-web' : 'wisp'}`;
+  return { kind: 'net', backend: { kind: 'wisp', servers, routes: { [NPM_ROUTE_HOST]: `${origin}/pkg/npm` } } };
 }
 
 /**
@@ -152,6 +187,7 @@ export function dockerNetSpec(origin: string): { kind: 'net'; backend: { kind: '
  * (no `size`: the bundled template is large enough, measured in Task 4).
  */
 export function profileKernelOptions(profile: EngineProfile, env: { origin: string; coarsePointer: boolean }) {
+  if (profile === 'net-pkg' || profile === 'net-web') return { distro: UNKERNEL_IMAGE, net: terminalNetSpec(env.origin, profile) };
   if (profile !== 'docker') return { distro: UNKERNEL_IMAGE };
   return {
     distro: UNKERNEL_DOCKER_IMAGE,
@@ -161,7 +197,12 @@ export function profileKernelOptions(profile: EngineProfile, env: { origin: stri
   };
 }
 
-/** Options for a pty session: in /mnt/io, as root on the docker profile (buildah needs it). */
+/** Whether the profile's shell and runner are root: docker (buildah) and the networked terminal (apk). */
+export function profileIsRoot(profile: EngineProfile): boolean {
+  return profile !== 'default';
+}
+
+/** Options for a pty session: in /mnt/io, as root where profileIsRoot says so. */
 export function shellSpawnOptions(profile: EngineProfile, size?: { cols: number; rows: number }): { cwd: string; user?: string; cols?: number; rows?: number } {
-  return { cwd: '/mnt/io', ...(profile === 'docker' ? { user: 'root' } : {}), ...size };
+  return { cwd: '/mnt/io', ...(profileIsRoot(profile) ? { user: 'root' } : {}), ...size };
 }

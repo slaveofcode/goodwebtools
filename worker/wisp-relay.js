@@ -3,6 +3,10 @@
 // engine carries the guest's TCP over a WebSocket speaking Wisp; this is the
 // server side. It only ever connects to hostnames on the build allowlist
 // (TCP, ports 443 and 80), so it cannot be used as an open proxy.
+// The Linux Terminal's opt-in "open web" mode (/api/wisp-web) is the exception: any
+// public hostname or public IPv4 address, still TCP on 80/443 only, never local or
+// private names, with a smaller per-session byte cap and its own kill switch
+// (TERMINAL_WEB=off).
 
 import { isAllowedHost } from './build-allowlist.js';
 import { pausedGate, rateLimitGate } from './relay-gates.js';
@@ -63,15 +67,55 @@ const continuePacket = (streamId, buffer) => {
 const closePacket = (streamId, reason) =>
   encodeWispPacket(WISP.CLOSE, streamId, Uint8Array.of(reason));
 
+/** Open web: bytes one session may move before it is ended. */
+export const WEB_MAX_BYTES = 512 * 1024 * 1024;
+
+const LABEL = /^(?!-)[a-z0-9-]{1,63}(?<!-)$/;
+const LOCAL_SUFFIXES = ['localhost', 'local', 'internal', 'lan', 'home', 'corp', 'intranet', 'private', 'home.arpa', 'arpa', 'test', 'invalid', 'example'];
+
+/** True for a dotted-quad IPv4 in a public range (no leading zeros). */
+function isPublicIPv4(host) {
+  const parts = host.split('.');
+  if (parts.length !== 4 || !parts.every((p) => /^(0|[1-9]\d{0,2})$/.test(p) && Number(p) <= 255)) return false;
+  const [a, b] = parts.map(Number);
+  if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
+  if (a === 100 && b >= 64 && b <= 127) return false; // CGNAT
+  if (a === 169 && b === 254) return false; // link-local, cloud metadata
+  if (a === 172 && b >= 16 && b <= 31) return false;
+  if (a === 192 && b === 168) return false;
+  if (a === 192 && b === 0) return false;
+  if (a === 198 && (b === 18 || b === 19)) return false;
+  return true;
+}
+
 /**
- * Policy for a CONNECT request.
+ * Open-web host check: a public DNS name with at least two labels and no local or
+ * reserved suffix, or a public IPv4 literal. IPv6 literals are refused.
+ * @param {string} name
+ */
+export function isPublicWebHost(name) {
+  if (typeof name !== 'string') return false;
+  let host = name.toLowerCase();
+  if (host.endsWith('.')) host = host.slice(0, -1);
+  if (!host || host.length > 253 || host.includes(':') || host.includes('[')) return false;
+  if (/^[\d.]+$/.test(host)) return isPublicIPv4(host);
+  const labels = host.split('.');
+  if (labels.length < 2 || !labels.every((l) => LABEL.test(l))) return false;
+  if (/^\d+$/.test(labels[labels.length - 1])) return false;
+  return !LOCAL_SUFFIXES.some((s) => host === s || host.endsWith(`.${s}`));
+}
+
+/**
+ * Policy for a CONNECT request: the build allowlist, or (policy 'web') any public host.
  * @param {{ streamType: number; port: number; hostname: string }} req
+ * @param {'allowlist' | 'web'} [policy]
  * @returns {{ ok: true } | { ok: false; reason: number }}
  */
-export function checkConnect({ streamType, port, hostname }) {
+export function checkConnect({ streamType, port, hostname }, policy = 'allowlist') {
   if (streamType !== 1) return { ok: false, reason: REASON.FORBIDDEN };
   if (!ALLOWED_PORTS.has(port)) return { ok: false, reason: REASON.FORBIDDEN };
-  if (!isAllowedHost(hostname)) return { ok: false, reason: REASON.FORBIDDEN };
+  const allowed = policy === 'web' ? isPublicWebHost(hostname) : isAllowedHost(hostname);
+  if (!allowed) return { ok: false, reason: REASON.FORBIDDEN };
   return { ok: true };
 }
 
@@ -83,9 +127,10 @@ export function checkConnect({ streamType, port, hostname }) {
  *   limits?: Partial<typeof LIMITS>,
  *   onEnd?: () => void,
  *   now?: () => number,
+ *   policy?: 'allowlist' | 'web',
  * }} opts
  */
-export function createWispSession({ send, connect, limits = {}, onEnd = () => {}, now = Date.now }) {
+export function createWispSession({ send, connect, limits = {}, onEnd = () => {}, now = Date.now, policy = 'allowlist' }) {
   const lim = { ...LIMITS, ...limits };
   /** @type {Map<number, any>} */
   const streams = new Map();
@@ -201,7 +246,7 @@ export function createWispSession({ send, connect, limits = {}, onEnd = () => {}
     const port = dv.getUint16(1, true);
     let hostname;
     try { hostname = dec.decode(payload.subarray(3)); } catch { safeSend(closePacket(id, REASON.INVALID)); return; }
-    const verdict = checkConnect({ streamType, port, hostname });
+    const verdict = checkConnect({ streamType, port, hostname }, policy);
     if (!verdict.ok) { safeSend(closePacket(id, verdict.reason)); return; }
     if (streams.size >= lim.maxStreams && !evictIdle()) { safeSend(closePacket(id, REASON.THROTTLED)); return; }
     open(id, hostname.toLowerCase().replace(/\.$/, ''), port);
@@ -271,10 +316,11 @@ async function defaultConnect() {
  * @param {Request} request
  * @param {any} env
  * @param {any} _ctx
- * @param {{ connect?: (hostname: string, port: number) => any, limits?: Partial<typeof LIMITS> }} [opts]
+ * @param {{ connect?: (hostname: string, port: number) => any, limits?: Partial<typeof LIMITS>, policy?: 'allowlist' | 'web' }} [opts]
  */
 export async function handleWisp(request, env, _ctx, opts = {}) {
-  const paused = pausedGate(env);
+  const web = opts.policy === 'web';
+  const paused = pausedGate(env) ?? (web && env?.TERMINAL_WEB === 'off' ? pausedGate({ BUILD_RELAY: 'off' }) : null);
   if (paused) return paused;
   if (request.headers.get('Upgrade') !== 'websocket') {
     return new Response('Expected WebSocket', { status: 426 });
@@ -295,7 +341,8 @@ export async function handleWisp(request, env, _ctx, opts = {}) {
   const session = createWispSession({
     send: (b) => server.send(b),
     connect,
-    limits: opts.limits,
+    limits: web ? { maxBytes: WEB_MAX_BYTES, ...opts.limits } : opts.limits,
+    policy: web ? 'web' : 'allowlist',
     onEnd: () => { try { server.close(1000, 'done'); } catch { /* already closed */ } },
   });
   server.addEventListener('message', (e) => {

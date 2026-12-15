@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PROGRAMS, TERMINAL_COPY, bootPercent } from './linux-terminal.lib';
+import { PROGRAMS, TERMINAL_COPY, bootPercent, needsOfflineHint, needsBlockedHint, NETWORKS, DEFAULT_NETWORK, networkProfile, storedNetwork, PACKAGE_SOURCES } from './linux-terminal.lib';
 
 describe('linux-terminal program list', () => {
   const packages = readFileSync('scripts/unkernel/packages.txt', 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
@@ -24,5 +24,69 @@ describe('bootPercent', () => {
     expect(bootPercent({ loaded: 5 })).toBeNull();
     expect(bootPercent({ loaded: 50, total: 200 })).toBe(25);
     expect(bootPercent({ loaded: 300, total: 200 })).toBe(100);
+  });
+});
+
+describe('needsOfflineHint', () => {
+  it('spots apk and the curl stand-in failing for lack of internet', () => {
+    expect(needsOfflineHint('WARNING: updating and opening https://dl-cdn.alpinelinux.org/x: DNS: transient error (try again later)')).toBe(true);
+    expect(needsOfflineHint('ERROR: unable to select packages:\r\n  curl (no such package):')).toBe(true);
+    expect(needsOfflineHint('curl: no -L needs the real curl, and apk add curl failed')).toBe(true);
+    expect(needsOfflineHint('wget: bad address \'example.com\'')).toBe(true);
+  });
+  it('ignores ordinary output', () => {
+    expect(needsOfflineHint('/mnt/io # ls\r\ntest.txt')).toBe(false);
+  });
+});
+
+describe('offline copy', () => {
+  it('has a start banner and a hint in both languages', () => {
+    for (const lang of ['en', 'id'] as const) {
+      expect(TERMINAL_COPY[lang].net.off.banner).toMatch(/apk/);
+      expect(TERMINAL_COPY[lang].offlineHint).toMatch(/apk/);
+    }
+  });
+});
+
+describe('terminal network', () => {
+  it('offers Off, Package sources and Open web, with Package sources the default', () => {
+    expect(NETWORKS).toEqual(['off', 'packages', 'web']);
+    expect(DEFAULT_NETWORK).toBe('packages');
+    expect(networkProfile('off')).toBe('default');
+    expect(networkProfile('packages')).toBe('net-pkg');
+    expect(networkProfile('web')).toBe('net-web');
+  });
+  it('remembers Off and Package sources, never Open web', () => {
+    expect(storedNetwork('off')).toBe('off');
+    expect(storedNetwork('packages')).toBe('packages');
+    expect(storedNetwork('web')).toBe('packages');
+    expect(storedNetwork(null)).toBe('packages');
+    expect(storedNetwork('junk')).toBe('packages');
+  });
+  it('package sources are commands for apk, pip and npm', () => {
+    const cmds = PACKAGE_SOURCES.map(s => s.command).join('\n');
+    expect(cmds).toMatch(/@edge https:\/\/dl-cdn\.alpinelinux\.org\/alpine\/edge\/main/);
+    expect(cmds).toMatch(/@testing https:\/\/dl-cdn\.alpinelinux\.org\/alpine\/edge\/testing/);
+    expect(cmds).toMatch(/apk add py3-pip/);
+    expect(cmds).toMatch(/npm config set registry http:\/\/registry\.npmjs\.org\.pkg\.gwt\//);
+    for (const s of PACKAGE_SOURCES) expect(s.command).not.toMatch(/\n/);
+  });
+  it('has copy for each network in both languages, without "alat"', () => {
+    for (const lang of ['en', 'id'] as const) {
+      const c = TERMINAL_COPY[lang];
+      for (const n of NETWORKS) {
+        expect(c.net[n].label).toBeTruthy();
+        expect(c.net[n].notice).toBeTruthy();
+        expect(c.net[n].banner).toBeTruthy();
+      }
+      for (const s of PACKAGE_SOURCES) expect(c.source[s.id]).toBeTruthy();
+      expect(JSON.stringify(c)).not.toMatch(/\balat\b/i);
+    }
+    expect(TERMINAL_COPY.en.net.off.notice).toBe(TERMINAL_COPY.en.noInternet);
+  });
+  it('the blocked-host hint fires on a reset from the package relay only', () => {
+    expect(needsBlockedHint('curl: (56) Recv failure: Connection reset by peer')).toBe(true);
+    expect(needsBlockedHint('wget: error getting response: Connection reset by peer')).toBe(true);
+    expect(needsBlockedHint('fetch https://dl-cdn.alpinelinux.org/alpine/v3.24/main OK')).toBe(false);
   });
 });

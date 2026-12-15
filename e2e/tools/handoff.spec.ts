@@ -27,7 +27,8 @@ test('an image handed over by the extension loads into Image Compress', async ({
   await fakeExtension(page, { 'img-0001-abcd': { kind: 'file', name: 'from-web.png', type: 'image/png', base64: tinyPng() } });
   await page.goto('/tools/image-compress#gwt-handoff=img-0001-abcd');
   await expect(page.getByText('from-web.png')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('button', { name: 'Compress', exact: true })).toBeEnabled();
+  // The compressed result appears on its own once the image is in.
+  await expect(page.getByAltText('Result preview')).toBeVisible({ timeout: 30_000 });
   // The single-use id is removed from the address bar.
   expect(new URL(page.url()).hash).toBe('');
 });

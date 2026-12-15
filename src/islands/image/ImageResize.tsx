@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLivePreview } from '@/hooks/useLivePreview';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -20,10 +21,7 @@ const TR: Record<Lang, {
   height: string;
   lockAspect: string;
   reset: string;
-  resizing: string;
-  resize: string;
   clear: string;
-  failed: string;
 }> = {
   en: {
     dropTitle: 'Drop an image or click to browse',
@@ -36,10 +34,7 @@ const TR: Record<Lang, {
     height: 'Height',
     lockAspect: 'Lock aspect ratio',
     reset: 'Reset',
-    resizing: 'Resizing…',
-    resize: 'Resize',
     clear: 'Clear',
-    failed: 'Resize failed',
   },
   id: {
     dropTitle: 'Jatuhkan gambar atau klik untuk menelusuri',
@@ -52,10 +47,7 @@ const TR: Record<Lang, {
     height: 'Tinggi',
     lockAspect: 'Kunci rasio aspek',
     reset: 'Atur ulang',
-    resizing: 'Mengubah ukuran…',
-    resize: 'Ubah ukuran',
     clear: 'Bersihkan',
-    failed: 'Perubahan ukuran gagal',
   },
 };
 
@@ -74,9 +66,7 @@ export default function ImageResize({ lang = 'en' }: { lang?: Lang }) {
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
   const [lock, setLock] = useState(true);
-  const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [readError, setReadError] = useState('');
 
   const drag = useRef<{ x: number; y: number; w: number; h: number } | null>(null);
 
@@ -85,8 +75,7 @@ export default function ImageResize({ lang = 'en' }: { lang?: Lang }) {
   const onDrop = async (files: File[]) => {
     const image = files.find(f => f.type.startsWith('image/'));
     if (!image) return;
-    setError('');
-    setResult(null);
+    setReadError('');
     setFile(image);
     setSrcUrl(prev => {
       if (prev) URL.revokeObjectURL(prev);
@@ -100,7 +89,7 @@ export default function ImageResize({ lang = 'en' }: { lang?: Lang }) {
       setHeight(bitmap.height);
       bitmap.close?.();
     } catch {
-      setError(t.couldNotRead);
+      setReadError(t.couldNotRead);
       setFile(null);
     }
   };
@@ -151,25 +140,21 @@ export default function ImageResize({ lang = 'en' }: { lang?: Lang }) {
     : `resized.${fmt.ext}`;
   const scalePct = orig ? Math.round((width / orig.w) * 100) : 100;
 
-  const run = async () => {
-    if (!file || width < 1 || height < 1) return;
-    setBusy(true);
-    setError('');
-    setResult(null);
-    try {
-      const { blob } = await processImage(file, {
-        mimeType: fmt.mime,
-        quality: fmt.mime === 'image/png' ? undefined : 0.92,
-        width,
-        height,
-      });
-      setResult(blob);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.failed);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // The output follows the size (typed or dragged), debounced so a drag encodes once it pauses.
+  const live = useLivePreview(
+    file && orig && width >= 1 && height >= 1
+      ? async () => (await processImage(file, {
+          mimeType: fmt.mime,
+          quality: fmt.mime === 'image/png' ? undefined : 0.92,
+          width,
+          height,
+        })).blob
+      : null,
+    [file, orig, width, height, fmt.mime],
+    { delay: 300 },
+  );
+  const { result, busy } = live;
+  const error = readError || live.error;
 
   return (
     <div className="space-y-4">
@@ -256,16 +241,13 @@ export default function ImageResize({ lang = 'en' }: { lang?: Lang }) {
       )}
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={run} disabled={!file || busy}>
-          {busy ? t.resizing : t.resize}
-        </Button>
-        <Button variant="ghost" onClick={() => { setFile(null); setSrcUrl(''); setOrig(null); setResult(null); setError(''); }}>
+        <Button variant="ghost" onClick={() => { setFile(null); setSrcUrl(''); setOrig(null); setReadError(''); }}>
           {t.clear}
         </Button>
       </div>
 
       {error && <Alert variant="error">{error}</Alert>}
-      {result && <ImageResult blob={result} filename={outName} originalSize={file?.size} />}
+      {result && <ImageResult blob={result} filename={outName} originalSize={file?.size} updating={busy} />}
     </div>
   );
 }
