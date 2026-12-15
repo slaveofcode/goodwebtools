@@ -3189,6 +3189,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "What are ping and jitter?", a: "Ping (latency) is how long a message takes to the server and back; jitter is how much that time varies. Low values matter most for video calls and games." },
     ],
   },
+  'screen-share': {
+    title: 'Free Screen Share Tool — Share Your Screen by Link',
+    description: 'Share your screen with one person from the browser: send a link, check the same code on both sides, and allow them in. Peer-to-peer, no install, no sign-up.',
+    intro: 'This free screen share tool shows your screen, a window or one tab to one viewer, straight from the browser. You send a link; when the viewer opens it you both see the same six-digit code, and nothing is shown until you allow them. The picture travels directly between the two browsers over WebRTC and never passes through our server. The viewer can only watch and chat; they can’t control your computer.',
+    howTo: [
+      'Read the safety note, then click Share my screen and pick a screen, window or tab.',
+      'Copy the link and send it to the person who should see your screen.',
+      'When they open it, ask them to read the code on their screen and click Allow viewing only if it matches yours.',
+      'Chat while you share, and click Stop sharing (or the browser’s own stop button) to end. A session ends by itself after two hours.',
+    ],
+    faqs: [
+      { q: 'Can the viewer control my computer?', a: 'Not your computer. By default the viewer only sees what you picked and can chat. With the GoodWebTools browser extension you can share one browser tab instead and, if you choose, let them click and type in that tab only; you can take control back at any time, or press Esc twice in the tab.' },
+      { q: 'What is the verification code for?', a: 'Each browser makes the code from both sides’ encryption keys. If the codes match, the two of you are connected directly with nobody in between, not even our server. If they differ, decline.' },
+      { q: 'Does my screen go through your server?', a: 'No. A small signaling server only introduces the two browsers (a few kilobytes). The screen travels directly, peer-to-peer. On very strict networks you can add your own TURN server under Advanced connection settings.' },
+      { q: 'Someone on the phone asked me to share my screen. Should I?', a: 'Only if you know them and you started the conversation. Banks, support desks and GoodWebTools never ask you to share your screen; scammers often do.' },
+      { q: 'Which browsers work?', a: 'Sharing works in Chrome, Edge and Firefox on a computer; Safari on a Mac also works. Phones can view a shared screen but most can’t share their own from the browser.' },
+    ],
+  },
   'video-call': {
     title: 'Free Video Call Tool — P2P, No Sign-Up',
     description: 'A free peer-to-peer video call tool with screen sharing and chat. Media travels directly between devices and never passes through a server — no sign-up.',
@@ -7084,6 +7102,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kenapa hasilnya lebih rendah dari paket saya?", a: "Sinyal Wi-Fi, perangkat lain yang memakai koneksi, dan jam pemakaian memengaruhinya. Tes lewat kabel atau dekat router menunjukkan kecepatan jalur yang sebenarnya." },
       { q: "Berapa kuota yang terpakai?", a: "Sekitar 12 MB untuk tes cepat dan sekitar 116 MB untuk tes lengkap — perhatikan bila memakai kuota seluler." },
       { q: "Apa itu ping dan jitter?", a: "Ping (latensi) adalah waktu pesan ke server dan kembali; jitter adalah seberapa besar waktu itu berubah-ubah. Nilai yang rendah paling penting untuk panggilan video dan game." },
+    ],
+  },
+  'screen-share': {
+    title: 'Tool Berbagi Layar Gratis — Bagikan Layar lewat Tautan',
+    description: 'Bagikan layar Anda ke satu orang dari browser: kirim tautan, cocokkan kode yang sama di kedua sisi, lalu izinkan. Peer-to-peer, tanpa instal, tanpa daftar.',
+    intro: 'Tool berbagi layar gratis ini menampilkan layar, jendela, atau satu tab Anda kepada satu penonton, langsung dari browser. Anda mengirim tautan; saat penonton membukanya, kalian berdua melihat kode enam angka yang sama, dan tidak ada yang ditampilkan sampai Anda mengizinkan. Gambar dikirim langsung antar kedua browser melalui WebRTC dan tidak pernah melewati server kami. Penonton hanya bisa melihat dan chat; mereka tidak bisa mengendalikan komputer Anda.',
+    howTo: [
+      'Baca catatan keamanan, lalu klik Bagikan layar saya dan pilih layar, jendela, atau tab.',
+      'Salin tautan dan kirim ke orang yang perlu melihat layar Anda.',
+      'Saat mereka membukanya, minta mereka membacakan kode di layar mereka dan klik Izinkan melihat hanya jika kodenya sama dengan milik Anda.',
+      'Chat selama berbagi, lalu klik Berhenti berbagi (atau tombol berhenti dari browser) untuk mengakhiri. Sesi berakhir otomatis setelah dua jam.',
+    ],
+    faqs: [
+      { q: 'Bisakah penonton mengendalikan komputer saya?', a: 'Tidak untuk komputer Anda. Secara bawaan penonton hanya melihat yang Anda pilih dan bisa chat. Dengan ekstensi browser GoodWebTools Anda bisa membagikan satu tab browser dan, jika mau, mengizinkan mereka klik dan mengetik hanya di tab itu; Anda bisa mengambil kembali kendali kapan saja, atau tekan Esc dua kali di tab itu.' },
+      { q: 'Untuk apa kode verifikasi?', a: 'Setiap browser membuat kode dari kunci enkripsi kedua sisi. Jika kodenya sama, kalian terhubung langsung tanpa pihak lain di tengah, termasuk server kami. Jika berbeda, tolak.' },
+      { q: 'Apakah layar saya melewati server Anda?', a: 'Tidak. Signaling server kecil hanya mempertemukan kedua browser (beberapa kilobyte). Layar dikirim langsung, peer-to-peer. Di jaringan yang sangat ketat Anda bisa menambahkan server TURN sendiri di Pengaturan koneksi lanjutan.' },
+      { q: 'Seseorang di telepon meminta saya membagikan layar. Haruskah saya?', a: 'Hanya jika Anda mengenalnya dan Anda yang memulai percakapan. Bank, layanan bantuan, dan GoodWebTools tidak pernah meminta Anda membagikan layar; penipu sering melakukannya.' },
+      { q: 'Browser apa saja yang bisa?', a: 'Berbagi layar berfungsi di Chrome, Edge, dan Firefox di komputer; Safari di Mac juga bisa. Ponsel bisa melihat layar yang dibagikan, tetapi kebanyakan tidak bisa membagikan layarnya sendiri dari browser.' },
     ],
   },
   'video-call': {

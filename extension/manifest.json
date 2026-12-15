@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "__MSG_extDescription__",
   "minimum_chrome_version": "116",
   "icons": {
@@ -47,6 +47,13 @@
         "mac": "Alt+Shift+R"
       },
       "description": "__MSG_commandRecord__"
+    },
+    "stop-remote-control": {
+      "suggested_key": {
+        "default": "Alt+Shift+X",
+        "mac": "Alt+Shift+X"
+      },
+      "description": "__MSG_commandRemoteStop__"
     }
   },
   "content_scripts": [

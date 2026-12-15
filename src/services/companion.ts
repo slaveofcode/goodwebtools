@@ -98,3 +98,39 @@ export function requestHandoff(id: string, timeout = 5000): Promise<HandoffPaylo
     window.postMessage({ source: PAGE, type: 'handoff-get', id: reqId, handoffId: id }, window.location.origin);
   });
 }
+
+// --- Remote tab (Screen Share) ---------------------------------------------------
+// The sharer's page asks the extension to wait for a tab; the sharer then picks
+// the tab from the extension's popup. See extension/lib/remote.js.
+
+export type RemoteEvent =
+  | { type: 'remote-stream'; streamId: string; title: string }
+  | { type: 'remote-revoked'; reason?: string }
+  | { type: 'remote-ended'; reason?: string };
+
+/** Listen for Remote tab events from the extension; returns the unsubscribe function. */
+export function onRemoteEvents(cb: (e: RemoteEvent) => void): () => void {
+  const onMsg = (e: MessageEvent) => {
+    if (e.source !== window) return;
+    const d = e.data;
+    if (!d || d.source !== EXT) return;
+    if (d.type === 'remote-stream' && typeof d.streamId === 'string') cb({ type: 'remote-stream', streamId: d.streamId, title: String(d.title ?? '') });
+    else if (d.type === 'remote-revoked' || d.type === 'remote-ended') cb({ type: d.type, reason: typeof d.reason === 'string' ? d.reason : undefined });
+  };
+  window.addEventListener('message', onMsg);
+  return () => window.removeEventListener('message', onMsg);
+}
+
+/** Send a Remote tab message to the extension (fire and forget). */
+export function remotePost(type: 'remote-wait' | 'remote-control' | 'remote-input' | 'remote-end', extra: Record<string, unknown> = {}): void {
+  if (typeof window === 'undefined') return;
+  window.postMessage({ source: PAGE, type, ...extra }, window.location.origin);
+}
+
+/** Open the tab the extension captured for this page. */
+export function tabStream(streamId: string): Promise<MediaStream> {
+  return navigator.mediaDevices.getUserMedia({
+    audio: false,
+    video: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } } as unknown as MediaTrackConstraints,
+  });
+}
