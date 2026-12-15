@@ -11,7 +11,10 @@ import { downloadService } from '@/services/download.service';
 import { checkInputSize, uniqueNames } from '@/services/unkernel/engine.lib';
 import type { EngineProgress, ShellSession, UnkernelEngine } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
-import { PROGRAMS, TERMINAL_COPY, bootPercent, needsOfflineHint } from '@/tools/dev/linux-terminal.lib';
+import {
+  DEFAULT_NETWORK, NETWORKS, NETWORK_STORAGE_KEY, PACKAGE_SOURCES, PROGRAMS, TERMINAL_COPY, bootPercent,
+  needsBlockedHint, needsOfflineHint, networkProfile, storedNetwork, type TerminalNetwork,
+} from '@/tools/dev/linux-terminal.lib';
 import type { Lang } from '@/i18n/config';
 
 type Phase = 'idle' | 'booting' | 'ready' | 'ended' | 'error';
@@ -30,6 +33,9 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
   const [files, setFiles] = useState<string[] | null>(null);
+  const [net, setNet] = useState<TerminalNetwork>(DEFAULT_NETWORK);
+  /** The network the next start boots with (read inside start, which outlives renders). */
+  const netRef = useRef<TerminalNetwork>(DEFAULT_NETWORK);
 
   const hostRef = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -82,7 +88,8 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
       bootAbort.current?.abort();
       const ac = new AbortController();
       bootAbort.current = ac;
-      const engine = await getEngine({ signal: ac.signal, onProgress: p => { if (id === gen.current) setProgress(p); } });
+      const n = netRef.current;
+      const engine = await getEngine({ profile: networkProfile(n), signal: ac.signal, onProgress: p => { if (id === gen.current) setProgress(p); } });
       if (id !== gen.current) {
         // Abandoned (unmount or reset) mid-boot: stop the VM unless a newer start
         // waits for, or already runs on, the same cached engine.
@@ -96,14 +103,16 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
         xt.onResize(({ cols, rows }) => shell.resize(cols, rows)),
       ];
       session.current = { engine, shell, dispose: () => subs.forEach(s => s.dispose()) };
-      // Say up front that there's no internet, and again (once) when a command fails for it.
+      // Say up front what the network allows, and once more when a command runs into its limit.
       const note = (text: string) => xt.write(`\x1b[2m${text}\x1b[0m\r\n`);
-      note(t.banner);
+      note(t.net[n].banner);
+      const hintFor = n === 'off' ? needsOfflineHint : n === 'packages' ? needsBlockedHint : null;
+      const hintText = n === 'off' ? t.offlineHint : t.blockedHint;
       void (async () => {
         const reader = shell.output.getReader();
         const dec = new TextDecoder();
         let recent = '';
-        let hinted = false;
+        let hinted = !hintFor;
         try {
           for (;;) {
             const { done, value } = await reader.read();
@@ -111,7 +120,7 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
             xt.write(value);
             if (hinted) continue;
             recent = (recent + dec.decode(value, { stream: true })).slice(-400);
-            if (needsOfflineHint(recent)) { hinted = true; xt.write('\r\n'); note(t.offlineHint); }
+            if (hintFor?.(recent)) { hinted = true; xt.write('\r\n'); note(hintText); }
           }
         } catch { /* the pty went away; treated like an exit */ }
         if (id === gen.current) setPhase('ended');
@@ -143,6 +152,30 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
     await teardown();
     term.current?.term.reset();
     await start();
+  };
+
+  useEffect(() => {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(NETWORK_STORAGE_KEY); } catch { /* storage blocked */ }
+    const n = storedNetwork(saved);
+    netRef.current = n;
+    setNet(n);
+  }, []);
+
+  /** Switch the network; a running (or booting) Linux restarts with it. */
+  const chooseNetwork = (n: TerminalNetwork) => {
+    if (n === netRef.current) return;
+    netRef.current = n;
+    setNet(n);
+    if (n !== 'web') { try { localStorage.setItem(NETWORK_STORAGE_KEY, n); } catch { /* storage blocked */ } }
+    if (phase !== 'idle') void reset();
+  };
+
+  const typeCommand = (command: string) => {
+    const s = session.current;
+    if (!s) return;
+    void s.shell.write(command + '\r').catch(() => {});
+    term.current?.term.focus();
   };
 
   useEffect(() => () => {
@@ -191,8 +224,22 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
   return (
     <div className="space-y-4">
       <UnkernelInfo lang={lang} toolId="linux-terminal" />
+      <fieldset className="space-y-2 border-2 border-border p-3" data-testid="terminal-network">
+        <legend className="px-1 text-sm font-bold">{t.network}</legend>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          {NETWORKS.map(n => (
+            <label key={n} className="inline-flex cursor-pointer items-center gap-2 text-sm">
+              <input type="radio" name="terminal-network" value={n} checked={net === n}
+                disabled={phase === 'booting'} onChange={() => chooseNetwork(n)} />
+              {t.net[n].label}
+            </label>
+          ))}
+        </div>
+        {net === 'web' && <p className="border-l-4 border-accent pl-2 text-sm" role="note">{t.webWarning}</p>}
+      </fieldset>
+
       <div className="space-y-1 text-sm">
-        <p>{t.noInternet}</p>
+        <p>{t.net[net].notice}</p>
         <p className="font-bold">{t.programs}:</p>
         <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs opacity-80" data-testid="programs">
           {PROGRAMS.map(p => <li key={p.name}>{p.name}</li>)}
@@ -228,6 +275,18 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
           <RotateCcw className="h-4 w-4" aria-hidden="true" />{t.reset}
         </Button>
       </div>
+
+      {net !== 'off' && (
+        <div className="space-y-1">
+          <div role="group" aria-label={t.sources} className="flex flex-wrap gap-2">
+            {PACKAGE_SOURCES.map(src => (
+              <Button key={src.id} variant="secondary" disabled={phase !== 'ready'} title={src.command}
+                onClick={() => typeCommand(src.command)}>{t.source[src.id]}</Button>
+            ))}
+          </div>
+          <p className="text-xs opacity-70">{t.sourcesHelp}</p>
+        </div>
+      )}
 
       <div className="relative h-[60vh] min-h-[320px] border-2 border-border bg-black p-2" role="region" aria-label={t.terminal}>
         <div ref={hostRef} className="h-full w-full" data-testid="terminal" />

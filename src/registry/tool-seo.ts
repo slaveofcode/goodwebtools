@@ -692,8 +692,8 @@ const en: Record<string, ToolSeoContent> = {
   },
   'linux-terminal': {
     title: 'Linux Terminal Online — Alpine Linux in Your Browser, Free',
-    description: 'Run a real Alpine Linux shell in a browser tab: Python, BusyBox, OpenSSL, GnuPG, pandoc and more. No internet inside the terminal, no account, and your files stay on your device.',
-    intro: 'Linux Terminal boots a real Alpine Linux system inside your browser tab with unkernel, Linux compiled to WebAssembly. You get a root shell with BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip and more, ready for quick experiments, learning shell commands or processing a file without installing anything. Upload files into /mnt/io, work on them in the shell, then download the results. The system has no internet access, and nothing you do leaves your device. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari.',
+    description: 'Run a real Alpine Linux shell in a browser tab: Python, BusyBox, OpenSSL, GnuPG, pandoc and more, plus apk, pip and npm to install packages. No account, and your files stay on your device.',
+    intro: 'Linux Terminal boots a real Alpine Linux system inside your browser tab with unkernel, Linux compiled to WebAssembly. You get a root shell with BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip and more, ready for quick experiments, learning shell commands or processing a file without installing anything. Upload files into /mnt/io, work on them in the shell, then download the results. A Network setting decides what Linux can reach: Off, Package sources (apk update and apk add, pip, npm and GitHub, the default) or Open web (any public website over HTTP and HTTPS). Your files stay on your device. This tool is in beta and needs a recent Chrome, Edge, Firefox or Safari.',
     howTo: [
       'Press Start Linux and wait for the system to boot (the first start downloads it once).',
       'Type commands in the terminal; the shell starts in /mnt/io.',
@@ -702,7 +702,7 @@ const en: Record<string, ToolSeoContent> = {
     ],
     faqs: [
       { q: 'Is my file uploaded?', a: 'No. Upload only copies the file into the Linux system running in your browser tab. Nothing is sent to a server, and everything is cleared when you leave the page.' },
-      { q: 'Can I install packages or use the internet?', a: 'No. The terminal has no network access, so apk, pip and curl can’t download anything. The programs listed on the page are already installed.' },
+      { q: 'Can I install packages or use the internet?', a: 'Yes. With Network set to Package sources (the default), apk update and apk add work, and the buttons on the page add Alpine edge or testing and set up pip or npm. Choose Open web to reach any public website with curl or wget, or Off for no network at all. Private and local addresses are always blocked.' },
       { q: 'Is it a real Linux?', a: 'Yes. It runs the real Linux kernel, compiled to WebAssembly, with an Alpine Linux system on top. Programs are the normal Alpine builds.' },
     ],
   },
@@ -4589,8 +4589,8 @@ const id: Record<string, ToolSeoContent> = {
   },
   'linux-terminal': {
     title: 'Terminal Linux Online — Alpine Linux di Browser, Gratis',
-    description: 'Jalankan shell Alpine Linux sungguhan di tab browser: Python, BusyBox, OpenSSL, GnuPG, pandoc, dan lainnya. Tidak ada internet di dalam terminal, tanpa akun, dan file Anda tetap di perangkat Anda.',
-    intro: 'Terminal Linux menyalakan sistem Alpine Linux sungguhan di dalam tab browser Anda dengan unkernel, yaitu Linux yang dikompilasi ke WebAssembly. Anda mendapat shell root dengan BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip, dan lainnya, siap untuk eksperimen cepat, belajar perintah shell, atau mengolah file tanpa memasang apa pun. Unggah file ke /mnt/io, olah di shell, lalu unduh hasilnya. Sistem ini tidak punya akses internet, dan tidak ada yang keluar dari perangkat Anda. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru.',
+    description: 'Jalankan shell Alpine Linux sungguhan di tab browser: Python, BusyBox, OpenSSL, GnuPG, pandoc, dan lainnya, plus apk, pip, dan npm untuk memasang paket. Tanpa akun, dan file Anda tetap di perangkat Anda.',
+    intro: 'Terminal Linux menyalakan sistem Alpine Linux sungguhan di dalam tab browser Anda dengan unkernel, yaitu Linux yang dikompilasi ke WebAssembly. Anda mendapat shell root dengan BusyBox, Python 3, OpenSSL, GnuPG, pandoc, Ghostscript, 7-Zip, dan lainnya, siap untuk eksperimen cepat, belajar perintah shell, atau mengolah file tanpa memasang apa pun. Unggah file ke /mnt/io, olah di shell, lalu unduh hasilnya. Pengaturan Jaringan menentukan apa yang bisa dijangkau Linux: Mati, Sumber paket (apk update dan apk add, pip, npm, dan GitHub, bawaannya) atau Web terbuka (situs web publik mana pun lewat HTTP dan HTTPS). File Anda tetap di perangkat Anda. Tool ini masih beta dan butuh Chrome, Edge, Firefox, atau Safari versi terbaru.',
     howTo: [
       'Tekan Mulai Linux dan tunggu sistem menyala (start pertama mengunduhnya sekali).',
       'Ketik perintah di terminal; shell dimulai di /mnt/io.',
@@ -4599,7 +4599,7 @@ const id: Record<string, ToolSeoContent> = {
     ],
     faqs: [
       { q: 'Apakah file saya diunggah?', a: 'Tidak. Unggah hanya menyalin file ke sistem Linux yang berjalan di tab browser Anda. Tidak ada yang dikirim ke server, dan semuanya dihapus saat Anda meninggalkan halaman.' },
-      { q: 'Bisakah memasang paket atau memakai internet?', a: 'Tidak. Terminal tidak punya akses jaringan, jadi apk, pip, dan curl tidak bisa mengunduh apa pun. Program yang tercantum di halaman sudah terpasang.' },
+      { q: 'Bisakah memasang paket atau memakai internet?', a: 'Bisa. Dengan Jaringan diatur ke Sumber paket (bawaannya), apk update dan apk add berfungsi, dan tombol di halaman menambahkan Alpine edge atau testing serta menyiapkan pip atau npm. Pilih Web terbuka untuk menjangkau situs web publik mana pun dengan curl atau wget, atau Mati agar tanpa jaringan sama sekali. Alamat privat dan lokal selalu diblokir.' },
       { q: 'Apakah ini Linux sungguhan?', a: 'Ya. Yang berjalan adalah kernel Linux asli yang dikompilasi ke WebAssembly, dengan sistem Alpine Linux di atasnya. Programnya adalah build Alpine biasa.' },
     ],
   },

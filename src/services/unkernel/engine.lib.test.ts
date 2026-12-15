@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, keepEngineOnSwap, quickSupport, anySignal, dockerNetSpec, profileKernelOptions, shellSpawnOptions } from './engine.lib';
+import { stderrTail, checkInputSize, safeName, uniqueNames, walkFiles, ENGINE_TOOL_IDS, isEngineToolPath, keepEngineOnSwap, quickSupport, anySignal, dockerNetSpec, profileKernelOptions, shellSpawnOptions, terminalNetSpec, engineKey, parseEngineKey } from './engine.lib';
 import { UNKERNEL_IMAGE, UNKERNEL_DOCKER_IMAGE } from './image';
 import { tools } from '@/registry/tools';
 
@@ -197,5 +197,36 @@ describe('shellSpawnOptions', () => {
     const o = shellSpawnOptions('default');
     expect(o).toEqual({ cwd: '/mnt/io' });
     expect('user' in o).toBe(false);
+  });
+});
+
+describe('terminal network profiles', () => {
+  const env = { origin: 'https://goodwebtools.com', coarsePointer: false };
+  it('package sources use the allowlist relay; open web uses /api/wisp-web; both route npm', () => {
+    expect(terminalNetSpec(env.origin, 'net-pkg').backend.servers).toBe('wss://goodwebtools.com/api/wisp');
+    expect(terminalNetSpec(env.origin, 'net-web').backend.servers).toBe('wss://goodwebtools.com/api/wisp-web');
+    expect(terminalNetSpec(env.origin, 'net-pkg').backend.routes['registry.npmjs.org.pkg.gwt']).toBe('https://goodwebtools.com/pkg/npm');
+  });
+  it('boots the gwt-1 image with the matching network', () => {
+    expect(profileKernelOptions('net-pkg', env)).toEqual({ distro: UNKERNEL_IMAGE, net: terminalNetSpec(env.origin, 'net-pkg') });
+    expect(profileKernelOptions('net-web', env)).toEqual({ distro: UNKERNEL_IMAGE, net: terminalNetSpec(env.origin, 'net-web') });
+  });
+  it('gives a root shell when the network is on (apk needs it)', () => {
+    expect(shellSpawnOptions('net-pkg')).toEqual({ cwd: '/mnt/io', user: 'root' });
+    expect(shellSpawnOptions('net-web').user).toBe('root');
+    expect(shellSpawnOptions('default').user).toBeUndefined();
+  });
+  it('pool keys round-trip, and the default key is unchanged', () => {
+    expect(engineKey({ profile: 'default', serial: true, usb: false })).toBe('s');
+    expect(engineKey({ profile: 'docker', serial: false, usb: false })).toBe('docker:');
+    expect(engineKey({ profile: 'net-web', serial: false, usb: false })).toBe('net-web:');
+    for (const k of ['', 'su', 'docker:', 'net-pkg:', 'net-web:s']) expect(engineKey(parseEngineKey(k))).toBe(k);
+    expect(parseEngineKey('net-pkg:').profile).toBe('net-pkg');
+  });
+  it('a networked terminal engine lives only on the Linux Terminal page', () => {
+    expect(keepEngineOnSwap('net-pkg:', '/tools/linux-terminal/')).toBe(true);
+    expect(keepEngineOnSwap('net-web:', '/id/tools/linux-terminal')).toBe(true);
+    expect(keepEngineOnSwap('net-pkg:', '/tools/gpg-tool/')).toBe(false);
+    expect(keepEngineOnSwap('net-web:', '/tools/dockerfile-build/')).toBe(false);
   });
 });

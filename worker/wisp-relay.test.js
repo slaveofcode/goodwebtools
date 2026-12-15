@@ -39,7 +39,7 @@ function fakeConnect({ failFor } = {}) {
 function harness(opts = {}) {
   const sent = [];
   const fc = fakeConnect(opts);
-  const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: fc.connect, limits: opts.limits });
+  const session = createWispSession({ send: (b) => sent.push(parseWispPacket(b)), connect: fc.connect, limits: opts.limits, policy: opts.policy });
   return { sent, session, ...fc };
 }
 
@@ -68,6 +68,29 @@ describe('checkConnect', () => {
   it('allows allowlisted hosts on 443 and 80', () => {
     expect(ok('deb.debian.org', 443)).toEqual({ ok: true });
     expect(ok('deb.debian.org', 80)).toEqual({ ok: true });
+  });
+});
+
+describe('checkConnect, open web (Linux Terminal opt-in)', () => {
+  const web = (hostname, port, streamType = 1) => checkConnect({ streamType, port, hostname }, 'web');
+  it('allows any public hostname and public IPv4 on 80 and 443', () => {
+    expect(web('example.com', 443)).toEqual({ ok: true });
+    expect(web('news.ycombinator.com', 80)).toEqual({ ok: true });
+    expect(web('93.184.215.14', 443)).toEqual({ ok: true });
+  });
+  it('still refuses other ports and UDP', () => {
+    expect(web('example.com', 25)).toEqual({ ok: false, reason: 0x48 });
+    expect(web('example.com', 22)).toEqual({ ok: false, reason: 0x48 });
+    expect(web('example.com', 443, 2)).toEqual({ ok: false, reason: 0x48 });
+  });
+  it('refuses local, private and special names and addresses', () => {
+    for (const h of ['localhost', 'foo.localhost', 'router', 'printer.local', 'db.internal', 'x.home.arpa', 'host.lan', '',
+      '127.0.0.1', '10.0.0.5', '172.16.3.4', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '255.255.255.255', '224.0.0.1',
+      '::1', '[::1]', 'fd00::1', '2001:db8::1', '1.2.3', '01.2.3.4', 'a b.com', 'exa_mple.com/x'])
+      expect(web(h, 443), h).toEqual({ ok: false, reason: 0x48 });
+  });
+  it('the allowlist policy is unchanged by default', () => {
+    expect(checkConnect({ streamType: 1, port: 443, hostname: 'example.com' })).toEqual({ ok: false, reason: 0x48 });
   });
 });
 
@@ -116,10 +139,33 @@ describe('handleWisp gating', () => {
     expect(r2.status).toBe(503);
     expect(await r2.json()).toEqual({ error: 'unavailable' });
   });
+  it('open web: paused by TERMINAL_WEB=off (and by BUILD_RELAY=off), package relay unaffected', async () => {
+    const r1 = await handleWisp(req(ws), { TERMINAL_WEB: 'off' }, {}, { policy: 'web' });
+    expect(r1.status).toBe(503);
+    expect(await r1.json()).toEqual({ error: 'paused' });
+    const r2 = await handleWisp(req(ws), { BUILD_RELAY: 'off' }, {}, { policy: 'web' });
+    expect(r2.status).toBe(503);
+    const r3 = await handleWisp(req(ws), { TERMINAL_WEB: 'off' }, {});
+    expect(await r3.json()).toEqual({ error: 'unavailable' }); // reached the rate-limit gate, not paused
+  });
   it('503 paused when BUILD_RELAY=off', async () => {
     const res = await handleWisp(req(ws), { BUILD_RELAY: 'off' }, {});
     expect(res.status).toBe(503);
     expect(await res.json()).toEqual({ error: 'paused' });
+  });
+});
+
+describe('session policy', () => {
+  it('the web policy connects to a public host the allowlist refuses; local names stay refused', async () => {
+    const h = harness({ policy: 'web' });
+    h.session.onMessage(connectPkt(1, 'example.com', 443));
+    h.session.onMessage(connectPkt(2, 'localhost', 443));
+    await tick();
+    expect(h.sockets.map((s) => s.hostname)).toEqual(['example.com']);
+    const d = harness();
+    d.session.onMessage(connectPkt(1, 'example.com', 443));
+    await tick();
+    expect(d.sockets).toHaveLength(0);
   });
 });
 
