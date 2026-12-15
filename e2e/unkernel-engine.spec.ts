@@ -108,6 +108,29 @@ test('the terminal runs a real shell on the local image', async ({ page }) => {
   expect(readFileSync(await (await dl).path()).toString()).toBe('SHOUT\n');
 });
 
+test('the Ghostty renderer runs a real shell: colours, wide characters, emoji', async ({ page }) => {
+  test.skip(!existsSync(IMAGE), 'local image not built');
+  await serveImage(page);
+  await page.addInitScript(() => {
+    try { localStorage.setItem('gwt:linux-terminal:renderer', 'ghostty'); localStorage.setItem('gwt:linux-terminal:network', 'off'); } catch { /* opaque origin */ }
+  });
+  await page.goto('/tools/linux-terminal/');
+  await page.waitForFunction(() => {
+    const b = [...document.querySelectorAll('button')].find(x => x.textContent === 'Start Linux');
+    return !!b && Object.keys(b).some(k => k.startsWith('__reactProps'));
+  });
+  await page.getByRole('button', { name: 'Start Linux', exact: true }).click();
+  const text = () => page.evaluate(() => (window as unknown as { __GWT_TERMINAL_TEXT__?: () => string }).__GWT_TERMINAL_TEXT__?.() ?? '');
+  // The image's prompt ends in ⇒ for the default user (# for root).
+  await expect.poll(text, { timeout: 90_000 }).toMatch(/\/mnt\/io [⇒$#]/);
+  await expect(page.getByTestId('terminal')).toHaveAttribute('data-renderer', 'ghostty');
+  await page.getByTestId('terminal').click();
+  await page.keyboard.type(`python3 -c "print('\\u4e2d\\u6587|\\U0001F680|\\033[1;32mgreen\\033[0m|end')"`);
+  await page.keyboard.press('Enter');
+  // Escape codes are consumed (no "[1;32m" left); wide characters and emoji stay one cell pair each.
+  await expect.poll(text, { timeout: 30_000 }).toMatch(/^中文\|🚀\|green\|end$/m);
+});
+
 // The VM runs in a worker on isolated pages: leaving for a page that does not use the
 // engine (client router) stops it; moving to another Linux tool keeps it for reuse.
 test('leaving a Linux tool through the client router stops its VM', async ({ page }) => {
