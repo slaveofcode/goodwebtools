@@ -7,7 +7,10 @@ import { readFileSync } from 'node:fs';
 
 async function open(page: Page, path = '/tools/linux-terminal/') {
   await page.addInitScript(() => {
-    (window as unknown as { __E2E_UNKERNEL__: unknown }).__E2E_UNKERNEL__ = [{ match: '^uname', stdout: 'Linux gwt 6.1 aarch64\n' }];
+    (window as unknown as { __E2E_UNKERNEL__: unknown }).__E2E_UNKERNEL__ = [
+      { match: '^uname', stdout: 'Linux gwt 6.1 aarch64\n' },
+      { match: '^apk add curl$', stdout: 'WARNING: updating and opening https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/APKINDEX.tar.gz: DNS: transient error (try again later)\nERROR: unable to select packages:\n  curl (no such package):\n' },
+    ];
     delete (window as unknown as { showSaveFilePicker?: unknown }).showSaveFilePicker;
   });
   await page.goto(path);
@@ -69,4 +72,16 @@ test('shows the exit message after exit, in Indonesian', async ({ page }) => {
   await expect(page.getByText('Tidak ada internet di dalam terminal; program yang tercantum di bawah sudah terpasang.')).toBeVisible();
   await type(page, 'exit');
   await expect(page.getByTestId('terminal-status')).toHaveText('Shell sudah keluar. Tekan Reset untuk memulai lagi.');
+});
+
+test('says there is no internet at the start, and once when apk fails for it', async ({ page }) => {
+  await open(page);
+  const rows = page.locator('.xterm-rows');
+  await expect(rows).toContainText('No internet here: apk add, curl and wget');
+  const hint = 'This terminal has no internet, so apk cannot install packages';
+  await expect(rows).not.toContainText(hint);
+  await type(page, 'apk add curl');
+  await expect(rows).toContainText(hint);
+  await type(page, 'apk add curl');
+  await expect(page.locator('.xterm-rows > div').filter({ hasText: hint })).toHaveCount(1);
 });

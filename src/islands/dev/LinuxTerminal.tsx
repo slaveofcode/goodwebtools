@@ -11,7 +11,7 @@ import { downloadService } from '@/services/download.service';
 import { checkInputSize, uniqueNames } from '@/services/unkernel/engine.lib';
 import type { EngineProgress, ShellSession, UnkernelEngine } from '@/services/unkernel/engine';
 import { isMobileDevice } from '@/tools/media/run-media.lib';
-import { PROGRAMS, TERMINAL_COPY, bootPercent } from '@/tools/dev/linux-terminal.lib';
+import { PROGRAMS, TERMINAL_COPY, bootPercent, needsOfflineHint } from '@/tools/dev/linux-terminal.lib';
 import type { Lang } from '@/i18n/config';
 
 type Phase = 'idle' | 'booting' | 'ready' | 'ended' | 'error';
@@ -96,13 +96,22 @@ export default function LinuxTerminal({ lang = 'en' }: { lang?: Lang }) {
         xt.onResize(({ cols, rows }) => shell.resize(cols, rows)),
       ];
       session.current = { engine, shell, dispose: () => subs.forEach(s => s.dispose()) };
+      // Say up front that there's no internet, and again (once) when a command fails for it.
+      const note = (text: string) => xt.write(`\x1b[2m${text}\x1b[0m\r\n`);
+      note(t.banner);
       void (async () => {
         const reader = shell.output.getReader();
+        const dec = new TextDecoder();
+        let recent = '';
+        let hinted = false;
         try {
           for (;;) {
             const { done, value } = await reader.read();
             if (done || id !== gen.current) break;
             xt.write(value);
+            if (hinted) continue;
+            recent = (recent + dec.decode(value, { stream: true })).slice(-400);
+            if (needsOfflineHint(recent)) { hinted = true; xt.write('\r\n'); note(t.offlineHint); }
           }
         } catch { /* the pty went away; treated like an exit */ }
         if (id === gen.current) setPhase('ended');

@@ -26,6 +26,10 @@ export const PROGRAMS: { name: string; pkg?: string }[] = [
 
 export interface TerminalCopy {
   noInternet: string;
+  /** Printed in the terminal before the first prompt. */
+  banner: string;
+  /** Printed once in the terminal when a command fails for lack of internet. */
+  offlineHint: string;
   programs: string;
   start: string;
   phase: Record<'kernel' | 'image' | 'boot', string>;
@@ -48,6 +52,8 @@ export interface TerminalCopy {
 export const TERMINAL_COPY: Record<Lang, TerminalCopy> = {
   en: {
     noInternet: 'No internet inside the terminal; the programs listed below are installed.',
+    banner: 'No internet here: apk add, curl and wget to websites will not work. The installed programs are listed below the terminal.',
+    offlineHint: 'This terminal has no internet, so apk cannot install packages and downloads fail. Use the installed programs listed below the terminal, or upload files into /mnt/io.',
     programs: 'Installed programs',
     start: 'Start Linux',
     phase: { kernel: 'Downloading Linux…', image: 'Loading the system…', boot: 'Booting…' },
@@ -68,6 +74,8 @@ export const TERMINAL_COPY: Record<Lang, TerminalCopy> = {
   },
   id: {
     noInternet: 'Tidak ada internet di dalam terminal; program yang tercantum di bawah sudah terpasang.',
+    banner: 'Tidak ada internet di sini: apk add, curl, dan wget ke situs web tidak akan berhasil. Program yang terpasang tercantum di bawah terminal.',
+    offlineHint: 'Terminal ini tidak punya internet, jadi apk tidak bisa memasang paket dan unduhan gagal. Gunakan program terpasang yang tercantum di bawah terminal, atau unggah file ke /mnt/io.',
     programs: 'Program terpasang',
     start: 'Mulai Linux',
     phase: { kernel: 'Mengunduh Linux…', image: 'Memuat sistem…', boot: 'Menyalakan…' },
@@ -91,4 +99,12 @@ export const TERMINAL_COPY: Record<Lang, TerminalCopy> = {
 /** Boot progress as a percentage, or null when the phase has no known size. */
 export function bootPercent(p: { loaded: number; total?: number }): number | null {
   return p.total ? Math.min(100, (p.loaded / p.total) * 100) : null;
+}
+
+/**
+ * Whether terminal output shows a command failing for lack of internet: apk's DNS
+ * errors and missing packages, the base image's curl stand-in (which tries apk), wget.
+ */
+export function needsOfflineHint(output: string): boolean {
+  return /DNS: transient error|unable to select packages|needs the real curl|apk add curl failed|bad address '/.test(output);
 }
