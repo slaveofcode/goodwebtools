@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PROGRAMS, TERMINAL_COPY, bootPercent, needsOfflineHint, needsBlockedHint, NETWORKS, DEFAULT_NETWORK, networkProfile, storedNetwork, PACKAGE_SOURCES } from './linux-terminal.lib';
+import { PROGRAMS, TERMINAL_COPY, bootPercent, needsOfflineHint, needsBlockedHint, NETWORKS, DEFAULT_NETWORK, networkProfile, storedNetwork, PACKAGE_SOURCES, RENDERERS, storedRenderer } from './linux-terminal.lib';
 
 describe('linux-terminal program list', () => {
   const packages = readFileSync('scripts/unkernel/packages.txt', 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
@@ -88,5 +88,31 @@ describe('terminal network', () => {
     expect(needsBlockedHint('curl: (56) Recv failure: Connection reset by peer')).toBe(true);
     expect(needsBlockedHint('wget: error getting response: Connection reset by peer')).toBe(true);
     expect(needsBlockedHint('fetch https://dl-cdn.alpinelinux.org/alpine/v3.24/main OK')).toBe(false);
+  });
+});
+
+describe('terminal renderer', () => {
+  it('offers the standard renderer (default, remembered) and Ghostty', () => {
+    expect(RENDERERS).toEqual(['xterm', 'ghostty']);
+    expect(storedRenderer(null)).toBe('xterm');
+    expect(storedRenderer('ghostty')).toBe('ghostty');
+    expect(storedRenderer('junk')).toBe('xterm');
+  });
+  it('has renderer copy in both languages', () => {
+    for (const lang of ['en', 'id'] as const) {
+      const c = TERMINAL_COPY[lang];
+      expect(c.renderer).toBeTruthy();
+      for (const r of RENDERERS) expect(c.rendererName[r]).toBeTruthy();
+      expect(c.rendererHelp).toMatch(/Ghostty/);
+    }
+    expect(TERMINAL_COPY.en.rendererName.ghostty).toBe('Ghostty (beta)');
+  });
+});
+
+describe('open web hint', () => {
+  it('explains, in both languages, that sites on Cloudflare cannot be reached', () => {
+    expect(TERMINAL_COPY.en.webBlockedHint).toMatch(/Cloudflare/);
+    expect(TERMINAL_COPY.id.webBlockedHint).toMatch(/Cloudflare/);
+    expect(TERMINAL_COPY.id.webBlockedHint).not.toMatch(/\balat\b/i);
   });
 });

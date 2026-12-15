@@ -18,6 +18,15 @@ export function storedNetwork(v: string | null): TerminalNetwork {
   return v === 'off' ? 'off' : 'packages';
 }
 
+/** How the terminal is drawn: xterm.js (default) or Ghostty's emulator compiled to WebAssembly (ghostty-web). */
+export type TerminalRenderer = 'xterm' | 'ghostty';
+export const RENDERERS: readonly TerminalRenderer[] = ['xterm', 'ghostty'];
+export const RENDERER_STORAGE_KEY = 'gwt:linux-terminal:renderer';
+
+export function storedRenderer(v: string | null): TerminalRenderer {
+  return v === 'ghostty' ? 'ghostty' : 'xterm';
+}
+
 export type PackageSourceId = 'edge' | 'testing' | 'pip' | 'npm' | 'edit';
 
 /**
@@ -71,8 +80,13 @@ export interface TerminalCopy {
   webWarning: string;
   /** Printed once when the package relay refuses a host. */
   blockedHint: string;
+  /** Printed once when Open web cannot reach a host (private, or on Cloudflare's network). */
+  webBlockedHint: string;
   sources: string;
   sourcesHelp: string;
+  renderer: string;
+  rendererName: Record<TerminalRenderer, string>;
+  rendererHelp: string;
   source: Record<PackageSourceId, string>;
   /** Printed once in the terminal when a command fails for lack of internet. */
   offlineHint: string;
@@ -106,6 +120,10 @@ export const TERMINAL_COPY: Record<Lang, TerminalCopy> = {
     },
     webWarning: 'Traffic goes through goodwebtools.com, up to 512 MB per session. Private and local addresses stay blocked. Don\'t type passwords or keys you care about into scripts from sites you don\'t trust.',
     blockedHint: 'That site is outside the package sources. Choose Network: Open web above the terminal to reach any website.',
+    renderer: 'Renderer',
+    rendererName: { xterm: 'Standard', ghostty: 'Ghostty (beta)' },
+    rendererHelp: 'Ghostty draws the terminal with the emulator from the Ghostty app, compiled to WebAssembly: better with wide characters, emoji and complex scripts. Screen readers work better with Standard. Switching restarts Linux.',
+    webBlockedHint: 'That connection was refused. Open web cannot reach private or local addresses, or sites hosted on Cloudflare (the relay runs on Cloudflare Workers, which cannot connect back into Cloudflare).',
     sources: 'Package sources',
     sourcesHelp: 'Each button types a setup command into the shell. Edge and testing are tagged: install from them with apk add name@edge or name@testing.',
     source: { edge: 'Add Alpine edge', testing: 'Add Alpine testing', pip: 'Set up pip', npm: 'Set up npm', edit: 'Edit repositories' },
@@ -138,6 +156,10 @@ export const TERMINAL_COPY: Record<Lang, TerminalCopy> = {
     },
     webWarning: 'Lalu lintas melewati goodwebtools.com, maksimal 512 MB per sesi. Alamat privat dan lokal tetap diblokir. Jangan mengetik kata sandi atau kunci penting ke skrip dari situs yang tidak Anda percayai.',
     blockedHint: 'Situs itu berada di luar sumber paket. Pilih Jaringan: Web terbuka di atas terminal untuk menjangkau situs web mana pun.',
+    renderer: 'Tampilan',
+    rendererName: { xterm: 'Standar', ghostty: 'Ghostty (beta)' },
+    rendererHelp: 'Ghostty menggambar terminal dengan emulator dari aplikasi Ghostty yang dikompilasi ke WebAssembly: lebih baik untuk karakter lebar, emoji, dan aksara kompleks. Pembaca layar bekerja lebih baik dengan Standar. Mengganti tampilan akan memulai ulang Linux.',
+    webBlockedHint: 'Koneksi itu ditolak. Web terbuka tidak bisa menjangkau alamat privat atau lokal, atau situs yang di-hosting di Cloudflare (relay berjalan di Cloudflare Workers, yang tidak bisa terhubung kembali ke Cloudflare).',
     sources: 'Sumber paket',
     sourcesHelp: 'Setiap tombol mengetik perintah penyiapan ke shell. Edge dan testing diberi tag: pasang dari sana dengan apk add nama@edge atau nama@testing.',
     source: { edge: 'Tambah Alpine edge', testing: 'Tambah Alpine testing', pip: 'Siapkan pip', npm: 'Siapkan npm', edit: 'Ubah repositori' },
