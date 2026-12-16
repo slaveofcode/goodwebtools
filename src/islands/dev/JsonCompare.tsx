@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { TextArea } from '@/components/ui/TextArea';
 import { Alert } from '@/components/ui/Alert';
 import { CheckCircle2, XCircle } from 'lucide-react';
+import { JsonRepairNote } from '@/components/dev/JsonRepairNote';
+import { parseJsonLenient, type JsonFix } from '@/tools/dev/json-repair.lib';
 import type { Lang } from '@/i18n/config';
 
 const TR: Record<Lang, {
@@ -179,12 +181,17 @@ export default function JsonCompare({ lang = 'en' }: { lang?: Lang }) {
   const [isEqual, setIsEqual] = useState<boolean | null>(null);
   const [differences, setDifferences] = useState<string[]>([]);
   const [ignoreArrayOrder, setIgnoreArrayOrder] = useState(true);
+  const noFix = { fixes: [] as JsonFix[], lineBreaks: 0 };
+  const [leftFix, setLeftFix] = useState(noFix);
+  const [rightFix, setRightFix] = useState(noFix);
 
   const parseAndCompare = (left: string, right: string) => {
     setLeftError('');
     setRightError('');
     setIsEqual(null);
     setDifferences([]);
+    setLeftFix(noFix);
+    setRightFix(noFix);
 
     if (!left.trim() && !right.trim()) {
       setLeftParsed(null);
@@ -198,8 +205,10 @@ export default function JsonCompare({ lang = 'en' }: { lang?: Lang }) {
     // Parse left
     if (left.trim()) {
       try {
-        parsedLeft = JSON.parse(left);
+        const r = parseJsonLenient(left);
+        parsedLeft = r.value;
         setLeftParsed(parsedLeft);
+        setLeftFix({ fixes: r.fixes, lineBreaks: r.lineBreaks });
       } catch (e) {
         setLeftError(e instanceof Error ? e.message : t.invalidJson);
         return;
@@ -209,8 +218,10 @@ export default function JsonCompare({ lang = 'en' }: { lang?: Lang }) {
     // Parse right
     if (right.trim()) {
       try {
-        parsedRight = JSON.parse(right);
+        const r = parseJsonLenient(right);
+        parsedRight = r.value;
         setRightParsed(parsedRight);
+        setRightFix({ fixes: r.fixes, lineBreaks: r.lineBreaks });
       } catch (e) {
         setRightError(e instanceof Error ? e.message : t.invalidJson);
         return;
@@ -279,6 +290,7 @@ export default function JsonCompare({ lang = 'en' }: { lang?: Lang }) {
             className="font-mono"
           />
           {leftError && <Alert variant="error">{leftError}</Alert>}
+          {!leftError && <JsonRepairNote lang={lang} fixes={leftFix.fixes} lineBreaks={leftFix.lineBreaks} removeLineBreaks={false} />}
           {leftParsed !== null && !leftError && (
             <div className="text-xs text-green-600 dark:text-green-400">{t.validJson}</div>
           )}
@@ -294,6 +306,7 @@ export default function JsonCompare({ lang = 'en' }: { lang?: Lang }) {
             className="font-mono"
           />
           {rightError && <Alert variant="error">{rightError}</Alert>}
+          {!rightError && <JsonRepairNote lang={lang} fixes={rightFix.fixes} lineBreaks={rightFix.lineBreaks} removeLineBreaks={false} />}
           {rightParsed !== null && !rightError && (
             <div className="text-xs text-green-600 dark:text-green-400">{t.validJson}</div>
           )}

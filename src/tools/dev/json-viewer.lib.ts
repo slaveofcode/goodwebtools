@@ -7,6 +7,7 @@
 import { parseAllDocuments } from 'yaml';
 import { parse as parseTomlText } from 'smol-toml';
 import JSON5 from 'json5';
+import { repairJson, type JsonFix } from './json-repair.lib';
 
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
@@ -14,7 +15,7 @@ export type JsonValue = null | boolean | number | string | JsonValue[] | { [key:
 export type JsonVariant = 'json' | 'jsonl' | 'json5';
 
 export type ParseResult =
-  | { ok: true; value: JsonValue; variant?: JsonVariant; records?: number }
+  | { ok: true; value: JsonValue; variant?: JsonVariant; records?: number; repaired?: JsonFix[]; repairedLineBreaks?: number }
   | { ok: false; message: string; line?: number; column?: number };
 
 /** JSON-family extensions: JSON Lines, JSON5/JSONC, and formats that are JSON inside. */
@@ -192,6 +193,14 @@ export function parseJsonFamily(text: string, fileName = ''): ParseResult {
   }
   const loose = parseJson5(t);
   if (loose.ok) return loose;
+  // Almost JSON: raw line breaks or control characters inside strings, comments, trailing commas.
+  const fixed = repairJson(t);
+  if (fixed.fixes.length) {
+    const again = parseJson(fixed.text);
+    if (again.ok) return { ...again, repaired: fixed.fixes, repairedLineBreaks: fixed.lineBreaks };
+    const again5 = parseJson5(fixed.text);
+    if (again5.ok) return { ...again5, repaired: fixed.fixes, repairedLineBreaks: fixed.lineBreaks };
+  }
   return hinted ?? strict;
 }
 

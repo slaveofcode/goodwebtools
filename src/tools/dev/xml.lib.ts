@@ -1,4 +1,5 @@
 import { XMLParser, XMLBuilder } from 'fast-xml-parser';
+import { parseJsonLenient } from './json-repair.lib';
 
 const builder = new XMLBuilder({
   format: true,
@@ -19,7 +20,7 @@ const parser = new XMLParser({
  * everything else is wrapped in <root>.
  */
 export function jsonToXml(input: string): string {
-  const data = JSON.parse(input);
+  const data = parseJsonLenient(input).value;
   const isPlainObject = data !== null && typeof data === 'object' && !Array.isArray(data);
   let toBuild: unknown;
   if (isPlainObject && Object.keys(data).length === 1) {

@@ -6,6 +6,8 @@ import { Alert } from '@/components/ui/Alert';
 import { LoadFileButton } from '@/components/ui/LoadFileButton';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { DownloadTextButton } from '@/components/ui/DownloadTextButton';
+import { JsonRepairNote } from '@/components/dev/JsonRepairNote';
+import { parseJsonLenient, type JsonFix } from '@/tools/dev/json-repair.lib';
 import type { Lang } from '@/i18n/config';
 
 type Mode = 'format2' | 'format4' | 'minify';
@@ -59,21 +61,31 @@ export default function JsonFormat({ lang = 'en' }: { lang?: Lang }) {
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
   const [activeMode, setActiveMode] = useState<Mode | null>(null);
+  const [repair, setRepair] = useState<{ fixes: JsonFix[]; lineBreaks: number }>({ fixes: [], lineBreaks: 0 });
+  const [removeBreaks, setRemoveBreaks] = useState(false);
 
-  const process = (mode: Mode, source = input) => {
+  const process = (mode: Mode, source = input, joinBreaks = removeBreaks) => {
     setActiveMode(mode);
     setError('');
+    setRepair({ fixes: [], lineBreaks: 0 });
     if (!source.trim()) {
       setOutput('');
       return;
     }
     try {
-      const parsed = JSON.parse(source);
-      setOutput(JSON.stringify(parsed, null, MODE_INDENT[mode]));
+      // Almost-JSON (line breaks inside strings, comments, trailing commas) is repaired, and the note says how.
+      const { value, fixes, lineBreaks } = parseJsonLenient(source, { lineBreaks: joinBreaks ? 'remove' : 'escape' });
+      setRepair({ fixes, lineBreaks });
+      setOutput(JSON.stringify(value, null, MODE_INDENT[mode]));
     } catch (e) {
       setOutput('');
       setError(e instanceof Error ? e.message : t.invalidJson);
     }
+  };
+
+  const toggleBreaks = (remove: boolean) => {
+    setRemoveBreaks(remove);
+    process(activeMode ?? 'format2', input, remove);
   };
 
   const handleInputChange = (value: string) => {
@@ -93,6 +105,8 @@ export default function JsonFormat({ lang = 'en' }: { lang?: Lang }) {
     setOutput('');
     setError('');
     setActiveMode(null);
+    setRepair({ fixes: [], lineBreaks: 0 });
+    setRemoveBreaks(false);
   };
 
   return (
@@ -125,6 +139,7 @@ export default function JsonFormat({ lang = 'en' }: { lang?: Lang }) {
       </div>
 
       {error && <Alert variant="error">{error}</Alert>}
+      <JsonRepairNote lang={lang} fixes={repair.fixes} lineBreaks={repair.lineBreaks} removeLineBreaks={removeBreaks} onToggleLineBreaks={toggleBreaks} />
 
       {output && (
         <div className="space-y-2">
