@@ -1,8 +1,9 @@
 import { parse, stringify } from 'yaml';
+import { parseJsonLenient } from './json-repair.lib';
 
 /** Convert a JSON string to YAML. */
 export function jsonToYaml(input: string): string {
-  const data = JSON.parse(input);
+  const data = parseJsonLenient(input).value;
   return stringify(data).trimEnd();
 }
 

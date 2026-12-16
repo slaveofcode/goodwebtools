@@ -1,3 +1,5 @@
+import { repairJson } from './json-repair.lib';
+
 /**
  * Code beautifier backed by Prettier's standalone build. Prettier and its
  * language plugins are dynamic-imported (and per-language) so they stay out of
@@ -54,5 +56,14 @@ async function loadPlugins(lang: BeautifyLang): Promise<unknown[]> {
 export async function beautify(code: string, lang: BeautifyLang): Promise<string> {
   const prettier = await import('prettier/standalone');
   const plugins = await loadPlugins(lang);
-  return prettier.format(code, { parser: PARSER[lang], plugins, tabWidth: 2, semi: true });
+  const format = (src: string) => prettier.format(src, { parser: PARSER[lang], plugins, tabWidth: 2, semi: true });
+  try {
+    return await format(code);
+  } catch (e) {
+    // JSON pasted from a terminal or log may hold raw line breaks inside strings; escape them and retry.
+    if (lang !== 'json') throw e;
+    const repaired = repairJson(code);
+    if (repaired.fixes.length === 0) throw e;
+    try { return await format(repaired.text); } catch { throw e; }
+  }
 }

@@ -1,3 +1,5 @@
+import { parseJsonLenient } from './json-repair.lib';
+
 /** Parse delimited text (RFC 4180 quoting) into rows of fields. */
 export function parseCsv(text: string, delimiter = ','): string[][] {
   const rows: string[][] = [];
@@ -63,7 +65,7 @@ function escapeCsvField(value: unknown, delimiter: string): string {
 }
 
 export function jsonToCsv(text: string, delimiter = ','): string {
-  const parsed = JSON.parse(text);
+  const parsed = parseJsonLenient(text).value;
   const isPlainObject = (value: unknown) =>
     value !== null && typeof value === 'object' && !Array.isArray(value);
   // A single object becomes one data row; an array becomes one row per item.
