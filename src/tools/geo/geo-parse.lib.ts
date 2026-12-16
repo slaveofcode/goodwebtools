@@ -1,4 +1,5 @@
 import type { FeatureCollection, Geometry, Position } from 'geojson';
+import { parseJsonLenient } from '../dev/json-repair.lib';
 
 /** Coerce parsed JSON into a FeatureCollection (accepts geometry / Feature / FC). */
 export function normalizeGeoJson(input: unknown): FeatureCollection | null {
@@ -17,7 +18,7 @@ export function normalizeGeoJson(input: unknown): FeatureCollection | null {
 
 export function parseGeoJsonText(text: string): FeatureCollection | null {
   try {
-    return normalizeGeoJson(JSON.parse(text));
+    return normalizeGeoJson(parseJsonLenient(text).value);
   } catch {
     return null;
   }

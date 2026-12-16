@@ -9,6 +9,7 @@ import {
   ROOT_PATH, type DataFormat, type JsonValue,
 } from '@/tools/dev/json-viewer.lib';
 import type { Lang } from '@/i18n/config';
+import { JsonRepairNote } from '@/components/dev/JsonRepairNote';
 
 /** Children shown per container before "Show more" (keeps 100k-item arrays responsive). */
 const PAGE = 100;
@@ -264,6 +265,7 @@ export default function DataViewer({ lang = 'en', initialFormat = 'json' }: { la
       {note && <p className="text-sm text-muted-foreground">{note}</p>}
       {parsed?.ok && parsed.variant === 'jsonl' && <p className="text-sm text-muted-foreground" data-testid="variant-note">{t.readAsJsonl(parsed.records ?? 0)}</p>}
       {parsed?.ok && parsed.variant === 'json5' && <p className="text-sm text-muted-foreground" data-testid="variant-note">{t.readAsJson5}</p>}
+      {parsed?.ok && parsed.repaired && <JsonRepairNote lang={lang} fixes={parsed.repaired} lineBreaks={parsed.repairedLineBreaks ?? 0} removeLineBreaks={false} />}
 
       {parsed && !parsed.ok && (
         <Alert variant="error">
