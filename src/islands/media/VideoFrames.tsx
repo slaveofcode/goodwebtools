@@ -1,12 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ImageDown, GalleryThumbnails } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ImageDown, GalleryThumbnails, Link2 } from 'lucide-react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { downloadService } from '@/services/download';
 import { frameTimes, frameFileName, grabFrames, videoFrameRate, MAX_FRAMES, type FrameFormat } from '@/tools/media/video-frames.lib';
+import { classifyVideoLink, fetchVideoFile, VideoLinkError } from '@/tools/media/video-frames-sources.lib';
+import VideoFramesScreen from './VideoFramesScreen';
 import type { Lang } from '@/i18n/config';
+
+type Source = 'file' | 'link' | 'screen';
+
+const SRC: Record<Lang, {
+  label: string; file: string; link: string; screen: string; linkLabel: string; linkHint: string; load: string; loading: string; cancel: string;
+  invalid: string; streamSite: (site: string) => string; blocked: string; http: (status: number) => string; notVideo: string; tooBig: string;
+}> = {
+  en: {
+    label: 'Video source', file: 'Video file', link: 'Video link', screen: 'Another tab or window',
+    linkLabel: 'Link to a video file', linkHint: 'A direct link to a video file (ending in .mp4, .webm, .mov…). The video is downloaded into your browser only.',
+    load: 'Load video', loading: 'Downloading the video…', cancel: 'Cancel',
+    invalid: 'Paste a link that starts with https://',
+    streamSite: site => `${site} doesn’t give out the video file, so a link can’t be loaded here. Play the video in another tab and use “Another tab or window”.`,
+    blocked: 'That server doesn’t let other websites read the video. Download the file and drop it under “Video file”, or play it in another tab and use “Another tab or window”.',
+    http: status => `The server answered with an error (${status}).`,
+    notVideo: 'That link opens a web page, not a video file. Use a direct link to the file, or play the video in another tab and use “Another tab or window”.',
+    tooBig: 'That video is bigger than 2 GB. Download it and drop it under “Video file” instead.',
+  },
+  id: {
+    label: 'Sumber video', file: 'Berkas video', link: 'Tautan video', screen: 'Tab atau jendela lain',
+    linkLabel: 'Tautan ke berkas video', linkHint: 'Tautan langsung ke berkas video (berakhiran .mp4, .webm, .mov…). Video hanya diunduh ke browser Anda.',
+    load: 'Muat video', loading: 'Mengunduh video…', cancel: 'Batal',
+    invalid: 'Tempel tautan yang diawali https://',
+    streamSite: site => `${site} tidak menyediakan berkas videonya, jadi tautannya tidak bisa dimuat di sini. Putar videonya di tab lain lalu gunakan “Tab atau jendela lain”.`,
+    blocked: 'Server itu tidak mengizinkan situs lain membaca videonya. Unduh berkasnya lalu letakkan di “Berkas video”, atau putar di tab lain lalu gunakan “Tab atau jendela lain”.',
+    http: status => `Server menjawab dengan galat (${status}).`,
+    notVideo: 'Tautan itu membuka halaman web, bukan berkas video. Gunakan tautan langsung ke berkasnya, atau putar videonya di tab lain lalu gunakan “Tab atau jendela lain”.',
+    tooBig: 'Video itu lebih dari 2 GB. Unduh lalu letakkan di “Berkas video”.',
+  },
+};
 
 const TR: Record<Lang, {
   intro: string; drop: string; format: string; saveOne: string; every: string; seconds: string; saveMany: string;
@@ -47,15 +79,44 @@ export default function VideoFrames({ lang = 'en' }: { lang?: Lang }) {
   const [error, setError] = useState('');
   const videoRef = useRef<HTMLVideoElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const s = SRC[lang] ?? SRC.en;
+  const [source, setSource] = useState<Source>('file');
+  const [link, setLink] = useState('');
+  const [linkBusy, setLinkBusy] = useState(false);
+  const [linkPct, setLinkPct] = useState(0);
+  const [linkError, setLinkError] = useState('');
+  const linkAbort = useRef<AbortController | null>(null);
 
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => () => { abortRef.current?.abort(); linkAbort.current?.abort(); }, []);
 
   const onDrop = (files: File[]) => {
     const f = files[0];
     if (!f) return;
     setFile(f); setUrl(URL.createObjectURL(f)); setTime(0); setDuration(0); setNote(''); setError('');
     void videoFrameRate(f).then(setFps);
+  };
+
+  const loadLink = async () => {
+    setLinkError('');
+    const c = classifyVideoLink(link);
+    if (c.kind === 'invalid') { setLinkError(s.invalid); return; }
+    if (c.kind === 'stream-site') { setLinkError(s.streamSite(c.site)); return; }
+    const ctrl = new AbortController();
+    linkAbort.current = ctrl;
+    setLinkBusy(true); setLinkPct(0);
+    try {
+      onDrop([await fetchVideoFile(c.url, p => setLinkPct(Math.round(p * 100)), ctrl.signal)]);
+    } catch (e) {
+      if (e instanceof VideoLinkError) {
+        setLinkError(e.code === 'blocked' ? s.blocked : e.code === 'http' ? s.http(e.status) : e.code === 'not-video' ? s.notVideo : s.tooBig);
+      } else if (!(e instanceof DOMException && e.name === 'AbortError')) {
+        setLinkError(s.blocked);
+      }
+    } finally {
+      setLinkBusy(false);
+      linkAbort.current = null;
+    }
   };
 
   const step = (dir: 1 | -1) => {
@@ -101,12 +162,39 @@ export default function VideoFrames({ lang = 'en' }: { lang?: Lang }) {
   const saveMany = () => { const r = frameTimes(duration, every); void run(r.times, true, r.capped); };
 
   if (!file) {
+    const tabs: { id: Source; label: string }[] = [{ id: 'file', label: s.file }, { id: 'link', label: s.link }, { id: 'screen', label: s.screen }];
     return (
       <div className="space-y-4">
-        <p className="text-sm text-muted-foreground">{t.intro}</p>
-        <Dropzone onDrop={onDrop} multiple={false} accept="video/*,.mkv,.mov,.ts,.mts">
-          <p className="text-sm font-bold">{t.drop}</p>
-        </Dropzone>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={s.label}>
+          {tabs.map(x => (
+            <Button key={x.id} role="radio" aria-checked={source === x.id} variant={source === x.id ? 'primary' : 'secondary'} onClick={() => setSource(x.id)} disabled={linkBusy}>
+              {x.label}
+            </Button>
+          ))}
+        </div>
+        {source === 'screen' ? <VideoFramesScreen lang={lang} /> : (
+          <>
+            <p className="text-sm text-muted-foreground">{t.intro}</p>
+            {source === 'file' ? (
+              <Dropzone onDrop={onDrop} multiple={false} accept="video/*,.mkv,.mov,.ts,.mts">
+                <p className="text-sm font-bold">{t.drop}</p>
+              </Dropzone>
+            ) : (
+              <form className="space-y-2" onSubmit={e => { e.preventDefault(); void loadLink(); }}>
+                <label className="block text-sm font-bold" htmlFor="vf-link">{s.linkLabel}</label>
+                <div className="flex flex-wrap gap-2">
+                  <input id="vf-link" type="url" inputMode="url" value={link} onChange={e => setLink(e.target.value)} placeholder="https://example.com/video.mp4"
+                    className="h-10 min-w-0 flex-1 border-2 border-border bg-muted px-2 text-sm" disabled={linkBusy} />
+                  <Button type="submit" disabled={linkBusy || !link.trim()}><Link2 className="h-4 w-4" />{s.load}</Button>
+                  {linkBusy && <Button type="button" variant="ghost" onClick={() => linkAbort.current?.abort()}>{s.cancel}</Button>}
+                </div>
+                <p className="text-xs text-muted-foreground">{s.linkHint}</p>
+                {linkBusy && <ProgressBar percent={linkPct} label={s.loading} />}
+                {linkError && <Alert variant="error">{linkError}</Alert>}
+              </form>
+            )}
+          </>
+        )}
       </div>
     );
   }

@@ -34,7 +34,7 @@ const MIME: Record<FrameFormat, string> = { png: 'image/png', jpg: 'image/jpeg',
 const QUALITY = 0.92;
 const abortError = () => new DOMException('Cancelled', 'AbortError');
 
-async function canvasToBlob(c: HTMLCanvasElement | OffscreenCanvas, fmt: FrameFormat): Promise<Blob> {
+export async function canvasToBlob(c: HTMLCanvasElement | OffscreenCanvas, fmt: FrameFormat): Promise<Blob> {
   const type = MIME[fmt];
   if ('convertToBlob' in c) return c.convertToBlob({ type, quality: QUALITY });
   return new Promise((resolve, reject) => c.toBlob(b => (b ? resolve(b) : reject(new Error('encode'))), type, QUALITY));

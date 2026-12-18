@@ -3524,19 +3524,21 @@ const en: Record<string, ToolSeoContent> = {
   'video-frames': {
     title: "Video Frame Grabber — Save a Frame from a Video as PNG or JPG",
     description: "Free video frame grabber: pick an exact moment and save it as PNG, JPG or WebP, or grab a frame every few seconds into a zip. In your browser — nothing uploaded.",
-    intro: "Video Frame Grabber turns a moment in a video into an image. Scrub to the exact spot (step one frame at a time if you need to), choose PNG, JPG or WebP, and save the frame at full resolution — or save a frame every few seconds as a zip, for thumbnails, storyboards or spotting the sharpest shot. The video is decoded in your browser and never uploaded.",
+    intro: "Video Frame Grabber turns a moment in a video into an image. Scrub to the exact spot (step one frame at a time if you need to), choose PNG, JPG or WebP, and save the frame at full resolution — or save a frame every few seconds as a zip, for thumbnails, storyboards or spotting the sharpest shot. Start from a video file, a direct link to one, or another tab or window you share — handy for a video playing on a site that doesn’t give out the file. Everything happens in your browser; nothing is uploaded.",
     howTo: [
-      "Drop a video onto the box, or click to choose one.",
+      "Choose where the video comes from: drop a video file, paste a direct link to one, or pick Another tab or window and share the tab that plays it.",
       "Play or drag the video to the moment you want; use the arrow buttons to step one frame back or forward.",
       "Choose PNG, JPG or WebP.",
-      "Press Save this frame — or set Every N seconds and press Save frames as zip.",
+      "Press Save this frame — or set Every N seconds and press Save frames as zip (for a shared tab, press Start, then Stop and save as zip).",
     ],
     faqs: [
       { q: "Is my video uploaded?", a: "No. The video is decoded in your browser and the frames are made on your device." },
+      { q: "Why won’t my video link load?", a: "The link has to point straight at a video file (such as .mp4 or .webm), and the server has to let other websites read it. Many don’t; then download the file and drop it in, or play the video in another tab and use Another tab or window." },
+      { q: "Can I save only part of the picture?", a: "Yes, when you share a tab or window: tick Crop to an area and drag the box over the part you want. Every frame is saved at that size." },
       { q: "Are the frames full resolution?", a: "Yes. Each frame is saved at the video's own size, turned upright if the video carries a rotation." },
       { q: "How many frames can I save at once?", a: "Up to 300 per zip. For a long video, pick a larger gap between frames." },
       { q: "Which format should I pick?", a: "PNG keeps every detail (larger files), JPG is smallest for photos, and WebP is small with better quality than JPG." },
-      { q: "Can I grab frames from a YouTube video or another video on a website?", a: "Yes, with the free GoodWebTools browser extension. Open the video’s page, click the extension and choose Grab video frames: it saves the frame on screen at the video’s full resolution, or a frame every few seconds as a zip, without downloading the video. Protected (DRM) videos such as rented films can’t be captured." },
+      { q: "Can I grab frames from a YouTube video or another video on a website?", a: "Yes. Play it in another tab, choose Another tab or window here and share that tab. Or use the free GoodWebTools browser extension. Open the video’s page, click the extension and choose Grab video frames: it saves the frame on screen at the video’s full resolution, or a frame every few seconds as a zip, without downloading the video. Protected (DRM) videos such as rented films can’t be captured." },
     ],
   },
   'video-rotate': {
@@ -7440,19 +7442,21 @@ const id: Record<string, ToolSeoContent> = {
   'video-frames': {
     title: "Ambil Frame Video — Simpan Frame dari Video sebagai PNG atau JPG",
     description: "Tool ambil frame video gratis: pilih momen yang tepat dan simpan sebagai PNG, JPG, atau WebP, atau ambil frame setiap beberapa detik ke dalam zip. Di browser — tidak ada yang diunggah.",
-    intro: "Ambil Frame Video mengubah satu momen di video menjadi gambar. Geser ke titik yang tepat (maju atau mundur satu frame bila perlu), pilih PNG, JPG, atau WebP, lalu simpan frame dengan resolusi penuh — atau simpan satu frame setiap beberapa detik sebagai zip, untuk thumbnail, storyboard, atau mencari bidikan paling tajam. Video didekode di browser Anda dan tidak pernah diunggah.",
+    intro: "Ambil Frame Video mengubah satu momen di video menjadi gambar. Geser ke titik yang tepat (maju atau mundur satu frame bila perlu), pilih PNG, JPG, atau WebP, lalu simpan frame dengan resolusi penuh — atau simpan satu frame setiap beberapa detik sebagai zip, untuk thumbnail, storyboard, atau mencari bidikan paling tajam. Mulai dari berkas video, tautan langsung ke berkasnya, atau tab atau jendela lain yang Anda bagikan — praktis untuk video yang diputar di situs yang tidak menyediakan berkasnya. Semuanya terjadi di browser Anda; tidak ada yang diunggah.",
     howTo: [
-      "Letakkan video di kotak, atau klik untuk memilihnya.",
+      "Pilih sumber videonya: letakkan berkas video, tempel tautan langsung ke berkasnya, atau pilih Tab atau jendela lain lalu bagikan tab yang memutarnya.",
       "Putar atau geser video ke momen yang Anda inginkan; pakai tombol panah untuk mundur atau maju satu frame.",
       "Pilih PNG, JPG, atau WebP.",
-      "Tekan Simpan frame ini — atau atur Setiap N detik lalu tekan Simpan frame sebagai zip.",
+      "Tekan Simpan frame ini — atau atur Setiap N detik lalu tekan Simpan frame sebagai zip (untuk tab yang dibagikan, tekan Mulai, lalu Berhenti dan simpan sebagai zip).",
     ],
     faqs: [
       { q: "Apakah video saya diunggah?", a: "Tidak. Video didekode di browser Anda dan frame dibuat di perangkat Anda." },
+      { q: "Kenapa tautan video saya tidak bisa dimuat?", a: "Tautannya harus langsung menuju berkas video (seperti .mp4 atau .webm), dan servernya harus mengizinkan situs lain membacanya. Banyak yang tidak; unduh saja berkasnya lalu letakkan di sini, atau putar videonya di tab lain dan gunakan Tab atau jendela lain." },
+      { q: "Bisakah saya menyimpan sebagian gambarnya saja?", a: "Bisa, saat membagikan tab atau jendela: centang Potong ke satu area lalu geser kotaknya ke bagian yang Anda inginkan. Setiap frame disimpan dalam ukuran itu." },
       { q: "Apakah frame-nya beresolusi penuh?", a: "Ya. Setiap frame disimpan dalam ukuran asli video, ditegakkan bila video punya rotasi." },
       { q: "Berapa banyak frame yang bisa disimpan sekaligus?", a: "Hingga 300 per zip. Untuk video panjang, pilih jarak antar-frame yang lebih besar." },
       { q: "Format mana yang sebaiknya dipilih?", a: "PNG menyimpan semua detail (file lebih besar), JPG paling kecil untuk foto, dan WebP kecil dengan kualitas lebih baik daripada JPG." },
-      { q: "Bisakah saya mengambil frame dari video YouTube atau video lain di sebuah situs?", a: "Bisa, dengan ekstensi browser GoodWebTools yang gratis. Buka halaman videonya, klik ekstensi, lalu pilih Ambil frame video: frame yang tampil disimpan dalam resolusi penuh video, atau satu frame setiap beberapa detik sebagai zip, tanpa mengunduh videonya. Video yang dilindungi (DRM) seperti film sewaan tidak bisa diambil." },
+      { q: "Bisakah saya mengambil frame dari video YouTube atau video lain di sebuah situs?", a: "Bisa. Putar videonya di tab lain, pilih Tab atau jendela lain di sini, lalu bagikan tab itu. Atau gunakan ekstensi browser GoodWebTools yang gratis. Buka halaman videonya, klik ekstensi, lalu pilih Ambil frame video: frame yang tampil disimpan dalam resolusi penuh video, atau satu frame setiap beberapa detik sebagai zip, tanpa mengunduh videonya. Video yang dilindungi (DRM) seperti film sewaan tidak bisa diambil." },
     ],
   },
   'video-rotate': {

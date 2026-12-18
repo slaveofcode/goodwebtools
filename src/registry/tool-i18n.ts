@@ -210,7 +210,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "teleprompter": { name: "Teleprompter", summary: "Baca naskah di layar dengan gulir otomatis, pelacakan suara, mode cermin dan pratinjau kamera" },
   "video-convert": { name: "Konverter Video", summary: "Konversi, kompres, potong atau ubah ukuran video (sisi klien)" },
   "media-info": { name: "Info Media", summary: "Lihat codec, resolusi, frame rate, bitrate, dan tag file video/audio" },
-  "video-frames": { name: "Ambil Frame Video", summary: "Simpan frame video sebagai PNG/JPG/WebP \u2014 satu frame atau setiap N detik" },
+  "video-frames": { name: "Ambil Frame Video", summary: "Simpan frame dari video, tautan video, atau tab lain sebagai PNG/JPG/WebP \u2014 satu frame atau setiap N detik" },
   "video-rotate": { name: "Putar Video", summary: "Putar video 90/180/270\u00b0 tanpa encode ulang" },
   "video-audio-replace": { name: "Hapus atau Ganti Audio", summary: "Bisukan video atau ganti audionya dengan file lain" },
   "hls-to-mp4": { name: "HLS / TS ke MP4", summary: "Gabungkan file .ts atau stream .m3u8 menjadi satu MP4 tanpa encode ulang" },
