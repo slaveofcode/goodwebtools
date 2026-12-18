@@ -304,6 +304,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     try {
       if (item.payload === 'compare') { await compareSelection(await readSelection(info, tab), tab); return; }
       if (item.payload === 'password') { await insertPassword(info, tab); return; }
+      if (item.payload === 'video-frames') { await grabFrames(tab, info.frameId); return; }
       if (item.payload.startsWith('page-')) { await pageAction(item.payload, tab, item.tool); return; }
       let payload;
       if (item.payload === 'image') payload = await readImage(info, tab, await access);
@@ -347,8 +348,8 @@ chrome.runtime.onMessage.addListener((m, sender, sendResponse) => {
       .then(() => sendResponse({ ok: true }), (e) => { notify(msg('notifyFailedTitle'), e.message); sendResponse({ ok: false, error: e.message }); });
     return true;
   }
-  if (m?.type === 'page-color' || m?.type === 'page-images' || m?.type === 'page-shot') {
-    const run = { 'page-color': pickColor, 'page-images': saveImages, 'page-shot': fullPageShot }[m.type];
+  if (m?.type === 'page-color' || m?.type === 'page-images' || m?.type === 'page-shot' || m?.type === 'page-frames') {
+    const run = { 'page-color': pickColor, 'page-images': saveImages, 'page-shot': fullPageShot, 'page-frames': (tab) => grabFrames(tab) }[m.type];
     chrome.tabs.get(m.tabId).then(run).then((r) => sendResponse({ ok: true, ...r }), (e) => {
       // The popup has already closed, so say what went wrong in a notification.
       notify(msg('notifyPageFailedTitle'), e.message || String(e));
@@ -454,6 +455,30 @@ async function pickColor(tab) {
   const t = {};
   for (const k of ['title', 'hint', 'pick', 'copy', 'copied', 'close', 'unsupported']) t[k] = msg(`color_${k}`);
   await inTab(tab, colorPickerOverlay, [t]);
+  return {};
+}
+
+const FRAME_TEXT = ['title', 'close', 'format', 'saveOne', 'every', 'seconds', 'start', 'stopSave', 'count', 'noVideo', 'drm', 'playToCapture', 'protected', 'failed'];
+
+/**
+ * "Grab video frames": a panel in the frame that has the video (the page itself,
+ * or an embed the extension may read) that saves frames straight from the <video>.
+ */
+async function grabFrames(tab, frameId) {
+  if (frameId == null) {
+    // Prefer the page; fall back to the first frame we can read that has a video.
+    const probes = await chrome.scripting.executeScript({
+      target: { tabId: tab.id, allFrames: true },
+      func: () => document.querySelectorAll('video').length,
+    }).catch(() => []);
+    const withVideo = probes.filter(p => p.result > 0);
+    frameId = (withVideo.find(p => p.frameId === 0) ?? withVideo[0])?.frameId ?? 0;
+  }
+  const target = { tabId: tab.id, frameIds: [frameId] };
+  const t = Object.fromEntries(FRAME_TEXT.map(k => [k, msg(`frames_${k}`)]));
+  await chrome.scripting.executeScript({ target, func: (text) => { globalThis.__gwtFramesText = text; }, args: [t] });
+  await chrome.scripting.executeScript({ target, files: ['inject/frames-core.js'] });
+  await chrome.scripting.executeScript({ target, files: ['inject/video-frames.js'] });
   return {};
 }
 

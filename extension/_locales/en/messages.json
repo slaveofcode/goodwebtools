@@ -223,5 +223,50 @@
   },
   "commandRemoteStop": {
     "message": "Stop a Screen Share viewer controlling your tab"
+  },
+  "menuVideoFrames": {
+    "message": "Grab frames from this video"
+  },
+  "frames_title": {
+    "message": "Video frames"
+  },
+  "frames_close": {
+    "message": "Close"
+  },
+  "frames_format": {
+    "message": "Format"
+  },
+  "frames_saveOne": {
+    "message": "Save this frame"
+  },
+  "frames_every": {
+    "message": "Every"
+  },
+  "frames_seconds": {
+    "message": "seconds"
+  },
+  "frames_start": {
+    "message": "Start"
+  },
+  "frames_stopSave": {
+    "message": "Stop and save as zip"
+  },
+  "frames_count": {
+    "message": "{n} frames so far. The video keeps playing while frames are saved."
+  },
+  "frames_noVideo": {
+    "message": "No video with a picture on this page yet. Start playing one."
+  },
+  "frames_drm": {
+    "message": "This video is protected (DRM), so frames may come out black."
+  },
+  "frames_playToCapture": {
+    "message": "Play the video to capture frames."
+  },
+  "frames_protected": {
+    "message": "This video comes from another site that doesn’t allow its frames to be read."
+  },
+  "frames_failed": {
+    "message": "The frame couldn’t be saved."
   }
 }

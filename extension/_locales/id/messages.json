@@ -223,5 +223,50 @@
   },
   "commandRemoteStop": {
     "message": "Hentikan penonton Berbagi Layar mengendalikan tab Anda"
+  },
+  "menuVideoFrames": {
+    "message": "Ambil frame dari video ini"
+  },
+  "frames_title": {
+    "message": "Frame video"
+  },
+  "frames_close": {
+    "message": "Tutup"
+  },
+  "frames_format": {
+    "message": "Format"
+  },
+  "frames_saveOne": {
+    "message": "Simpan frame ini"
+  },
+  "frames_every": {
+    "message": "Setiap"
+  },
+  "frames_seconds": {
+    "message": "detik"
+  },
+  "frames_start": {
+    "message": "Mulai"
+  },
+  "frames_stopSave": {
+    "message": "Berhenti dan simpan sebagai zip"
+  },
+  "frames_count": {
+    "message": "Sudah {n} frame. Video tetap diputar selama frame disimpan."
+  },
+  "frames_noVideo": {
+    "message": "Belum ada video yang tampil di halaman ini. Putar salah satunya."
+  },
+  "frames_drm": {
+    "message": "Video ini dilindungi (DRM), jadi frame bisa tampil hitam."
+  },
+  "frames_playToCapture": {
+    "message": "Putar videonya untuk mengambil frame."
+  },
+  "frames_protected": {
+    "message": "Video ini berasal dari situs lain yang tidak mengizinkan frame-nya dibaca."
+  },
+  "frames_failed": {
+    "message": "Frame tidak dapat disimpan."
   }
 }
