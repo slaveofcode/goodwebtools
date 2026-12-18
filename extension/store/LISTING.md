@@ -66,8 +66,8 @@ GRAB WHAT YOU NEED FROM A PAGE
 • Save the page's video and audio files — preview, download, or open them in the
   video/audio converter. HLS streams are joined and saved as MP4.
 • Full-page screenshot — scrolls and stitches the whole page.
-• Video frames — save the frame on screen from any video on the page (YouTube
-  included) at the video's full resolution, or a frame every few seconds as a zip.
+• Video frames — save the frame on screen from a video playing on the page at the
+  video's full resolution, or a frame every few seconds as a zip.
 • Color picker — click anywhere on screen, copy HEX/RGB/HSL.
 • Data files (optional) — open JSON (API responses, .json), YAML, TOML and Markdown files
   in their GoodWebTools viewers, with a bar or automatically.
@@ -132,8 +132,8 @@ AMBIL YANG ANDA PERLUKAN DARI HALAMAN
 • Simpan berkas video dan audio di halaman — pratinjau, unduh, atau buka di konverter
   video/audio. Stream HLS digabung dan disimpan sebagai MP4.
 • Tangkapan layar satu halaman penuh — menggulir dan menyatukan seluruh halaman.
-• Frame video — simpan frame yang tampil dari video apa pun di halaman (termasuk
-  YouTube) dalam resolusi penuh video, atau satu frame setiap beberapa detik sebagai zip.
+• Frame video — simpan frame yang tampil dari video yang diputar di halaman dalam
+  resolusi penuh video, atau satu frame setiap beberapa detik sebagai zip.
 • Pengambil warna — klik di mana saja di layar, salin HEX/RGB/HSL.
 • Berkas data (opsional) — buka berkas JSON (respons API, .json), YAML, TOML, dan Markdown
   di penampil GoodWebTools, lewat bar atau otomatis.
