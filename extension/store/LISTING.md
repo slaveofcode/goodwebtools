@@ -66,6 +66,8 @@ GRAB WHAT YOU NEED FROM A PAGE
 • Save the page's video and audio files — preview, download, or open them in the
   video/audio converter. HLS streams are joined and saved as MP4.
 • Full-page screenshot — scrolls and stitches the whole page.
+• Video frames — save the frame on screen from any video on the page (YouTube
+  included) at the video's full resolution, or a frame every few seconds as a zip.
 • Color picker — click anywhere on screen, copy HEX/RGB/HSL.
 • Data files (optional) — open JSON (API responses, .json), YAML, TOML and Markdown files
   in their GoodWebTools viewers, with a bar or automatically.
@@ -130,6 +132,8 @@ AMBIL YANG ANDA PERLUKAN DARI HALAMAN
 • Simpan berkas video dan audio di halaman — pratinjau, unduh, atau buka di konverter
   video/audio. Stream HLS digabung dan disimpan sebagai MP4.
 • Tangkapan layar satu halaman penuh — menggulir dan menyatukan seluruh halaman.
+• Frame video — simpan frame yang tampil dari video apa pun di halaman (termasuk
+  YouTube) dalam resolusi penuh video, atau satu frame setiap beberapa detik sebagai zip.
 • Pengambil warna — klik di mana saja di layar, salin HEX/RGB/HSL.
 • Berkas data (opsional) — buka berkas JSON (respons API, .json), YAML, TOML, dan Markdown
   di penampil GoodWebTools, lewat bar atau otomatis.
@@ -157,8 +161,8 @@ and side panel.
 | Permission | Justification |
 |---|---|
 | `contextMenus` | Adds the GoodWebTools right-click menu on images, selected text, text fields, links and pages. |
-| `activeTab` | Reads the selected text or image the user right-clicked, and runs "this page" actions (color picker, save images & media, full-page screenshot, read aloud, word count, list links, color palette, record this tab, insert a password into the field the user right-clicked, share this tab for remote control) on the tab where the user invoked the extension. |
-| `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, injects the Remote tab agent (shows who is in control and replays the viewer's clicks and keys) into the one tab the user chose to share, and registers the optional data-file detector (JSON, YAML, TOML, Markdown) — only after a user action. |
+| `activeTab` | Reads the selected text or image the user right-clicked, and runs "this page" actions (color picker, save images & media, full-page screenshot, grab video frames, read aloud, word count, list links, color palette, record this tab, insert a password into the field the user right-clicked, share this tab for remote control) on the tab where the user invoked the extension. |
+| `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, shows the "Grab video frames" panel that saves frames from the page's video, injects the Remote tab agent (shows who is in control and replays the viewer's clicks and keys) into the one tab the user chose to share, and registers the optional data-file detector (JSON, YAML, TOML, Markdown) — only after a user action. |
 | `storage` | Stores settings (language, favorites, recent and pinned tools, microphone choice) and passes a payload to the tool page for up to 5 minutes. |
 | `notifications` | Tells the user when an action couldn't run (e.g. an image that can't be read, a capture that failed). |
 | `tabCapture` | "Record this tab" — records the tab the user invoked the extension on, with its sound. "Share this tab for remote control" — hands that one tab's picture to the user's own GoodWebTools Screen Share tab. |

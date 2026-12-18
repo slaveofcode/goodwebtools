@@ -9,7 +9,7 @@ const T = {
     search: 'Search 200+ tools…', favorites: 'Favorites', recent: 'Recent', quick: 'Quick actions', none: 'No tools match.',
     qrPage: 'QR code of this page', capture: 'Capture screen', hotkey: 'Screenshot:', recKey: 'Record:', unset: 'not set', shortcuts: 'set hotkeys',
     star: 'Add to favorites', unstar: 'Remove from favorites', panel: 'Open side panel', inPanel: 'Open in the side panel',
-    page: 'This page', pgColor: 'Pick a color', pgImages: 'Save images & media', pgShot: 'Full-page screenshot', pgRead: 'Read aloud', pgCount: 'Word count', pgLinks: 'All links', pgPalette: 'Color palette of this page', prod: 'Productivity — opens in the side panel', jsonTabs: 'Open data files (JSON, YAML, TOML, Markdown) in GoodWebTools', dataAuto: 'Open them automatically',
+    page: 'This page', pgColor: 'Pick a color', pgImages: 'Save images & media', pgShot: 'Full-page screenshot', pgFrames: 'Grab video frames', pgRead: 'Read aloud', pgCount: 'Word count', pgLinks: 'All links', pgPalette: 'Color palette of this page', prod: 'Productivity — opens in the side panel', jsonTabs: 'Open data files (JSON, YAML, TOML, Markdown) in GoodWebTools', dataAuto: 'Open them automatically',
     rec: 'Record', recTab: 'Record this tab', recScreen: 'Record screen…', recMic: 'Include my microphone', recStop: (t) => `■ Stop recording · ${t}`,
     remote: (o) => `GoodWebTools Screen Share (${o}) is waiting for a tab. Share this one? The viewer can only control it after you allow that on the Screen Share page.`, remoteStop: 'Stop remote control', remoteActive: 'A Screen Share viewer may be controlling a tab.', remoteShare: 'Share this tab for remote control', remoteErr: 'This tab can’t be shared (browser pages and the Web Store can’t be captured).',
     access: 'Allow the Companion to read images on websites so right-click image actions work everywhere.', grant: 'Allow images from websites',
@@ -18,7 +18,7 @@ const T = {
     search: 'Cari 200+ tool…', favorites: 'Favorit', recent: 'Terakhir', quick: 'Aksi cepat', none: 'Tidak ada tool yang cocok.',
     qrPage: 'Kode QR halaman ini', capture: 'Tangkap layar', hotkey: 'Tangkap layar:', recKey: 'Rekam:', unset: 'belum diatur', shortcuts: 'atur pintasan',
     star: 'Tambah ke favorit', unstar: 'Hapus dari favorit', panel: 'Buka panel samping', inPanel: 'Buka di panel samping',
-    page: 'Halaman ini', pgColor: 'Ambil warna', pgImages: 'Simpan gambar & media', pgShot: 'Tangkapan layar penuh', pgRead: 'Bacakan', pgCount: 'Jumlah kata', pgLinks: 'Semua tautan', pgPalette: 'Palet warna halaman ini', prod: 'Produktivitas — terbuka di panel samping', jsonTabs: 'Buka berkas data (JSON, YAML, TOML, Markdown) di GoodWebTools', dataAuto: 'Buka otomatis',
+    page: 'Halaman ini', pgColor: 'Ambil warna', pgImages: 'Simpan gambar & media', pgShot: 'Tangkapan layar penuh', pgFrames: 'Ambil frame video', pgRead: 'Bacakan', pgCount: 'Jumlah kata', pgLinks: 'Semua tautan', pgPalette: 'Palet warna halaman ini', prod: 'Produktivitas — terbuka di panel samping', jsonTabs: 'Buka berkas data (JSON, YAML, TOML, Markdown) di GoodWebTools', dataAuto: 'Buka otomatis',
     rec: 'Rekam', recTab: 'Rekam tab ini', recScreen: 'Rekam layar…', recMic: 'Sertakan mikrofon saya', recStop: (t) => `■ Hentikan rekaman · ${t}`,
     remote: (o) => `Berbagi Layar GoodWebTools (${o}) sedang menunggu sebuah tab. Bagikan tab ini? Penonton hanya bisa mengendalikannya setelah Anda mengizinkan di halaman Berbagi Layar.`, remoteStop: 'Hentikan kendali jarak jauh', remoteActive: 'Penonton Berbagi Layar mungkin sedang mengendalikan sebuah tab.', remoteShare: 'Bagikan tab ini untuk kendali jarak jauh', remoteErr: 'Tab ini tidak bisa dibagikan (halaman browser dan Web Store tidak bisa direkam).',
     access: 'Izinkan Companion membaca gambar di situs web agar aksi klik kanan pada gambar berfungsi di mana saja.', grant: 'Izinkan gambar dari situs web',
@@ -122,6 +122,7 @@ function render() {
   $('pgColor').textContent = t.pgColor;
   $('pgImages').textContent = t.pgImages;
   $('pgShot').textContent = t.pgShot;
+  $('pgFrames').textContent = t.pgFrames;
   for (const k of ['pgRead', 'pgCount', 'pgLinks', 'pgPalette']) $(k).textContent = t[k];
   $('prodTitle').textContent = t.prod;
   $('prod').replaceChildren(...PRODUCTIVITY_TOOLS.map((id) => byId.get(id)).filter(Boolean).map((tool) => {
@@ -227,7 +228,7 @@ async function init() {
       setTimeout(() => window.close(), 50);
     });
   }
-  for (const [btn, type] of [['pgColor', 'page-color'], ['pgImages', 'page-images'], ['pgShot', 'page-shot']]) {
+  for (const [btn, type] of [['pgColor', 'page-color'], ['pgImages', 'page-images'], ['pgShot', 'page-shot'], ['pgFrames', 'page-frames']]) {
     $(btn).addEventListener('click', async () => {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       chrome.runtime.sendMessage({ type, tabId: tab?.id });

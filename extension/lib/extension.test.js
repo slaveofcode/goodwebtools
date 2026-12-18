@@ -7,9 +7,9 @@ describe('menus', () => {
   it('has unique ids and a tool + payload for each item', () => {
     expect(new Set(MENU_ITEMS.map(m => m.id)).size).toBe(MENU_ITEMS.length);
     for (const m of MENU_ITEMS) {
-      expect(['image', 'selection', 'link', 'page', 'compare', 'password', 'page-text', 'page-links', 'page-shot']).toContain(m.payload);
+      expect(['image', 'selection', 'link', 'page', 'compare', 'password', 'page-text', 'page-links', 'page-shot', 'video-frames']).toContain(m.payload);
       // Everything opens a tool except the ones handled in place (password) or on an extension page (links).
-      if (!['password', 'page-links'].includes(m.payload)) expect(m.tool).toMatch(/^[a-z0-9-]+$/);
+      if (!['password', 'page-links', 'video-frames'].includes(m.payload)) expect(m.tool).toMatch(/^[a-z0-9-]+$/);
       if (m.group) expect(MENU_GROUPS[m.group]).toBeTruthy();
     }
     expect(findMenuItem('img-compress').tool).toBe('image-compress');

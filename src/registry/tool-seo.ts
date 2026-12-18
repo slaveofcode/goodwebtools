@@ -3536,6 +3536,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Are the frames full resolution?", a: "Yes. Each frame is saved at the video's own size, turned upright if the video carries a rotation." },
       { q: "How many frames can I save at once?", a: "Up to 300 per zip. For a long video, pick a larger gap between frames." },
       { q: "Which format should I pick?", a: "PNG keeps every detail (larger files), JPG is smallest for photos, and WebP is small with better quality than JPG." },
+      { q: "Can I grab frames from a YouTube video or another video on a website?", a: "Yes, with the free GoodWebTools browser extension. Open the video’s page, click the extension and choose Grab video frames: it saves the frame on screen at the video’s full resolution, or a frame every few seconds as a zip, without downloading the video. Protected (DRM) videos such as rented films can’t be captured." },
     ],
   },
   'video-rotate': {
@@ -7451,6 +7452,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah frame-nya beresolusi penuh?", a: "Ya. Setiap frame disimpan dalam ukuran asli video, ditegakkan bila video punya rotasi." },
       { q: "Berapa banyak frame yang bisa disimpan sekaligus?", a: "Hingga 300 per zip. Untuk video panjang, pilih jarak antar-frame yang lebih besar." },
       { q: "Format mana yang sebaiknya dipilih?", a: "PNG menyimpan semua detail (file lebih besar), JPG paling kecil untuk foto, dan WebP kecil dengan kualitas lebih baik daripada JPG." },
+      { q: "Bisakah saya mengambil frame dari video YouTube atau video lain di sebuah situs?", a: "Bisa, dengan ekstensi browser GoodWebTools yang gratis. Buka halaman videonya, klik ekstensi, lalu pilih Ambil frame video: frame yang tampil disimpan dalam resolusi penuh video, atau satu frame setiap beberapa detik sebagai zip, tanpa mengunduh videonya. Video yang dilindungi (DRM) seperti film sewaan tidak bisa diambil." },
     ],
   },
   'video-rotate': {

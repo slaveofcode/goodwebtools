@@ -42,6 +42,8 @@ export const MENU_ITEMS = [
   { id: 'page-count', contexts: ['page'], message: 'menuPageCount', tool: 'word-counter', payload: 'page-text' },
   { id: 'page-links', contexts: ['page'], message: 'menuPageLinks', payload: 'page-links' },
   { id: 'page-palette', contexts: ['page'], message: 'menuPagePalette', tool: 'image-palette', payload: 'page-shot' },
+  // On a video (also offered from the popup, since players like YouTube show their own menu first)
+  { id: 'video-frames', contexts: ['video'], message: 'menuVideoFrames', payload: 'video-frames' },
 ];
 
 /** Submenus inside the GoodWebTools menu: group id → message key. */
