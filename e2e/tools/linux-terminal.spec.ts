@@ -187,12 +187,25 @@ test('the Ghostty renderer takes typing from a phone keyboard', async ({ page })
   await imeInput('insertLineBreak', null);
   await expect.poll(() => termText(page)).toMatch(/^phone$/m);
 
-  // A word typed through a composition (suggestion strip) is sent once.
+  // A word typed through a composition (underlined, with suggestions) shows letter by
+  // letter while it is typed, and is sent once.
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Input.imeSetComposition', { text: 'echo wor', selectionStart: 8, selectionEnd: 8 });
+  await expect.poll(() => termText(page)).toContain('# echo wor');
   await cdp.send('Input.imeSetComposition', { text: 'echo word', selectionStart: 9, selectionEnd: 9 });
   await cdp.send('Input.insertText', { text: 'echo word' });
   await page.keyboard.press('Enter');
   await expect.poll(() => termText(page)).toMatch(/^word$/m);
   expect(await termText(page)).not.toContain('echo wordecho word');
+
+  // Autocorrect replaces the word being composed: the terminal gets the corrected word.
+  await cdp.send('Input.imeSetComposition', { text: 'echo teh', selectionStart: 8, selectionEnd: 8 });
+  await cdp.send('Input.insertText', { text: 'echo the' });
+  await page.keyboard.press('Enter');
+  await expect.poll(() => termText(page)).toMatch(/^the$/m);
+
+  // Enter still works after a composition.
+  await page.keyboard.insertText('echo after');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => termText(page)).toMatch(/^after$/m);
 });
