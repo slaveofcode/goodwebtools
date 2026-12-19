@@ -158,3 +158,41 @@ test('the Ghostty renderer runs the shell, and the choice is remembered', async 
   await page.getByRole('button', { name: 'Start Linux', exact: true }).click();
   await expect(page.locator('.xterm-rows')).toContainText('/mnt/io #');
 });
+
+// Phone keyboards (Android Gboard and others) send keydown with keyCode 229 and
+// deliver the text through beforeinput/input or a composition, not through key events.
+test('the Ghostty renderer takes typing from a phone keyboard', async ({ page }) => {
+  await open(page);
+  await page.getByRole('radio', { name: 'Ghostty (beta)' }).check();
+  await expect.poll(() => termText(page)).toContain('/mnt/io #');
+  await page.getByTestId('terminal').locator('canvas').click();
+  const imeKey = () => page.evaluate(() => {
+    const el = document.activeElement as HTMLElement;
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Unidentified', keyCode: 229, bubbles: true, cancelable: true } as KeyboardEventInit));
+  });
+  const imeInput = (inputType: string, data: string | null) => page.evaluate(([t, d]) => {
+    const el = document.activeElement as HTMLElement;
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Unidentified', keyCode: 229, bubbles: true, cancelable: true } as KeyboardEventInit));
+    el.dispatchEvent(new InputEvent('beforeinput', { inputType: t, data: d, bubbles: true, cancelable: true }));
+  }, [inputType, data] as const);
+
+  // Letters committed one by one, with no key events at all (CDP insertText).
+  await page.keyboard.insertText('echo pho');
+  // Letters sent as keyCode 229 + beforeinput, then a Backspace the same way.
+  await imeInput('insertText', 'n');
+  await imeInput('insertText', 'x');
+  await imeInput('deleteContentBackward', null);
+  await imeInput('insertText', 'e');
+  await imeKey();
+  await imeInput('insertLineBreak', null);
+  await expect.poll(() => termText(page)).toMatch(/^phone$/m);
+
+  // A word typed through a composition (suggestion strip) is sent once.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.imeSetComposition', { text: 'echo wor', selectionStart: 8, selectionEnd: 8 });
+  await cdp.send('Input.imeSetComposition', { text: 'echo word', selectionStart: 9, selectionEnd: 9 });
+  await cdp.send('Input.insertText', { text: 'echo word' });
+  await page.keyboard.press('Enter');
+  await expect.poll(() => termText(page)).toMatch(/^word$/m);
+  expect(await termText(page)).not.toContain('echo wordecho word');
+});

@@ -29,6 +29,56 @@ export interface TerminalView {
   dispose(): void;
 }
 
+interface GhosttyInput { input(data: string, wasUserInput?: boolean): void; textarea?: HTMLTextAreaElement }
+
+/** What a phone keyboard's beforeinput means as terminal input (null: not ours to send). */
+export function phoneInputData(inputType: string, data: string | null): string | null {
+  switch (inputType) {
+    case 'insertText':
+    case 'insertReplacementText':
+      return data || null;
+    case 'insertLineBreak':
+    case 'insertParagraph':
+      return '\r';
+    case 'deleteContentBackward':
+    case 'deleteWordBackward':
+      return '\x7f';
+    default:
+      return null; // compositions are sent by ghostty-web when they end
+  }
+}
+
+/**
+ * ghostty-web reads typing from key events only: it skips keydown with keyCode 229 and
+ * cancels beforeinput. Phone keyboards (Android Gboard and others) send exactly that —
+ * keyCode 229, then the text in beforeinput — so nothing was typed. Send that text here.
+ * Key presses ghostty-web handles itself cancel their keydown, so no beforeinput follows
+ * and nothing is sent twice.
+ */
+function phoneKeyboardInput(host: HTMLElement, term: GhosttyInput): () => void {
+  let keyHandled = false;
+  const onKeyDown = (e: KeyboardEvent) => { keyHandled = !(e.keyCode === 229 || e.key === 'Unidentified' || e.isComposing); };
+  const onBeforeInput = (e: InputEvent) => {
+    const handled = keyHandled;
+    keyHandled = false;
+    if (handled || e.isComposing) return;
+    const text = phoneInputData(e.inputType, e.data);
+    if (text === null) return;
+    e.preventDefault();
+    term.input(text, true);
+  };
+  // After a composition is sent, empty the hidden field so the keyboard starts afresh.
+  const onCompositionEnd = () => setTimeout(() => { if (term.textarea) term.textarea.value = ''; }, 0);
+  host.addEventListener('keydown', onKeyDown, true);
+  host.addEventListener('beforeinput', onBeforeInput, true);
+  host.addEventListener('compositionend', onCompositionEnd, true);
+  return () => {
+    host.removeEventListener('keydown', onKeyDown, true);
+    host.removeEventListener('beforeinput', onBeforeInput, true);
+    host.removeEventListener('compositionend', onCompositionEnd, true);
+  };
+}
+
 const OPTIONS = {
   cursorBlink: true,
   fontSize: 14,
@@ -68,6 +118,7 @@ export async function createTerminalView(renderer: TerminalRenderer, host: HTMLE
   }
   term.open(host);
   host.dataset.renderer = renderer;
+  const stopPhoneInput = renderer === 'ghostty' ? phoneKeyboardInput(host, term as unknown as GhosttyInput) : () => {};
   term.textarea?.setAttribute('aria-label', label);
   try { fit.fit(); } catch { /* hidden */ }
   const ro = new ResizeObserver(() => { try { fit.fit(); } catch { /* hidden */ } });
@@ -82,6 +133,7 @@ export async function createTerminalView(renderer: TerminalRenderer, host: HTMLE
       return out.join('\n');
     },
     dispose: () => {
+      stopPhoneInput();
       ro.disconnect();
       term.dispose();
       host.replaceChildren();
