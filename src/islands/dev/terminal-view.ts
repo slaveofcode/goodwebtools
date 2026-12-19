@@ -44,39 +44,77 @@ export function phoneInputData(inputType: string, data: string | null): string |
     case 'deleteWordBackward':
       return '\x7f';
     default:
-      return null; // compositions are sent by ghostty-web when they end
+      return null; // compositions are sent as they change (compositionDiff)
   }
 }
 
 /**
+ * What to send when the word being composed changes from `sent` to `next`: a DEL for
+ * each character after the part they share, then the rest of `next` ('' when equal).
+ */
+export function compositionDiff(sent: string, next: string): string {
+  const a = [...sent], b = [...next];
+  let same = 0;
+  while (same < a.length && same < b.length && a[same] === b[same]) same++;
+  return '\x7f'.repeat(a.length - same) + b.slice(same).join('');
+}
+
+/**
  * ghostty-web reads typing from key events only: it skips keydown with keyCode 229 and
- * cancels beforeinput. Phone keyboards (Android Gboard and others) send exactly that —
- * keyCode 229, then the text in beforeinput — so nothing was typed. Send that text here.
- * Key presses ghostty-web handles itself cancel their keydown, so no beforeinput follows
- * and nothing is sent twice.
+ * cancels beforeinput, and it sends a composed word only when the word ends. Phone
+ * keyboards (Android Gboard and others) send keyCode 229 and then the text in
+ * beforeinput, or compose each word (underlined, with suggestions). So nothing was typed,
+ * or nothing showed until the word ended. Handle both here:
+ * - text, Enter and Backspace from beforeinput (key presses ghostty-web handles are
+ *   cancelled, so they never reach beforeinput and nothing is sent twice);
+ * - compositions as they change, letter by letter, with autocorrect's replacements as
+ *   backspaces and the new letters. ghostty-web doesn't see composition events at all.
  */
 function phoneKeyboardInput(host: HTMLElement, term: GhosttyInput): () => void {
-  let keyHandled = false;
-  const onKeyDown = (e: KeyboardEvent) => { keyHandled = !(e.keyCode === 229 || e.key === 'Unidentified' || e.isComposing); };
+  let composing = false;
+  let sent = '';
+  const send = (text: string) => { if (text) term.input(text, true); };
+  // ghostty-web cancels every key press it sends, and a cancelled key press has no
+  // beforeinput; so any beforeinput that arrives is typing it did not send.
   const onBeforeInput = (e: InputEvent) => {
-    const handled = keyHandled;
-    keyHandled = false;
-    if (handled || e.isComposing) return;
+    if (composing || e.isComposing) return;
     const text = phoneInputData(e.inputType, e.data);
     if (text === null) return;
     e.preventDefault();
-    term.input(text, true);
+    send(text);
   };
-  // After a composition is sent, empty the hidden field so the keyboard starts afresh.
-  const onCompositionEnd = () => setTimeout(() => { if (term.textarea) term.textarea.value = ''; }, 0);
-  host.addEventListener('keydown', onKeyDown, true);
-  host.addEventListener('beforeinput', onBeforeInput, true);
-  host.addEventListener('compositionend', onCompositionEnd, true);
-  return () => {
-    host.removeEventListener('keydown', onKeyDown, true);
-    host.removeEventListener('beforeinput', onBeforeInput, true);
-    host.removeEventListener('compositionend', onCompositionEnd, true);
+  const onCompositionStart = (e: CompositionEvent) => {
+    e.stopPropagation();
+    composing = true;
+    sent = '';
   };
+  const onCompositionUpdate = (e: CompositionEvent) => {
+    e.stopPropagation();
+    send(compositionDiff(sent, e.data ?? ''));
+    sent = e.data ?? '';
+  };
+  const onCompositionEnd = (e: CompositionEvent) => {
+    e.stopPropagation();
+    send(compositionDiff(sent, e.data ?? ''));
+    composing = false;
+    sent = '';
+    // The composed text also lands in the hidden field, or as text in the terminal's
+    // editable box (ghostty-web removed it there; it no longer sees compositions).
+    // Clear both so the keyboard starts the next word afresh.
+    setTimeout(() => {
+      if (composing) return;
+      if (term.textarea) term.textarea.value = '';
+      for (const n of [...host.childNodes]) if (n.nodeType === Node.TEXT_NODE) n.remove();
+    }, 0);
+  };
+  const listeners: [string, EventListener][] = [
+    ['beforeinput', onBeforeInput as EventListener],
+    ['compositionstart', onCompositionStart as EventListener],
+    ['compositionupdate', onCompositionUpdate as EventListener],
+    ['compositionend', onCompositionEnd as EventListener],
+  ];
+  for (const [type, fn] of listeners) host.addEventListener(type, fn, true);
+  return () => { for (const [type, fn] of listeners) host.removeEventListener(type, fn, true); };
 }
 
 const OPTIONS = {
