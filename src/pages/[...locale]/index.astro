@@ -1,12 +1,11 @@
 ---
 import { guidesFor, splitGuideId } from '@/lib/guides';
 import Base from '@/layouts/Base.astro';
-import { ToolGrid } from '@/components/ToolGrid';
-import MobileCategoryNav from '@/islands/home/MobileCategoryNav';
+import FileDrop from '@/islands/home/FileDrop';
 import ShareButton from '@/islands/share/ShareButton';
 import ExtensionPromo from '@/islands/ExtensionPromo';
 import { tools } from '@/registry/tools';
-import { localizedTool } from '@/registry/tool-i18n';
+import { objects, tasks, l10n } from '@/registry/objects';
 import { SITE_URL, SITE_NAME, SITE_TAGLINE } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 import { t } from '@/i18n/ui';
@@ -17,7 +16,7 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props as { lang: Lang };
 const homeTitle = t(lang, 'home.title');
-const homeDescription = t(lang, 'home.metaDescription', { n: tools.length });
+const homeDescription = t(lang, 'home.metaDescription', { n: tools.filter(tool => !tool.desktopOnly).length });
 const homeUrl = new URL(localizePath('/', lang), SITE_URL).href;
 const homeGuides = (await guidesFor(lang)).slice(0, 6);
 const shareUrl = lang === 'en' ? SITE_URL : homeUrl;
@@ -26,22 +25,22 @@ const homeKeywords = [
   'pdf tools', 'image tools', 'developer tools', 'json formatter', 'convert', 'client-side',
 ];
 
-// ItemList of every tool helps search engines discover the full catalog.
+// Tools a web visitor can open (the desktop-only ones are hidden on the web).
+const webToolCount = tools.filter(tool => !tool.desktopOnly).length;
+
+// The homepage lists what you can work on; /tools carries the full tool ItemList.
 const toolList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: lang === 'id' ? 'Katalog GoodWebTools' : 'GoodWebTools catalog',
-  numberOfItems: tools.length,
-  itemListElement: tools.map((tool, i) => {
-    const label = localizedTool(tool, lang);
-    return {
-      '@type': 'ListItem',
-      position: i + 1,
-      name: label.name,
-      description: label.summary,
-      url: new URL(localizePath(tool.route, lang), SITE_URL).href,
-    };
-  }),
+  name: t(lang, 'home.objectsList'),
+  numberOfItems: objects.length + tasks.length,
+  itemListElement: [...objects, ...tasks].map((obj, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: l10n(obj.name, lang),
+    description: l10n(obj.seoDescription, lang),
+    url: new URL(localizePath(`/${obj.slug}/`, lang), SITE_URL).href,
+  })),
 };
 ---
 
@@ -56,11 +55,10 @@ const toolList = {
   localized
 >
   <main class="page-container py-10">
-    <header class="mb-10">
-      {/* Brand lives in the top navbar; keep an accessible heading without duplicating it. */}
-      <h1 class="sr-only">GoodWebTools</h1>
-      <p class="max-w-2xl text-lg font-medium text-foreground">
-        {t(lang, 'home.lead', { n: tools.length })}
+    <header class="mb-2">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{t(lang, 'home.question')}</h1>
+      <p class="mt-2 max-w-2xl text-muted-foreground">
+        {t(lang, 'home.lead', { n: webToolCount })}
       </p>
       <div class="mt-3 flex flex-wrap items-center gap-2">
         <button
@@ -84,9 +82,53 @@ const toolList = {
       </div>
     </header>
 
-    <ExtensionPromo client:idle lang={lang} variant="home" />
+    <FileDrop client:idle lang={lang} />
 
-    <ToolGrid lang={lang} />
+    <section aria-labelledby="home-pick" class="mb-10">
+      <h2 id="home-pick" class="mb-3 text-sm font-bold uppercase tracking-wide">{t(lang, 'home.pick')}</h2>
+      <ul class="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
+        {objects.map(obj => {
+          const Icon = obj.icon;
+          return (
+            <li>
+              <a href={localizePath(`/${obj.slug}/`, lang)} data-testid="object-tile"
+                class="flex h-full flex-col items-center gap-1.5 border-2 border-border bg-background px-2 py-3 text-center shadow-brutal-sm press-brutal sm:py-4">
+                <span class={`border-2 border-border p-2 text-black ${obj.color}`}><Icon className="h-5 w-5 sm:h-6 sm:w-6" /></span>
+                <span class="text-sm font-bold leading-tight sm:text-base">{l10n(obj.name, lang)}</span>
+                <span class="hidden text-xs text-muted-foreground sm:block">{l10n(obj.hint, lang)}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section aria-labelledby="home-do" class="mb-8">
+      <h2 id="home-do" class="mb-3 text-sm font-bold uppercase tracking-wide">{t(lang, 'home.orDo')}</h2>
+      <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        {tasks.map(task => {
+          const Icon = task.icon;
+          return (
+            <li>
+              <a href={localizePath(`/${task.slug}/`, lang)} data-testid="task-tile"
+                class="flex h-full items-center gap-2 border-2 border-border bg-muted px-3 py-2 shadow-brutal-sm press-brutal">
+                <Icon className="h-4 w-4 shrink-0" />
+                <span class="min-w-0">
+                  <span class="block text-sm font-bold leading-tight">{l10n(task.name, lang)}</span>
+                  <span class="block truncate text-xs text-muted-foreground">{l10n(task.hint, lang)}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <p class="mb-12">
+      <a href={localizePath('/tools/', lang)} class="inline-flex items-center gap-1.5 border-2 border-border bg-accent px-3 py-1.5 font-bold text-accent-foreground shadow-brutal-sm press-brutal">{t(lang, 'home.seeAll', { n: webToolCount })} →</a>
+    </p>
+
+    <ExtensionPromo client:idle lang={lang} variant="home" />
 
     {homeGuides.length > 0 && (
       <section aria-labelledby="home-guides" class="mt-14" data-testid="home-guides">
@@ -106,6 +148,5 @@ const toolList = {
         </ul>
       </section>
     )}
-    <MobileCategoryNav client:idle lang={lang} />
   </main>
 </Base>

@@ -1,0 +1,60 @@
+---
+import Base from '@/layouts/Base.astro';
+import { ToolGrid } from '@/components/ToolGrid';
+import MobileCategoryNav from '@/islands/home/MobileCategoryNav';
+import { tools } from '@/registry/tools';
+import { localizedTool } from '@/registry/tool-i18n';
+import { SITE_URL } from '@/config';
+import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
+import { t } from '@/i18n/ui';
+
+// The full catalog, grouped by category: what the homepage showed before it
+// switched to "what do you have?" tiles.
+export function getStaticPaths() {
+  return LOCALES.map(lang => ({ params: { locale: localeParam(lang) }, props: { lang } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const webTools = tools.filter(tool => !tool.desktopOnly);
+const n = webTools.length; // same count as the homepage
+const pageUrl = new URL(localizePath('/tools/', lang), SITE_URL).href;
+
+// ItemList of every tool helps search engines discover the full catalog.
+const toolList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: lang === 'id' ? 'Katalog GoodWebTools' : 'GoodWebTools catalog',
+  numberOfItems: webTools.length,
+  itemListElement: webTools.map((tool, i) => {
+    const label = localizedTool(tool, lang);
+    return {
+      '@type': 'ListItem',
+      position: i + 1,
+      name: label.name,
+      description: label.summary,
+      url: new URL(localizePath(tool.route, lang), SITE_URL).href,
+    };
+  }),
+};
+---
+
+<Base
+  title={t(lang, 'allTools.title', { n })}
+  description={t(lang, 'allTools.metaDescription', { n })}
+  keywords={['online tools', 'free tools', 'browser tools', 'all tools', 'tool list', 'pdf tools', 'image tools', 'developer tools']}
+  canonical={pageUrl}
+  jsonLd={toolList}
+  lang={lang}
+  localized
+>
+  <main class="page-container py-10">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold uppercase tracking-tight">{t(lang, 'allTools.heading')}</h1>
+      <p class="mt-2 max-w-2xl text-muted-foreground">{t(lang, 'home.lead', { n })}</p>
+    </header>
+    <div data-testid="all-tools">
+      <ToolGrid lang={lang} />
+    </div>
+    <MobileCategoryNav client:idle lang={lang} />
+  </main>
+</Base>
