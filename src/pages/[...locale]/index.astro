@@ -16,7 +16,7 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props as { lang: Lang };
 const homeTitle = t(lang, 'home.title');
-const homeDescription = t(lang, 'home.metaDescription', { n: tools.length });
+const homeDescription = t(lang, 'home.metaDescription', { n: tools.filter(tool => !tool.desktopOnly).length });
 const homeUrl = new URL(localizePath('/', lang), SITE_URL).href;
 const homeGuides = (await guidesFor(lang)).slice(0, 6);
 const shareUrl = lang === 'en' ? SITE_URL : homeUrl;
@@ -25,8 +25,8 @@ const homeKeywords = [
   'pdf tools', 'image tools', 'developer tools', 'json formatter', 'convert', 'client-side',
 ];
 
-// Same count the rest of the site shows (tools-index.json, meta description).
-const webToolCount = tools.length;
+// Tools a web visitor can open (the desktop-only ones are hidden on the web).
+const webToolCount = tools.filter(tool => !tool.desktopOnly).length;
 
 // The homepage lists what you can work on; /tools carries the full tool ItemList.
 const toolList = {
@@ -56,7 +56,6 @@ const toolList = {
 >
   <main class="page-container py-10">
     <header class="mb-2">
-      {/* Brand lives in the top navbar; keep an accessible heading without duplicating it. */}
       <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{t(lang, 'home.question')}</h1>
       <p class="mt-2 max-w-2xl text-muted-foreground">
         {t(lang, 'home.lead', { n: webToolCount })}

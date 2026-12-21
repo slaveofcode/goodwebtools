@@ -77,6 +77,11 @@ describe('objects registry', () => {
     expect(new Set(all.map(o => o.slug)).size).toBe(all.length);
   });
 
+  it('task actions never take a dropped file', () => {
+    const wrong = tasks.flatMap(t => t.groups.flatMap(g => g.actions.filter(a => a.takesFile).map(a => `${t.slug}:${a.tool}`)));
+    expect(wrong).toEqual([]);
+  });
+
   it('objectForCategory finds the matching object', () => {
     expect(objectForCategory('PDF')?.slug).toBe('pdf');
     expect(objectForCategory('Image')?.slug).toBe('image');

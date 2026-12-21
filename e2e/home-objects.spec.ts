@@ -79,7 +79,32 @@ test.describe('homepage', () => {
     await expect(tiles).toHaveCount(10);
     await expect(tiles.first()).toHaveAttribute('href', '/pdf/');
     await expect(page.getByTestId('task-tile')).toHaveCount(8);
-    await expect(page.getByRole('link', { name: `See all ${index.length} tools` })).toHaveAttribute('href', '/tools/');
+    await expect(page.getByRole('link', { name: /^See all \d+ tools/ })).toHaveAttribute('href', '/tools/');
+    expect(index.length).toBeGreaterThan(200);
+  });
+
+  test('the tool count matches what the All tools page shows', async ({ page }) => {
+    await page.goto('/tools/');
+    const visible = await page.getByTestId('all-tools').locator('a[href^="/tools/"]:not([data-desktop-only])').evaluateAll(
+      els => new Set(els.map(e => e.getAttribute('href'))).size);
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: `See all ${visible} tools` })).toBeVisible();
+  });
+
+  test('the unknown-file message has a live region waiting before any drop', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByTestId('drop-unknown')).toHaveCount(1);
+    await expect(page.getByTestId('drop-unknown')).toHaveAttribute('role', 'status');
+    await expect(page.getByTestId('drop-unknown')).toHaveText('');
+  });
+
+  test('the page still opens when the browser refuses to store the file', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'indexedDB', { get() { throw new Error('blocked'); } });
+    });
+    await page.goto('/');
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
+    await page.waitForURL(/\/pdf\/$/);
   });
 
   test('dropping a PDF opens the PDF page and the tool gets the file', async ({ page }) => {
@@ -99,6 +124,8 @@ test.describe('homepage', () => {
     await page.waitForURL(/\/pdf\/$/);
     const other = page.locator('section', { has: page.getByRole('heading', { name: 'These start from a different file' }) });
     await expect(other.locator('[data-tool="images-to-pdf"]')).toBeVisible();
+    // Dimmed by colour, not transparency, so the text keeps its contrast.
+    expect(await other.locator('[data-tool="images-to-pdf"]').evaluate(e => getComputedStyle(e).opacity)).toBe('1');
   });
 
   test('unknown file stays on the homepage', async ({ page }) => {

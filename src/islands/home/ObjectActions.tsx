@@ -27,7 +27,7 @@ function ActionLink({ a, withDrop, dim }: { a: ActionView; withDrop: boolean; di
       data-tool={a.tool}
       // A dropped file needs a real page load so the tool page can pick it up.
       {...(withDrop ? { 'data-astro-reload': '' } : {})}
-      className={`block border-2 border-border bg-background px-3 py-2 shadow-brutal-sm press-brutal ${dim ? 'opacity-50' : ''}`}
+      className={`block border-2 px-3 py-2 press-brutal ${dim ? 'border-dashed border-border bg-muted text-muted-foreground' : 'border-border bg-background shadow-brutal-sm'}`}
     >
       <span className="block font-bold">{a.label}</span>
       <span className="block text-xs text-muted-foreground">{a.summary}</span>

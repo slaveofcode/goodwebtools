@@ -14,6 +14,7 @@ export default function FileDrop({ lang }: { lang: Lang }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [unknown, setUnknown] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   async function handle(list: FileList | null) {
     const files = list ? [...list] : [];
@@ -21,7 +22,10 @@ export default function FileDrop({ lang }: { lang: Lang }) {
     const slug = objectForFile(files[0].name, files[0].type);
     if (!slug) { setUnknown(files[0].name); return; }
     setUnknown(null);
-    await putDroppedFiles(files);
+    setBusy(true); // storing a big video can take a moment
+    // If the browser won't store it (private mode, full disk) still go to the page;
+    // the visitor just picks the file again in the tool.
+    await putDroppedFiles(files).catch(() => {});
     window.location.href = localizePath(`/${slug}/`, lang);
   }
 
@@ -56,6 +60,7 @@ export default function FileDrop({ lang }: { lang: Lang }) {
   return (
     <div className="my-6">
       <label
+        aria-busy={busy}
         className={`flex cursor-pointer flex-col items-center justify-center gap-1 border-2 border-dashed border-border px-4 py-6 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-foreground ${over ? 'bg-accent text-accent-foreground' : 'bg-muted'}`}
       >
         <Upload className="h-6 w-6" aria-hidden="true" />
@@ -73,11 +78,10 @@ export default function FileDrop({ lang }: { lang: Lang }) {
           onChange={e => { void handle(e.target.files); e.target.value = ''; }}
         />
       </label>
-      {unknown && (
-        <p data-testid="drop-unknown" role="status" className="mt-2 text-sm font-bold">
-          {t(lang, 'home.dropUnknown', { name: unknown })}
-        </p>
-      )}
+      {/* Always mounted, so screen readers announce the text when it appears. */}
+      <p data-testid="drop-unknown" role="status" className="mt-2 text-sm font-bold empty:hidden">
+        {busy ? t(lang, 'home.dropBusy') : unknown ? t(lang, 'home.dropUnknown', { name: unknown }) : ''}
+      </p>
     </div>
   );
 }
