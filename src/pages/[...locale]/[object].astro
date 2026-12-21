@@ -86,6 +86,6 @@ const itemListJsonLd = {
       <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{question}</h1>
     </header>
 
-    <ObjectActions client:idle slug={obj.slug} lang={lang} groups={groups} allToolsHref={localizePath('/tools/', lang)} />
+    <ObjectActions client:load slug={obj.slug} lang={lang} groups={groups} allToolsHref={localizePath('/tools/', lang)} />
   </main>
 </Base>

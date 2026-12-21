@@ -46,8 +46,13 @@ export default function ObjectActions({ slug, lang, groups, allToolsHref }: Prop
 
   useEffect(() => {
     let live = true;
-    void peekDroppedFiles().then(d => { if (live && d && d.slug === slug) setDrop(d); });
-    return () => { live = false; };
+    const check = () => void peekDroppedFiles().then(d => { if (live) setDrop(d && d.slug === slug ? d : null); });
+    check();
+    // Back from the tool restores this page from the back/forward cache with the old
+    // state; the file may have been used since, so look again.
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) check(); };
+    window.addEventListener('pageshow', onShow);
+    return () => { live = false; window.removeEventListener('pageshow', onShow); };
   }, [slug]);
 
   const q = norm(query.trim());

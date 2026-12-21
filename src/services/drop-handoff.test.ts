@@ -60,6 +60,26 @@ describe('deliverFiles', () => {
   });
 });
 
+describe('deliverFiles into text tools', () => {
+  it('delivers a text file into the first text box when the tool has no file picker', async () => {
+    document.body.innerHTML = '<textarea id="t"></textarea>';
+    const box = hydrate(document.getElementById('t') as HTMLTextAreaElement);
+    const onInput = vi.fn();
+    box.addEventListener('input', onInput);
+    const txt = new File(['hello world'], 'notes.txt', { type: 'text/plain' });
+    expect(await deliverFiles(document, [txt], 500, 10)).toBe(true);
+    expect(box.value).toBe('hello world');
+    expect(onInput).toHaveBeenCalledOnce();
+  });
+
+  it('never pours a binary file into a text box', async () => {
+    document.body.innerHTML = '<textarea id="t"></textarea>';
+    const box = hydrate(document.getElementById('t') as HTMLTextAreaElement);
+    expect(await deliverFiles(document, [pdf()], 100, 10)).toBe(false);
+    expect(box.value).toBe('');
+  });
+});
+
 describe('runDropHandoff', () => {
   it('runs only with the drop hash', async () => {
     fileInput();

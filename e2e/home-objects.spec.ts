@@ -39,6 +39,7 @@ test.describe('object pages', () => {
   test('category page links to its object', async ({ page }) => {
     await page.goto('/category/pdf/');
     await expect(page.locator('main a[href="/pdf/"]').first()).toBeVisible();
+    await expect(page.locator('main')).not.toContainText('::');
   });
 });
 
@@ -105,6 +106,29 @@ test.describe('homepage', () => {
     await page.getByTestId('file-drop-input').setInputFiles({ name: 'thing.xyz', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
     await expect(page.getByTestId('drop-unknown')).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/');
+  });
+
+  test('a dropped text file lands in a tool that only has a text box', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('one two three') });
+    await page.waitForURL(/\/text\/$/);
+    await page.locator('[data-tool="word-counter"]').click();
+    await page.waitForURL(/\/tools\/word-counter\/$/);
+    await expect(page.locator('textarea').first()).toHaveValue('one two three', { timeout: 20000 });
+  });
+
+  test('going back after using the file shows no stale banner', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
+    await page.waitForURL(/\/pdf\/$/);
+    await expect(page.getByTestId('drop-banner')).toBeVisible();
+    await page.locator('[data-tool="pdf-compress"]').click();
+    await page.waitForURL(/\/tools\/pdf-compress\/$/);
+    await expect.poll(() => page.locator('input[type=file]').first().evaluate(i => (i as HTMLInputElement).files?.length ?? 0), { timeout: 20000 }).toBe(1);
+    await page.goBack();
+    await page.waitForURL(/\/pdf\/$/);
+    await expect(page.getByTestId('drop-banner')).toHaveCount(0);
+    await expect(page.locator('[data-tool="pdf-split"]')).toHaveAttribute('href', '/tools/pdf-split/');
   });
 
   test('Indonesian homepage', async ({ page }) => {

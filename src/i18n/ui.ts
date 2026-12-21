@@ -39,7 +39,7 @@ const en: Dict = {
   'object.gotMany': 'Got {name} and {n} more. Pick what to do.',
   'object.otherFile': 'These start from a different file',
   'object.notHere': 'Not here? See all tools',
-  'object.startFromFile': 'Easier: start from what you have',
+  'object.startFromFile': 'Or start from what you have',
   'object.noMatch': 'Nothing matches. Try another word, or see all tools.',
   'lang.switch': 'Language',
 };
@@ -76,7 +76,7 @@ const id: Dict = {
   'object.gotMany': '{name} dan {n} lainnya siap. Pilih mau diapakan.',
   'object.otherFile': 'Yang ini mulai dari berkas lain',
   'object.notHere': 'Tidak ada? Lihat semua tool',
-  'object.startFromFile': 'Lebih mudah: mulai dari yang Anda punya',
+  'object.startFromFile': 'Atau mulai dari yang Anda punya',
   'object.noMatch': 'Tidak ada yang cocok. Coba kata lain, atau lihat semua tool.',
   'lang.switch': 'Bahasa',
 };

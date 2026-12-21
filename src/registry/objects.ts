@@ -379,7 +379,7 @@ export const objects: ObjectDef[] = [
         a('jwt-decode', 'Decode a JWT', 'Decode JWT'),
         a('hash-text', 'Hash text', 'Hash teks'),
         a('text-encrypt', 'Encrypt text', 'Enkripsi teks'),
-        a('qris-decoder', 'Decode a QRIS code', 'Decode kode QRIS'),
+        a('qris-decoder', 'Decode a QRIS code', 'Decode kode QRIS', false),
         a('gpg-tool', 'GPG', 'GPG'),
         a('openssl-tool', 'OpenSSL', 'OpenSSL'),
         a('ssh-keygen', 'Make an SSH key', 'Buat kunci SSH', false),

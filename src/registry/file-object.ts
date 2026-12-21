@@ -11,9 +11,10 @@ const BY_EXT: Record<string, string> = {
   ttf: 'files', otf: 'files', woff: 'files', woff2: 'files', eml: 'files', dcm: 'files', ged: 'files', stl: 'files', glb: 'files', gltf: 'files', obj: 'files',
   heic: 'image', heif: 'image', cr2: 'image', cr3: 'image', nef: 'image', arw: 'image', dng: 'image', raf: 'image', orf: 'image', rw2: 'image',
   jpg: 'image', jpeg: 'image', png: 'image', webp: 'image', gif: 'image', bmp: 'image', avif: 'image', tif: 'image', tiff: 'image', svg: 'image',
+  // (.ts is left out on purpose: it is as often an MPEG-TS video as TypeScript; the MIME type decides.)
   mp4: 'video', mov: 'video', webm: 'video', mkv: 'video', avi: 'video', m4v: 'video', m3u8: 'video',
   mp3: 'audio', wav: 'audio', m4a: 'audio', ogg: 'audio', flac: 'audio', aac: 'audio', opus: 'audio',
-  json: 'code', yaml: 'code', yml: 'code', xml: 'code', toml: 'code', sql: 'code', js: 'code', ts: 'code', css: 'code', html: 'code', jsonl: 'code',
+  json: 'code', yaml: 'code', yml: 'code', xml: 'code', toml: 'code', sql: 'code', js: 'code', css: 'code', html: 'code', jsonl: 'code',
   txt: 'text', md: 'text',
 };
 

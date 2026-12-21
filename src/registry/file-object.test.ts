@@ -23,6 +23,11 @@ describe('objectForFile', () => {
     expect(objectForFile('SCAN.PDF', '')).toBe('pdf');
   });
 
+  it('an MPEG-TS video is a video, not code', () => {
+    expect(objectForFile('clip.ts', 'video/mp2t')).toBe('video');
+    expect(objectForFile('clip.ts', '')).toBeNull();
+  });
+
   it('unknown', () => {
     expect(objectForFile('thing.xyz', 'application/octet-stream')).toBeNull();
     expect(objectForFile('noext', '')).toBeNull();
