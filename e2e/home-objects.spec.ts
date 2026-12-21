@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, devices } from '@playwright/test';
 
 // Object and task pages: "what do you want to do with your PDF?"
 test.describe('object pages', () => {
@@ -64,5 +64,71 @@ test.describe('all tools page', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/pdf/');
     await expect(page.locator('header').first().getByRole('link', { name: 'All tools' })).toHaveAttribute('href', '/tools/');
+  });
+});
+
+// The homepage: "what do you have?"
+const tinyPdf = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 72 72]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF');
+
+test.describe('homepage', () => {
+  test('homepage shows objects, tasks and All tools', async ({ page, request }) => {
+    const index = (await (await request.get('/tools-index.json')).json()) as unknown[];
+    await page.goto('/');
+    const tiles = page.getByTestId('object-tile');
+    await expect(tiles).toHaveCount(10);
+    await expect(tiles.first()).toHaveAttribute('href', '/pdf/');
+    await expect(page.getByTestId('task-tile')).toHaveCount(8);
+    await expect(page.getByRole('link', { name: `See all ${index.length} tools` })).toHaveAttribute('href', '/tools/');
+  });
+
+  test('dropping a PDF opens the PDF page and the tool gets the file', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
+    await page.waitForURL(/\/pdf\/$/);
+    await expect(page.getByTestId('drop-banner')).toContainText('report.pdf');
+    await page.locator('[data-tool="pdf-compress"]').click();
+    await page.waitForURL(/\/tools\/pdf-compress\/$/);
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('');
+    await expect.poll(() => page.locator('input[type=file]').first().evaluate(i => (i as HTMLInputElement).files?.[0]?.name ?? ''), { timeout: 20000 }).toBe('report.pdf');
+  });
+
+  test('"Make a PDF from" actions are dimmed after a drop', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
+    await page.waitForURL(/\/pdf\/$/);
+    const other = page.locator('section', { has: page.getByRole('heading', { name: 'These start from a different file' }) });
+    await expect(other.locator('[data-tool="images-to-pdf"]')).toBeVisible();
+  });
+
+  test('unknown file stays on the homepage', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'thing.xyz', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
+    await expect(page.getByTestId('drop-unknown')).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/');
+  });
+
+  test('Indonesian homepage', async ({ page }) => {
+    await page.goto('/id/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mau mengerjakan apa?');
+    await expect(page.getByTestId('object-tile').first()).toHaveAttribute('href', '/id/pdf/');
+  });
+});
+
+test.describe('homepage on a phone', () => {
+  // Pixel 7 without defaultBrowserType, which can't change inside a describe.
+  const { defaultBrowserType: _ignored, ...pixel7 } = devices['Pixel 7'];
+  test.use(pixel7);
+
+  test('two taps on a phone', async ({ page }) => {
+    await page.goto('/');
+    const tiles = page.getByTestId('object-tile');
+    const ys = await Promise.all([0, 1, 2, 3].map(async i => (await tiles.nth(i).boundingBox())!.y));
+    expect(ys[0]).toBe(ys[1]);
+    expect(ys[0]).toBe(ys[2]);
+    expect(ys[3]).toBeGreaterThan(ys[0]);
+    await tiles.first().tap();
+    await page.waitForURL(/\/pdf\/$/);
+    await page.locator('[data-tool="pdf-compress"]').tap();
+    await page.waitForURL(/\/tools\/pdf-compress\/$/);
   });
 });

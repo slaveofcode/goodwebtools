@@ -27,7 +27,8 @@ test('a client-router visit from a normal page ends cross-origin isolated after 
     bump('e2e-docs');
     document.addEventListener('astro:after-swap', () => bump('e2e-swaps'));
   });
-  await page.goto('/');
+  // The All tools page links every tool (the homepage now shows object tiles).
+  await page.goto('/tools/');
   expect(await page.evaluate(() => self.crossOriginIsolated)).toBe(false);
   const link = page.locator('a[href="/tools/linux-terminal/"]').first();
   await link.scrollIntoViewIfNeeded();

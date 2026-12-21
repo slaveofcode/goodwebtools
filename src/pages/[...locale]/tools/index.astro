@@ -16,7 +16,7 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props as { lang: Lang };
 const webTools = tools.filter(tool => !tool.desktopOnly);
-const n = webTools.length;
+const n = tools.length; // same count as the homepage and tools-index.json
 const pageUrl = new URL(localizePath('/tools/', lang), SITE_URL).href;
 
 // ItemList of every tool helps search engines discover the full catalog.
