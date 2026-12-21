@@ -84,6 +84,31 @@ export function deliverHandoff(root: ParentNode, p: HandoffPayload, timeoutMs = 
   });
 }
 
+/**
+ * Wait (up to `timeoutMs`) for the tool's file picker to hydrate, then load the
+ * files into it — all of them when the picker takes several, else the first.
+ * Resolves whether they were delivered.
+ */
+export function deliverFiles(root: ParentNode, files: File[], timeoutMs = 20000, stepMs = 150): Promise<boolean> {
+  return new Promise(resolve => {
+    const started = Date.now();
+    const tick = () => {
+      const input = root.querySelector<HTMLInputElement>('input[type=file]');
+      if (input && hydrated(input) && files.length) {
+        const dt = new DataTransfer();
+        for (const f of input.multiple ? files : files.slice(0, 1)) dt.items.add(f);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        resolve(true);
+        return;
+      }
+      if (Date.now() - started > timeoutMs) { resolve(false); return; }
+      setTimeout(tick, stepMs);
+    };
+    tick();
+  });
+}
+
 /** On a tool page: if the URL carries a handoff id, fetch the payload from the extension and load it. */
 export async function runHandoff(): Promise<void> {
   if (typeof window === 'undefined') return;

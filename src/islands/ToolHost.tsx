@@ -11,6 +11,7 @@ import { ensureStatusElement } from '@/services/agent/agent-status';
 import { registerPageTools } from '@/services/agent/webmcp';
 import { clearPageFiles } from '@/services/agent/page-files';
 import { reloadForIsolation } from '@/services/isolation-reload';
+import { runDropHandoff } from '@/services/drop-handoff';
 import ExtensionPromo from '@/islands/ExtensionPromo';
 
 interface ToolHostProps {
@@ -82,7 +83,11 @@ export default function ToolHost({ toolId, lang }: ToolHostProps) {
 
   // Linux-engine tools need cross-origin isolation, which only a real navigation
   // delivers; after a client-router transition, reload once to pick up the headers.
-  useEffect(() => { reloadForIsolation(tool?.needsIsolation); }, [tool]);
+  // A file dropped on the homepage (#gwt-drop) loads after any such reload, never before.
+  useEffect(() => {
+    const reloading = reloadForIsolation(tool?.needsIsolation);
+    void runDropHandoff(reloading);
+  }, [tool]);
 
   // `tool` is a stable registry reference derived from `toolId`, so keying on
   // both is equivalent to keying on `toolId` alone — and satisfies the linter.
