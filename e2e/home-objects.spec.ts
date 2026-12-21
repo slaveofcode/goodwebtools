@@ -1,4 +1,5 @@
 import { test, expect, devices } from '@playwright/test';
+import { waitForHydration } from './hydration';
 
 // Object and task pages: "what do you want to do with your PDF?"
 test.describe('object pages', () => {
@@ -103,12 +104,14 @@ test.describe('homepage', () => {
       Object.defineProperty(window, 'indexedDB', { get() { throw new Error('blocked'); } });
     });
     await page.goto('/');
+    await waitForHydration(page.getByTestId('file-drop-input'));
     await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
     await page.waitForURL(/\/pdf\/$/);
   });
 
   test('dropping a PDF opens the PDF page and the tool gets the file', async ({ page }) => {
     await page.goto('/');
+    await waitForHydration(page.getByTestId('file-drop-input'));
     await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
     await page.waitForURL(/\/pdf\/$/);
     await expect(page.getByTestId('drop-banner')).toContainText('report.pdf');
@@ -120,6 +123,7 @@ test.describe('homepage', () => {
 
   test('"Make a PDF from" actions are dimmed after a drop', async ({ page }) => {
     await page.goto('/');
+    await waitForHydration(page.getByTestId('file-drop-input'));
     await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
     await page.waitForURL(/\/pdf\/$/);
     const other = page.locator('section', { has: page.getByRole('heading', { name: 'These start from a different file' }) });
@@ -128,8 +132,17 @@ test.describe('homepage', () => {
     expect(await other.locator('[data-tool="images-to-pdf"]').evaluate(e => getComputedStyle(e).opacity)).toBe('1');
   });
 
+  test('a file chosen as soon as the page loads is not lost on a slow phone', async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    await page.goto('/', { waitUntil: 'load' });
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'thing.xyz', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
+    await expect(page.getByTestId('drop-unknown')).toContainText('thing.xyz', { timeout: 10_000 });
+  });
+
   test('unknown file stays on the homepage', async ({ page }) => {
     await page.goto('/');
+    await waitForHydration(page.getByTestId('file-drop-input'));
     await page.getByTestId('file-drop-input').setInputFiles({ name: 'thing.xyz', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
     await expect(page.getByTestId('drop-unknown')).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/');
@@ -137,6 +150,7 @@ test.describe('homepage', () => {
 
   test('a dropped text file lands in a tool that only has a text box', async ({ page }) => {
     await page.goto('/');
+    await waitForHydration(page.getByTestId('file-drop-input'));
     await page.getByTestId('file-drop-input').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('one two three') });
     await page.waitForURL(/\/text\/$/);
     await page.locator('[data-tool="word-counter"]').click();
@@ -146,6 +160,7 @@ test.describe('homepage', () => {
 
   test('going back after using the file shows no stale banner', async ({ page }) => {
     await page.goto('/');
+    await waitForHydration(page.getByTestId('file-drop-input'));
     await page.getByTestId('file-drop-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: tinyPdf });
     await page.waitForURL(/\/pdf\/$/);
     await expect(page.getByTestId('drop-banner')).toBeVisible();
