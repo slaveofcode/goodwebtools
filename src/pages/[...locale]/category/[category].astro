@@ -8,6 +8,7 @@ import { SITE_URL, SITE_NAME } from '@/config';
 import type { Category } from '@/types/tool';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 import { t } from '@/i18n/ui';
+import { objectForCategory, l10n } from '@/registry/objects';
 
 export function getStaticPaths() {
   return LOCALES.flatMap(lang =>
@@ -59,6 +60,8 @@ const faqJsonLd = {
 };
 
 const note = categoryNotes[category];
+// Point to the simpler "what do you have?" page for this category, when there is one.
+const startObj = objectForCategory(category);
 // Other category hubs, for internal linking / crawlability.
 const otherCategories = categories.filter(
   c => c !== category && tools.some(t2 => t2.category === c && !t2.desktopOnly),
@@ -100,6 +103,12 @@ const keywords = [
       </div>
       <p class="max-w-3xl text-muted-foreground">{description}</p>
       {note && <p class="mt-2 max-w-3xl text-sm text-muted-foreground">{note}</p>}
+      {startObj && (
+        <p class="mt-3 text-sm font-bold">
+          {t(lang, 'object.startFromFile')}:{' '}
+          <a href={localizePath(`/${startObj.slug}/`, lang)} class="underline underline-offset-2">{l10n(startObj.name, lang)} →</a>
+        </p>
+      )}
     </header>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

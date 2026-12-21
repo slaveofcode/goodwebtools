@@ -84,6 +84,46 @@ export function deliverHandoff(root: ParentNode, p: HandoffPayload, timeoutMs = 
   });
 }
 
+const TEXT_EXTS = new Set(['txt', 'md', 'markdown', 'csv', 'tsv', 'json', 'jsonl', 'yaml', 'yml', 'xml', 'toml', 'sql', 'js', 'css', 'html', 'htm', 'ini', 'log', 'env', 'srt', 'vtt']);
+const MAX_TEXT_BYTES = 5 * 1024 * 1024;
+
+/** A file whose content can sensibly go into a text box. */
+export function isTextFile(f: File): boolean {
+  const ext = f.name.includes('.') ? f.name.split('.').pop()!.toLowerCase() : '';
+  return f.size <= MAX_TEXT_BYTES && (f.type.startsWith('text/') || TEXT_EXTS.has(ext) || f.type === 'application/json');
+}
+
+/**
+ * Wait (up to `timeoutMs`) for the tool to hydrate, then load the files into its
+ * file picker — all of them when the picker takes several, else the first. A tool
+ * with no file picker (Word Counter, JSON Formatter…) gets a text file's content
+ * in its first text box instead. Resolves whether anything was delivered.
+ */
+export function deliverFiles(root: ParentNode, files: File[], timeoutMs = 20000, stepMs = 150): Promise<boolean> {
+  return new Promise(resolve => {
+    const started = Date.now();
+    const tick = () => {
+      const input = root.querySelector<HTMLInputElement>('input[type=file]');
+      if (input && hydrated(input) && files.length) {
+        const dt = new DataTransfer();
+        for (const f of input.multiple ? files : files.slice(0, 1)) dt.items.add(f);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        resolve(true);
+        return;
+      }
+      const box = input ? undefined : textBoxes(root)[0];
+      if (box && hydrated(box) && files[0] && isTextFile(files[0])) {
+        void files[0].text().then(text => { setText(box, text); box.focus(); resolve(true); }, () => resolve(false));
+        return;
+      }
+      if (Date.now() - started > timeoutMs) { resolve(false); return; }
+      setTimeout(tick, stepMs);
+    };
+    tick();
+  });
+}
+
 /** On a tool page: if the URL carries a handoff id, fetch the payload from the extension and load it. */
 export async function runHandoff(): Promise<void> {
   if (typeof window === 'undefined') return;

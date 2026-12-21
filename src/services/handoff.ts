@@ -1,4 +1,5 @@
 import { openDB, type IDBPDatabase } from 'idb';
+import { objectForFile } from '@/registry/file-object';
 
 // A one-shot IndexedDB channel for passing an image between tools across a full
 // page navigation (Astro reloads the page). localStorage is too small for images.
@@ -58,4 +59,64 @@ export async function takePendingImage(
 export async function sendImageToAnnotator(blob: Blob, name = 'image.png'): Promise<void> {
   await putPendingImage(blob, name);
   window.location.href = '/tools/image-annotate';
+}
+
+// --- Files dropped on the homepage -------------------------------------------
+// The homepage parks dropped files here, the object page reads their names for its
+// banner, and the tool page the visitor picks takes them (see drop-handoff.ts).
+// Same database and store as the image handoff, under its own key.
+
+interface DroppedRecord {
+  files: { blob: Blob; name: string; type: string }[];
+  slug: string | null;
+  ts: number;
+}
+
+const DROP_KEY = 'drop';
+/** How long a dropped file waits for the visitor to pick a tool. */
+export const DROP_MAX_AGE = 300_000; // 5 minutes
+
+/** Park files dropped on the homepage. Overwrites any earlier drop. */
+export async function putDroppedFiles(files: File[]): Promise<void> {
+  const first = files[0];
+  const slug = first ? objectForFile(first.name, first.type) : null;
+  const rec: DroppedRecord = {
+    files: files.map(f => ({ blob: f, name: f.name, type: f.type })),
+    slug,
+    ts: Date.now(),
+  };
+  try {
+    await (await db()).put(STORE, rec, DROP_KEY);
+  } catch {
+    /* storage unavailable — the drop just won't carry over */
+  }
+}
+
+async function readDropped(maxAgeMs: number): Promise<DroppedRecord | null> {
+  try {
+    const rec = (await (await db()).get(STORE, DROP_KEY)) as DroppedRecord | undefined;
+    return rec && isFresh(rec.ts, Date.now(), maxAgeMs) ? rec : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Names and object of the parked drop, without consuming it. */
+export async function peekDroppedFiles(
+  maxAgeMs = DROP_MAX_AGE,
+): Promise<{ names: string[]; slug: string | null } | null> {
+  const rec = await readDropped(maxAgeMs);
+  return rec ? { names: rec.files.map(f => f.name), slug: rec.slug } : null;
+}
+
+/** Take (and clear) the parked drop, if still fresh. */
+export async function takeDroppedFiles(maxAgeMs = DROP_MAX_AGE): Promise<File[] | null> {
+  const rec = await readDropped(maxAgeMs);
+  try {
+    await (await db()).delete(STORE, DROP_KEY); // one-shot: always clear
+  } catch {
+    /* ignore */
+  }
+  if (!rec || rec.files.length === 0) return null;
+  return rec.files.map(f => new File([f.blob], f.name, { type: f.type }));
 }
