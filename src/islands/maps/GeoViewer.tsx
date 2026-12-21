@@ -8,6 +8,7 @@ import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { resolveStyle, MAP_STYLES, type StyleChoice } from '@/tools/geo/map-styles.lib';
+import { loadMapLibre } from '@/tools/geo/maplibre';
 import { parseGeoFile, computeBbox } from '@/tools/geo/geo-parse.lib';
 import { ExpandableViewer } from '@/components/ui/ExpandableViewer';
 import type { Lang } from '@/i18n/config';
@@ -71,10 +72,17 @@ export default function GeoViewer({ lang = 'en' }: { lang?: Lang }) {
 
   const renderGeo = () => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map) return;
+    // Updating an existing source works at any time. Don't gate it on isStyleLoaded():
+    // that stays false while tiles are still loading, so a file dropped then was
+    // never drawn.
     const existing = map.getSource('geo') as GeoJSONSource | undefined;
     if (existing) { existing.setData(fcRef.current); return; }
-    map.addSource('geo', { type: 'geojson', data: fcRef.current });
+    // Adding needs the style document; until it is parsed, the style.load handler
+    // calls this again.
+    try {
+      map.addSource('geo', { type: 'geojson', data: fcRef.current });
+    } catch { return; }
     map.addLayer({ id: 'geo-fill', type: 'fill', source: 'geo', paint: { 'fill-color': '#7c3aed', 'fill-opacity': 0.2 } });
     map.addLayer({ id: 'geo-line', type: 'line', source: 'geo', paint: { 'line-color': '#7c3aed', 'line-width': 2.5 } });
     map.addLayer({ id: 'geo-point', type: 'circle', source: 'geo', paint: { 'circle-radius': 5, 'circle-color': '#dc2626', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
@@ -88,10 +96,10 @@ export default function GeoViewer({ lang = 'en' }: { lang?: Lang }) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMapLibre();
       if (cancelled || !containerRef.current || mapRef.current) return;
       mlRef.current = ml;
-      const map = new ml.Map({ container: containerRef.current, style: resolveStyle(style, theme).url, center: [0, 20], zoom: 1.3 });
+      const map = new ml.Map({ container: containerRef.current, style: resolveStyle(style, theme).style, center: [0, 20], zoom: 1.3 });
       map.addControl(new ml.NavigationControl(), 'top-right');
       map.on('style.load', () => { renderGeo(); });
       map.on('click', e => {
@@ -108,7 +116,7 @@ export default function GeoViewer({ lang = 'en' }: { lang?: Lang }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => { mapRef.current?.setStyle(resolveStyle(style, theme).url); }, [style, theme]);
+  useEffect(() => { mapRef.current?.setStyle(resolveStyle(style, theme).style); }, [style, theme]);
   const pickStyle = (s: StyleChoice) => { setStyle(s); try { localStorage.setItem(STYLE_KEY, s); } catch { /* */ } };
 
   const onDrop = async (files: File[]) => {

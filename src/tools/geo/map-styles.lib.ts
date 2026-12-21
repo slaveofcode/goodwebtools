@@ -1,6 +1,16 @@
+import type { StyleSpecification } from 'maplibre-gl';
 import type { LatLng } from './coord.lib';
 
-/** CARTO raster tiles (free, no API key, Fastly CDN). 'auto' follows the site theme. */
+/**
+ * CARTO raster tiles. 'auto' follows the site theme.
+ *
+ * CARTO needs an API key on every tile URL (`?key=`). Its terms require the browser to
+ * fetch tiles directly (no server proxy), so the key is public by design and is locked
+ * to our domains in the CARTO dashboard. It comes from the PUBLIC_CARTO_KEY build
+ * variable; without it CARTO serves an "API key required" placeholder.
+ */
+const CARTO_KEY: string = import.meta.env.PUBLIC_CARTO_KEY ?? '';
+
 export type StyleChoice = 'auto' | 'liberty' | 'bright' | 'positron' | 'dark';
 export type ConcreteStyle = Exclude<StyleChoice, 'auto'>;
 
@@ -29,11 +39,11 @@ const STYLE_VARIANT: Record<ConcreteStyle, CartoVariant> = {
 
 const ATTRIBUTION = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function cartoMapStyle(variant: CartoVariant): Record<string, any> {
+function cartoMapStyle(variant: CartoVariant, key: string): StyleSpecification {
   const path = CARTO_PATH[variant];
+  const query = key ? `?key=${encodeURIComponent(key)}` : '';
   const tiles = (['a','b','c','d'] as const).map(
-    s => `https://${s}.basemaps.cartocdn.com/${path}/{z}/{x}/{y}@2x.png`
+    s => `https://${s}.basemaps.cartocdn.com/${path}/{z}/{x}/{y}@2x.png${query}`
   );
   return {
     version: 8,
@@ -45,10 +55,9 @@ function cartoMapStyle(variant: CartoVariant): Record<string, any> {
 }
 
 /** Resolve a style choice (+ current site theme) to a concrete CARTO raster style object. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function resolveStyle(choice: StyleChoice, siteTheme: 'light' | 'dark'): { id: ConcreteStyle; style: Record<string, any> } {
+export function resolveStyle(choice: StyleChoice, siteTheme: 'light' | 'dark', key: string = CARTO_KEY): { id: ConcreteStyle; style: StyleSpecification } {
   const id: ConcreteStyle = choice === 'auto' ? (siteTheme === 'dark' ? 'dark' : 'liberty') : choice;
-  return { id, style: cartoMapStyle(STYLE_VARIANT[id]) };
+  return { id, style: cartoMapStyle(STYLE_VARIANT[id], key) };
 }
 
 /** Great-circle distance between two points, in metres. */
