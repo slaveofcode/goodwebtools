@@ -7,6 +7,7 @@ import { themeAtom } from '@/stores/theme.store';
 import { Button } from '@/components/ui/Button';
 import { downloadService } from '@/services/download';
 import { resolveStyle, MAP_STYLES, type StyleChoice } from '@/tools/geo/map-styles.lib';
+import { loadMapLibre } from '@/tools/geo/maplibre';
 import type { Lang } from '@/i18n/config';
 
 const STYLE_KEY = 'gwt.map.style';
@@ -56,18 +57,18 @@ export default function StaticMap({ lang = 'en' }: { lang?: Lang }) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMapLibre();
       if (cancelled || !containerRef.current || mapRef.current) return;
       mlRef.current = ml;
       const { id, style: styleObj } = resolveStyle(style, theme);
       appliedStyleId.current = id;
       const map = new ml.Map({
         container: containerRef.current,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        style: styleObj as any,
+        style: styleObj,
         center: [2.3522, 48.8566],
         zoom: 11,
-        preserveDrawingBuffer: true, // required to read the canvas for PNG export
+        // Required to read the canvas for PNG export (MapLibre 5+ takes it here).
+        canvasContextAttributes: { preserveDrawingBuffer: true },
       });
       map.addControl(new ml.NavigationControl(), 'top-right');
       map.on('load', () => map.resize());

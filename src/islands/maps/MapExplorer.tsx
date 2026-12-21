@@ -7,6 +7,7 @@ import { themeAtom } from '@/stores/theme.store';
 import { Button } from '@/components/ui/Button';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { resolveStyle, MAP_STYLES, haversineMeters, formatDistance, type StyleChoice } from '@/tools/geo/map-styles.lib';
+import { loadMapLibre } from '@/tools/geo/maplibre';
 import { ddToDms, ddToUtm, encodeGeohash, formatDd, type LatLng } from '@/tools/geo/coord.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -114,7 +115,7 @@ export default function MapExplorer({ lang = 'en' }: { lang?: Lang }) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMapLibre();
       if (cancelled || !containerRef.current || mapRef.current) return;
       mlRef.current = ml;
       const { id, style: styleObj } = resolveStyle(style, theme);
@@ -122,8 +123,7 @@ export default function MapExplorer({ lang = 'en' }: { lang?: Lang }) {
 
       const map = new ml.Map({
         container: containerRef.current,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        style: styleObj as any,
+        style: styleObj,
         center: [106.8272, -6.1751],
         zoom: 3,
         minZoom: 0,
