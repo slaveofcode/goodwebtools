@@ -41,3 +41,28 @@ test.describe('object pages', () => {
     await expect(page.locator('main a[href="/pdf/"]').first()).toBeVisible();
   });
 });
+
+// The full catalog that used to be the homepage.
+test.describe('all tools page', () => {
+  test('/tools lists every tool', async ({ page, request }) => {
+    const index = (await (await request.get('/tools-index.json')).json()) as { id: string }[];
+    await page.goto('/tools/');
+    const grid = page.getByTestId('all-tools');
+    await expect(grid).toBeVisible();
+    const hrefs = new Set(await grid.locator('a[href^="/tools/"]').evaluateAll(els => els.map(e => e.getAttribute('href'))));
+    const missing = index.filter(t => !hrefs.has(`/tools/${t.id}/`)).map(t => t.id);
+    expect(missing).toEqual([]);
+  });
+
+  test('/id/tools works', async ({ page }) => {
+    await page.goto('/id/tools/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Semua tool');
+    await expect(page.getByTestId('all-tools').locator('a[href="/id/tools/pdf-split/"]')).toHaveCount(1);
+  });
+
+  test('header links to All tools', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/pdf/');
+    await expect(page.locator('header').first().getByRole('link', { name: 'All tools' })).toHaveAttribute('href', '/tools/');
+  });
+});
