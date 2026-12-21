@@ -24,6 +24,20 @@ describe('resolveStyle', () => {
   });
 });
 
+describe('CARTO API key', () => {
+  const tilesOf = (key?: string) =>
+    ((resolveStyle('liberty', 'light', key).style.sources as Record<string, { tiles: string[] }>).carto).tiles;
+  it('adds the key to every tile URL when one is set', () => {
+    for (const t of tilesOf('abc123')) expect(t).toMatch(/\.png\?key=abc123$/);
+  });
+  it('escapes the key', () => {
+    expect(tilesOf('a b&c')[0]).toMatch(/\?key=a%20b%26c$/);
+  });
+  it('leaves tile URLs bare without a key', () => {
+    expect(tilesOf('')[0]).toMatch(/\.png$/);
+  });
+});
+
 describe('MAP_STYLES', () => {
   it('exposes auto + the four styles', () => {
     expect(MAP_STYLES.map(s => s.id)).toEqual(['auto', 'liberty', 'bright', 'positron', 'dark']);
