@@ -22,6 +22,13 @@ const en: Dict = {
   'category.freePrivate': '{category} Tools — Free & Private',
   'category.clickInfo': '{n} feature · click one to see its properties. ',
   'category.other': 'Other tool categories',
+  'object.filter': 'Filter these options',
+  'object.got': 'Got {name}. Pick what to do.',
+  'object.gotMany': 'Got {name} and {n} more. Pick what to do.',
+  'object.otherFile': 'These start from a different file',
+  'object.notHere': 'Not here? See all tools',
+  'object.startFromFile': 'Easier: start from what you have',
+  'object.noMatch': 'Nothing matches. Try another word, or see all tools.',
   'lang.switch': 'Language',
 };
 
@@ -40,6 +47,13 @@ const id: Dict = {
   'category.freePrivate': 'Tool {category} — Gratis & Privat',
   'category.clickInfo': '{n} fitur · klik salah satu untuk melihat propertinya. ',
   'category.other': 'Kategori tool lainnya',
+  'object.filter': 'Saring pilihan ini',
+  'object.got': '{name} siap. Pilih mau diapakan.',
+  'object.gotMany': '{name} dan {n} lainnya siap. Pilih mau diapakan.',
+  'object.otherFile': 'Yang ini mulai dari berkas lain',
+  'object.notHere': 'Tidak ada? Lihat semua tool',
+  'object.startFromFile': 'Lebih mudah: mulai dari yang Anda punya',
+  'object.noMatch': 'Tidak ada yang cocok. Coba kata lain, atau lihat semua tool.',
   'lang.switch': 'Bahasa',
 };
 

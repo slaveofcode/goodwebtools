@@ -1,0 +1,91 @@
+---
+import { ChevronRight } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import ObjectActions from '@/islands/home/ObjectActions';
+import { tools } from '@/registry/tools';
+import { localizedTool } from '@/registry/tool-i18n';
+import { objects, tasks, l10n, type ObjectDef } from '@/registry/objects';
+import { SITE_URL } from '@/config';
+import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
+import { t } from '@/i18n/ui';
+
+// One page per homepage object (/pdf, /image, /ktp…) and task tile (/calculate…).
+export function getStaticPaths() {
+  return LOCALES.flatMap(lang =>
+    [...objects, ...tasks].map(obj => ({ params: { locale: localeParam(lang), object: obj.slug }, props: { obj, lang } })),
+  );
+}
+
+const { obj, lang } = Astro.props as { obj: ObjectDef; lang: Lang };
+const name = l10n(obj.name, lang);
+const question = l10n(obj.question, lang);
+const homePath = localizePath('/', lang);
+const pageUrl = new URL(localizePath(`/${obj.slug}/`, lang), SITE_URL).href;
+const Icon = obj.icon;
+
+const groups = obj.groups.map(g => ({
+  id: g.id,
+  title: l10n(g.title, lang),
+  actions: g.actions.map(a => {
+    const tool = tools.find(x => x.id === a.tool)!;
+    return {
+      tool: a.tool,
+      href: localizePath(tool.route, lang),
+      label: l10n(a.label, lang),
+      summary: localizedTool(tool, lang).summary,
+      takesFile: a.takesFile,
+    };
+  }),
+}));
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t(lang, 'nav.home'), item: new URL(homePath, SITE_URL).href },
+    { '@type': 'ListItem', position: 2, name, item: pageUrl },
+  ],
+};
+const actions = groups.flatMap(g => g.actions);
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: question,
+  numberOfItems: actions.length,
+  itemListElement: actions.map((a, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: a.label,
+    url: new URL(a.href, SITE_URL).href,
+  })),
+};
+---
+
+<Base
+  title={l10n(obj.seoTitle, lang)}
+  description={l10n(obj.seoDescription, lang)}
+  keywords={[name.toLowerCase(), ...actions.map(a => a.label.toLowerCase()), 'free', 'private', 'no upload']}
+  canonical={pageUrl}
+  jsonLd={[breadcrumbJsonLd, itemListJsonLd]}
+  lang={lang}
+  localized
+>
+  <main class="page-container py-8">
+    <nav aria-label={t(lang, 'a11y.breadcrumb')} class="mb-4">
+      <ol class="flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-muted-foreground">
+        <li>
+          <a href={homePath} class="border-2 border-border bg-muted px-2 py-1 text-foreground shadow-brutal-sm press-brutal">{t(lang, 'nav.home')}</a>
+        </li>
+        <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
+        <li aria-current="page" class="text-foreground">{name}</li>
+      </ol>
+    </nav>
+
+    <header class="mb-6 flex items-center gap-3">
+      <span class={`border-2 border-border p-2 text-black ${obj.color}`}><Icon className="h-6 w-6" /></span>
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{question}</h1>
+    </header>
+
+    <ObjectActions client:idle slug={obj.slug} lang={lang} groups={groups} allToolsHref={localizePath('/tools/', lang)} />
+  </main>
+</Base>

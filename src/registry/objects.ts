@@ -1,5 +1,5 @@
 import {
-  FileText, Image, Film, Music, FileType, Sheet, IdCard, Type, Braces, FolderArchive,
+  FileText, Image, Film, Music, FileType, Sheet, Contact2 as IdCard, Type, Braces, FolderArchive,
   Calculator, MonitorCheck, CircleDot, Send, PenLine, Map as MapIcon, Gamepad2, Timer,
   type LucideIcon,
 } from 'lucide-react';
