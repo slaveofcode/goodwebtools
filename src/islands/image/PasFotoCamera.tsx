@@ -4,15 +4,19 @@ import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { useCamera } from '@/hooks/useCamera';
 import { frameToFile } from '@/tools/image/camera.lib';
-import { headGuideBox, headOutlinePath } from '@/tools/image/pas-foto.lib';
-import { framingFeedback, coverCropRect, type FaceBox, type FramingStatus } from '@/tools/image/foto-align.lib';
+import { headOutlinePath } from '@/tools/image/pas-foto.lib';
+import { followFraming, faceCropRect, fitRectInFrame, coverCropRect, type FaceBox, type FollowStatus, type Rect } from '@/tools/image/foto-align.lib';
 import type { Lang } from '@/i18n/config';
 /** Detection cadence — faster than this wastes CPU without helping the user. */
 const DETECT_MS = 120;
 const COUNTDOWN_FROM = 3;
+/** Keep the guide where the face was through a brief detection dropout. */
+const HOLD_MS = 600;
+/** How far the drawn guide moves toward the new face position per detection (smoothing). */
+const FOLLOW = 0.5;
 
 const TR: Record<Lang, {
-  status: Record<FramingStatus | 'manual' | 'loading', string>;
+  status: Record<FollowStatus | 'manual' | 'loading', string>;
   capture: string; switchCam: string; cancel: string; auto: string; useDevice: string;
   hint: string; privacy: string; detectFailed: string;
 }> = {
@@ -22,15 +26,17 @@ const TR: Record<Lang, {
       'no-face': 'Look at the camera — no face detected yet',
       'too-far': 'Move a little closer',
       'too-close': 'Move a little further back',
-      'off-center': 'Center your head in the oval',
-      'too-high': 'Lower the camera slightly',
-      'too-low': 'Raise the camera slightly',
+      'no-room-top': 'Leave some space above your head',
+      'no-room-bottom': 'Show a bit of your shoulders',
+      'no-room-side': 'Move a little toward the middle',
+      turned: 'Face the camera straight on',
+      tilted: 'Keep your head level',
       ok: '✓ Framing looks good — hold still',
       manual: 'Line your head up with the oval, then capture',
     },
     capture: 'Capture', switchCam: 'Switch camera', cancel: 'Cancel', auto: 'Auto-capture when framed',
     useDevice: 'Use device camera',
-    hint: 'Put your crown at the top line and your chin at the bottom line.',
+    hint: 'The guide follows your face — keep your whole head in view and look straight at the camera.',
     privacy: 'The camera preview and face detection run entirely on your device — no frames are uploaded.',
     detectFailed: 'Live framing help is unavailable, but you can still line up with the guide and capture.',
   },
@@ -40,21 +46,27 @@ const TR: Record<Lang, {
       'no-face': 'Lihat ke kamera — wajah belum terdeteksi',
       'too-far': 'Sedikit lebih dekat',
       'too-close': 'Sedikit lebih menjauh',
-      'off-center': 'Posisikan kepala di tengah oval',
-      'too-high': 'Turunkan kamera sedikit',
-      'too-low': 'Naikkan kamera sedikit',
+      'no-room-top': 'Sisakan ruang di atas kepala',
+      'no-room-bottom': 'Tampilkan sedikit bahu Anda',
+      'no-room-side': 'Geser sedikit ke tengah',
+      turned: 'Hadapkan wajah lurus ke kamera',
+      tilted: 'Jaga kepala tetap tegak',
       ok: '✓ Bingkai sudah pas — tahan sebentar',
       manual: 'Sejajarkan kepala dengan oval, lalu ambil foto',
     },
     capture: 'Ambil foto', switchCam: 'Ganti kamera', cancel: 'Batal', auto: 'Ambil otomatis saat pas',
     useDevice: 'Gunakan kamera perangkat',
-    hint: 'Posisikan puncak kepala di garis atas dan dagu di garis bawah.',
+    hint: 'Panduan mengikuti wajah Anda — pastikan seluruh kepala terlihat dan pandangan lurus ke kamera.',
     privacy: 'Pratinjau kamera dan deteksi wajah berjalan sepenuhnya di perangkat Anda — tidak ada frame yang diunggah.',
     detectFailed: 'Bantuan bingkai langsung tidak tersedia, tapi Anda tetap bisa menyejajarkan dengan panduan lalu mengambil foto.',
   },
 };
 
-interface MpDetection { boundingBox?: { originX: number; originY: number; width: number; height: number } }
+interface MpDetection {
+  boundingBox?: { originX: number; originY: number; width: number; height: number };
+  /** Normalised 0..1: right eye, left eye, nose tip, mouth, right ear, left ear. */
+  keypoints?: { x: number; y: number }[];
+}
 interface MpDetector { detectForVideo(v: HTMLVideoElement, ts: number): { detections: MpDetection[] }; close(): void }
 
 export default function PasFotoCamera({
@@ -77,8 +89,13 @@ export default function PasFotoCamera({
   const rafRef = useRef<number | null>(null);
   const lastDetect = useRef(0);
   const busyRef = useRef(false);
+  /** Latest unsmoothed photo rect around the face, in source pixels — what capture crops to. */
+  const faceRectRef = useRef<Rect | null>(null);
+  const lastSeen = useRef(0);
 
-  const [status, setStatus] = useState<FramingStatus | 'manual' | 'loading'>('loading');
+  const [status, setStatus] = useState<FollowStatus | 'manual' | 'loading'>('loading');
+  /** Smoothed guide rect in source pixels; null = no face, show the default centred guide. */
+  const [guide, setGuide] = useState<Rect | null>(null);
   const [detectFailed, setDetectFailed] = useState(false);
   const [auto, setAuto] = useState(true);
   const [countdown, setCountdown] = useState<number | null>(null);
@@ -95,8 +112,12 @@ export default function PasFotoCamera({
     if (!video || busyRef.current) return;
     busyRef.current = true;
     try {
-      // Draws the raw frame — a mirrored preview still saves an unmirrored photo.
-      const file = await frameToFile(video, 'pas-foto-camera.jpg');
+      // Draws the raw frame — a mirrored preview still saves an unmirrored photo —
+      // cropped to the photo area around the face, so the head lands on the
+      // passport guide wherever the user stood in the frame.
+      const raw = faceRectRef.current;
+      const region = raw ? fitRectInFrame(raw, video.videoWidth, video.videoHeight) : null;
+      const file = await frameToFile(video, 'pas-foto-camera.jpg', region ?? undefined);
       stop();
       onCapture(file);
     } catch {
@@ -135,13 +156,24 @@ export default function PasFotoCamera({
       if (now - lastDetect.current < DETECT_MS) return;
       lastDetect.current = now;
       try {
-        const res = detector.detectForVideo(video, now);
-        const box = res.detections?.[0]?.boundingBox;
-        const crop = coverCropRect(video.videoWidth, video.videoHeight, photoW, photoH);
-        const face: FaceBox | null = box
-          ? { x: box.originX - crop.x, y: box.originY - crop.y, w: box.width, h: box.height }
-          : null;
-        setStatus(framingFeedback(face, crop.w, crop.h));
+        const W = video.videoWidth;
+        const H = video.videoHeight;
+        const det = detector.detectForVideo(video, now).detections?.[0];
+        const box = det?.boundingBox;
+        const face: FaceBox | null = box ? { x: box.originX, y: box.originY, w: box.width, h: box.height } : null;
+        const keypoints = det?.keypoints?.map(k => ({ x: k.x * W, y: k.y * H })) ?? null;
+        setStatus(followFraming(face, keypoints, W, H, photoW, photoH));
+        if (face) {
+          const r = faceCropRect(face, photoW, photoH);
+          faceRectRef.current = r;
+          lastSeen.current = now;
+          setGuide(prev => prev
+            ? { x: prev.x + (r.x - prev.x) * FOLLOW, y: prev.y + (r.y - prev.y) * FOLLOW, w: prev.w + (r.w - prev.w) * FOLLOW, h: prev.h + (r.h - prev.h) * FOLLOW }
+            : r);
+        } else if (now - lastSeen.current > HOLD_MS) {
+          faceRectRef.current = null;
+          setGuide(null);
+        }
       } catch {
         // A transient detector error shouldn't kill the preview.
       }
@@ -170,14 +202,17 @@ export default function PasFotoCamera({
 
   const cancel = () => { stop(); onCancel(); };
 
-  // Crop region as percentages so the guide sits exactly where the photo crops.
+  // Crop region as percentages so the guide sits exactly where the photo crops:
+  // around the face when one is found, else the centred default.
   const video = videoRef.current;
   const crop = video?.videoWidth
-    ? coverCropRect(video.videoWidth, video.videoHeight, photoW, photoH)
+    ? guide ?? coverCropRect(video.videoWidth, video.videoHeight, photoW, photoH)
     : null;
+  // The preview is mirrored for the front camera, so mirror the guide with it.
+  const cropX = crop && video && facingMode === 'user' ? video.videoWidth - crop.x - crop.w : crop?.x ?? 0;
   const cropStyle = crop && video
     ? {
-        left: `${(crop.x / video.videoWidth) * 100}%`,
+        left: `${(cropX / video.videoWidth) * 100}%`,
         top: `${(crop.y / video.videoHeight) * 100}%`,
         width: `${(crop.w / video.videoWidth) * 100}%`,
         height: `${(crop.h / video.videoHeight) * 100}%`,
@@ -185,7 +220,6 @@ export default function PasFotoCamera({
     : { left: '0%', top: '0%', width: '100%', height: '100%' };
 
   const good = status === 'ok';
-  const guide = headGuideBox(photoW, photoH);
   const outline = headOutlinePath(photoW, photoH);
   // Keep the stroke visually constant whatever units the photo frame uses.
   const guideStroke = photoH / 220;
@@ -205,7 +239,7 @@ export default function PasFotoCamera({
 
   return (
     <div className="space-y-3 border-2 border-border p-3">
-      <div className="relative mx-auto w-fit">
+      <div className="relative mx-auto w-fit overflow-hidden">
         <video
           ref={videoRef}
           playsInline
@@ -215,13 +249,16 @@ export default function PasFotoCamera({
         />
 
         {/* Crop window: dims everything outside the photo area. */}
-        <div className="pointer-events-none absolute" style={{ ...cropStyle, boxShadow: '0 0 0 9999px rgba(0,0,0,0.45)' }}>
+        <div
+          data-testid="pasfoto-guide"
+          data-following={guide ? 'true' : 'false'}
+          className="pointer-events-none absolute transition-all duration-100 ease-linear motion-reduce:transition-none"
+          style={{ ...cropStyle, boxShadow: '0 0 0 9999px rgba(0,0,0,0.45)' }}
+        >
           {/* viewBox matches the photo aspect so the head outline keeps real
               proportions instead of being stretched by preserveAspectRatio. */}
           <svg viewBox={`0 0 ${photoW} ${photoH}`} preserveAspectRatio="none" className="h-full w-full">
             <g fill="none" stroke="rgba(0,0,0,0.5)" strokeWidth={guideStroke * 2.4}>
-              <line x1={0} y1={guide.crownY} x2={photoW} y2={guide.crownY} />
-              <line x1={0} y1={guide.chinY} x2={photoW} y2={guide.chinY} />
               <path d={outline} />
             </g>
             <g
@@ -230,8 +267,6 @@ export default function PasFotoCamera({
               strokeWidth={guideStroke}
               strokeDasharray={`${guideStroke * 4} ${guideStroke * 4}`}
             >
-              <line x1={0} y1={guide.crownY} x2={photoW} y2={guide.crownY} />
-              <line x1={0} y1={guide.chinY} x2={photoW} y2={guide.chinY} />
               <path d={outline} />
             </g>
           </svg>
