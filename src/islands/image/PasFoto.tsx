@@ -209,8 +209,8 @@ export default function PasFoto({ lang = 'en' }: { lang?: Lang }) {
     try {
       const bitmap = await createImageBitmap(file);
       try {
-        const { FilesetResolver, FaceDetector } = await import('@mediapipe/tasks-vision');
-        const vision = await FilesetResolver.forVisionTasks(new URL('/models/mediapipe/wasm', location.origin).href);
+        const [{ FaceDetector }, { visionFileset }] = await Promise.all([import('@mediapipe/tasks-vision'), import('@/services/mediapipe/fileset')]);
+        const vision = await visionFileset();
         const detector = await FaceDetector.createFromOptions(vision, {
           baseOptions: { modelAssetPath: new URL('/models/mediapipe/blaze_face_short_range.tflite', location.origin).href },
           runningMode: 'IMAGE',

@@ -108,8 +108,8 @@ export default function PasFotoCamera({
   useEffect(() => {
     let alive = true;
     (async () => {
-      const { FilesetResolver, FaceDetector } = await import('@mediapipe/tasks-vision');
-      const vision = await FilesetResolver.forVisionTasks(new URL('/models/mediapipe/wasm', location.origin).href);
+      const [{ FaceDetector }, { visionFileset }] = await Promise.all([import('@mediapipe/tasks-vision'), import('@/services/mediapipe/fileset')]);
+      const vision = await visionFileset();
       const detector = await FaceDetector.createFromOptions(vision, {
         baseOptions: { modelAssetPath: new URL('/models/mediapipe/blaze_face_short_range.tflite', location.origin).href },
         runningMode: 'VIDEO',
@@ -117,7 +117,10 @@ export default function PasFotoCamera({
       });
       if (!alive) { detector.close(); return; }
       detectorRef.current = detector as unknown as MpDetector;
-    })().catch(() => { if (alive) { setDetectFailed(true); setStatus('manual'); } });
+    })().catch(err => {
+      console.warn('[pas-foto] face detector failed to load', err);
+      if (alive) { setDetectFailed(true); setStatus('manual'); }
+    });
     return () => { alive = false; detectorRef.current?.close(); detectorRef.current = null; };
   }, []);
 

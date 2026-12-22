@@ -208,8 +208,8 @@ export default function VideoRecorder({ lang = 'en' }: { lang?: Lang }) {
     setModelBusy(true);
     (async () => {
       try {
-        const { FilesetResolver, ImageSegmenter } = await import('@mediapipe/tasks-vision');
-        const vision = await FilesetResolver.forVisionTasks(new URL('/models/mediapipe/wasm', location.origin).href);
+        const [{ ImageSegmenter }, { visionFileset }] = await Promise.all([import('@mediapipe/tasks-vision'), import('@/services/mediapipe/fileset')]);
+        const vision = await visionFileset();
         const seg = await ImageSegmenter.createFromOptions(vision, {
           baseOptions: { modelAssetPath: new URL('/models/mediapipe/selfie_segmenter.tflite', location.origin).href },
           runningMode: 'VIDEO',
