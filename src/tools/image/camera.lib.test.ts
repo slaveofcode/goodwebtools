@@ -2,11 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { frameToFile } from './camera.lib';
 
 // Minimal canvas mock: records the size it was asked to draw and yields a blob.
+let ctx: { drawImage: ReturnType<typeof vi.fn> };
+let canvas: { width: number; height: number };
 beforeEach(() => {
-  const ctx = { drawImage: vi.fn() };
+  ctx = { drawImage: vi.fn() };
   vi.spyOn(document, 'createElement').mockImplementation((tag: string) => {
     if (tag !== 'canvas') return document.createElement(tag);
-    return {
+    return canvas = {
       width: 0,
       height: 0,
       getContext: () => ctx,
@@ -34,5 +36,13 @@ describe('frameToFile', () => {
 
   it('rejects when the frame has no dimensions', async () => {
     await expect(frameToFile(fakeVideo(0, 0))).rejects.toThrow();
+  });
+
+  it('crops to a region when one is given', async () => {
+    const video = fakeVideo(1280, 720);
+    await frameToFile(video, 'crop.jpg', { x: 100.4, y: 50, w: 300, h: 400 });
+    expect(canvas.width).toBe(300);
+    expect(canvas.height).toBe(400);
+    expect(ctx.drawImage).toHaveBeenCalledWith(video, 100, 50, 300, 400, 0, 0, 300, 400);
   });
 });
