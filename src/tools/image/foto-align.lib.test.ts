@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { framingFeedback, alignTransform, headFromFace, coverCropRect, HEAD_TO_FACE, CROWN_ABOVE, type FaceBox } from './foto-align.lib';
+import { framingFeedback, alignTransform, headFromFace, coverCropRect, faceCropRect, followFraming, fitRectInFrame, HEAD_TO_FACE, CROWN_ABOVE, type FaceBox } from './foto-align.lib';
 import { HEAD_GUIDE } from './pas-foto.lib';
 
 const FRAME_W = 600;
@@ -171,5 +171,79 @@ describe('coverCropRect', () => {
   it('returns the whole frame when aspects match', () => {
     const r = coverCropRect(300, 400, 300, 400);
     expect(r).toMatchObject({ x: 0, y: 0, w: 300, h: 400 });
+  });
+});
+
+describe('faceCropRect (guide that follows the face)', () => {
+  const PW = 3, PH = 4;
+  const face: FaceBox = { x: 800, y: 260, w: 200, h: 200 }; // off to the right of a webcam frame
+
+  it('crops a photo-shaped rect with the head on the passport guide', () => {
+    const r = faceCropRect(face, PW, PH);
+    const head = headFromFace(face);
+    expect(r.w / r.h).toBeCloseTo(PW / PH, 5);
+    expect((head.crownY - r.y) / r.h).toBeCloseTo(HEAD_GUIDE.crown, 5);
+    expect((head.chinY - r.y) / r.h).toBeCloseTo(HEAD_GUIDE.chin, 5);
+    expect(r.x + r.w / 2).toBeCloseTo(head.cx, 5);
+  });
+});
+
+describe('followFraming', () => {
+  const SRC_W = 1280, SRC_H = 720, PW = 3, PH = 4;
+  // Keypoints in pixels: right eye, left eye, nose tip (BlazeFace order).
+  const eyesLevel = (f: FaceBox, noseShift = 0) => [
+    { x: f.x + f.w * 0.3, y: f.y + f.h * 0.4 },
+    { x: f.x + f.w * 0.7, y: f.y + f.h * 0.4 },
+    { x: f.x + f.w * (0.5 + noseShift), y: f.y + f.h * 0.6 },
+  ];
+  const good: FaceBox = { x: 900, y: 240, w: 220, h: 220 }; // right-hand side, not centred
+
+  it('accepts a face anywhere in the frame when there is room around it', () => {
+    expect(followFraming(good, eyesLevel(good), SRC_W, SRC_H, PW, PH)).toBe('ok');
+    const left = { ...good, x: 120 };
+    expect(followFraming(left, eyesLevel(left), SRC_W, SRC_H, PW, PH)).toBe('ok');
+  });
+  it('reports no face', () => {
+    expect(followFraming(null, null, SRC_W, SRC_H, PW, PH)).toBe('no-face');
+  });
+  it('asks to come closer when the head is too small to print sharply', () => {
+    const small: FaceBox = { x: 600, y: 300, w: 90, h: 90 };
+    expect(followFraming(small, eyesLevel(small), SRC_W, SRC_H, PW, PH)).toBe('too-far');
+  });
+  it('asks to move back when the photo area no longer fits the frame', () => {
+    const big: FaceBox = { x: 400, y: 150, w: 480, h: 480 };
+    expect(followFraming(big, eyesLevel(big), SRC_W, SRC_H, PW, PH)).toBe('too-close');
+  });
+  it('asks for room above the head', () => {
+    const high = { ...good, y: 40 };
+    expect(followFraming(high, eyesLevel(high), SRC_W, SRC_H, PW, PH)).toBe('no-room-top');
+  });
+  it('asks to show the shoulders when the chin is near the bottom', () => {
+    const low = { ...good, y: 480 };
+    expect(followFraming(low, eyesLevel(low), SRC_W, SRC_H, PW, PH)).toBe('no-room-bottom');
+  });
+  it('asks to move toward the middle at a side edge', () => {
+    const edge = { ...good, x: 1180 };
+    expect(followFraming(edge, eyesLevel(edge), SRC_W, SRC_H, PW, PH)).toBe('no-room-side');
+  });
+  it('asks to face the camera when the nose is off the eye midpoint', () => {
+    expect(followFraming(good, eyesLevel(good, 0.12), SRC_W, SRC_H, PW, PH)).toBe('turned');
+  });
+  it('asks to level the head when the eyes are tilted', () => {
+    const k = eyesLevel(good);
+    k[1] = { x: k[1].x, y: k[1].y + 25 }; // ~16°
+    expect(followFraming(good, k, SRC_W, SRC_H, PW, PH)).toBe('tilted');
+  });
+  it('still judges framing without keypoints', () => {
+    expect(followFraming(good, null, SRC_W, SRC_H, PW, PH)).toBe('ok');
+  });
+});
+
+describe('fitRectInFrame', () => {
+  it('slides a rect that pokes out of the frame back inside', () => {
+    expect(fitRectInFrame({ x: -20, y: 700, w: 300, h: 400 }, 1280, 720)).toEqual({ x: 0, y: 320, w: 300, h: 400 });
+  });
+  it('gives up when the rect is bigger than the frame', () => {
+    expect(fitRectInFrame({ x: 0, y: 0, w: 600, h: 800 }, 1280, 720)).toBeNull();
   });
 });

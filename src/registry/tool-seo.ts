@@ -2689,16 +2689,16 @@ const en: Record<string, ToolSeoContent> = {
   'pas-foto': {
     title: 'Free Pas Foto Maker — Take or Upload, 2x3, 3x4 & 4x6 to Print',
     description: 'Make a print-ready pas foto (ID photo) online: shoot with your camera or upload, remove the background, set red, blue or white, pick 2x3, 3x4 or 4x6 cm, and download a printable PDF. Nothing is uploaded.',
-    intro: 'This free pas foto maker turns a portrait into a print-ready ID photo — and if you don’t have a photo yet, you can take one right here. The camera shows a live passport framing guide and tells you to move closer, further back or centre your head, then captures and automatically aligns your head to the guide. It removes the background on your device, replaces it with the red, blue or white you need, frames the photo to a standard 2x3, 3x4 or 4x6 cm size, and lays out multiple copies on a 4R photo sheet or A4 page as a PDF you can print at a photo shop or at home. Your photo and camera never leave your browser.',
+    intro: 'This free pas foto maker turns a portrait into a print-ready ID photo — and if you don’t have a photo yet, you can take one right here. The camera shows a passport framing guide that follows your face wherever you stand, tells you to move closer, step back or face the camera straight on, then captures and automatically aligns your head to the guide. It removes the background on your device, replaces it with the red, blue or white you need, frames the photo to a standard 2x3, 3x4 or 4x6 cm size, and lays out multiple copies on a 4R photo sheet or A4 page as a PDF you can print at a photo shop or at home. Your photo and camera never leave your browser.',
     howTo: [
       'Choose “Take a photo” to use your camera, or drop/paste a front-facing portrait.',
-      'With the camera, line your head up with the oval — it counts down and shoots when the framing is right.',
+      'With the camera, the oval follows your face — it counts down and shoots when the framing is right.',
       'Keep “Remove background” on and pick a background color — red, blue, white or custom.',
       'Choose the size (2x3, 3x4 or 4x6 cm); the head is aligned automatically, and zoom/position fine-tune it.',
       'Pick a print sheet (4R or A4) and click Generate — download the PDF and print it.',
     ],
     faqs: [
-      { q: 'Can I take the photo with my phone camera?', a: 'Yes. Choose “Take a photo” and the front camera opens with a live passport framing guide. On-device face detection tells you to move closer, back or centre yourself, and can auto-capture with a 3-2-1 countdown once you are framed correctly.' },
+      { q: 'Can I take the photo with my phone camera?', a: 'Yes. Choose “Take a photo” and the front camera opens with a passport framing guide that follows your face. On-device face detection tells you to move closer, step back or face the camera straight on, and can auto-capture with a 3-2-1 countdown once you are framed correctly.' },
       { q: 'Does it crop my head correctly by itself?', a: 'Yes. After you take or upload a photo, the head is detected and the zoom and vertical position are set automatically so your crown and chin land on the passport guide lines. You can still adjust both sliders by hand.' },
       { q: 'What are the standard pas foto sizes?', a: 'The common Indonesian sizes are 2x3, 3x4 and 4x6 centimetres. This tool renders each at 300 DPI so the print is sharp, and tiles as many copies as fit on the sheet.' },
       { q: 'Can I set a red or blue background?', a: 'Yes. The background is removed automatically and replaced with red, blue or white presets, or any custom color you pick — the usual requirement for ID and document photos.' },
@@ -6607,16 +6607,16 @@ const id: Record<string, ToolSeoContent> = {
   'pas-foto': {
     title: 'Tool Pas Foto Gratis — Foto Langsung atau Unggah, 2x3, 3x4 & 4x6',
     description: 'Buat pas foto siap cetak online: ambil langsung dengan kamera atau unggah, hapus latar belakang, atur merah/biru/putih, pilih 2x3, 3x4, atau 4x6 cm, dan unduh PDF siap cetak. Tidak ada yang diunggah.',
-    intro: 'Tool pas foto gratis ini mengubah foto potret menjadi pas foto siap cetak — dan jika Anda belum punya fotonya, Anda bisa mengambilnya langsung di sini. Kamera menampilkan panduan bingkai paspor secara langsung dan memberi tahu Anda untuk mendekat, menjauh, atau menengahkan kepala, lalu mengambil foto dan menyejajarkan kepala Anda ke panduan secara otomatis. Latar belakang dihapus di perangkat Anda, diganti dengan warna merah, biru, atau putih sesuai kebutuhan, foto dibingkai ke ukuran standar 2x3, 3x4, atau 4x6 cm, lalu beberapa salinan disusun dalam satu lembar 4R atau A4 sebagai PDF yang bisa Anda cetak di studio foto atau di rumah. Foto dan kamera Anda tidak pernah meninggalkan browser.',
+    intro: 'Tool pas foto gratis ini mengubah foto potret menjadi pas foto siap cetak — dan jika Anda belum punya fotonya, Anda bisa mengambilnya langsung di sini. Kamera menampilkan panduan bingkai paspor yang mengikuti wajah Anda di mana pun posisinya dan memberi tahu Anda untuk mendekat, menjauh, atau menghadap lurus ke kamera, lalu mengambil foto dan menyejajarkan kepala Anda ke panduan secara otomatis. Latar belakang dihapus di perangkat Anda, diganti dengan warna merah, biru, atau putih sesuai kebutuhan, foto dibingkai ke ukuran standar 2x3, 3x4, atau 4x6 cm, lalu beberapa salinan disusun dalam satu lembar 4R atau A4 sebagai PDF yang bisa Anda cetak di studio foto atau di rumah. Foto dan kamera Anda tidak pernah meninggalkan browser.',
     howTo: [
       'Pilih “Ambil foto” untuk memakai kamera, atau letakkan/tempel foto potret menghadap depan.',
-      'Dengan kamera, sejajarkan kepala dengan oval — hitung mundur berjalan dan foto diambil saat bingkainya pas.',
+      'Dengan kamera, oval mengikuti wajah Anda — hitung mundur berjalan dan foto diambil saat bingkainya pas.',
       'Biarkan “Hapus latar belakang” aktif dan pilih warna latar — merah, biru, putih, atau kustom.',
       'Pilih ukuran (2x3, 3x4, atau 4x6 cm); kepala disejajarkan otomatis, zoom dan posisi untuk penyesuaian halus.',
       'Pilih lembar cetak (4R atau A4) dan klik Buat — unduh PDF-nya lalu cetak.',
     ],
     faqs: [
-      { q: 'Bisakah mengambil foto dengan kamera ponsel?', a: 'Bisa. Pilih “Ambil foto” dan kamera depan terbuka dengan panduan bingkai paspor langsung. Deteksi wajah di perangkat memberi tahu Anda untuk mendekat, menjauh, atau menengahkan diri, dan bisa memotret otomatis dengan hitungan mundur 3-2-1 saat posisi sudah pas.' },
+      { q: 'Bisakah mengambil foto dengan kamera ponsel?', a: 'Bisa. Pilih “Ambil foto” dan kamera depan terbuka dengan panduan bingkai paspor yang mengikuti wajah Anda. Deteksi wajah di perangkat memberi tahu Anda untuk mendekat, menjauh, atau menghadap lurus ke kamera, dan bisa memotret otomatis dengan hitungan mundur 3-2-1 saat posisi sudah pas.' },
       { q: 'Apakah kepala saya dipotong dengan benar otomatis?', a: 'Ya. Setelah Anda mengambil atau mengunggah foto, wajah dideteksi lalu zoom dan posisi vertikal diatur otomatis agar puncak kepala dan dagu jatuh tepat pada garis panduan paspor. Kedua slider tetap bisa Anda sesuaikan manual.' },
       { q: 'Apa saja ukuran pas foto standar?', a: 'Ukuran umum di Indonesia adalah 2x3, 3x4, dan 4x6 sentimeter. Tool ini merender setiap ukuran pada 300 DPI agar hasil cetak tajam, dan menyusun sebanyak mungkin salinan yang muat dalam lembar.' },
       { q: 'Bisakah mengatur latar merah atau biru?', a: 'Ya. Latar belakang dihapus otomatis dan diganti dengan preset merah, biru, atau putih, atau warna kustom pilihan Anda — sesuai kebutuhan umum foto identitas dan dokumen.' },

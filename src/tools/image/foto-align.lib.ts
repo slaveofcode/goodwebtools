@@ -133,3 +133,82 @@ export function alignTransform(
 
   return { zoom: Number(zoom.toFixed(3)), offsetY: Number(offsetY.toFixed(3)) };
 }
+
+export interface Rect { x: number; y: number; w: number; h: number }
+export interface Point { x: number; y: number }
+
+/**
+ * The photo-shaped region of a source frame that puts THIS face on the
+ * passport guide: crown on the top line, chin on the bottom line, head
+ * centred. The live guide follows the face by drawing this rect, and capture
+ * crops to it, so the user never has to line up with a fixed overlay.
+ */
+export function faceCropRect(face: FaceBox, photoW: number, photoH: number): Rect {
+  const { crownY, headH, cx } = headFromFace(face);
+  const h = headH / (HEAD_GUIDE.chin - HEAD_GUIDE.crown);
+  const w = h * (photoW / photoH);
+  return { x: cx - w / 2, y: crownY - HEAD_GUIDE.crown * h, w, h };
+}
+
+/** Slide a rect back inside the frame, or null when it is bigger than the frame. */
+export function fitRectInFrame(r: Rect, srcW: number, srcH: number): Rect | null {
+  if (r.w > srcW || r.h > srcH) return null;
+  return {
+    x: Math.min(Math.max(r.x, 0), srcW - r.w),
+    y: Math.min(Math.max(r.y, 0), srcH - r.h),
+    w: r.w,
+    h: r.h,
+  };
+}
+
+export type FollowStatus =
+  | 'ok' | 'no-face' | 'too-close' | 'too-far'
+  | 'no-room-top' | 'no-room-bottom' | 'no-room-side'
+  | 'turned' | 'tilted';
+
+/** Smallest photo area, as a fraction of the frame's short side, that still prints sharply. */
+export const MIN_PHOTO_FRACTION = 0.4;
+/** Nose offset from the eye midpoint, as a fraction of eye distance, beyond which the head is turned. */
+export const MAX_TURN = 0.2;
+/** Largest eye-line tilt, in degrees. */
+export const MAX_TILT_DEG = 8;
+
+/**
+ * Framing advice for the guide that follows the face. Position in the frame
+ * doesn't matter any more — only that the photo area around the head fits in
+ * the frame, is big enough, and the face looks straight at the camera.
+ *
+ * `keypoints` are BlazeFace's in pixels: right eye, left eye, nose tip, …
+ * Without them the pose checks are skipped.
+ */
+export function followFraming(
+  face: FaceBox | null,
+  keypoints: Point[] | null,
+  srcW: number,
+  srcH: number,
+  photoW: number,
+  photoH: number,
+): FollowStatus {
+  if (!face || face.w <= 0 || face.h <= 0) return 'no-face';
+  const r = faceCropRect(face, photoW, photoH);
+
+  if (r.w > srcW || r.h > srcH) return 'too-close';
+  if (r.h < MIN_PHOTO_FRACTION * Math.min(srcW, srcH)) return 'too-far';
+  if (r.x < 0 || r.x + r.w > srcW) return 'no-room-side';
+  if (r.y < 0) return 'no-room-top';
+  if (r.y + r.h > srcH) return 'no-room-bottom';
+
+  if (keypoints && keypoints.length >= 3) {
+    const [re, le, nose] = keypoints;
+    const dx = le.x - re.x;
+    const dy = le.y - re.y;
+    const eyeDist = Math.hypot(dx, dy);
+    if (eyeDist > 0) {
+      const midX = (re.x + le.x) / 2;
+      if (Math.abs(nose.x - midX) / eyeDist > MAX_TURN) return 'turned';
+      const tilt = Math.abs((Math.atan2(dy, dx) * 180) / Math.PI);
+      if (Math.min(tilt, 180 - tilt) > MAX_TILT_DEG) return 'tilted';
+    }
+  }
+  return 'ok';
+}
