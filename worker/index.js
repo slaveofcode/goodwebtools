@@ -18,6 +18,18 @@ import { handleOci, handleNpm } from './oci-proxy.js';
 
 /** Parse a single `Range: bytes=…` header into an R2 range (`{offset,length}`, `{offset}`
  *  or `{suffix}`), or null when absent/unsupported (served as a whole GET). */
+// Types for /models objects uploaded to R2 without metadata. Without one the browser
+// refuses to run a .js loader (we send nosniff), which silently disabled every
+// MediaPipe tool (face detection, background removal in video).
+const MODEL_TYPES = {
+  js: 'text/javascript', mjs: 'text/javascript', wasm: 'application/wasm',
+  json: 'application/json', txt: 'text/plain',
+};
+export function modelContentType(key) {
+  const ext = key.split('.').pop().toLowerCase();
+  return MODEL_TYPES[ext] || 'application/octet-stream';
+}
+
 export function parseRange(header) {
   const m = /^bytes=(\d*)-(\d*)$/.exec((header || '').trim());
   if (!m || (m[1] === '' && m[2] === '')) return null;
@@ -243,6 +255,7 @@ export default {
 
       const headers = new Headers();
       object.writeHttpMetadata(headers);
+      if (!headers.get('content-type')) headers.set('content-type', modelContentType(key));
       headers.set('etag', object.httpEtag);
       headers.set('accept-ranges', 'bytes');
       // Models are immutable and versioned by filename — cache hard.
