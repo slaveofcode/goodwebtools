@@ -88,6 +88,32 @@ describe('/models range requests', () => {
   });
 });
 
+describe('/models content type', () => {
+  // Objects uploaded without metadata carry no content-type; with nosniff the
+  // browser then refuses to run a .js loader (MediaPipe's vision_wasm_internal.js).
+  const bare = (key) => ({
+    MODELS: {
+      get: async (k) => (k === key ? { body: new Blob(['x']).stream(), size: 1, httpEtag: '"e"', writeHttpMetadata: () => {} } : null),
+    },
+    ASSETS: { fetch: async () => new Response('') },
+  });
+  it.each([
+    ['mediapipe/wasm/vision_wasm_internal.js', 'text/javascript'],
+    ['lib/loader.mjs', 'text/javascript'],
+    ['mediapipe/wasm/vision_wasm_internal.wasm', 'application/wasm'],
+    ['cfg/config.json', 'application/json'],
+    ['face.tflite', 'application/octet-stream'],
+  ])('serves %s as %s when R2 stored no type', async (key, type) => {
+    const res = await call(bare(key), '/models/' + key);
+    expect(res.headers.get('content-type')).toBe(type);
+  });
+  it('keeps a content type stored in R2', async () => {
+    const { env } = makeEnv();
+    const res = await call(env, '/models/m.bin');
+    expect(res.headers.get('content-type')).toBe('application/octet-stream');
+  });
+});
+
 describe('R2 echoing the requested range shape', () => {
   // Real R2 may report object.range as the request's own shape ({offset} or {suffix}).
   function echoEnv() {
