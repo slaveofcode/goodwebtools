@@ -148,6 +148,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "braille-converter": { name: "Konverter Braille", summary: "Konversi teks menjadi braille Unicode Grade 1" },
   "url-cleaner": { name: "Penghapus Pelacak URL", summary: "Hapus parameter pelacak utm_, fbclid, gclid, dan lainnya dari tautan" },
   "kuitansi-generator": { name: "Buat Kuitansi", summary: "Buat kuitansi klasik lengkap dengan terbilang, simpan sebagai PDF, PNG, atau cetak" },
+  "surat-generator": { name: "Buat Surat (Template)", summary: "Surat resmi (izin, kuasa, pernyataan, resign, cuti…) siap unduh sebagai PDF atau DOCX" },
   "invoice-generator": { name: "Pembuat Invoice", summary: "Buat invoice siap cetak dengan pajak (PPN) dan simpan sebagai PDF" },
   "pdf-merge": { name: "Gabung PDF", summary: "Gabungkan beberapa PDF menjadi satu" },
   "pdf-split": { name: "Pisah PDF", summary: "Ekstrak rentang halaman menjadi PDF baru" },

@@ -673,6 +673,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my data uploaded?', a: 'No. The receipt is drawn in your browser and the PDF and PNG are made on your device. Your draft is kept only in this browser’s storage.' },
     ],
   },
+  'surat-generator': {
+    title: 'Indonesian Letter Templates — Surat Izin, Kuasa, Pernyataan, Resign',
+    description: 'Free Indonesian letter templates: leave of absence, school note, power of attorney, statement, domicile request, resignation and leave request. Edit, then save as PDF or DOCX.',
+    intro: 'Letter Templates (Surat) writes formal Indonesian letters for you. Pick a letter — Surat Izin Tidak Masuk Kerja, Surat Izin Sekolah from a parent, Surat Kuasa, Surat Pernyataan, a request for a Surat Keterangan Domisili, Surat Pengunduran Diri (resignation) or Surat Cuti (also in a simple civil-servant style) — fill in its fields and the text is laid out in the usual formal format. You can edit every word, add a drawn or uploaded signature and, for a power of attorney or a statement, a meterai placeholder box. Download the letter as PDF or Word (DOCX) or copy the text. Your draft is saved in this browser and nothing is uploaded.',
+    howTo: [
+      'Choose the letter you need.',
+      'Fill in the details; the letter text is written as you type.',
+      'Edit the text if you want, and optionally add a signature or a meterai box.',
+      'Download PDF or DOCX, or copy the text.',
+    ],
+    faqs: [
+      { q: 'Are these official forms?', a: 'No. They are common formal letter formats. Some offices (for example for ASN leave) require their own official form, so check what yours asks for.' },
+      { q: 'Does a surat kuasa or surat pernyataan need a meterai?', a: 'Often, yes, when it will be used as evidence. The box in the letter only marks the place: a physical meterai or an e-meterai still has to be affixed.' },
+      { q: 'Can I change the wording?', a: 'Yes. The body is plain text you can edit. Lines written as “Name : value” are laid out as aligned rows.' },
+      { q: 'Is my letter uploaded?', a: 'No. The letter, PDF and DOCX are made in your browser. The draft is kept only in this browser’s storage so a reload doesn’t lose it.' },
+    ],
+  },
   'invoice-generator': {
     title: 'Free Invoice Generator — Make an Invoice PDF Online',
     description: 'Create a clean, professional invoice and save it as PDF. Add your details, line items, tax (PPN) and a discount, with an Indonesian amount-in-words. Free, in your browser.',
@@ -4606,6 +4623,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah terbilangnya benar?', a: 'Ya. Aturannya sama dengan tool Terbilang kami (seribu, sebelas, satu juta…). Anda tetap bisa mengubah tulisannya.' },
       { q: 'Apakah nomor kuitansi bertambah sendiri?', a: 'Setelah Anda mencetak atau mengunduh, nomornya diingat dan nomor berikutnya disarankan (KW-009 menjadi KW-010) saat Anda kembali.' },
       { q: 'Apakah data saya diunggah?', a: 'Tidak. Kuitansi digambar di browser Anda, dan PDF serta PNG dibuat di perangkat Anda. Draf hanya disimpan di penyimpanan browser ini.' },
+    ],
+  },
+  'surat-generator': {
+    title: 'Contoh & Template Surat — Izin, Kuasa, Pernyataan, Resign, Cuti',
+    description: 'Template surat gratis: izin tidak masuk kerja, izin sekolah, surat kuasa, surat pernyataan, permohonan domisili, pengunduran diri, dan cuti. Edit lalu simpan sebagai PDF atau DOCX.',
+    intro: 'Buat Surat (Template) menyusun surat resmi untuk Anda. Pilih suratnya — Surat Izin Tidak Masuk Kerja, Surat Izin Sekolah dari orang tua, Surat Kuasa, Surat Pernyataan, permohonan Surat Keterangan Domisili, Surat Pengunduran Diri (resign), atau Surat Cuti (juga dengan gaya ASN sederhana) — isi datanya dan teks surat tersusun dalam format resmi yang lazim. Setiap kata bisa Anda ubah, tambahkan tanda tangan yang digambar atau diunggah, dan untuk surat kuasa atau surat pernyataan, kotak penanda meterai. Unduh surat sebagai PDF atau Word (DOCX), atau salin teksnya. Draf disimpan di browser ini dan tidak ada yang diunggah.',
+    howTo: [
+      'Pilih jenis surat yang Anda perlukan.',
+      'Isi datanya; teks surat tersusun saat Anda mengetik.',
+      'Ubah teksnya bila perlu, lalu tambahkan tanda tangan atau kotak meterai.',
+      'Unduh PDF atau DOCX, atau salin teksnya.',
+    ],
+    faqs: [
+      { q: 'Apakah ini formulir resmi?', a: 'Bukan. Ini format surat resmi yang umum dipakai. Beberapa instansi (misalnya untuk cuti ASN) mewajibkan formulir resmi sendiri, jadi tanyakan yang diminta kantor Anda.' },
+      { q: 'Apakah surat kuasa atau surat pernyataan perlu meterai?', a: 'Sering kali ya, bila akan dipakai sebagai alat bukti. Kotak di surat hanya penanda tempat: meterai tempel atau e-meterai tetap harus dibubuhkan.' },
+      { q: 'Bisakah saya mengubah kalimatnya?', a: 'Bisa. Isi surat berupa teks biasa yang bisa diedit. Baris dengan format “Nama : isi” ditata sebagai baris data yang rata.' },
+      { q: 'Apakah surat saya diunggah?', a: 'Tidak. Surat, PDF, dan DOCX dibuat di browser Anda. Draf hanya disimpan di penyimpanan browser ini agar tidak hilang saat halaman dimuat ulang.' },
     ],
   },
   'invoice-generator': {
