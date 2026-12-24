@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1035,6 +1035,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'tes-kraepelin',
+    name: 'Kraepelin & Pauli Test Practice',
+    category: 'Calculators',
+    route: '/tools/tes-kraepelin',
+    keywords: ['tes kraepelin', 'latihan tes kraepelin', 'tes pauli', 'latihan tes pauli', 'kraepelin test', 'pauli test', 'psikotes', 'tes koran', 'psychotest practice', 'concentration test', 'tes konsentrasi', 'panker tianker janker hanker'],
+    icon: Sigma,
+    summary: 'Practise the Kraepelin and Pauli addition tests with timed columns and a results chart',
+    load: () => import('@/islands/calculators/TesKraepelin'),
+    status: 'beta'
+  },
+  {
     id: 'bmi-calculator',
     name: 'BMI Calculator',
     category: 'Calculators',
@@ -1142,6 +1153,50 @@ export const tools: ToolDef[] = [
     icon: Gift,
     summary: 'Calculate THR (holiday allowance), full or prorated',
     load: () => import('@/islands/calculators/ThrCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'salary-calculator',
+    name: "Net Salary Calculator (PPh 21 & BPJS)",
+    category: 'Calculators',
+    route: '/tools/salary-calculator',
+    keywords: ["salary calculator", "net salary", "take home pay", "pph 21", "ter", "tarif efektif", "bpjs", "bpjs kesehatan", "jht", "jaminan pensiun", "kalkulator gaji", "gaji bersih", "hitung gaji", "potongan gaji", "pajak gaji", "ptkp", "payroll indonesia"],
+    icon: Banknote,
+    summary: "Take-home pay after BPJS and PPh 21 (TER monthly, December reconciliation)",
+    load: () => import('@/islands/calculators/SalaryCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'currency-converter',
+    name: "Currency Converter (Rupiah)",
+    category: 'Calculators',
+    route: '/tools/currency-converter',
+    keywords: ["currency converter", "exchange rate", "usd to idr", "dollar to rupiah", "rupiah", "kurs", "kurs dollar", "kurs rupiah hari ini", "konversi mata uang", "1 dolar berapa rupiah", "dolar ke rupiah", "ringgit ke rupiah", "yen ke rupiah", "riyal ke rupiah", "sgd to idr", "ecb rates"],
+    icon: Coins,
+    summary: "Convert rupiah to and from other currencies with daily ECB reference rates",
+    load: () => import('@/islands/calculators/CurrencyConverter'),
+    status: 'beta'
+  },
+  {
+    id: 'discount-calculator',
+    name: "Discount Calculator",
+    category: 'Calculators',
+    route: '/tools/discount-calculator',
+    keywords: ["discount calculator", "sale price", "percent off", "stacked discount", "buy 2 get 1", "bogo", "voucher", "kalkulator diskon", "hitung diskon", "diskon bertingkat", "diskon 50 + 20", "beli 2 gratis 1", "harga setelah diskon", "potongan harga", "ppn"],
+    icon: BadgePercent,
+    summary: "Price after a discount: stacked discounts, buy X get Y, vouchers and PPN",
+    load: () => import('@/islands/calculators/DiscountCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'loan-calculator',
+    name: "Loan Instalment Calculator",
+    category: 'Calculators',
+    route: '/tools/loan-calculator',
+    keywords: ["loan calculator", "instalment", "installment", "flat interest", "annuity", "amortization", "personal loan", "car loan", "kalkulator cicilan", "kalkulator pinjaman", "simulasi kredit", "cicilan motor", "cicilan mobil", "kta", "bunga flat", "bunga efektif", "anuitas", "angsuran"],
+    icon: PiggyBank,
+    summary: "Monthly instalment with flat or annuity interest, schedule and comparison",
+    load: () => import('@/islands/calculators/LoanCalculator'),
     status: 'beta'
   },
   {
@@ -1564,6 +1619,28 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'kuitansi-generator',
+    name: 'Receipt (Kuitansi) Generator',
+    category: 'Documents',
+    route: '/tools/kuitansi-generator',
+    keywords: ['kuitansi', 'kwitansi', 'receipt', 'receipt generator', 'buat kuitansi', 'contoh kuitansi', 'kuitansi pembayaran', 'kwitansi online', 'terbilang', 'meterai', 'cetak kuitansi', 'payment receipt', 'tanda terima'],
+    icon: Receipt,
+    summary: 'Make a classic Indonesian receipt with the amount in words, as PDF, PNG or print',
+    load: () => import('@/islands/documents/KuitansiGenerator'),
+    status: 'beta'
+  },
+  {
+    id: 'surat-generator',
+    name: 'Letter Templates (Surat)',
+    category: 'Documents',
+    route: '/tools/surat-generator',
+    keywords: ['surat', 'template surat', 'contoh surat', 'buat surat', 'surat izin', 'surat izin tidak masuk kerja', 'surat izin sekolah', 'surat kuasa', 'surat pernyataan', 'surat keterangan domisili', 'surat pengunduran diri', 'surat resign', 'surat cuti', 'letter template', 'formal letter', 'resignation letter', 'power of attorney'],
+    icon: Mail,
+    summary: 'Formal Indonesian letters (izin, kuasa, pernyataan, resign, cuti…) as PDF or DOCX',
+    load: () => import('@/islands/documents/SuratGenerator'),
+    status: 'beta'
+  },
+  {
     id: 'invoice-generator',
     name: 'Invoice Generator',
     category: 'Dev',
@@ -1572,6 +1649,28 @@ export const tools: ToolDef[] = [
     icon: FileText,
     summary: 'Create a printable invoice with tax (PPN) and save as PDF',
     load: () => import('@/islands/dev/InvoiceGenerator'),
+    status: 'beta'
+  },
+  {
+    id: 'cv-maker',
+    name: 'CV Maker (ATS-friendly)',
+    category: 'Documents',
+    route: '/tools/cv-maker',
+    keywords: ['cv maker', 'resume builder', 'ats cv', 'ats friendly resume', 'curriculum vitae', 'buat cv', 'cv ats', 'contoh cv', 'cv fresh graduate', 'daftar riwayat hidup', 'cv pdf', 'cv word', 'resume pdf'],
+    icon: FileBadge,
+    summary: 'Build an ATS-friendly CV with live preview and download it as PDF or Word',
+    load: () => import('@/islands/documents/CvMaker'),
+    status: 'beta'
+  },
+  {
+    id: 'surat-lamaran',
+    name: 'Job Application Letter',
+    category: 'Documents',
+    route: '/tools/surat-lamaran',
+    keywords: ['surat lamaran kerja', 'surat lamaran', 'contoh surat lamaran kerja', 'surat lamaran fresh graduate', 'cover letter', 'job application letter', 'application letter', 'lamaran kerja', 'surat lamaran pdf', 'surat lamaran word'],
+    icon: Mails,
+    summary: 'Write a job application letter (Indonesian or English) and download it as PDF or Word',
+    load: () => import('@/islands/documents/SuratLamaran'),
     status: 'beta'
   },
   {
@@ -1861,6 +1960,17 @@ export const tools: ToolDef[] = [
     summary: 'Add a text watermark to an image',
     load: () => import('@/islands/image/ImageWatermark'),
     status: 'stable'
+  },
+  {
+    id: 'twibbon-maker',
+    name: 'Twibbon Maker',
+    category: 'Image',
+    route: '/tools/twibbon-maker',
+    keywords: ['twibbon', 'buat twibbon', 'twibbon maker', 'bingkai foto', 'frame foto', 'photo frame', 'profile frame', 'campaign frame', 'pasang twibbon', 'twibbon online', 'overlay', 'png frame'],
+    icon: Frame,
+    summary: 'Put your photo behind a twibbon frame; drag, zoom, rotate, download or share',
+    load: () => import('@/islands/image/TwibbonMaker'),
+    status: 'beta'
   },
   {
     id: 'meme-generator',

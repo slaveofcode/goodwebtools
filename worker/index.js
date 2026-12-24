@@ -15,6 +15,7 @@ export { SignalRoom } from './signal-room.js';
 import { handleReport } from './report.js';
 import { handleWisp } from './wisp-relay.js';
 import { handleOci, handleNpm } from './oci-proxy.js';
+import { handleFx } from './fx.js';
 
 /** Parse a single `Range: bytes=…` header into an R2 range (`{offset,length}`, `{offset}`
  *  or `{suffix}`), or null when absent/unsupported (served as a whole GET). */
@@ -98,6 +99,11 @@ export default {
     }
     if (url.pathname.startsWith('/pkg/npm/')) {
       return handleNpm(request, env, ctx);
+    }
+
+    // Daily ECB reference rates for the Currency Converter (rates only, cached 6 h).
+    if (url.pathname === '/api/fx') {
+      return handleFx(request, env, ctx);
     }
 
     if (url.pathname === '/api/report') {
