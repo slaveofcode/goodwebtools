@@ -1495,6 +1495,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is anything uploaded?", a: "No. The calculation happens in your browser." },
     ],
   },
+  'loan-calculator': {
+    title: "Loan Instalment Calculator — Flat vs Annuity Interest",
+    description: "Calculate the monthly instalment of a personal, motorbike or car loan with flat or annuity (effective) interest. Total interest, full schedule and a plain comparison. Free, in your browser.",
+    intro: "This loan instalment calculator works out what a personal loan (KTA), motorbike or car loan costs each month. Enter the amount, an optional down payment and admin fee, the tenor in months and the interest rate per month or per year, then pick flat or annuity (effective) interest. You get the monthly instalment, total interest, total paid and the month-by-month schedule, plus a plain-word comparison showing what the flat rate really costs as an effective rate. For a home loan, use the KPR calculator. Everything runs in your browser.",
+    howTo: [
+      "Enter the loan amount or price, and the down payment and admin fee if any.",
+      "Enter the tenor in months and the interest rate, per month or per year.",
+      "Choose flat or annuity interest.",
+      "Read the monthly instalment, total interest and the comparison, and open the schedule for every month.",
+    ],
+    faqs: [
+      { q: "What is the difference between flat and annuity interest?", a: "Flat interest is charged on the original amount every month, so the interest never shrinks. Annuity (effective) interest is charged on the balance you still owe; the instalment stays the same, but more of it goes to the principal over time. At the same headline rate, flat costs more." },
+      { q: "What does the effective rate mean?", a: "It is the annuity rate that gives the same instalment as the flat offer. A flat 12% a year over 12 months is about 21.5% a year effective, which lets you compare a flat offer with a bank's effective rate." },
+      { q: "Is the rate per month or per year?", a: "Either. Many motor and multipurpose loans quote a flat rate per month; banks usually quote a yearly rate. Choose the matching option." },
+      { q: "Can I use it for a mortgage?", a: "Use the KPR / Mortgage Calculator for home loans; it is built for long tenors in years." },
+      { q: "Is my data uploaded?", a: "No. Everything is calculated in your browser." },
+    ],
+  },
   'unit-converter': {
     title: 'Free Unit Converter — Length, Weight, Temperature & More',
     description: 'Convert between units of length, mass, temperature, area, volume, speed, time and digital storage — km to miles, kg to lb, °C to °F and more. Instant, in your browser.',
@@ -5467,6 +5485,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kapan voucher dipotong?", a: "Setelah diskon persen, karena kebanyakan toko memotong voucher rupiah dari total yang sudah didiskon." },
       { q: "Bagaimana PPN ditambahkan?", a: "PPN ditambahkan di atas harga setelah diskon sesuai tarif yang dipilih (11% atau 12%), sama seperti di Kalkulator PPN & PPh." },
       { q: "Apakah ada yang diunggah?", a: "Tidak. Perhitungan berlangsung di browser Anda." },
+    ],
+  },
+  'loan-calculator': {
+    title: "Kalkulator Cicilan Pinjaman — Simulasi Bunga Flat vs Anuitas",
+    description: "Hitung cicilan bulanan KTA, kredit motor, atau mobil dengan bunga flat atau anuitas (efektif). Total bunga, tabel angsuran lengkap, dan perbandingan sederhana. Gratis, di browser Anda.",
+    intro: "Kalkulator cicilan pinjaman ini menghitung biaya bulanan pinjaman tunai (KTA), kredit motor, atau kredit mobil. Masukkan jumlah pinjaman, uang muka dan biaya admin bila ada, tenor dalam bulan, serta suku bunga per bulan atau per tahun, lalu pilih bunga flat atau anuitas (efektif). Hasilnya cicilan per bulan, total bunga, total pembayaran, dan tabel angsuran per bulan, ditambah perbandingan dengan kata-kata sederhana yang menunjukkan berapa sebenarnya bunga flat itu bila dihitung efektif. Untuk kredit rumah, gunakan Kalkulator KPR. Semua berjalan di browser Anda.",
+    howTo: [
+      "Masukkan jumlah pinjaman atau harga barang, serta uang muka dan biaya admin bila ada.",
+      "Masukkan tenor dalam bulan dan suku bunga, per bulan atau per tahun.",
+      "Pilih bunga flat atau anuitas.",
+      "Lihat cicilan per bulan, total bunga, dan perbandingannya, lalu buka tabel angsuran setiap bulan.",
+    ],
+    faqs: [
+      { q: "Apa beda bunga flat dan anuitas?", a: "Bunga flat dihitung dari pokok awal setiap bulan, jadi bunganya tidak pernah mengecil. Bunga anuitas (efektif) dihitung dari sisa pinjaman; cicilannya tetap sama, tetapi porsi pokoknya makin besar. Dengan angka bunga yang sama, bunga flat lebih mahal." },
+      { q: "Apa arti bunga efektif?", a: "Bunga anuitas yang menghasilkan cicilan sama dengan penawaran flat. Bunga flat 12% per tahun selama 12 bulan setara sekitar 21,5% per tahun efektif, sehingga penawaran flat bisa dibandingkan dengan bunga efektif bank." },
+      { q: "Bunganya per bulan atau per tahun?", a: "Bisa keduanya. Banyak kredit motor dan pinjaman multiguna menyebut bunga flat per bulan; bank biasanya menyebut bunga per tahun. Pilih yang sesuai." },
+      { q: "Bisa untuk KPR?", a: "Untuk kredit rumah gunakan Kalkulator KPR, yang dibuat untuk tenor panjang dalam tahun." },
+      { q: "Apakah data saya diunggah?", a: "Tidak. Semuanya dihitung di browser Anda." },
     ],
   },
   'unit-converter': {

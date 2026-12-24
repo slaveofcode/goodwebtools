@@ -463,6 +463,7 @@ export const tasks: ObjectDef[] = [
       ]),
       g('money', 'Money (Indonesia)', 'Uang (Indonesia)', [
         a('kpr-calculator', 'Mortgage (KPR)', 'KPR', false),
+        a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),
         a('zakat-calculator', 'Zakat', 'Zakat', false),
         a('thr-calculator', 'THR', 'THR', false),
         a('salary-calculator', "Net salary (PPh 21 & BPJS)", "Gaji bersih (PPh 21 & BPJS)", false),
