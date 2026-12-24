@@ -174,6 +174,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "image-annotate": { name: "Anotator Gambar", summary: "Anotasi tangkapan layar: panah, teks, bentuk, stabilo, blur" },
   "image-crop": { name: "Pemotong Gambar", summary: "Potong gambar dengan menyeret seleksi" },
   "image-watermark": { name: "Watermark Gambar", summary: "Tambahkan watermark teks ke gambar" },
+  "twibbon-maker": { name: "Buat Twibbon", summary: "Pasang foto di balik bingkai twibbon; geser, perbesar, putar, lalu unduh atau bagikan" },
   "meme-generator": { name: "Pembuat Meme", summary: "Tambahkan teks klasik atas/bawah ke gambar" },
   "photo-collage": { name: "Pembuat Kolase Foto", summary: "Gabungkan beberapa foto menjadi satu kolase grid" },
   "color-blindness-sim": { name: "Simulator Buta Warna", summary: "Pratinjau gambar seperti terlihat dengan gangguan penglihatan warna" },

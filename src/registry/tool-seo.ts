@@ -690,6 +690,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my letter uploaded?', a: 'No. The letter, PDF and DOCX are made in your browser. The draft is kept only in this browser’s storage so a reload doesn’t lose it.' },
     ],
   },
+  'twibbon-maker': {
+    title: 'Twibbon Maker — Put Your Photo in a Frame (PNG, JPG)',
+    description: 'Free twibbon maker: load a transparent PNG frame or a sample, add your photo, drag, zoom, rotate and flip it, then download a 1080×1080 PNG or JPG. Nothing is uploaded.',
+    intro: 'Twibbon Maker puts your photo behind a campaign frame (twibbon), the way event and campaign profile pictures are made. Load the frame you were given — a PNG with a transparent area — or try one of the built-in sample frames with your own text, then add your photo. Drag to move it, pinch or scroll to zoom, twist or use the slider to rotate, and flip it if you like. Download a 1080×1080 image (or one at the frame’s own size) as PNG or JPG, share it straight from your phone, and copy a ready caption for the post. Everything happens in your browser.',
+    howTo: [
+      'Load your twibbon frame (PNG with a transparent part), or pick a sample frame.',
+      'Add your photo by dropping, choosing or pasting it.',
+      'Drag, pinch or scroll to place it; rotate or flip it if needed.',
+      'Download PNG or JPG, or press Share on your phone, and copy the caption.',
+    ],
+    faqs: [
+      { q: 'What kind of frame do I need?', a: 'A PNG (or WebP) with a transparent area where the photo should show. If a frame has no transparent part, the tool warns you because it would hide the photo.' },
+      { q: 'What size is the result?', a: '1080 × 1080 pixels by default, the usual size for Instagram and other feeds. With your own frame you can also export at the frame’s own size.' },
+      { q: 'Does it work on a phone?', a: 'Yes. Drag with one finger, pinch with two to zoom and twist them to rotate. On phones that support it, the Share button sends the image straight to WhatsApp, Instagram and other apps.' },
+      { q: 'Are my photo and frame uploaded?', a: 'No. They are combined on a canvas in your browser and never leave your device.' },
+    ],
+  },
   'invoice-generator': {
     title: 'Free Invoice Generator — Make an Invoice PDF Online',
     description: 'Create a clean, professional invoice and save it as PDF. Add your details, line items, tax (PPN) and a discount, with an Indonesian amount-in-words. Free, in your browser.',
@@ -4640,6 +4657,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah surat kuasa atau surat pernyataan perlu meterai?', a: 'Sering kali ya, bila akan dipakai sebagai alat bukti. Kotak di surat hanya penanda tempat: meterai tempel atau e-meterai tetap harus dibubuhkan.' },
       { q: 'Bisakah saya mengubah kalimatnya?', a: 'Bisa. Isi surat berupa teks biasa yang bisa diedit. Baris dengan format “Nama : isi” ditata sebagai baris data yang rata.' },
       { q: 'Apakah surat saya diunggah?', a: 'Tidak. Surat, PDF, dan DOCX dibuat di browser Anda. Draf hanya disimpan di penyimpanan browser ini agar tidak hilang saat halaman dimuat ulang.' },
+    ],
+  },
+  'twibbon-maker': {
+    title: 'Buat Twibbon Online — Pasang Foto di Bingkai (PNG, JPG)',
+    description: 'Buat twibbon gratis: muat bingkai PNG transparan atau contoh, tambahkan foto, geser, perbesar, putar, dan balik, lalu unduh PNG atau JPG 1080×1080. Tanpa unggahan.',
+    intro: 'Buat Twibbon memasang foto Anda di balik bingkai kampanye (twibbon), seperti foto profil untuk acara dan kampanye. Muat bingkai yang Anda terima — PNG dengan bagian transparan — atau coba salah satu contoh bingkai dengan tulisan Anda sendiri, lalu tambahkan foto. Geser untuk memindahkan, cubit atau gulir untuk memperbesar, putar dengan dua jari atau slider, dan balik bila perlu. Unduh gambar 1080×1080 (atau seukuran bingkainya) sebagai PNG atau JPG, bagikan langsung dari HP, dan salin caption siap pakai untuk unggahan. Semuanya berlangsung di browser Anda.',
+    howTo: [
+      'Muat bingkai twibbon Anda (PNG dengan bagian transparan), atau pilih contoh bingkai.',
+      'Tambahkan foto dengan meletakkan, memilih, atau menempelkannya.',
+      'Geser, cubit, atau gulir untuk menata foto; putar atau balik bila perlu.',
+      'Unduh PNG atau JPG, atau tekan Bagikan di HP, lalu salin caption-nya.',
+    ],
+    faqs: [
+      { q: 'Bingkai seperti apa yang dibutuhkan?', a: 'PNG (atau WebP) dengan bagian transparan di tempat foto akan terlihat. Bila bingkai tidak punya bagian transparan, Anda akan diberi peringatan karena foto akan tertutup.' },
+      { q: 'Berapa ukuran hasilnya?', a: 'Standarnya 1080 × 1080 piksel, ukuran umum untuk Instagram dan media sosial lain. Dengan bingkai sendiri, Anda juga bisa mengunduh seukuran bingkainya.' },
+      { q: 'Bisa dipakai di HP?', a: 'Bisa. Geser dengan satu jari, cubit dengan dua jari untuk memperbesar, dan putar keduanya untuk memutar. Di HP yang mendukung, tombol Bagikan mengirim gambar langsung ke WhatsApp, Instagram, dan aplikasi lain.' },
+      { q: 'Apakah foto dan bingkai saya diunggah?', a: 'Tidak. Keduanya digabung di kanvas dalam browser Anda dan tidak pernah keluar dari perangkat.' },
     ],
   },
   'invoice-generator': {

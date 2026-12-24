@@ -155,6 +155,7 @@ export const objects: ObjectDef[] = [
         a('image-viewer', 'View', 'Lihat'),
         a('svg-viewer', 'View an SVG', 'Lihat SVG'),
         a('meme-generator', 'Make a meme', 'Buat meme'),
+        a('twibbon-maker', 'Put it in a twibbon frame', 'Pasang bingkai twibbon'),
         a('photo-collage', 'Make a collage', 'Buat kolase'),
         a('image-qr', 'Put a QR code on it', 'Tempel kode QR'),
         a('pas-foto', 'Make a pas foto (ID photo)', 'Buat pas foto'),
