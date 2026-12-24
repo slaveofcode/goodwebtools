@@ -656,6 +656,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is this official tax advice?', a: 'No. It is a calculation helper. Always confirm the correct rates and articles for your situation with a tax professional.' },
     ],
   },
+  'kuitansi-generator': {
+    title: 'Kuitansi Generator — Make an Indonesian Receipt (PDF, PNG)',
+    description: 'Free kuitansi (receipt) generator: the amount in words (terbilang) is written for you, with an optional signature and meterai box. Print 1–3 per A4 page or save as PDF or PNG.',
+    intro: 'The Kuitansi Generator makes the classic Indonesian payment receipt: who the money was received from, the amount in words (terbilang), what it was for, the place and date, and the receiver’s name and signature. Type the amount and the words are filled in automatically (you can still edit them). Add a drawn or uploaded signature and, for amounts above Rp5.000.000, a placeholder box for the Rp10.000 meterai required by UU 10/2020. Print 1, 2 or 3 receipts on one A4 page, or download a PDF with selectable text or a PNG image. Everything runs in your browser.',
+    howTo: [
+      'Fill in the receipt number, date, the payer’s name and what the payment is for.',
+      'Type the amount; the amount in words (terbilang) is written for you.',
+      'Add your name as the receiver, and optionally draw or upload a signature and tick the meterai box.',
+      'Choose 1, 2 or 3 copies per A4 page, then Print, Download PDF or Download PNG.',
+    ],
+    faqs: [
+      { q: 'When does a kuitansi need a meterai?', a: 'Under UU No. 10 of 2020 on stamp duty, a receipt stating an amount above Rp5.000.000 carries a Rp10.000 meterai. The box in this tool is only a placeholder: you still need to affix a physical meterai or an e-meterai.' },
+      { q: 'Is the amount in words correct Indonesian?', a: 'Yes. It uses the same terbilang rules as our Terbilang tool (seribu, sebelas, satu juta…). You can edit the words if you need a different style.' },
+      { q: 'Does the receipt number go up by itself?', a: 'After you print or download, the tool remembers the number and suggests the next one (KW-009 becomes KW-010) next time.' },
+      { q: 'Is my data uploaded?', a: 'No. The receipt is drawn in your browser and the PDF and PNG are made on your device. Your draft is kept only in this browser’s storage.' },
+    ],
+  },
   'invoice-generator': {
     title: 'Free Invoice Generator — Make an Invoice PDF Online',
     description: 'Create a clean, professional invoice and save it as PDF. Add your details, line items, tax (PPN) and a discount, with an Indonesian amount-in-words. Free, in your browser.',
@@ -4572,6 +4589,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana PPh dihitung?', a: 'PPh dipotong dari dasar (DPP) sesuai tarif jenis yang dipilih — mis. 2% untuk jasa PPh 23 atau 10% untuk sewa PPh 4(2). Vendor menerima total invoice dikurangi PPh.' },
       { q: 'Bisakah memisahkan harga yang sudah termasuk PPN?', a: 'Ya. Centang “nominal sudah termasuk PPN” dan tool memisahkan dasar dan PPN dari nilai bruto.' },
       { q: 'Apakah ini nasihat pajak resmi?', a: 'Bukan. Ini tool bantu hitung. Selalu konfirmasi tarif dan pasal yang benar untuk situasi Anda dengan profesional pajak.' },
+    ],
+  },
+  'kuitansi-generator': {
+    title: 'Buat Kuitansi Online — Kuitansi Pembayaran PDF & PNG Gratis',
+    description: 'Buat kuitansi pembayaran gratis: terbilang ditulis otomatis, bisa pakai tanda tangan dan kotak meterai. Cetak 1–3 per halaman A4 atau simpan sebagai PDF atau PNG.',
+    intro: 'Buat Kuitansi membuat kuitansi pembayaran klasik: sudah terima dari siapa, banyaknya uang dalam terbilang, untuk pembayaran apa, tempat dan tanggal, serta nama dan tanda tangan penerima. Ketik jumlahnya dan terbilang terisi otomatis (tetap bisa Anda ubah). Tambahkan tanda tangan yang digambar atau diunggah dan, untuk jumlah di atas Rp5.000.000, kotak penanda meterai Rp10.000 sesuai UU 10/2020. Cetak 1, 2, atau 3 kuitansi dalam satu halaman A4, atau unduh PDF dengan teks yang bisa dipilih atau gambar PNG. Semuanya berjalan di browser Anda.',
+    howTo: [
+      'Isi nomor kuitansi, tanggal, nama pembayar, dan keperluan pembayaran.',
+      'Ketik jumlah uang; terbilang ditulis otomatis.',
+      'Isi nama Anda sebagai penerima, lalu bila perlu gambar atau unggah tanda tangan dan centang kotak meterai.',
+      'Pilih 1, 2, atau 3 kuitansi per halaman A4, lalu Cetak, Unduh PDF, atau Unduh PNG.',
+    ],
+    faqs: [
+      { q: 'Kapan kuitansi wajib bermeterai?', a: 'Menurut UU No. 10 Tahun 2020 tentang Bea Meterai, kuitansi yang menyebutkan jumlah uang di atas Rp5.000.000 dikenai meterai Rp10.000. Kotak di sini hanya penanda tempat: meterai tempel atau e-meterai tetap harus dibubuhkan.' },
+      { q: 'Apakah terbilangnya benar?', a: 'Ya. Aturannya sama dengan tool Terbilang kami (seribu, sebelas, satu juta…). Anda tetap bisa mengubah tulisannya.' },
+      { q: 'Apakah nomor kuitansi bertambah sendiri?', a: 'Setelah Anda mencetak atau mengunduh, nomornya diingat dan nomor berikutnya disarankan (KW-009 menjadi KW-010) saat Anda kembali.' },
+      { q: 'Apakah data saya diunggah?', a: 'Tidak. Kuitansi digambar di browser Anda, dan PDF serta PNG dibuat di perangkat Anda. Draf hanya disimpan di penyimpanan browser ini.' },
     ],
   },
   'invoice-generator': {

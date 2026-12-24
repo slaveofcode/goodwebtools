@@ -1564,6 +1564,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'kuitansi-generator',
+    name: 'Receipt (Kuitansi) Generator',
+    category: 'Documents',
+    route: '/tools/kuitansi-generator',
+    keywords: ['kuitansi', 'kwitansi', 'receipt', 'receipt generator', 'buat kuitansi', 'contoh kuitansi', 'kuitansi pembayaran', 'kwitansi online', 'terbilang', 'meterai', 'cetak kuitansi', 'payment receipt', 'tanda terima'],
+    icon: Receipt,
+    summary: 'Make a classic Indonesian receipt with the amount in words, as PDF, PNG or print',
+    load: () => import('@/islands/documents/KuitansiGenerator'),
+    status: 'beta'
+  },
+  {
     id: 'invoice-generator',
     name: 'Invoice Generator',
     category: 'Dev',
