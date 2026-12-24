@@ -451,6 +451,7 @@ export const tasks: ObjectDef[] = [
     groups: [
       g('everyday', 'Everyday', 'Sehari-hari', [
         a('percentage-calculator', 'Percentage', 'Persen', false),
+        a('discount-calculator', "Discount / sale price", "Diskon / harga promo", false),
         a('scientific-calculator', 'Scientific calculator', 'Kalkulator ilmiah', false),
         a('unit-converter', 'Convert units', 'Konversi satuan', false),
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),
@@ -464,8 +465,11 @@ export const tasks: ObjectDef[] = [
       ]),
       g('money', 'Money (Indonesia)', 'Uang (Indonesia)', [
         a('kpr-calculator', 'Mortgage (KPR)', 'KPR', false),
+        a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),
         a('zakat-calculator', 'Zakat', 'Zakat', false),
         a('thr-calculator', 'THR', 'THR', false),
+        a('salary-calculator', "Net salary (PPh 21 & BPJS)", "Gaji bersih (PPh 21 & BPJS)", false),
+        a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
       g('dates', 'Dates', 'Tanggal', [
