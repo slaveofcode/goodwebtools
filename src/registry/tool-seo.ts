@@ -656,6 +656,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is this official tax advice?', a: 'No. It is a calculation helper. Always confirm the correct rates and articles for your situation with a tax professional.' },
     ],
   },
+  'cv-maker': {
+    title: 'Free ATS-Friendly CV Maker — Resume Builder with PDF & Word Download',
+    description: 'Make an ATS-friendly CV online for free: live preview, Classic and Modern templates, English or Indonesian headings, optional photo, PDF and Word (DOCX) download. Private, in your browser.',
+    intro: 'The CV Maker builds a clean, ATS-friendly CV (resume) that applicant tracking systems and job portals can read: a single column, real selectable text and standard section headings. Fill in your personal details, summary, work experience, education, skills, languages and certifications, reorder the entries, and watch the live preview. Pick the Classic or Modern template, write the headings in English or Indonesian, add a photo if the employer asks for one, then download an A4 PDF or a Word file. Save your CV data as JSON to edit it later. Your draft stays on your device.',
+    howTo: [
+      'Fill in your details, or press Load example to start from a sample fresh-graduate CV.',
+      'Add work experience, education and certifications; use the arrows to reorder entries.',
+      'Choose a template, the heading language and, if needed, a photo.',
+      'Download the CV as PDF or Word, and save the data as JSON to edit it later.',
+    ],
+    faqs: [
+      { q: 'What makes a CV ATS-friendly?', a: 'A single column, real text (not an image), standard headings such as Work Experience and Education, and no tables, text boxes or graphics. Both templates follow these rules.' },
+      { q: 'Should I add a photo?', a: 'Many Indonesian employers ask for one, so the option is there, but it is off by default: ATS software ignores photos and many international employers prefer CVs without one.' },
+      { q: 'Can I edit my CV later?', a: 'Yes. The draft is saved in this browser automatically, and Save data (JSON) gives you a file you can import again on any device.' },
+      { q: 'Is my data uploaded?', a: 'No. The CV, the PDF and the Word file are all made in your browser; nothing leaves your device.' },
+    ],
+  },
   'invoice-generator': {
     title: 'Free Invoice Generator — Make an Invoice PDF Online',
     description: 'Create a clean, professional invoice and save it as PDF. Add your details, line items, tax (PPN) and a discount, with an Indonesian amount-in-words. Free, in your browser.',
@@ -4572,6 +4589,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana PPh dihitung?', a: 'PPh dipotong dari dasar (DPP) sesuai tarif jenis yang dipilih — mis. 2% untuk jasa PPh 23 atau 10% untuk sewa PPh 4(2). Vendor menerima total invoice dikurangi PPh.' },
       { q: 'Bisakah memisahkan harga yang sudah termasuk PPN?', a: 'Ya. Centang “nominal sudah termasuk PPN” dan tool memisahkan dasar dan PPN dari nilai bruto.' },
       { q: 'Apakah ini nasihat pajak resmi?', a: 'Bukan. Ini tool bantu hitung. Selalu konfirmasi tarif dan pasal yang benar untuk situasi Anda dengan profesional pajak.' },
+    ],
+  },
+  'cv-maker': {
+    title: 'Buat CV ATS Gratis — CV Maker Online, Unduh PDF & Word',
+    description: 'Buat CV ramah ATS secara gratis: pratinjau langsung, template Klasik dan Modern, judul bagian bahasa Indonesia atau Inggris, foto opsional, unduh PDF dan Word (DOCX). Privat, di browser Anda.',
+    intro: 'Buat CV ATS menyusun CV (daftar riwayat hidup) yang rapi dan bisa dibaca sistem ATS serta portal lowongan kerja: satu kolom, teks asli yang bisa diseleksi, dan judul bagian standar. Isi data diri, ringkasan, pengalaman kerja, pendidikan, keahlian, bahasa, dan sertifikasi, atur urutannya, lalu lihat pratinjaunya secara langsung. Pilih template Klasik atau Modern, tulis judul bagian dalam bahasa Indonesia atau Inggris, tambahkan foto bila perusahaan memintanya, lalu unduh sebagai PDF A4 atau berkas Word. Simpan data CV sebagai JSON untuk diedit lagi nanti. Draf Anda tetap di perangkat Anda.',
+    howTo: [
+      'Isi data Anda, atau tekan Muat contoh untuk memulai dari contoh CV fresh graduate.',
+      'Tambahkan pengalaman kerja, pendidikan, dan sertifikasi; gunakan tanda panah untuk mengatur urutan.',
+      'Pilih template, bahasa judul bagian, dan foto bila perlu.',
+      'Unduh CV sebagai PDF atau Word, dan simpan datanya sebagai JSON untuk diedit lagi.',
+    ],
+    faqs: [
+      { q: 'Apa itu CV ramah ATS?', a: 'CV satu kolom dengan teks asli (bukan gambar), judul bagian standar seperti Pengalaman Kerja dan Pendidikan, tanpa tabel, kotak teks, atau grafik. Kedua template mengikuti aturan ini.' },
+      { q: 'Perlukah memasang foto?', a: 'Banyak perusahaan di Indonesia memintanya, jadi pilihannya tersedia, tetapi mati secara bawaan: software ATS mengabaikan foto dan banyak perusahaan internasional lebih suka CV tanpa foto.' },
+      { q: 'Bisakah CV diedit lagi nanti?', a: 'Bisa. Draf tersimpan otomatis di browser ini, dan Simpan data (JSON) memberi Anda berkas yang bisa diimpor lagi di perangkat mana pun.' },
+      { q: 'Apakah data saya diunggah?', a: 'Tidak. CV, PDF, dan berkas Word semuanya dibuat di browser Anda; tidak ada yang keluar dari perangkat Anda.' },
     ],
   },
   'invoice-generator': {
