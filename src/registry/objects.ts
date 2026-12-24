@@ -465,6 +465,7 @@ export const tasks: ObjectDef[] = [
         a('zakat-calculator', 'Zakat', 'Zakat', false),
         a('thr-calculator', 'THR', 'THR', false),
         a('salary-calculator', "Net salary (PPh 21 & BPJS)", "Gaji bersih (PPh 21 & BPJS)", false),
+        a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
       g('dates', 'Dates', 'Tanggal', [

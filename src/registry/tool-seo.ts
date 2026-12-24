@@ -1459,6 +1459,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my salary uploaded?", a: "No. Everything is calculated in your browser; nothing is sent anywhere." },
     ],
   },
+  'currency-converter': {
+    title: "Currency Converter — Rupiah (IDR) Exchange Rates Today",
+    description: "Convert US dollars, Singapore dollars, ringgit, euro, yen, yuan, riyal and more to Indonesian rupiah with the daily European Central Bank reference rates. Free, private, works offline.",
+    intro: "This currency converter turns any amount between the Indonesian rupiah and about 30 other currencies using the daily reference rates published by the European Central Bank (ECB). It starts on US dollars to rupiah, lets you swap the pair with one tap, and lists what one unit of the most common currencies for Indonesians — USD, SGD, MYR, EUR, JPY, CNY, SAR, AUD, KRW and GBP — is worth in rupiah. The date of the rates is always shown. Only the rate table is downloaded; your amounts never leave the browser, and the last rates are kept on your device for when you are offline.",
+    howTo: [
+      "Type the amount.",
+      "Choose the currency you have and the one you want (USD to IDR by default), or tap the swap button.",
+      "Read the converted amount and the rate for one unit, with the date of the ECB rates.",
+      "Tap a currency in the common-currencies list to convert it to rupiah.",
+    ],
+    faqs: [
+      { q: "Where do the rates come from?", a: "From the euro foreign exchange reference rates published by the European Central Bank on each working day around 16:00 CET, fetched through the free Frankfurter service. Cross rates such as USD to IDR are worked out through the euro." },
+      { q: "Why is the bank's rate different?", a: "The ECB rate is a mid-market reference rate. Banks and money changers buy a little below it and sell a little above it, so the rupiah you actually get or pay differs." },
+      { q: "Why is the Saudi riyal marked as derived?", a: "The ECB does not publish SAR. The riyal is officially pegged at 3.75 per US dollar, so its rate is calculated from the dollar rate." },
+      { q: "Does it work offline?", a: "Yes. The last rates are saved on your device, and the converter says clearly when it is showing those saved rates and from which date." },
+      { q: "Is my amount sent anywhere?", a: "No. Only the rate table is downloaded; the conversion happens in your browser." },
+    ],
+  },
   'unit-converter': {
     title: 'Free Unit Converter — Length, Weight, Temperature & More',
     description: 'Convert between units of length, mass, temperature, area, volume, speed, time and digital storage — km to miles, kg to lb, °C to °F and more. Instant, in your browser.',
@@ -5394,6 +5412,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kenapa PPh 21 Desember berbeda?", a: "TER hanyalah perkiraan. Desember menutup selisihnya: bila setahun kurang dipotong, PPh 21 Desember lebih besar; bila lebih dipotong (misalnya setelah bonus besar), PPh 21 Desember lebih kecil atau dikembalikan." },
       { q: "Tarif ini berlaku sampai kapan?", a: "Berlaku per Desember 2026: TER dari PP 58/2023, ketentuan dari PMK 168/2023, Pasal 17 dari UU HPP, PTKP dari PMK 101/2016, tarif BPJS dari Perpres dan PP yang mengaturnya, serta batas upah JP Rp11.086.300 yang ditetapkan BPJS Ketenagakerjaan mulai Maret 2026. Insentif sektor seperti PPh 21 ditanggung pemerintah (DTP) tidak dihitung." },
       { q: "Apakah data gaji saya diunggah?", a: "Tidak. Semuanya dihitung di browser Anda; tidak ada yang dikirim ke mana pun." },
+    ],
+  },
+  'currency-converter': {
+    title: "Konversi Mata Uang — Kurs Rupiah Hari Ini (1 Dolar Berapa Rupiah?)",
+    description: "Hitung 1 dolar berapa rupiah, dan konversi dolar Singapura, ringgit, euro, yen, yuan, riyal, dan lainnya ke rupiah dengan kurs referensi harian Bank Sentral Eropa. Gratis, privat, bisa offline.",
+    intro: "1 dolar berapa rupiah hari ini? Konversi mata uang ini menjawabnya dengan kurs referensi harian dari Bank Sentral Eropa (ECB), lengkap dengan tanggal kursnya, karena nilai dolar terhadap rupiah berubah setiap hari. Tool ini langsung menampilkan USD ke IDR, bisa ditukar arahnya dengan satu ketukan, dan mendaftar nilai 1 unit mata uang yang paling sering dicari — USD, SGD, MYR, EUR, JPY, CNY, SAR, AUD, KRW, dan GBP — dalam rupiah. Hanya tabel kurs yang diunduh; nominal yang Anda ketik tidak pernah keluar dari browser, dan kurs terakhir disimpan di perangkat untuk dipakai saat offline.",
+    howTo: [
+      "Ketik jumlahnya.",
+      "Pilih mata uang asal dan tujuan (bawaannya USD ke IDR), atau ketuk tombol tukar.",
+      "Lihat hasil konversi dan kurs untuk 1 unit, beserta tanggal kurs ECB.",
+      "Ketuk salah satu mata uang di daftar kurs populer untuk mengonversinya ke rupiah.",
+    ],
+    faqs: [
+      { q: "1 dolar berapa rupiah hari ini?", a: "Nilainya berubah setiap hari, jadi lihat angka di atas: tool ini menampilkan 1 USD dalam rupiah menurut kurs referensi ECB terbaru beserta tanggalnya. Kurs jual dan beli di bank atau money changer sedikit berbeda dari angka ini." },
+      { q: "Dari mana kursnya?", a: "Dari kurs referensi euro yang diterbitkan Bank Sentral Eropa setiap hari kerja sekitar pukul 16.00 CET, diambil lewat layanan gratis Frankfurter. Kurs silang seperti USD ke IDR dihitung lewat euro." },
+      { q: "Kenapa berbeda dengan kurs bank?", a: "Kurs ECB adalah kurs tengah. Bank dan money changer membeli sedikit di bawahnya dan menjual sedikit di atasnya, jadi rupiah yang benar-benar Anda terima atau bayar berbeda." },
+      { q: "Kenapa riyal Saudi ditandai sebagai hasil hitungan?", a: "ECB tidak menerbitkan kurs SAR. Riyal dipatok resmi 3,75 per dolar AS, jadi kursnya dihitung dari kurs dolar." },
+      { q: "Apakah bisa dipakai offline?", a: "Bisa. Kurs terakhir disimpan di perangkat Anda, dan tool memberi tahu dengan jelas saat menampilkan kurs tersimpan itu serta tanggalnya." },
+      { q: "Apakah nominal saya dikirim ke server?", a: "Tidak. Hanya tabel kurs yang diunduh; konversinya terjadi di browser Anda." },
     ],
   },
   'unit-converter': {
