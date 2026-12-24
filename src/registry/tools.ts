@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1619,6 +1619,28 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'kuitansi-generator',
+    name: 'Receipt (Kuitansi) Generator',
+    category: 'Documents',
+    route: '/tools/kuitansi-generator',
+    keywords: ['kuitansi', 'kwitansi', 'receipt', 'receipt generator', 'buat kuitansi', 'contoh kuitansi', 'kuitansi pembayaran', 'kwitansi online', 'terbilang', 'meterai', 'cetak kuitansi', 'payment receipt', 'tanda terima'],
+    icon: Receipt,
+    summary: 'Make a classic Indonesian receipt with the amount in words, as PDF, PNG or print',
+    load: () => import('@/islands/documents/KuitansiGenerator'),
+    status: 'beta'
+  },
+  {
+    id: 'surat-generator',
+    name: 'Letter Templates (Surat)',
+    category: 'Documents',
+    route: '/tools/surat-generator',
+    keywords: ['surat', 'template surat', 'contoh surat', 'buat surat', 'surat izin', 'surat izin tidak masuk kerja', 'surat izin sekolah', 'surat kuasa', 'surat pernyataan', 'surat keterangan domisili', 'surat pengunduran diri', 'surat resign', 'surat cuti', 'letter template', 'formal letter', 'resignation letter', 'power of attorney'],
+    icon: Mail,
+    summary: 'Formal Indonesian letters (izin, kuasa, pernyataan, resign, cuti…) as PDF or DOCX',
+    load: () => import('@/islands/documents/SuratGenerator'),
+    status: 'beta'
+  },
+  {
     id: 'invoice-generator',
     name: 'Invoice Generator',
     category: 'Dev',
@@ -1938,6 +1960,17 @@ export const tools: ToolDef[] = [
     summary: 'Add a text watermark to an image',
     load: () => import('@/islands/image/ImageWatermark'),
     status: 'stable'
+  },
+  {
+    id: 'twibbon-maker',
+    name: 'Twibbon Maker',
+    category: 'Image',
+    route: '/tools/twibbon-maker',
+    keywords: ['twibbon', 'buat twibbon', 'twibbon maker', 'bingkai foto', 'frame foto', 'photo frame', 'profile frame', 'campaign frame', 'pasang twibbon', 'twibbon online', 'overlay', 'png frame'],
+    icon: Frame,
+    summary: 'Put your photo behind a twibbon frame; drag, zoom, rotate, download or share',
+    load: () => import('@/islands/image/TwibbonMaker'),
+    status: 'beta'
   },
   {
     id: 'meme-generator',
