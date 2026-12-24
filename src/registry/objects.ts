@@ -253,6 +253,7 @@ export const objects: ObjectDef[] = [
       g('create', 'Create', 'Buat', [
         a('invoice-generator', 'Make an invoice', 'Buat invoice', false),
         a('cv-maker', 'Make a CV', 'Buat CV', false),
+        a('surat-lamaran', 'Write a job application letter', 'Buat surat lamaran kerja', false),
       ]),
     ],
   },

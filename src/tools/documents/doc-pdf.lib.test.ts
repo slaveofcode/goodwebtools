@@ -26,6 +26,7 @@ describe('pdfSafe', () => {
     expect(pdfSafe('a\u2010b', set)).toBe('a-b');
     expect(pdfSafe('hi 😀 there', set)).toBe('hi  there');
     expect(pdfSafe('a\tb', set)).toBe('a b');
+    expect(pdfSafe('a\nb', set)).toBe('a\nb');
   });
 });
 

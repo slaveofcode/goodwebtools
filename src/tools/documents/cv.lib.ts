@@ -32,6 +32,9 @@ export const HEADINGS: Record<CvLang, { summary: string; experience: string; edu
   id: { summary: 'Ringkasan', experience: 'Pengalaman Kerja', education: 'Pendidikan', skills: 'Keahlian', languages: 'Bahasa', certifications: 'Sertifikasi', present: 'Sekarang', gpa: 'IPK' },
 };
 
+/** localStorage key of the CV draft; the letter tool reads it to pre-fill contact details. */
+export const CV_DRAFT_KEY = 'gwt-cv-maker-draft';
+
 export const ACCENTS = ['#1d4ed8', '#0f766e', '#7c3aed', '#b91c1c', '#334155'];
 
 const MONTHS: Record<CvLang, string[]> = {

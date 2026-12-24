@@ -149,6 +149,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "url-cleaner": { name: "Penghapus Pelacak URL", summary: "Hapus parameter pelacak utm_, fbclid, gclid, dan lainnya dari tautan" },
   "invoice-generator": { name: "Pembuat Invoice", summary: "Buat invoice siap cetak dengan pajak (PPN) dan simpan sebagai PDF" },
   "cv-maker": { name: "Buat CV ATS", summary: "Buat CV ramah ATS dengan pratinjau langsung, unduh sebagai PDF atau Word" },
+  "surat-lamaran": { name: "Surat Lamaran Kerja", summary: "Buat surat lamaran kerja (Indonesia atau Inggris), unduh sebagai PDF atau Word" },
   "pdf-merge": { name: "Gabung PDF", summary: "Gabungkan beberapa PDF menjadi satu" },
   "pdf-split": { name: "Pisah PDF", summary: "Ekstrak rentang halaman menjadi PDF baru" },
   "pdf-rotate": { name: "Putar PDF", summary: "Putar setiap halaman PDF" },

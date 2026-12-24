@@ -6,12 +6,10 @@ import { LoadFileButton } from '@/components/ui/LoadFileButton';
 import { downloadService } from '@/services/download';
 import {
   emptyCv, sampleCv, normalizeCv, parseCvJson, cvToJson, moveItem, cvSections, contactLine, cvPdf, cvDocx, cvFileName,
-  emptyExperience, emptyEducation, emptyCertification, ACCENTS,
+  emptyExperience, emptyEducation, emptyCertification, ACCENTS, CV_DRAFT_KEY,
   type CvData, type CvExperience, type CvEducation, type CvCertification,
 } from '@/tools/documents/cv.lib';
 import type { Lang } from '@/i18n/config';
-
-export const CV_DRAFT_KEY = 'gwt-cv-maker-draft';
 
 const TR = {
   en: {

@@ -46,7 +46,7 @@ export function pdfSafe(text: string, supported: Set<number>): string {
   let out = '';
   for (const ch of text) {
     const cp = ch.codePointAt(0)!;
-    if (supported.has(cp)) { out += ch; continue; }
+    if (supported.has(cp) || ch === '\n') { out += ch; continue; }
     const alt = LOOKALIKE[ch];
     if (alt !== undefined && [...alt].every(c => supported.has(c.codePointAt(0)!))) out += alt;
   }

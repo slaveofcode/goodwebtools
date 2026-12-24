@@ -656,6 +656,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is this official tax advice?', a: 'No. It is a calculation helper. Always confirm the correct rates and articles for your situation with a tax professional.' },
     ],
   },
+  'surat-lamaran': {
+    title: 'Job Application Letter Generator — Indonesian & English, PDF or Word',
+    description: 'Write a job application letter (surat lamaran kerja) or an English cover letter in minutes: formal and fresh-graduate templates, editable text, PDF and Word download. Free and private.',
+    intro: 'The Job Application Letter generator writes a complete letter from a short form: your details, the city and date, the recipient, the position, where you saw the vacancy, your education and strengths, and the attachments. Pick the standard Indonesian formal layout (city and date, Lampiran, Perihal, Kepada Yth., Hormat saya), the Indonesian fresh-graduate version, or an English cover letter. Edit the text freely, then download it as PDF or Word, or copy it into an email. If you made a CV with the CV Maker, your name and contact details can be filled in from it. Everything stays in your browser.',
+    howTo: [
+      'Choose the letter type: Indonesian formal, Indonesian fresh graduate or English cover letter.',
+      'Fill in your details, the recipient, the position and the attachments, or press Load example.',
+      'Read the letter text and change anything you want.',
+      'Download it as PDF or Word, or copy the text.',
+    ],
+    faqs: [
+      { q: 'What does a formal Indonesian application letter contain?', a: 'City and date, Lampiran (number of attachments), Perihal (subject), the recipient after “Kepada Yth.”, the opening “Dengan hormat,”, your personal data, a short paragraph about you, the list of attachments, the closing sentence, and “Hormat saya,” above your name.' },
+      { q: 'Can I change the text?', a: 'Yes. The letter text is fully editable. Once you edit it, the form no longer overwrites it; press “Rewrite from the form” to start again from the template.' },
+      { q: 'Do I need to sign it?', a: 'Print the PDF and sign above your name, or add a signature image in a PDF signing tool before you send it.' },
+      { q: 'Is my data uploaded?', a: 'No. The letter is written and the files are made in your browser; your draft is kept only on this device.' },
+    ],
+  },
   'cv-maker': {
     title: 'Free ATS-Friendly CV Maker — Resume Builder with PDF & Word Download',
     description: 'Make an ATS-friendly CV online for free: live preview, Classic and Modern templates, English or Indonesian headings, optional photo, PDF and Word (DOCX) download. Private, in your browser.',
@@ -4589,6 +4606,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana PPh dihitung?', a: 'PPh dipotong dari dasar (DPP) sesuai tarif jenis yang dipilih — mis. 2% untuk jasa PPh 23 atau 10% untuk sewa PPh 4(2). Vendor menerima total invoice dikurangi PPh.' },
       { q: 'Bisakah memisahkan harga yang sudah termasuk PPN?', a: 'Ya. Centang “nominal sudah termasuk PPN” dan tool memisahkan dasar dan PPN dari nilai bruto.' },
       { q: 'Apakah ini nasihat pajak resmi?', a: 'Bukan. Ini tool bantu hitung. Selalu konfirmasi tarif dan pasal yang benar untuk situasi Anda dengan profesional pajak.' },
+    ],
+  },
+  'surat-lamaran': {
+    title: 'Buat Surat Lamaran Kerja Online — Formal, Fresh Graduate & Bahasa Inggris',
+    description: 'Buat surat lamaran kerja atau cover letter bahasa Inggris dalam hitungan menit: template formal dan fresh graduate, isi bisa diedit, unduh PDF dan Word. Gratis dan privat.',
+    intro: 'Surat Lamaran Kerja menyusun surat lengkap dari formulir singkat: data diri, kota dan tanggal, penerima, posisi yang dilamar, sumber info lowongan, pendidikan, keunggulan Anda, dan daftar lampiran. Pilih format resmi surat lamaran Indonesia (kota dan tanggal, Lampiran, Perihal, Kepada Yth., Hormat saya), versi fresh graduate, atau cover letter bahasa Inggris. Edit isinya sesuka Anda, lalu unduh sebagai PDF atau Word, atau salin teksnya ke email. Jika Anda sudah membuat CV dengan Buat CV ATS, nama dan kontak bisa diisi otomatis darinya. Semuanya tetap di browser Anda.',
+    howTo: [
+      'Pilih jenis surat: formal, fresh graduate, atau cover letter bahasa Inggris.',
+      'Isi data diri, penerima, posisi, dan lampiran, atau tekan Muat contoh.',
+      'Baca isi surat dan ubah bagian yang Anda mau.',
+      'Unduh sebagai PDF atau Word, atau salin teksnya.',
+    ],
+    faqs: [
+      { q: 'Apa saja isi surat lamaran kerja formal?', a: 'Kota dan tanggal, Lampiran (jumlah berkas), Perihal, penerima setelah “Kepada Yth.”, pembuka “Dengan hormat,”, data diri, paragraf singkat tentang Anda, daftar lampiran, kalimat penutup, dan “Hormat saya,” di atas nama Anda.' },
+      { q: 'Apakah isi suratnya bisa diubah?', a: 'Bisa. Isi surat sepenuhnya bisa diedit. Setelah diedit, formulir tidak lagi menimpanya; tekan “Tulis ulang dari formulir” untuk mulai lagi dari template.' },
+      { q: 'Perlukah tanda tangan?', a: 'Cetak PDF-nya lalu tanda tangani di atas nama Anda, atau tambahkan gambar tanda tangan dengan tool tanda tangan PDF sebelum dikirim.' },
+      { q: 'Apakah data saya diunggah?', a: 'Tidak. Surat disusun dan berkasnya dibuat di browser Anda; draf hanya disimpan di perangkat ini.' },
     ],
   },
   'cv-maker': {
