@@ -252,6 +252,8 @@ export const objects: ObjectDef[] = [
       ]),
       g('create', 'Create', 'Buat', [
         a('invoice-generator', 'Make an invoice', 'Buat invoice', false),
+        a('cv-maker', 'Make a CV', 'Buat CV', false),
+        a('surat-lamaran', 'Write a job application letter', 'Buat surat lamaran kerja', false),
       ]),
     ],
   },
@@ -631,6 +633,7 @@ export const tasks: ObjectDef[] = [
         a('ambient-generator', 'Ambient sound', 'Suara ambient', false),
         a('meditation-session', 'Meditation', 'Meditasi', false),
         a('metronome', 'Metronome', 'Metronom', false),
+        a('tes-kraepelin', 'Kraepelin & Pauli test practice', 'Latihan tes Kraepelin & Pauli', false),
       ]),
     ],
   },
