@@ -155,6 +155,7 @@ export const objects: ObjectDef[] = [
         a('image-viewer', 'View', 'Lihat'),
         a('svg-viewer', 'View an SVG', 'Lihat SVG'),
         a('meme-generator', 'Make a meme', 'Buat meme'),
+        a('twibbon-maker', 'Put it in a twibbon frame', 'Pasang bingkai twibbon'),
         a('photo-collage', 'Make a collage', 'Buat kolase'),
         a('image-qr', 'Put a QR code on it', 'Tempel kode QR'),
         a('pas-foto', 'Make a pas foto (ID photo)', 'Buat pas foto'),
@@ -252,6 +253,10 @@ export const objects: ObjectDef[] = [
       ]),
       g('create', 'Create', 'Buat', [
         a('invoice-generator', 'Make an invoice', 'Buat invoice', false),
+        a('cv-maker', 'Make a CV', 'Buat CV', false),
+        a('surat-lamaran', 'Write a job application letter', 'Buat surat lamaran kerja', false),
+        a('kuitansi-generator', 'Make a receipt (kuitansi)', 'Buat kuitansi', false),
+        a('surat-generator', 'Write a formal letter (izin, kuasa, resign…)', 'Buat surat (izin, kuasa, resign…)', false),
       ]),
     ],
   },
@@ -449,6 +454,7 @@ export const tasks: ObjectDef[] = [
     groups: [
       g('everyday', 'Everyday', 'Sehari-hari', [
         a('percentage-calculator', 'Percentage', 'Persen', false),
+        a('discount-calculator', "Discount / sale price", "Diskon / harga promo", false),
         a('scientific-calculator', 'Scientific calculator', 'Kalkulator ilmiah', false),
         a('unit-converter', 'Convert units', 'Konversi satuan', false),
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),
@@ -462,8 +468,11 @@ export const tasks: ObjectDef[] = [
       ]),
       g('money', 'Money (Indonesia)', 'Uang (Indonesia)', [
         a('kpr-calculator', 'Mortgage (KPR)', 'KPR', false),
+        a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),
         a('zakat-calculator', 'Zakat', 'Zakat', false),
         a('thr-calculator', 'THR', 'THR', false),
+        a('salary-calculator', "Net salary (PPh 21 & BPJS)", "Gaji bersih (PPh 21 & BPJS)", false),
+        a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
       g('dates', 'Dates', 'Tanggal', [
@@ -631,6 +640,7 @@ export const tasks: ObjectDef[] = [
         a('ambient-generator', 'Ambient sound', 'Suara ambient', false),
         a('meditation-session', 'Meditation', 'Meditasi', false),
         a('metronome', 'Metronome', 'Metronom', false),
+        a('tes-kraepelin', 'Kraepelin & Pauli test practice', 'Latihan tes Kraepelin & Pauli', false),
       ]),
     ],
   },

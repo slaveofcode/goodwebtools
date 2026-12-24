@@ -1,6 +1,6 @@
 // worker/index.test.js
 // @vitest-environment node
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class {} }));
@@ -223,5 +223,97 @@ describe('isolatedRoutes (stage script)', () => {
   });
   it('is empty for the real registry today', () => {
     expect(Array.isArray(isolatedRoutes(readFileSync('src/registry/tools.ts', 'utf8')))).toBe(true);
+  });
+});
+
+describe('/api/fx', () => {
+  const ECB = { amount: 1, base: 'EUR', date: '2026-12-24', rates: { USD: 1.0695, IDR: 19709.66, JPY: 173.21 } };
+  // A tiny Cache API stand-in (caches.default) keyed by URL.
+  function fakeCache() {
+    const store = new Map();
+    return {
+      store,
+      match: async (req) => { const r = store.get(typeof req === 'string' ? req : req.url); return r ? r.clone() : undefined; },
+      put: async (req, res) => { store.set(typeof req === 'string' ? req : req.url, res.clone()); },
+    };
+  }
+  const env = { ASSETS: { fetch: async () => new Response('') } };
+  const ctx = () => { const waits = []; return { waits, waitUntil: (p) => waits.push(p) }; };
+  const get = async (c, x = ctx()) => {
+    const res = await worker.fetch(new Request('https://x/api/fx'), env, x);
+    await Promise.all(x.waits);
+    return res;
+  };
+  let cache;
+  beforeEach(() => {
+    cache = fakeCache();
+    vi.stubGlobal('caches', { default: cache });
+  });
+  afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+  it('fetches ECB rates from Frankfurter and returns {base, date, rates}', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify(ECB), { headers: { 'content-type': 'application/json' } }));
+    vi.stubGlobal('fetch', fetchMock);
+    const res = await get(cache);
+    expect(res.status).toBe(200);
+    expect(String(fetchMock.mock.calls[0][0])).toBe('https://api.frankfurter.dev/v1/latest?base=EUR');
+    const body = await res.json();
+    expect(body.base).toBe('EUR');
+    expect(body.date).toBe('2026-12-24');
+    expect(body.rates).toMatchObject({ EUR: 1, USD: 1.0695, IDR: 19709.66 });
+    expect(res.headers.get('cache-control')).toMatch(/max-age=\d+/);
+    expect(res.headers.get('x-fx-stale')).toBeNull();
+    expect(cache.store.size).toBe(1);
+  });
+
+  it('serves from the cache for 6 hours without calling upstream again', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify(ECB)));
+    vi.stubGlobal('fetch', fetchMock);
+    await get(cache);
+    const again = await get(cache);
+    expect((await again.json()).rates.IDR).toBe(19709.66);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('refreshes after 6 hours', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-24T00:00:00Z'));
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify(ECB)));
+    vi.stubGlobal('fetch', fetchMock);
+    await get(cache);
+    vi.setSystemTime(new Date('2026-12-24T06:30:00Z'));
+    await get(cache);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('returns the stale cached copy when upstream fails', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-24T00:00:00Z'));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(ECB))));
+    await get(cache);
+    vi.setSystemTime(new Date('2026-12-25T00:00:00Z'));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('down', { status: 503 })));
+    const res = await get(cache);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('x-fx-stale')).toBe('1');
+    expect((await res.json()).date).toBe('2026-12-24');
+  });
+
+  it('is a 502 when upstream fails and nothing is cached', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('network'); }));
+    const res = await get(cache);
+    expect(res.status).toBe(502);
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect((await res.json()).error).toBeTruthy();
+  });
+
+  it('rejects an upstream body without IDR', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ base: 'EUR', date: 'x', rates: { USD: 1 } }))));
+    expect((await get(cache)).status).toBe(502);
+  });
+
+  it('only answers GET', async () => {
+    const res = await worker.fetch(new Request('https://x/api/fx', { method: 'POST' }), env, ctx());
+    expect(res.status).toBe(405);
   });
 });
