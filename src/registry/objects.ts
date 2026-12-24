@@ -449,6 +449,7 @@ export const tasks: ObjectDef[] = [
     groups: [
       g('everyday', 'Everyday', 'Sehari-hari', [
         a('percentage-calculator', 'Percentage', 'Persen', false),
+        a('discount-calculator', "Discount / sale price", "Diskon / harga promo", false),
         a('scientific-calculator', 'Scientific calculator', 'Kalkulator ilmiah', false),
         a('unit-converter', 'Convert units', 'Konversi satuan', false),
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),

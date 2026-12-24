@@ -115,6 +115,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "thr-calculator": { name: "Kalkulator THR", summary: "Hitung THR (tunjangan hari raya), penuh atau prorata" },
   "salary-calculator": { name: "Kalkulator Gaji Bersih (PPh 21 & BPJS)", summary: "Hitung gaji bersih setelah potongan BPJS dan PPh 21 (TER bulanan dan penghitungan Desember)" },
   "currency-converter": { name: "Konversi Mata Uang (Kurs Rupiah)", summary: "Konversi rupiah ke mata uang lain dan sebaliknya dengan kurs referensi harian ECB" },
+  "discount-calculator": { name: "Kalkulator Diskon", summary: "Harga setelah diskon: diskon bertingkat, beli X gratis Y, voucher, dan PPN" },
   "wheel-spinner": { name: "Roda Putar / Pemilih Acak", summary: "Putar roda untuk memilih nama atau opsi secara acak" },
   "2048": { name: "Game 2048", summary: "Mainkan 2048 dengan undo dan cheat auto-play" },
   "flappy-bird": { name: "Game Burung Terbang", summary: "Game arcade ala flappy bird — ketuk untuk terbang melewati celah" },

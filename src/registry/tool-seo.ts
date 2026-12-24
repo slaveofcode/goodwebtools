@@ -1477,6 +1477,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my amount sent anywhere?", a: "No. Only the rate table is downloaded; the conversion happens in your browser." },
     ],
   },
+  'discount-calculator': {
+    title: "Discount Calculator — Stacked Discounts, Buy X Get Y & PPN",
+    description: "Find the sale price after a discount, stacked discounts like 50% + 20%, buy 2 get 1 deals, vouchers and PPN 11% or 12%. Shows what you save and the real discount. Free, in your browser.",
+    intro: "This discount calculator shows exactly what you pay at a sale. Enter the price and the discount, add more discounts for stacked deals like 50% + 20% (which is 60% off, not 70%), switch on buy X get Y for multi-buy promos, take off a voucher in rupiah, and add PPN at 11% or 12% if the price excludes tax. You see the final price, how much you save and the effective discount percentage. Everything runs in your browser.",
+    howTo: [
+      "Enter the price per item and the quantity.",
+      "Type the discount percentage; add another discount for a stacked deal.",
+      "Optionally add a voucher amount, a buy X get Y promo, or PPN.",
+      "Read the price to pay, your savings and the effective discount.",
+    ],
+    faqs: [
+      { q: "Is 50% + 20% the same as 70% off?", a: "No. The second discount comes off the price that is left: 50% off leaves half, and 20% off that leaves 40% of the original price. That is 60% off in total." },
+      { q: "How is buy 2 get 1 calculated?", a: "For every three items you take, one is free, so three items at Rp30,000 cost Rp60,000 — an effective discount of 33.3%. If you take fewer than a full group, items beyond the ones you must buy are still free." },
+      { q: "When is the voucher taken off?", a: "After the percentage discounts, as most shops apply a rupiah voucher to the already-discounted total." },
+      { q: "How is PPN added?", a: "PPN is added on top of the discounted price at the rate you choose (11% or 12%), the same way as in the PPN & PPh calculator." },
+      { q: "Is anything uploaded?", a: "No. The calculation happens in your browser." },
+    ],
+  },
   'unit-converter': {
     title: 'Free Unit Converter — Length, Weight, Temperature & More',
     description: 'Convert between units of length, mass, temperature, area, volume, speed, time and digital storage — km to miles, kg to lb, °C to °F and more. Instant, in your browser.',
@@ -5431,6 +5449,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kenapa riyal Saudi ditandai sebagai hasil hitungan?", a: "ECB tidak menerbitkan kurs SAR. Riyal dipatok resmi 3,75 per dolar AS, jadi kursnya dihitung dari kurs dolar." },
       { q: "Apakah bisa dipakai offline?", a: "Bisa. Kurs terakhir disimpan di perangkat Anda, dan tool memberi tahu dengan jelas saat menampilkan kurs tersimpan itu serta tanggalnya." },
       { q: "Apakah nominal saya dikirim ke server?", a: "Tidak. Hanya tabel kurs yang diunduh; konversinya terjadi di browser Anda." },
+    ],
+  },
+  'discount-calculator': {
+    title: "Kalkulator Diskon — Diskon Bertingkat, Beli X Gratis Y & PPN",
+    description: "Hitung harga setelah diskon, diskon bertingkat seperti 50% + 20%, promo beli 2 gratis 1, voucher, dan PPN 11% atau 12%. Lihat berapa yang Anda hemat dan diskon sebenarnya. Gratis, di browser Anda.",
+    intro: "Kalkulator diskon ini menunjukkan harga yang benar-benar Anda bayar saat promo. Masukkan harga dan diskonnya, tambahkan diskon lagi untuk diskon bertingkat seperti 50% + 20% (hasilnya 60%, bukan 70%), aktifkan beli X gratis Y untuk promo beli banyak, kurangi voucher dalam rupiah, dan tambahkan PPN 11% atau 12% bila harga belum termasuk pajak. Hasilnya harga akhir, jumlah yang dihemat, dan persentase diskon efektif. Semua berjalan di browser Anda.",
+    howTo: [
+      "Masukkan harga per barang dan jumlahnya.",
+      "Ketik persentase diskon; tambahkan diskon lagi untuk diskon bertingkat.",
+      "Bila perlu, isi potongan voucher, promo beli X gratis Y, atau PPN.",
+      "Lihat harga yang dibayar, penghematan, dan diskon efektif.",
+    ],
+    faqs: [
+      { q: "Apakah diskon 50% + 20% sama dengan 70%?", a: "Tidak. Diskon kedua dipotong dari harga sisa: diskon 50% menyisakan setengah, lalu diskon 20% dari sisa itu menyisakan 40% harga awal. Totalnya diskon 60%." },
+      { q: "Bagaimana menghitung beli 2 gratis 1?", a: "Setiap tiga barang yang diambil, satu gratis, jadi tiga barang seharga Rp30.000 menjadi Rp60.000 — diskon efektif 33,3%. Bila kurang dari satu kelompok penuh, barang di luar yang wajib dibeli tetap gratis." },
+      { q: "Kapan voucher dipotong?", a: "Setelah diskon persen, karena kebanyakan toko memotong voucher rupiah dari total yang sudah didiskon." },
+      { q: "Bagaimana PPN ditambahkan?", a: "PPN ditambahkan di atas harga setelah diskon sesuai tarif yang dipilih (11% atau 12%), sama seperti di Kalkulator PPN & PPh." },
+      { q: "Apakah ada yang diunggah?", a: "Tidak. Perhitungan berlangsung di browser Anda." },
     ],
   },
   'unit-converter': {
