@@ -633,6 +633,7 @@ export const tasks: ObjectDef[] = [
         a('ambient-generator', 'Ambient sound', 'Suara ambient', false),
         a('meditation-session', 'Meditation', 'Meditasi', false),
         a('metronome', 'Metronome', 'Metronom', false),
+        a('tes-kraepelin', 'Kraepelin & Pauli test practice', 'Latihan tes Kraepelin & Pauli', false),
       ]),
     ],
   },

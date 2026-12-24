@@ -103,6 +103,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "unit-converter": { name: "Konverter Satuan", summary: "Konversi panjang, massa, suhu, volume, kecepatan, dan lainnya" },
   "pomodoro-timer": { name: "Timer Pomodoro", summary: "Timer fokus Pomodoro yang dapat diatur dengan waktu istirahat" },
   "typing-test": { name: "Tes Kecepatan Mengetik", summary: "Ukur kecepatan mengetik (WPM) dan akurasi Anda" },
+  "tes-kraepelin": { name: "Latihan Tes Kraepelin & Pauli", summary: "Latihan tes Kraepelin dan Pauli (tes koran) dengan lajur berwaktu dan grafik hasil" },
   "bmi-calculator": { name: "Kalkulator BMI", summary: "Hitung Indeks Massa Tubuh dan rentang berat sehat Anda" },
   "tdee-calculator": { name: "Kalkulator Kalori / TDEE", summary: "Perkirakan kalori harian (BMR & TDEE) untuk tujuan Anda" },
   "gpa-calculator": { name: "Kalkulator IPK", summary: "Hitung IPK terbobot pada skala 4,0" },

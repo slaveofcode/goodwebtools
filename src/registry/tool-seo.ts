@@ -673,6 +673,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my data uploaded?', a: 'No. The letter is written and the files are made in your browser; your draft is kept only on this device.' },
     ],
   },
+  'tes-kraepelin': {
+    title: 'Kraepelin & Pauli Test Practice Online — Free, Timed, with Results',
+    description: 'Practise the Kraepelin and Pauli addition tests online: timed columns (15 s each, 10 or 50 columns), Pauli sheets of 6 to 60 minutes, a touch number pad and a results chart with speed, accuracy, stability and endurance.',
+    intro: 'Kraepelin & Pauli Test Practice lets you rehearse the addition tests used in job and school selection in Indonesia. Add each pair of adjacent digits and type only the last digit of the sum. In Kraepelin mode the column changes automatically every 15 seconds (or the time you choose) for 10, 50 or a custom number of columns; in Pauli mode you work down one long sheet for 6, 15, 30 or 60 minutes with a marker every 3 minutes. Afterwards you see your answers per column in a chart, your accuracy, and the usual indicators in plain words: speed (panker), errors (tianker), stability (janker) and endurance (hanker). It is practice only, not a psychological assessment.',
+    howTo: [
+      'Choose Kraepelin or Pauli and a length: practice, full test or your own.',
+      'Press Start and add each highlighted pair of digits, typing only the last digit of the sum.',
+      'Use the on-screen number pad on a phone, or the number keys on a keyboard.',
+      'When time is up, read your chart, accuracy and the four indicators.',
+    ],
+    faqs: [
+      { q: 'How does the Kraepelin test work?', a: 'You get columns of single digits. Starting at the bottom, you add each digit to the one above it and write the last digit of the sum. After a fixed time (often 15 seconds) you must move to the next column, whether you finished or not.' },
+      { q: 'How is the Pauli test different?', a: 'It uses the same addition, but on one long sheet worked from the top down for a longer time (up to an hour), and you mark where you are every 3 minutes.' },
+      { q: 'What are panker, tianker, janker and hanker?', a: 'Common Kraepelin indicators: panker is your speed (average answers per column), tianker your errors, janker your stability (the gap between your best and worst column) and hanker your endurance (whether you sped up or slowed down in the second half).' },
+      { q: 'Is this an official psychological test?', a: 'No. It is a practice tool so the format feels familiar. Real tests are scored by psychologists against their own norms.' },
+    ],
+  },
   'cv-maker': {
     title: 'Free ATS-Friendly CV Maker — Resume Builder with PDF & Word Download',
     description: 'Make an ATS-friendly CV online for free: live preview, Classic and Modern templates, English or Indonesian headings, optional photo, PDF and Word (DOCX) download. Private, in your browser.',
@@ -4623,6 +4640,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah isi suratnya bisa diubah?', a: 'Bisa. Isi surat sepenuhnya bisa diedit. Setelah diedit, formulir tidak lagi menimpanya; tekan “Tulis ulang dari formulir” untuk mulai lagi dari template.' },
       { q: 'Perlukah tanda tangan?', a: 'Cetak PDF-nya lalu tanda tangani di atas nama Anda, atau tambahkan gambar tanda tangan dengan tool tanda tangan PDF sebelum dikirim.' },
       { q: 'Apakah data saya diunggah?', a: 'Tidak. Surat disusun dan berkasnya dibuat di browser Anda; draf hanya disimpan di perangkat ini.' },
+    ],
+  },
+  'tes-kraepelin': {
+    title: 'Latihan Tes Kraepelin & Pauli Online — Gratis, Berwaktu, dengan Hasil',
+    description: 'Latihan tes Kraepelin dan Pauli (tes koran) online: lajur berwaktu (15 detik per lajur, 10 atau 50 lajur), lembar Pauli 6 sampai 60 menit, tombol angka besar, dan grafik hasil kecepatan, ketelitian, kestabilan, serta ketahanan.',
+    intro: 'Latihan Tes Kraepelin & Pauli membantu Anda berlatih tes penjumlahan yang dipakai dalam seleksi kerja dan sekolah di Indonesia. Jumlahkan setiap pasangan angka yang berdekatan dan ketik digit terakhir hasilnya saja. Pada mode Kraepelin, lajur berganti otomatis setiap 15 detik (atau waktu pilihan Anda) untuk 10, 50, atau jumlah lajur sendiri; pada mode Pauli Anda mengerjakan satu lembar panjang selama 6, 15, 30, atau 60 menit dengan penanda setiap 3 menit. Setelah selesai, Anda melihat grafik jawaban per lajur, ketelitian, dan indikator yang biasa dipakai dalam bahasa sederhana: kecepatan (panker), kesalahan (tianker), kestabilan (janker), dan ketahanan (hanker). Ini hanya latihan, bukan asesmen psikologi.',
+    howTo: [
+      'Pilih Kraepelin atau Pauli dan durasinya: latihan, tes penuh, atau atur sendiri.',
+      'Tekan Mulai, lalu jumlahkan pasangan angka yang disorot dan ketik digit terakhir hasilnya.',
+      'Gunakan tombol angka di layar pada HP, atau tombol angka di keyboard.',
+      'Setelah waktu habis, baca grafik, ketelitian, dan keempat indikator Anda.',
+    ],
+    faqs: [
+      { q: 'Bagaimana cara mengerjakan tes Kraepelin?', a: 'Anda mendapat lajur-lajur angka satu digit. Mulai dari bawah, jumlahkan setiap angka dengan angka di atasnya dan tulis digit terakhir hasilnya. Setelah waktu tertentu (sering 15 detik) Anda harus pindah ke lajur berikutnya, selesai atau belum.' },
+      { q: 'Apa bedanya dengan tes Pauli?', a: 'Penjumlahannya sama, tetapi dikerjakan pada satu lembar panjang dari atas ke bawah dalam waktu lebih lama (hingga satu jam), dan Anda memberi tanda posisi setiap 3 menit.' },
+      { q: 'Apa itu panker, tianker, janker, dan hanker?', a: 'Indikator Kraepelin yang umum: panker adalah kecepatan (rata-rata jawaban per lajur), tianker jumlah kesalahan, janker kestabilan (selisih lajur terbaik dan terburuk), dan hanker ketahanan (apakah Anda makin cepat atau melambat di paruh kedua).' },
+      { q: 'Apakah ini tes psikologi resmi?', a: 'Bukan. Ini tool latihan agar Anda terbiasa dengan formatnya. Tes sungguhan dinilai psikolog berdasarkan norma mereka sendiri.' },
     ],
   },
   'cv-maker': {
