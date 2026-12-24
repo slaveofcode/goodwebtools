@@ -1440,6 +1440,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
+  'salary-calculator': {
+    title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
+    description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
+    intro: "This net salary calculator shows what an Indonesian permanent employee takes home each month. Enter the base salary, fixed allowances and PTKP status, choose which BPJS programmes apply, and it deducts BPJS Kesehatan (1%), JHT (2%) and JP (1%) within their wage caps, then withholds PPh 21 with the monthly effective rate (TER category A, B or C) from PP 58/2023. For December it reconciles the whole year with the progressive Pasal 17 rates, the 5% job-expense deduction and PTKP, exactly as PMK 168/2023 describes. Employer-paid contributions are shown separately. Everything runs in your browser.",
+    howTo: [
+      "Enter the base salary and fixed allowances per month (type with or without dots).",
+      "Pick the PTKP status and the month you want to see.",
+      "Tick the BPJS programmes that apply and the JKK risk tier, and add any bonus or overtime for that month.",
+      "Read the take-home pay, the payslip, what the employer pays, and the December reconciliation.",
+    ],
+    faqs: [
+      { q: "How is PPh 21 calculated since 2024?", a: "From January to November the employer multiplies the month's gross income by the TER rate for your category (A for TK/0, TK/1, K/0; B for TK/2, TK/3, K/1, K/2; C for K/3) from PP 58/2023. In December the year's tax is calculated with the Pasal 17 rates (5%, 15%, 25%, 30%, 35%) after the job expense and PTKP, and the TER already withheld is subtracted (PMK 168/2023)." },
+      { q: "What BPJS contributions are deducted from my salary?", a: "BPJS Kesehatan 1% (on wages up to Rp12,000,000), JHT 2% and JP 1% (on wages up to Rp11,086,300 from March 2026). The employer separately pays BPJS Kesehatan 4%, JHT 3.7%, JP 2%, JKK 0.24–1.74% and JKM 0.30%." },
+      { q: "Why is my taxable gross higher than my salary?", a: "PMK 168/2023 counts the JKK, JKM and BPJS Kesehatan premiums your employer pays for you as part of your gross income for PPh 21. Your own JHT and JP contributions are deducted in the annual calculation." },
+      { q: "Why is December's tax different?", a: "TER is an approximation. December settles the difference: if the year was under-withheld December's PPh 21 is higher; if it was over-withheld (for example after a large bonus), December can be lower or a refund." },
+      { q: "How current are the rates?", a: "Valid as of December 2026: TER from PP 58/2023, rules from PMK 168/2023, Pasal 17 from UU HPP, PTKP from PMK 101/2016, BPJS rates from the Perpres and PP that govern them, and the JP wage cap of Rp11,086,300 set by BPJS Ketenagakerjaan for March 2026. Sector incentives such as PPh 21 borne by the government are not included." },
+      { q: "Is my salary uploaded?", a: "No. Everything is calculated in your browser; nothing is sent anywhere." },
+    ],
+  },
   'unit-converter': {
     title: 'Free Unit Converter — Length, Weight, Temperature & More',
     description: 'Convert between units of length, mass, temperature, area, volume, speed, time and digital storage — km to miles, kg to lb, °C to °F and more. Instant, in your browser.',
@@ -5356,6 +5375,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah masa kerja di bawah sebulan berhak?', a: 'Tidak. Hak THR mulai berlaku pada masa kerja satu bulan terus-menerus.' },
       { q: 'Apakah data gaji saya diunggah?', a: 'Tidak. Perhitungan berjalan sepenuhnya di browser Anda; tidak ada yang dikirim ke server.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'salary-calculator': {
+    title: "Kalkulator Gaji Bersih 2026 — Hitung PPh 21 TER & Potongan BPJS",
+    description: "Hitung gaji bersih (take home pay): potongan BPJS Kesehatan, JHT, dan JP, PPh 21 dengan tarif TER bulanan, dan penghitungan Desember dengan tarif Pasal 17. Gratis dan privat.",
+    intro: "Kalkulator gaji bersih ini menghitung take home pay karyawan tetap setiap bulan. Masukkan gaji pokok, tunjangan tetap, dan status PTKP, pilih program BPJS yang diikuti, lalu kalkulator memotong BPJS Kesehatan (1%), JHT (2%), dan JP (1%) sesuai batas upahnya, dan memotong PPh 21 dengan tarif efektif rata-rata (TER kategori A, B, atau C) dari PP 58/2023. Untuk Desember, pajak setahun dihitung ulang dengan tarif progresif Pasal 17, biaya jabatan 5%, dan PTKP, sesuai PMK 168/2023. Iuran yang dibayar pemberi kerja ditampilkan terpisah. Semua berjalan di browser Anda.",
+    howTo: [
+      "Masukkan gaji pokok dan tunjangan tetap per bulan (boleh diketik dengan titik).",
+      "Pilih status PTKP dan bulan yang ingin dilihat.",
+      "Centang program BPJS yang berlaku dan tingkat risiko JKK, lalu isi bonus atau lembur bulan itu bila ada.",
+      "Lihat gaji bersih, rincian slip gaji, iuran pemberi kerja, dan penghitungan Desember.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung PPh 21 sejak 2024?", a: "Januari sampai November, penghasilan bruto sebulan dikalikan tarif TER sesuai kategori (A untuk TK/0, TK/1, K/0; B untuk TK/2, TK/3, K/1, K/2; C untuk K/3) dari PP 58/2023. Di bulan Desember, pajak setahun dihitung dengan tarif Pasal 17 (5%, 15%, 25%, 30%, 35%) setelah biaya jabatan dan PTKP, lalu dikurangi PPh 21 yang sudah dipotong (PMK 168/2023)." },
+      { q: "Potongan BPJS apa saja dari gaji karyawan?", a: "BPJS Kesehatan 1% (dari upah maksimal Rp12.000.000), JHT 2%, dan JP 1% (dari upah maksimal Rp11.086.300 mulai Maret 2026). Pemberi kerja membayar terpisah BPJS Kesehatan 4%, JHT 3,7%, JP 2%, JKK 0,24–1,74%, dan JKM 0,30%." },
+      { q: "Kenapa penghasilan bruto PPh 21 lebih besar dari gaji?", a: "Menurut PMK 168/2023, premi JKK, JKM, dan BPJS Kesehatan yang dibayar pemberi kerja termasuk penghasilan bruto untuk PPh 21. Iuran JHT dan JP yang Anda bayar sendiri menjadi pengurang di penghitungan setahun." },
+      { q: "Kenapa PPh 21 Desember berbeda?", a: "TER hanyalah perkiraan. Desember menutup selisihnya: bila setahun kurang dipotong, PPh 21 Desember lebih besar; bila lebih dipotong (misalnya setelah bonus besar), PPh 21 Desember lebih kecil atau dikembalikan." },
+      { q: "Tarif ini berlaku sampai kapan?", a: "Berlaku per Desember 2026: TER dari PP 58/2023, ketentuan dari PMK 168/2023, Pasal 17 dari UU HPP, PTKP dari PMK 101/2016, tarif BPJS dari Perpres dan PP yang mengaturnya, serta batas upah JP Rp11.086.300 yang ditetapkan BPJS Ketenagakerjaan mulai Maret 2026. Insentif sektor seperti PPh 21 ditanggung pemerintah (DTP) tidak dihitung." },
+      { q: "Apakah data gaji saya diunggah?", a: "Tidak. Semuanya dihitung di browser Anda; tidak ada yang dikirim ke mana pun." },
     ],
   },
   'unit-converter': {
