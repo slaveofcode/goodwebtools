@@ -120,6 +120,7 @@ export const objects: ObjectDef[] = [
         a('image-compress', 'Compress', 'Kompres'),
         a('compress-to-size', 'Shrink to an exact size (e.g. under 200 KB)', 'Perkecil ke ukuran tertentu (mis. di bawah 200 KB)'),
         a('image-resize', 'Resize', 'Ubah ukuran'),
+        a('gif-editor', 'Compress or edit a GIF', 'Kompres atau edit GIF'),
         a('image-crop', 'Crop', 'Potong'),
         a('social-image-resize', 'Fit for social media', 'Sesuaikan untuk media sosial'),
         a('favicon-generator', 'Make a website icon (favicon)', 'Buat ikon situs (favicon)'),

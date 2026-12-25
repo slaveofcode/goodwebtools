@@ -3144,6 +3144,26 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does compressing change the image dimensions?', a: 'No. This tool re-encodes at the same resolution to reduce file size; it doesn\'t resize the picture.' },
     ],
   },
+  'gif-editor': {
+    title: "GIF Editor & Compressor Online — Resize, Crop, Speed, Free",
+    description: "Free online GIF editor: compress, resize, crop, trim, change speed, reverse and set the loop count, with a live preview and before/after size. Nothing is uploaded.",
+    intro: "GIF Editor makes animated GIFs smaller and changes how they look and play. Pick a compression level or set the number of colours, the lossy strength and how many frames to keep yourself. Resize or crop the picture, trim frames from the start or end, speed it up or slow it down, play it backwards, and choose whether it repeats forever or a set number of times. The result is rebuilt after every change, with the size before and after next to it, and transparent GIFs keep their transparency. Everything happens in your browser.",
+    howTo: [
+      "Drop a GIF onto the box, or click to choose one.",
+      "To make it smaller, pick Light, Medium or Strong, or adjust the colours, lossy compression, frames and size.",
+      "Move the frame slider to find a moment, then use Start at this frame or End at this frame to trim.",
+      "Turn on Crop and drag the box, or change the speed, direction and repeat.",
+      "Compare the size before and after, then download.",
+    ],
+    faqs: [
+      { q: "Is my GIF uploaded?", a: "No. It is opened, changed and saved in your browser and never leaves your device." },
+      { q: "What makes a GIF smaller the most?", a: "Reducing the width and height helps most, then keeping fewer frames, then fewer colours and lossy compression. GIFs of drawings compress far better than GIFs made from video." },
+      { q: "Why did my GIF get bigger?", a: "The original was already compressed well, or resizing blended new colours into it. Choose fewer colours or raise the lossy compression." },
+      { q: "Does it keep transparency?", a: "Yes. GIF pixels are either fully see-through or fully solid, so soft edges become hard edges after resizing." },
+      { q: "Why does a very fast GIF skip frames?", a: "Browsers don’t show frames shorter than 2/100 of a second. When a speed would need that, some frames are skipped so the animation really plays faster." },
+      { q: "Can I open a video, WebP or APNG?", a: "No, only GIF files. Use Video to GIF to turn a video clip into a GIF first." },
+    ],
+  },
   'image-resize': {
     title: 'Free Image Resizer Tool — Exact Pixel Sizes',
     description: 'A free online image resizer tool to scale any image to exact pixel dimensions by dragging or typing. It runs in your browser — nothing is uploaded.',
@@ -7481,6 +7501,26 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Sebaiknya saya memilih WebP atau JPEG?', a: 'WebP biasanya menghasilkan berkas yang jauh lebih kecil pada kualitas yang sama dan didukung secara luas. Pilih JPEG jika Anda memerlukan kompatibilitas maksimum dengan perangkat lunak lama.' },
       { q: 'Seberapa besar sebaiknya saya menurunkan kualitas?', a: 'Sekitar 75% adalah keseimbangan yang baik untuk foto. Turunkan lebih jauh untuk penghematan lebih besar, atau naikkan mendekati 100% jika Anda mulai melihat buram atau efek kotak-kotak.' },
       { q: 'Apakah mengompres mengubah dimensi gambar?', a: 'Tidak. Tool ini meng-enkode ulang pada resolusi yang sama untuk mengurangi ukuran berkas; ia tidak mengubah ukuran gambar.' },
+    ],
+  },
+  'gif-editor': {
+    title: "Edit & Kompres GIF Online — Ubah Ukuran, Potong, Gratis",
+    description: "Editor GIF online gratis: kompres, ubah ukuran, potong, atur kecepatan, putar mundur, dan atur pengulangan, dengan pratinjau langsung dan perbandingan ukuran. Tanpa unggahan.",
+    intro: "Edit GIF memperkecil GIF animasi serta mengubah tampilan dan cara putarnya. Pilih tingkat kompresi, atau atur sendiri jumlah warna, kekuatan lossy, dan banyaknya frame yang disimpan. Ubah ukuran atau potong gambarnya, buang frame di awal atau akhir, percepat atau perlambat, putar mundur, dan tentukan apakah diulang terus-menerus atau beberapa kali saja. Hasilnya dibuat ulang setiap ada perubahan, lengkap dengan ukuran sebelum dan sesudahnya, dan GIF transparan tetap transparan. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan GIF di kotak, atau klik untuk memilihnya.",
+      "Untuk memperkecil, pilih Ringan, Sedang, atau Kuat, atau atur jumlah warna, kompresi lossy, frame, dan ukurannya.",
+      "Geser penggeser frame untuk mencari momennya, lalu gunakan Mulai dari frame ini atau Akhiri di frame ini untuk memotong durasi.",
+      "Nyalakan Potong dan geser kotaknya, atau ubah kecepatan, arah, dan pengulangannya.",
+      "Bandingkan ukuran sebelum dan sesudah, lalu unduh.",
+    ],
+    faqs: [
+      { q: "Apakah GIF saya diunggah?", a: "Tidak. GIF dibuka, diubah, dan disimpan di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Apa yang paling memperkecil GIF?", a: "Mengurangi lebar dan tinggi paling berpengaruh, lalu menyimpan lebih sedikit frame, lalu mengurangi warna dan memakai kompresi lossy. GIF gambar kartun jauh lebih mudah dikompres daripada GIF dari video." },
+      { q: "Mengapa GIF saya malah lebih besar?", a: "Aslinya sudah terkompres dengan baik, atau perubahan ukuran memunculkan campuran warna baru. Kurangi jumlah warna atau naikkan kompresi lossy." },
+      { q: "Apakah transparansinya tetap ada?", a: "Ya. Piksel GIF hanya bisa sepenuhnya transparan atau sepenuhnya solid, jadi tepi yang halus menjadi tegas setelah ukurannya diubah." },
+      { q: "Mengapa GIF yang sangat cepat melewatkan frame?", a: "Browser tidak menampilkan frame yang lebih singkat dari 2/100 detik. Bila kecepatannya membutuhkan itu, sebagian frame dilewati agar animasinya benar-benar lebih cepat." },
+      { q: "Bisakah membuka video, WebP, atau APNG?", a: "Tidak, hanya berkas GIF. Gunakan Video ke GIF untuk mengubah klip video menjadi GIF dulu." },
     ],
   },
   'image-resize': {

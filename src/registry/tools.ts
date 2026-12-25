@@ -1995,6 +1995,17 @@ export const tools: ToolDef[] = [
     status: 'stable'
   },
   {
+    id: 'gif-editor',
+    name: "GIF Editor",
+    category: 'Image',
+    route: '/tools/gif-editor',
+    keywords: ["gif editor", "compress gif", "gif compressor", "optimize gif", "resize gif", "crop gif", "trim gif", "gif speed", "reverse gif", "gif loop", "reduce gif size", "make gif smaller", "kompres gif", "perkecil gif", "edit gif", "potong gif", "ubah ukuran gif", "percepat gif", "gif mundur"],
+    icon: Clapperboard,
+    summary: "Compress, resize, crop, trim, speed up or reverse an animated GIF with a live preview",
+    load: () => import('@/islands/image/GifEditor'),
+    status: 'beta'
+  },
+  {
     id: 'image-resize',
     name: 'Image Resizer',
     category: 'Image',

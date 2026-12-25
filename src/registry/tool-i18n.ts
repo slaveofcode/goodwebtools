@@ -186,6 +186,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "svg-viewer": { name: "Penampil & Konverter SVG", summary: "Lihat file SVG dan ekspor ke PNG, JPEG, atau WebP" },
   "monochrome": { name: "Hitam/Putih & Monokrom", summary: "Konversi gambar ke grayscale, hitam & putih, atau dithered" },
   "image-compress": { name: "Kompresor Gambar", summary: "Perkecil ukuran file gambar dengan enkode ulang" },
+  "gif-editor": { name: "Edit GIF", summary: "Kompres, ubah ukuran, potong, percepat, atau putar mundur GIF animasi dengan pratinjau langsung" },
   "image-resize": { name: "Pengubah Ukuran Gambar", summary: "Ubah ukuran gambar ke dimensi piksel yang tepat" },
   "image-annotate": { name: "Anotator Gambar", summary: "Anotasi tangkapan layar: panah, teks, bentuk, stabilo, blur" },
   "image-crop": { name: "Pemotong Gambar", summary: "Potong gambar dengan menyeret seleksi" },
