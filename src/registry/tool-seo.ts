@@ -3504,7 +3504,7 @@ const en: Record<string, ToolSeoContent> = {
   'ssl-checker': {
     title: "SSL Certificate Checker — Expiry Date, Issuer, SANs & CT History",
     description: "Check any website's SSL/TLS certificate: days until expiry, issuer, the names it covers, a live HTTPS check and its Certificate Transparency history. Also decodes pasted PEM certificates in your browser.",
-    intro: "SSL Certificate Checker tells you when a website's certificate expires, who issued it (Let's Encrypt, DigiCert, Sectigo, Google Trust Services…), which names (SANs) it covers and whether the domain you checked is one of them. It warns when a certificate has expired, expires within 30 days or does not cover the name. A live check confirms the site answers over HTTPS, and the history table lists the certificates logged for the name in public Certificate Transparency logs (via crt.sh). You can also paste a PEM certificate to read its subject, issuer, validity, SANs, key type, signature and SHA-256 fingerprint; that part runs entirely in your browser.",
+    intro: "SSL Certificate Checker tells you when a website's certificate expires, who issued it (Let's Encrypt, DigiCert, Sectigo, Google Trust Services…), which names (SANs) it covers and whether the domain you checked is one of them. It warns when a certificate has expired, expires within 30 days or does not cover the name. A live check confirms the site answers over HTTPS, and the history table lists the certificates logged for the name in public Certificate Transparency logs (via Cert Spotter, or crt.sh for the full history). You can also paste a PEM certificate to read its subject, issuer, validity, SANs, key type, signature and SHA-256 fingerprint; that part runs entirely in your browser.",
     howTo: [
       "Type a domain name such as example.com (a full URL works too) and press Check.",
       "Read the live HTTPS result and the days left on the certificate in use.",
@@ -3512,10 +3512,10 @@ const en: Record<string, ToolSeoContent> = {
       "Scroll to the history for earlier certificates, or switch to Decode a certificate and paste a PEM.",
     ],
     faqs: [
-      { q: "Where does the certificate information come from?", a: "From Certificate Transparency logs, the public record every trusted certificate authority must publish to, searched through crt.sh. The certificate in use is the newest one valid now that covers the name." },
-      { q: "What does \"temporarily unavailable\" mean?", a: "crt.sh is a free public service and is sometimes slow or down. The live HTTPS check still runs; try again a minute later for the certificate details." },
+      { q: "Where does the certificate information come from?", a: "From Certificate Transparency logs, the public record every trusted certificate authority must publish to, searched through Cert Spotter (or crt.sh when it is down). The certificate in use is the newest one valid now that covers the name." },
+      { q: "What does \"temporarily unavailable\" mean?", a: "Cert Spotter and crt.sh are free public services and are sometimes slow or down. The live HTTPS check still runs; try again a minute later for the certificate details." },
       { q: "Why is my wildcard certificate missing?", a: "Only certificates logged for the exact name are listed. A *.example.com certificate is logged under example.com, so check that name too." },
-      { q: "What is sent, and where?", a: "Only the domain name, to this site's server (goodwebtools.com on Cloudflare), which opens https://domain/ once and asks crt.sh. Answers are cached for an hour per domain without your IP. Pasted PEM certificates never leave your browser." },
+      { q: "What is sent, and where?", a: "Only the domain name, to this site's server (goodwebtools.com on Cloudflare), which opens https://domain/ once and asks Cert Spotter or crt.sh. Answers are cached for an hour per domain without your IP. Pasted PEM certificates never leave your browser." },
     ],
   },
   'speed-test': {
@@ -7803,7 +7803,7 @@ const id: Record<string, ToolSeoContent> = {
   'ssl-checker': {
     title: "Cek SSL — Cek Masa Berlaku & Penerbit Sertifikat SSL Situs",
     description: "Cek sertifikat SSL/TLS situs mana pun: sisa hari sebelum kedaluwarsa, penerbit, nama (SAN) yang dicakup, cek HTTPS langsung, dan riwayat log Certificate Transparency. Bisa juga membaca sertifikat PEM di browser.",
-    intro: "Cek SSL memberi tahu kapan sertifikat sebuah situs kedaluwarsa, siapa penerbitnya (Let's Encrypt, DigiCert, Sectigo, Google Trust Services…), nama (SAN) apa saja yang dicakup, dan apakah domain yang Anda cek termasuk di dalamnya. Ada peringatan bila sertifikat sudah kedaluwarsa, akan kedaluwarsa dalam 30 hari, atau tidak mencakup nama tersebut. Cek langsung memastikan situs menjawab lewat HTTPS, dan tabel riwayat menampilkan sertifikat yang tercatat untuk nama itu di log Certificate Transparency publik (lewat crt.sh). Yang dikirim hanya nama domainnya: ke server situs ini (goodwebtools.com, di Cloudflare), yang membuka https://domain/ sekali dan bertanya ke crt.sh. Anda juga bisa menempel sertifikat PEM untuk membaca subjek, penerbit, masa berlaku, SAN, jenis kunci, tanda tangan, dan sidik jari SHA-256; bagian ini sepenuhnya berjalan di browser Anda.",
+    intro: "Cek SSL memberi tahu kapan sertifikat sebuah situs kedaluwarsa, siapa penerbitnya (Let's Encrypt, DigiCert, Sectigo, Google Trust Services…), nama (SAN) apa saja yang dicakup, dan apakah domain yang Anda cek termasuk di dalamnya. Ada peringatan bila sertifikat sudah kedaluwarsa, akan kedaluwarsa dalam 30 hari, atau tidak mencakup nama tersebut. Cek langsung memastikan situs menjawab lewat HTTPS, dan tabel riwayat menampilkan sertifikat yang tercatat untuk nama itu di log Certificate Transparency publik (lewat Cert Spotter, atau crt.sh untuk riwayat lengkap). Yang dikirim hanya nama domainnya: ke server situs ini (goodwebtools.com, di Cloudflare), yang membuka https://domain/ sekali dan bertanya ke Cert Spotter atau crt.sh. Anda juga bisa menempel sertifikat PEM untuk membaca subjek, penerbit, masa berlaku, SAN, jenis kunci, tanda tangan, dan sidik jari SHA-256; bagian ini sepenuhnya berjalan di browser Anda.",
     howTo: [
       "Ketik nama domain seperti contoh.co.id (URL lengkap juga bisa) lalu tekan Cek.",
       "Lihat hasil cek HTTPS dan sisa hari sertifikat yang dipakai.",
@@ -7811,10 +7811,10 @@ const id: Record<string, ToolSeoContent> = {
       "Gulir ke riwayat untuk sertifikat sebelumnya, atau pilih Baca sertifikat (PEM) dan tempel sertifikatnya.",
     ],
     faqs: [
-      { q: "Dari mana info sertifikatnya?", a: "Dari log Certificate Transparency, catatan publik yang wajib diisi setiap penerbit sertifikat tepercaya, dicari lewat crt.sh. Sertifikat yang dipakai adalah yang terbaru, masih berlaku, dan mencakup nama tersebut." },
-      { q: "Apa arti \"sementara tidak tersedia\"?", a: "crt.sh adalah layanan publik gratis yang kadang lambat atau gangguan. Cek HTTPS tetap berjalan; coba lagi semenit kemudian untuk detail sertifikat." },
+      { q: "Dari mana info sertifikatnya?", a: "Dari log Certificate Transparency, catatan publik yang wajib diisi setiap penerbit sertifikat tepercaya, dicari lewat Cert Spotter (atau crt.sh bila sedang gangguan). Sertifikat yang dipakai adalah yang terbaru, masih berlaku, dan mencakup nama tersebut." },
+      { q: "Apa arti \"sementara tidak tersedia\"?", a: "Cert Spotter dan crt.sh adalah layanan publik gratis yang kadang lambat atau gangguan. Cek HTTPS tetap berjalan; coba lagi semenit kemudian untuk detail sertifikat." },
       { q: "Kenapa sertifikat wildcard saya tidak muncul?", a: "Hanya sertifikat yang tercatat untuk nama persis itu yang ditampilkan. Sertifikat *.contoh.co.id tercatat di contoh.co.id, jadi cek juga nama itu." },
-      { q: "Apa yang dikirim, dan ke mana?", a: "Hanya nama domainnya, ke server situs ini (goodwebtools.com di Cloudflare), yang membuka https://domain/ sekali dan bertanya ke crt.sh. Hasilnya disimpan di cache satu jam per domain tanpa IP Anda. Sertifikat PEM yang ditempel tidak pernah keluar dari browser Anda." },
+      { q: "Apa yang dikirim, dan ke mana?", a: "Hanya nama domainnya, ke server situs ini (goodwebtools.com di Cloudflare), yang membuka https://domain/ sekali dan bertanya ke Cert Spotter atau crt.sh. Hasilnya disimpan di cache satu jam per domain tanpa IP Anda. Sertifikat PEM yang ditempel tidak pernah keluar dari browser Anda." },
     ],
   },
   'speed-test': {

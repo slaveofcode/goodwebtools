@@ -29,9 +29,21 @@ const ctx = () => { const waits = []; return { waits, waitUntil: (p) => waits.pu
 const req = (host, method = 'GET') => new Request('https://x/api/ssl' + (host === undefined ? '' : '?host=' + encodeURIComponent(host)), { method, headers: { 'CF-Connecting-IP': '9.9.9.9' } });
 
 /** fetch mock: the site answers 301, crt.sh answers CRT. */
-function upstream({ site = () => new Response(null, { status: 301, headers: { location: 'https://www.example.com/' } }), crt = () => new Response(JSON.stringify(CRT)) } = {}) {
-  return vi.fn(async (url, init) => (String(url).startsWith('https://crt.sh/') ? crt(url, init) : site(url, init)));
+function upstream({ site = () => new Response(null, { status: 301, headers: { location: 'https://www.example.com/' } }), crt = () => new Response(JSON.stringify(CRT)), spotter = () => new Response('busy', { status: 503 }) } = {}) {
+  return vi.fn(async (url, init) => {
+    const u = String(url);
+    if (u.startsWith('https://api.certspotter.com/')) return spotter(url, init);
+    return u.startsWith('https://crt.sh/') ? crt(url, init) : site(url, init);
+  });
 }
+
+// Cert Spotter /v1/issuances?expand=dns_names&expand=issuer rows (oldest first, as the API returns them).
+const SPOTTER = [
+  { id: '10', cert_sha256: 'aa11', dns_names: ['example.com'], issuer: { name: "C=US, O=Let's Encrypt, CN=R10", friendly_name: "Let's Encrypt" },
+    not_before: '2026-08-01T00:00:00Z', not_after: '2026-10-30T23:59:59Z' },
+  { id: '11', cert_sha256: 'bb22', dns_names: ['WWW.example.com', 'example.com'], issuer: { name: "C=US, O=Let's Encrypt, CN=R11", friendly_name: "Let's Encrypt" },
+    not_before: '2026-11-01T00:00:00Z', not_after: '2027-01-30T23:59:59Z' },
+];
 const hang = (_url, init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(new DOMException('The operation was aborted', 'AbortError'))));
 
 let cache;
@@ -170,5 +182,42 @@ describe('/api/ssl', () => {
     expect(res.status).toBe(200);
     expect((await res.json()).ct.status).toBe('ok');
     expect((await worker.fetch(req('example.com', 'POST'), env, ctx())).status).toBe(405);
+  });
+});
+
+describe('/api/ssl certificate sources and live-check edge cases', () => {
+  const run = (fetchFn, url) => handleSsl(url ? new Request(url, { headers: { 'CF-Connecting-IP': '9.9.9.9' } }) : req('example.com'),
+    { NET_LIMIT: limiter() }, ctx(), { fetch: fetchFn });
+
+  it('uses Cert Spotter first and does not ask crt.sh when it answers', async () => {
+    const f = upstream({ spotter: () => new Response(JSON.stringify(SPOTTER)) });
+    const body = await (await run(f)).json();
+    expect(body.ct.status).toBe('ok');
+    expect(body.ct.source).toBe('certspotter');
+    expect(body.ct.certs.map((c) => c.sha256)).toEqual(['bb22', 'aa11']);
+    expect(body.ct.certs[0]).toMatchObject({ issuer: "C=US, O=Let's Encrypt, CN=R11", sans: ['example.com', 'www.example.com'], notAfter: '2027-01-30T23:59:59Z' });
+    expect(f.mock.calls.some(([u]) => String(u).startsWith('https://crt.sh/'))).toBe(false);
+  });
+
+  it('falls back to crt.sh when Cert Spotter fails', async () => {
+    const body = await (await run(upstream())).json();
+    expect(body.ct.status).toBe('ok');
+    expect(body.ct.source).toBe('crt.sh');
+    expect(body.ct.certs).toHaveLength(2);
+  });
+
+  it("treats Cloudflare's 52x answers as a failed live check", async () => {
+    // A different host each time, so the hour-long cache doesn't answer the next call.
+    const at = async (status) => (await (await run(upstream({ site: () => new Response('', { status }) }), `https://x/api/ssl?host=s${status}.example.com`)).json()).live;
+    expect(await at(522)).toMatchObject({ ok: false, error: 'timeout', status: 522 });
+    expect(await at(521)).toMatchObject({ ok: false, error: 'network', status: 521 });
+    expect(await at(200)).toMatchObject({ ok: true, status: 200 });
+  });
+
+  it("answers for its own domain without fetching itself", async () => {
+    const f = upstream({ site: () => new Response('', { status: 522 }) });
+    const body = await (await run(f, 'https://goodwebtools.com/api/ssl?host=goodwebtools.com')).json();
+    expect(body.live).toMatchObject({ ok: true, self: true });
+    expect(f.mock.calls.some(([u]) => String(u) === 'https://goodwebtools.com/')).toBe(false);
   });
 });
