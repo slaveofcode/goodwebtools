@@ -7,6 +7,23 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'random-generator': {
+    title: "Random Number Generator, Dice Roller & Coin Flip",
+    description: "Generate random numbers in any range (with or without repeats), roll 1–10 dice from d4 to d20, or flip up to 100 coins. Fair, cryptographic randomness in your browser.",
+    intro: "Need a random number for a giveaway, a dice roll for a board game or a quick coin toss? Pick numbers from any range — one or many, with no repeats and sorted if you like — roll up to ten d4, d6, d8, d10, d12 or d20 dice and see the total, or flip up to 100 coins and count heads and tails. Results come from your browser’s cryptographic random source with rejection sampling, so no number is more likely than another. Your last ten results stay in a short history.",
+    howTo: [
+      "Choose Numbers, Dice or Coin flip.",
+      "Set the range and how many numbers, or the number and kind of dice, or the number of coins.",
+      "Press Generate, Roll or Flip.",
+      "Read the result; the last ten results are listed below.",
+    ],
+    faqs: [
+      { q: "Is it really random?", a: "It uses crypto.getRandomValues, the browser’s cryptographic random generator, and rejection sampling, which throws away the few raw values that would make low numbers slightly more likely. Every number in the range has exactly the same chance." },
+      { q: "Can I draw numbers without repeats?", a: "Yes. Tick “No repeats” for a lottery-style draw. You cannot ask for more numbers than the range holds." },
+      { q: "Which dice can I roll?", a: "One to ten dice of 4, 6, 8, 10, 12 or 20 sides. The total is added up for you." },
+      { q: "Is the animation required?", a: "No. If your device asks for reduced motion, results appear without animation." },
+    ],
+  },
   'whatsapp-link': {
     title: "WhatsApp Link Generator — wa.me Link, QR Code & Button",
     description: "Create a wa.me click-to-chat WhatsApp link for any number, with a pre-filled message. Get a QR code and an HTML button for your website. Free, no sign-up, in your browser.",
@@ -4117,6 +4134,23 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'random-generator': {
+    title: "Angka Acak, Lempar Dadu & Lempar Koin Online",
+    description: "Buat angka acak di rentang apa pun (boleh tanpa angka kembar), lempar 1–10 dadu dari d4 sampai d20, atau lempar hingga 100 koin. Acak yang adil dan kriptografis, di browser Anda.",
+    intro: "Perlu angka acak untuk giveaway atau undian, lempar dadu untuk permainan papan, atau sekadar lempar koin angka atau gambar? Pilih angka dari rentang mana pun — satu atau banyak, tanpa angka kembar dan diurutkan bila mau — lempar hingga sepuluh dadu d4, d6, d8, d10, d12, atau d20 dan lihat totalnya, atau lempar hingga 100 koin dan hitung berapa gambar dan angka. Hasilnya dari sumber acak kriptografis browser dengan rejection sampling, jadi tidak ada angka yang lebih sering muncul. Sepuluh hasil terakhir tersimpan di riwayat.",
+    howTo: [
+      "Pilih Angka, Dadu, atau Lempar koin.",
+      "Atur rentang dan jumlah angka, atau jumlah dan jenis dadu, atau jumlah koin.",
+      "Tekan Acak atau Lempar.",
+      "Lihat hasilnya; sepuluh hasil terakhir tercantum di bawah.",
+    ],
+    faqs: [
+      { q: "Apakah benar-benar acak?", a: "Ya. Memakai crypto.getRandomValues, pembangkit acak kriptografis di browser, dan rejection sampling yang membuang sedikit nilai mentah yang bisa membuat angka kecil sedikit lebih sering muncul. Setiap angka di rentang itu punya peluang yang sama persis." },
+      { q: "Bisakah mengundi angka tanpa kembar?", a: "Bisa. Centang “Tanpa angka kembar” untuk undian seperti lotre. Jumlah angka tidak boleh melebihi isi rentangnya." },
+      { q: "Dadu apa saja yang bisa dilempar?", a: "Satu sampai sepuluh dadu bersisi 4, 6, 8, 10, 12, atau 20. Totalnya langsung dijumlahkan." },
+      { q: "Apakah animasinya wajib?", a: "Tidak. Bila perangkat Anda meminta gerakan dikurangi, hasil muncul tanpa animasi." },
+    ],
+  },
   'whatsapp-link': {
     title: "Buat Link WhatsApp — Link wa.me, Kode QR & Tombol",
     description: "Buat link chat WhatsApp wa.me untuk nomor apa pun, lengkap dengan pesan otomatis. Dapatkan kode QR dan tombol HTML untuk situs Anda. Gratis, tanpa daftar, di browser Anda.",

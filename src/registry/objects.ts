@@ -460,6 +460,7 @@ export const tasks: ObjectDef[] = [
         a('unit-converter', 'Convert units', 'Konversi satuan', false),
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),
         a('wheel-spinner', 'Pick at random (wheel)', 'Pilih acak (roda)', false),
+        a('random-generator', "Random number, dice & coin", "Angka acak, dadu & koin", false),
       ]),
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),
