@@ -7,6 +7,24 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'imsakiyah-ramadan': {
+    title: "Ramadan 2027 Imsak & Iftar Times in Indonesia — Live Countdown",
+    description: "See how long until iftar or Imsak in your city, today’s Imsak, Subuh and Maghrib times, and the full Ramadan 1448 H / 2027 timetable to print or download as PDF or CSV. Free.",
+    intro: "This page answers one question at a glance: how long until iftar, or until Imsak? The countdown follows the clock of the city you choose (WIB, WITA or WIT), not your device, and switches by itself from Imsak to Subuh to iftar and on to the next day. Below it are today’s times and the timetable for all of Ramadan 1448 H, which you can print on one A4 page or save as a PDF or CSV. Times come from the same calculation as our Jadwal Sholat page, using the Kemenag method.",
+    howTo: [
+      "Pick your city, or use your location.",
+      "Read the countdown and today’s Imsak, Subuh and Maghrib (iftar) times.",
+      "If the official start of Ramadan differs, change the first day or the length.",
+      "Print the timetable, or download it as a PDF or CSV.",
+    ],
+    faqs: [
+      { q: "When does Ramadan 2027 start?", a: "The Kemenag calendar and Muhammadiyah both put 1 Ramadan 1448 H on Monday, 8 February 2027. The government confirms it at the sidang isbat shortly before." },
+      { q: "When is Idulfitri 2027?", a: "9 March 2027 according to Muhammadiyah (29 days of fasting) and 10 March 2027 in the Kemenag calendar (30 days). The sidang isbat decides the official date. You can switch between both lengths." },
+      { q: "How accurate are the times?", a: "They follow the Kemenag method with a 2-minute safety margin and normally match official schedules to within a minute or two. Follow the schedule of your local Kemenag office or mosque where it differs." },
+      { q: "What is Imsak?", a: "A reminder 10 minutes before Subuh, common in Indonesia. The fast itself begins at Subuh." },
+      { q: "Does the sound reminder work with the screen off?", a: "Not reliably. It needs this page to stay open, and phones often pause pages in the background." },
+    ],
+  },
   'snbp-rapor-calculator': {
     title: "SNBP 2027 Report Card Calculator — Averages & School Quota",
     description: "Work out your rapor average per semester, per subject and overall for SNBP 2027, then see how many students your school can put forward by accreditation. Free, in your browser.",
@@ -4341,6 +4359,24 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'imsakiyah-ramadan': {
+    title: "Jadwal Imsakiyah Ramadan 2027 & Waktu Buka Puasa Hari Ini",
+    description: "Lihat berapa lama lagi berbuka atau imsak di kota Anda, waktu imsak, subuh, dan maghrib hari ini, serta jadwal imsakiyah Ramadan 1448 H / 2027 yang bisa dicetak atau diunduh PDF dan CSV.",
+    intro: "Halaman ini langsung menjawab: berapa lama lagi berbuka, atau berapa lama lagi imsak? Hitung mundur mengikuti jam kota yang Anda pilih (WIB, WITA, atau WIT), bukan jam perangkat, dan berganti sendiri dari imsak ke subuh, lalu ke berbuka, lalu ke hari berikutnya. Di bawahnya ada waktu hari ini dan jadwal imsakiyah lengkap Ramadan 1448 H yang bisa dicetak di satu halaman A4 atau disimpan sebagai PDF atau CSV. Waktunya dihitung dengan cara yang sama seperti halaman Jadwal Sholat kami, memakai metode Kemenag.",
+    howTo: [
+      "Pilih kota, atau pakai lokasi Anda.",
+      "Lihat hitung mundur dan waktu imsak, subuh, serta maghrib (berbuka) hari ini.",
+      "Kalau awal Ramadan resmi berbeda, ubah hari pertama atau lama puasanya.",
+      "Cetak jadwalnya, atau unduh sebagai PDF atau CSV.",
+    ],
+    faqs: [
+      { q: "Kapan awal puasa Ramadan 2027?", a: "Kalender Kemenag dan Muhammadiyah sama-sama menempatkan 1 Ramadan 1448 H pada Senin, 8 Februari 2027. Pemerintah menetapkannya lewat sidang isbat menjelang Ramadan." },
+      { q: "Kapan Idulfitri 2027?", a: "9 Maret 2027 menurut Muhammadiyah (puasa 29 hari) dan 10 Maret 2027 di kalender Kemenag (30 hari). Tanggal resminya ditetapkan sidang isbat. Anda bisa berganti antara kedua lama puasa itu." },
+      { q: "Seberapa akurat waktunya?", a: "Perhitungan memakai metode Kemenag dengan ihtiyat 2 menit dan umumnya cocok dengan jadwal resmi dalam selisih satu-dua menit. Kalau berbeda, ikuti jadwal kantor Kemenag atau masjid setempat." },
+      { q: "Apa itu imsak?", a: "Pengingat 10 menit sebelum Subuh yang lazim di Indonesia. Puasa sendiri dimulai saat Subuh." },
+      { q: "Apakah pengingat suara bekerja saat layar mati?", a: "Tidak bisa diandalkan. Halaman ini harus tetap terbuka, dan ponsel sering menghentikan halaman di latar belakang." },
+    ],
+  },
   'snbp-rapor-calculator': {
     title: "Kalkulator Nilai Rapor SNBP 2027 — Rata-rata & Kuota Sekolah",
     description: "Hitung rata-rata nilai rapor per semester, per mata pelajaran, dan keseluruhan untuk SNBP 2027, lalu cek kuota siswa eligible menurut akreditasi sekolah. Gratis, di browser Anda.",

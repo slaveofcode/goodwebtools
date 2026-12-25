@@ -497,6 +497,7 @@ export const tasks: ObjectDef[] = [
         a('kalender-indonesia', 'Indonesian calendar & holidays', 'Kalender & libur nasional', false),
         a('hijri-converter', "Hijri ⇄ Gregorian dates", "Tanggal Hijriah ⇄ Masehi", false),
         a('jadwal-sholat', 'Prayer times', 'Jadwal sholat', false),
+        a('imsakiyah-ramadan', "Ramadan imsak & iftar times", "Jadwal imsakiyah & buka puasa", false),
       ]),
     ],
   },

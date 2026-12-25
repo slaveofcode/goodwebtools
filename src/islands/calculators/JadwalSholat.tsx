@@ -4,21 +4,21 @@ import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { downloadService } from '@/services/download';
 import {
-  CITIES, PRAYER_ORDER, FARDU, prayerTimes, monthTimetable, timetableCsv, fmtTime, nextPrayer, qiblaBearing, deviceUtcOffset,
+  CITIES, PRAYER_ORDER, FARDU, prayerTimes, monthTimetable, timetableCsv, fmtTime, nextPrayer, qiblaBearing,
   type PrayerName,
 } from '@/tools/calculators/prayer.lib';
-import type { Lang } from '@/i18n/config';
+import { cityNameOf, DEFAULT_PLACE, loadPlace, locatePlace, savePlace, zoneName, type Place } from '@/tools/calculators/prayer-place';
+import { localizePath, type Lang } from '@/i18n/config';
 
 const NAMES: Record<PrayerName, string> = {
   imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Dzuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya',
 };
-const TZ_NAME: Record<number, string> = { 7: 'WIB', 8: 'WITA', 9: 'WIT' };
 
 const TR: Record<Lang, {
   intro: string; city: string; myLocation: string; locating: string; locDenied: string; myPlace: string; ihtiyat: string; ihtiyatHint: string;
   today: string; next: (name: string, inText: string) => string; tomorrow: string; month: string; print: string; csv: string; date: string;
   qibla: string; qiblaText: (deg: string) => string; compass: string; compassOn: string; compassNone: string; turn: string; hijriNote: string;
-  method: string;
+  method: string; ramadan: string; ramadanLink: string;
 }> = {
   en: {
     intro: 'Prayer times for any city in Indonesia (or your current location) and the Qibla direction, calculated on your device with the Kemenag RI method. Works offline; your location never leaves your device.',
@@ -29,6 +29,7 @@ const TR: Record<Lang, {
     compassNone: 'No compass on this device — use the degrees with a compass app, or face the angle shown from north.', turn: 'Qibla',
     hijriNote: 'Hijri date is approximate (±1 day); official dates are set by Kemenag.',
     method: 'Method: Kemenag RI — Subuh 20°, Isya 18°, Ashar Shafi’i, Imsak 10 minutes before Subuh.',
+    ramadan: 'Fasting?', ramadanLink: 'Ramadan 2027 imsak & iftar times with a live countdown',
   },
   id: {
     intro: 'Jadwal sholat untuk kota mana pun di Indonesia (atau lokasi Anda sekarang) dan arah kiblat, dihitung di perangkat Anda dengan metode Kemenag RI. Bekerja offline; lokasi Anda tidak pernah keluar dari perangkat.',
@@ -39,13 +40,9 @@ const TR: Record<Lang, {
     compassNone: 'Perangkat ini tidak punya kompas — pakai derajatnya dengan aplikasi kompas, atau hadap ke sudut yang ditampilkan dari utara.', turn: 'Kiblat',
     hijriNote: 'Tanggal Hijriah perkiraan (±1 hari); tanggal resmi ditetapkan Kemenag.',
     method: 'Metode: Kemenag RI — Subuh 20°, Isya 18°, Ashar Syafi’i, Imsak 10 menit sebelum Subuh.',
+    ramadan: 'Sedang puasa?', ramadanLink: 'Jadwal imsakiyah & buka puasa Ramadan 2027 dengan hitung mundur',
   },
 };
-
-interface Place { name: string; lat: number; lng: number; tz: number }
-const STORE = 'gwt-jadwal-sholat';
-const load = (): { place?: Place; ihtiyat?: boolean } => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } };
-const save = (v: object) => { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch { /* private mode */ } };
 
 /** Now, as minutes after midnight in the place's time zone, and that day's date. */
 function nowIn(tz: number): { date: Date; min: number } {
@@ -60,8 +57,7 @@ const hijri = (d: Date, lang: Lang) => {
 
 export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
-  const jakarta = CITIES.find(c => c.name === 'Jakarta')!;
-  const [place, setPlace] = useState<Place>(jakarta);
+  const [place, setPlace] = useState<Place>(DEFAULT_PLACE);
   const [ihtiyat, setIhtiyat] = useState(true);
   const [tick, setTick] = useState(0);
   const [month, setMonth] = useState(() => new Date().getMonth() + 1);
@@ -70,8 +66,8 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
   const [heading, setHeading] = useState<number | null>(null);
   const [compassMsg, setCompassMsg] = useState('');
 
-  useEffect(() => { const s = load(); if (s.place) setPlace(s.place); if (typeof s.ihtiyat === 'boolean') setIhtiyat(s.ihtiyat); }, []);
-  useEffect(() => { save({ place, ihtiyat }); }, [place, ihtiyat]);
+  useEffect(() => { const s = loadPlace(); if (s.place) setPlace(s.place); if (typeof s.ihtiyat === 'boolean') setIhtiyat(s.ihtiyat); }, []);
+  useEffect(() => { savePlace({ place, ihtiyat }); }, [place, ihtiyat]);
   useEffect(() => { const id = window.setInterval(() => setTick(x => x + 1), 30_000); return () => window.clearInterval(id); }, []);
 
   const opts = { ihtiyat: ihtiyat ? 2 : 0 };
@@ -87,13 +83,8 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
   const bearing = qiblaBearing(place.lat, place.lng);
 
   const locate = () => {
-    if (!navigator.geolocation) { setLocMsg(t.locDenied); return; }
     setLocMsg(t.locating);
-    navigator.geolocation.getCurrentPosition(
-      pos => { setPlace({ name: t.myPlace, lat: +pos.coords.latitude.toFixed(4), lng: +pos.coords.longitude.toFixed(4), tz: deviceUtcOffset(new Date()) }); setLocMsg(''); },
-      () => setLocMsg(t.locDenied),
-      { enableHighAccuracy: false, timeout: 15_000, maximumAge: 600_000 },
-    );
+    locatePlace(t.myPlace, p => { setPlace(p); setLocMsg(''); }, () => setLocMsg(t.locDenied));
   };
 
   const startCompass = async () => {
@@ -111,8 +102,8 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
     window.setTimeout(() => setHeading(h => { if (h === null) setCompassMsg(t.compassNone); return h; }), 3000);
   };
 
-  const cityValue = CITIES.some(c => c.name === place.name && c.lat === place.lat) ? place.name : '';
-  const zone = TZ_NAME[place.tz] ?? `UTC${place.tz >= 0 ? '+' : ''}${place.tz}`;
+  const cityValue = cityNameOf(place);
+  const zone = zoneName(place.tz);
   const monthName = (m: number) => new Intl.DateTimeFormat(lang === 'id' ? 'id' : 'en', { month: 'long' }).format(new Date(2027, m - 1, 1));
 
   return (
@@ -153,6 +144,8 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
           ))}
         </ul>
       </section>
+
+      <p className="text-sm print:hidden">{t.ramadan} <a href={localizePath('/tools/imsakiyah-ramadan', lang)} className="font-bold underline">{t.ramadanLink}</a></p>
 
       <section className="grid gap-4 border-2 border-border p-3 sm:grid-cols-[auto_1fr] print:hidden">
         <svg viewBox="-60 -60 120 120" width="160" height="160" role="img" aria-label={`${t.qibla} ${bearing.toFixed(1)}°`}

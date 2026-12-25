@@ -117,6 +117,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "gold-calculator": { name: "Kalkulator Emas", summary: "Hitung nilai emas dari berat dan karat, ubah karat ke kadar, dan lihat untung buyback" },
   "jadwal-sholat": { name: "Jadwal Sholat & Arah Kiblat", summary: "Jadwal sholat kota mana pun di Indonesia (metode Kemenag) dan arah kiblat" },
   "kalender-indonesia": { name: "Kalender 2027 & Hari Libur Nasional", summary: "Kalender 2027 dengan libur nasional, cuti bersama, pasaran Jawa, dan tanggal Hijriah" },
+  "imsakiyah-ramadan": { name: "Jadwal Imsakiyah & Buka Puasa Ramadan 2027", summary: "Hitung mundur berbuka dan imsak untuk kota mana pun di Indonesia, plus jadwal imsakiyah Ramadan 2027 lengkap" },
   "hijri-converter": { name: "Konversi Hijriah ⇄ Masehi", summary: "Ubah tanggal Hijriah ke Masehi dan sebaliknya, lengkap dengan nama hari dan pasaran" },
   "thr-calculator": { name: "Kalkulator THR", summary: "Hitung THR (tunjangan hari raya), penuh atau prorata" },
   "salary-calculator": { name: "Kalkulator Gaji Bersih (PPh 21 & BPJS)", summary: "Hitung gaji bersih setelah potongan BPJS dan PPh 21 (TER bulanan dan penghitungan Desember)" },
