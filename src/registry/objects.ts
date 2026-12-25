@@ -477,6 +477,11 @@ export const tasks: ObjectDef[] = [
         a('tdee-calculator', 'Daily calories (TDEE)', 'Kalori harian (TDEE)', false),
         a('gpa-calculator', 'GPA / IPK', 'IPK', false),
       ]),
+      g('study', 'School & exams', 'Sekolah & ujian', [
+        a('cpns-skd-simulator', "CPNS SKD practice test", "Simulasi SKD CPNS", false),
+        a('snbp-rapor-calculator', "Report card average & SNBP quota", "Rata-rata rapor & kuota SNBP", false),
+        a('grade-calculator', "Final grade & what you need on the exam", "Nilai akhir & nilai UAS yang diperlukan", false),
+      ]),
       g('money', 'Money (Indonesia)', 'Uang (Indonesia)', [
         a('kpr-calculator', 'Mortgage (KPR)', 'KPR', false),
         a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),
@@ -499,6 +504,7 @@ export const tasks: ObjectDef[] = [
         a('kalender-indonesia', 'Indonesian calendar & holidays', 'Kalender & libur nasional', false),
         a('hijri-converter', "Hijri ⇄ Gregorian dates", "Tanggal Hijriah ⇄ Masehi", false),
         a('jadwal-sholat', 'Prayer times', 'Jadwal sholat', false),
+        a('imsakiyah-ramadan', "Ramadan imsak & iftar times", "Jadwal imsakiyah & buka puasa", false),
       ]),
     ],
   },

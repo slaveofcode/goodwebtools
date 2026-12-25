@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1068,6 +1068,39 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'cpns-skd-simulator',
+    name: "CPNS SKD Practice Test",
+    category: 'Calculators',
+    route: '/tools/cpns-skd-simulator',
+    keywords: ["cpns", "simulasi cpns", "simulasi skd", "simulasi cat cpns", "skd", "cat bkn", "twk", "tiu", "tkp", "soal cpns", "latihan soal cpns", "tryout cpns", "nilai ambang batas", "passing grade cpns", "soal twk", "soal tiu", "soal tkp", "civil service test"],
+    icon: ClipboardCheck,
+    summary: "110 practice questions in 100 minutes, scored against the 2026 passing grades",
+    load: () => import('@/islands/calculators/CpnsSkd'),
+    status: 'beta'
+  },
+  {
+    id: 'snbp-rapor-calculator',
+    name: "SNBP Report Card Calculator",
+    category: 'Calculators',
+    route: '/tools/snbp-rapor-calculator',
+    keywords: ["snbp", "snbp 2027", "kalkulator snbp", "nilai rapor", "rata-rata rapor", "hitung rata rata rapor", "kuota snbp", "siswa eligible", "eligible snbp", "kuota sekolah", "akreditasi", "e-rapor", "pdss", "tka", "jadwal snbp 2027", "snpmb", "report card average", "ptn"],
+    icon: School,
+    summary: "Report card averages per semester and subject, plus the SNBP 2027 school quota",
+    load: () => import('@/islands/calculators/SnbpRapor'),
+    status: 'beta'
+  },
+  {
+    id: 'grade-calculator',
+    name: "Grade Calculator",
+    category: 'Calculators',
+    route: '/tools/grade-calculator',
+    keywords: ["grade calculator", "final grade calculator", "weighted grade", "what do i need on my final", "grade needed", "letter grade", "kalkulator nilai", "nilai akhir", "hitung nilai akhir", "nilai uas", "nilai uts", "bobot nilai", "nilai huruf", "tugas uts uas", "nilai kuliah"],
+    icon: Target,
+    summary: "Work out your weighted grade and the score you need on the final",
+    load: () => import('@/islands/calculators/GradeCalculator'),
+    status: 'beta'
+  },
+  {
     id: 'gpa-calculator',
     name: 'GPA Calculator',
     category: 'Calculators',
@@ -1186,6 +1219,17 @@ export const tools: ToolDef[] = [
     icon: CalendarRange,
     summary: "2027 calendar with national holidays, cuti bersama, Javanese pasaran and Hijri dates",
     load: () => import('@/islands/calculators/KalenderIndonesia'),
+    status: 'beta'
+  },
+  {
+    id: 'imsakiyah-ramadan',
+    name: "Ramadan Imsak & Iftar Times 2027",
+    category: 'Calculators',
+    route: '/tools/imsakiyah-ramadan',
+    keywords: ["imsakiyah", "jadwal imsakiyah", "jadwal imsakiyah 2027", "jadwal buka puasa", "buka puasa", "berbuka", "waktu berbuka", "imsak", "imsak hari ini", "ramadan 2027", "ramadhan 2027", "puasa 2027", "ramadan 1448", "iftar time", "iftar", "suhoor", "sahur", "fasting times", "ramadan timetable", "subuh", "maghrib"],
+    icon: Sunset,
+    summary: "Live countdown to iftar and Imsak for any Indonesian city, with the full Ramadan 2027 timetable",
+    load: () => import('@/islands/calculators/ImsakiyahRamadan'),
     status: 'beta'
   },
   {

@@ -7,6 +7,79 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'cpns-skd-simulator': {
+    title: "CPNS SKD Practice Test — 110 Questions, 100 Minutes",
+    description: "Free SKD CAT simulation for the CPNS selection: 110 original questions with a timer, 2026 passing grades per track, scores per section and an explanation for every answer.",
+    intro: "The SKD is the first computer-based test of the CPNS selection: 30 TWK, 35 TIU and 45 TKP questions in 100 minutes. This simulator rebuilds that format with original questions, a clock that keeps running if you reload, a question list with a flag for the ones you doubt, and a result checked against the 2026 passing grade of your track. You can also practise ten questions of one section and read the explanation straight away. It is a practice tool, not an official test.",
+    howTo: [
+      "Choose your selection track to see its passing grade.",
+      "Start the full test, or a ten-question practice of TWK, TIU or TKP.",
+      "Answer the questions, flag the ones you doubt and jump between them in the question list.",
+      "Finish the test, or let the clock submit it for you.",
+      "Read your score per section and the explanation of every question.",
+    ],
+    faqs: [
+      { q: "Is this an official BKN test?", a: "No. It is an unofficial practice tool with no connection to BKN or KemenPANRB. The questions were written for this site and are not real or leaked test questions." },
+      { q: "What is the passing grade for the 2026 SKD?", a: "On the general track TWK 65, TIU 80 and TKP 166. Cum laude and diaspora applicants need a total of 311 with TIU at least 85. Applicants on the disability and Papua tracks need a total of 286 with TIU at least 60. Check the announcement of your own selection, because the rules can change." },
+      { q: "How is the test scored?", a: "A right TWK or TIU answer is worth 5 points and a wrong or blank one 0. TKP options are worth 1 to 5 points, and a blank 0. The maximum is 550. Never leave a question blank: there is no penalty for a wrong answer." },
+      { q: "How were the TKP points decided?", a: "The official key is not public, so the points here are our own judgement of the best attitude, with the reason given. Use them to practise, not as the official answer." },
+      { q: "What happens if I close the page?", a: "Your answers are kept in this browser and you can continue. In the full test the clock keeps running, as in the real test, and the test is submitted when the time is up." },
+    ],
+  },
+  'imsakiyah-ramadan': {
+    title: "Ramadan 2027 Imsak & Iftar Times in Indonesia — Live Countdown",
+    description: "See how long until iftar or Imsak in your city, today’s Imsak, Subuh and Maghrib times, and the full Ramadan 1448 H / 2027 timetable to print or download as PDF or CSV. Free.",
+    intro: "This page answers one question at a glance: how long until iftar, or until Imsak? The countdown follows the clock of the city you choose (WIB, WITA or WIT), not your device, and switches by itself from Imsak to Subuh to iftar and on to the next day. Below it are today’s times and the timetable for all of Ramadan 1448 H, which you can print on one A4 page or save as a PDF or CSV. Times come from the same calculation as our Jadwal Sholat page, using the Kemenag method.",
+    howTo: [
+      "Pick your city, or use your location.",
+      "Read the countdown and today’s Imsak, Subuh and Maghrib (iftar) times.",
+      "If the official start of Ramadan differs, change the first day or the length.",
+      "Print the timetable, or download it as a PDF or CSV.",
+    ],
+    faqs: [
+      { q: "When does Ramadan 2027 start?", a: "The Kemenag calendar and Muhammadiyah both put 1 Ramadan 1448 H on Monday, 8 February 2027. The government confirms it at the sidang isbat shortly before." },
+      { q: "When is Idulfitri 2027?", a: "9 March 2027 according to Muhammadiyah (29 days of fasting) and 10 March 2027 in the Kemenag calendar (30 days). The sidang isbat decides the official date. You can switch between both lengths." },
+      { q: "How accurate are the times?", a: "They follow the Kemenag method with a 2-minute safety margin and normally match official schedules to within a minute or two. Follow the schedule of your local Kemenag office or mosque where it differs." },
+      { q: "What is Imsak?", a: "A reminder 10 minutes before Subuh, common in Indonesia. The fast itself begins at Subuh." },
+      { q: "Does the sound reminder work with the screen off?", a: "Not reliably. It needs this page to stay open, and phones often pause pages in the background." },
+    ],
+  },
+  'snbp-rapor-calculator': {
+    title: "SNBP 2027 Report Card Calculator — Averages & School Quota",
+    description: "Work out your rapor average per semester, per subject and overall for SNBP 2027, then see how many students your school can put forward by accreditation. Free, in your browser.",
+    intro: "SNBP is the report-card route into Indonesian state universities (PTN). Schools rank their final-year students on the average of all subjects over semesters 1–5 (1–7 at four-year SMK) and may put forward 40% of them with accreditation A, 30% with B and 20% with C or others, plus 5% when PDSS is filled in completely with e-Rapor. This calculator works out those averages from what you type or paste from a spreadsheet, shows the trend, and tells you whether your rank falls inside the quota. It does not guess your chance of being admitted, because PTNs do not publish their weights.",
+    howTo: [
+      "Choose a three-year or four-year school.",
+      "Type your scores, or paste rows copied from Excel or Google Sheets.",
+      "Read the average per semester, per subject and overall, and the trend.",
+      "Enter the number of final-year students, the accreditation and your rank to check the quota.",
+    ],
+    faqs: [
+      { q: "Can it tell me if I will be admitted?", a: "No, and no calculator can. Every PTN decides its own split between the average of all subjects (at least 50%) and up to two supporting subjects, portfolio or achievements (at most 50%), and does not publish it." },
+      { q: "How is the school quota worked out?", a: "By accreditation: 40% of final-year students for A, 30% for B, 20% for C and others, plus 5% for a complete e-Rapor PDSS. SNPMB does not say how fractions are rounded, so this tool rounds down. Schools see the official number in the SNPMB portal." },
+      { q: "When is SNBP 2027?", a: "Registration is 2–16 February 2027 and results come out on 30 March 2027, according to the SNPMB schedule." },
+      { q: "Do I need a TKA score?", a: "Yes. SNPMB requires eligible students to have complete Tes Kemampuan Akademik (TKA) scores." },
+      { q: "What about subjects that changed after year 10?", a: "Leave the semesters where a subject was not taught empty. They are left out of the averages. Your school decides how it enters combined subjects in PDSS." },
+    ],
+  },
+  'grade-calculator': {
+    title: "Grade Calculator — Weighted Grade & What You Need on the Final",
+    description: "Work out your current and final grade from weighted parts, and the score you need on the final exam for the grade you want. Editable letter scales. Free, in your browser.",
+    intro: "This grade calculator adds up the parts of a course — homework, quizzes, midterm, final, or tugas, UTS and UAS — using the weights in your syllabus. It shows your grade so far, your final grade once everything is graded, and the score you still need for the result you want, including when a target is already secured or can no longer be reached. Every part can have its own maximum, and the letter scale is fully editable with Indonesian (A, AB, B, BC…) and US starting points.",
+    howTo: [
+      "Pick a starting set of parts, or type your own with the weight of each.",
+      "Enter the scores you have and what each was out of. Leave ungraded parts empty.",
+      "Type the final grade you want to see what you need on what is left.",
+      "Change the letter scale to match your syllabus.",
+    ],
+    faqs: [
+      { q: "How do I work out what I need on the final exam?", a: "Multiply each graded part by its weight and add them up. Take that away from the grade you want, then divide by the weight of the final. The calculator does this for you and rounds the answer up, so scoring it is always enough." },
+      { q: "What if my weights do not add up to 100%?", a: "You see a warning and the results divide by the total you entered. Add the missing part, or press Scale to 100% to stretch the weights in proportion." },
+      { q: "Which letter scale should I use?", a: "The one in your syllabus. Indonesia and the US have no single national scale, so the presets are only starting points and every cut-off can be changed." },
+      { q: "Is this the same as a GPA?", a: "No. This works out one course. Use the GPA calculator to combine the letter grades of several courses." },
+      { q: "Are my grades uploaded?", a: "No. Everything stays in your browser, and what you typed is remembered on your device." },
+    ],
+  },
   'gold-calculator': {
     title: "Gold Calculator — Value by Karat, Purity & Buyback Profit",
     description: "Find what your gold is worth from today’s price per gram, for 24K, 22K, 18K, 17K and other karats. Convert karat to purity and work out buyback profit or loss per year. Free, in your browser.",
@@ -4358,6 +4431,79 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'cpns-skd-simulator': {
+    title: "Simulasi SKD CPNS (CAT) — 110 Soal, 100 Menit, Gratis",
+    description: "Simulasi SKD CPNS gratis tanpa daftar: 110 soal TWK, TIU, dan TKP dengan batas waktu, nilai ambang batas 2026 per jalur, skor per bagian, dan pembahasan setiap soal.",
+    intro: "SKD adalah tes CAT pertama dalam seleksi CPNS: 30 soal TWK, 35 soal TIU, dan 45 soal TKP dalam 100 menit. Simulasi ini memakai format yang sama dengan soal buatan sendiri, waktu yang tetap berjalan walaupun halaman dimuat ulang, daftar soal dengan tanda ragu-ragu, dan hasil yang dibandingkan dengan nilai ambang batas 2026 sesuai jalur Anda. Anda juga bisa berlatih sepuluh soal per bagian dan langsung membaca pembahasannya. Ini latihan, bukan tes resmi.",
+    howTo: [
+      "Pilih jalur formasi untuk melihat nilai ambang batasnya.",
+      "Mulai simulasi penuh, atau latihan sepuluh soal TWK, TIU, atau TKP.",
+      "Jawab soal, tandai yang masih ragu, dan berpindah lewat daftar soal.",
+      "Selesaikan ujian, atau biarkan terkumpul otomatis saat waktu habis.",
+      "Lihat skor per bagian dan baca pembahasan setiap soal.",
+    ],
+    faqs: [
+      { q: "Apakah ini simulasi resmi BKN?", a: "Bukan. Ini latihan tidak resmi yang tidak berafiliasi dengan BKN maupun KemenPANRB. Soalnya ditulis khusus untuk situs ini, bukan soal asli atau bocoran." },
+      { q: "Berapa nilai ambang batas SKD CPNS 2026?", a: "Jalur umum: TWK 65, TIU 80, dan TKP 166. Cumlaude dan diaspora: total 311 dengan TIU minimal 85. Penyandang disabilitas dan putra/putri Papua: total 286 dengan TIU minimal 60. Periksa pengumuman seleksi yang Anda ikuti karena aturannya bisa berubah." },
+      { q: "Bagaimana cara menghitung skor SKD?", a: "Jawaban benar TWK dan TIU bernilai 5, salah atau kosong 0. Pilihan TKP bernilai 1 sampai 5, kosong 0. Skor maksimalnya 550. Jangan kosongkan soal, karena jawaban salah tidak mengurangi nilai." },
+      { q: "Dari mana poin TKP di simulasi ini?", a: "Kunci resminya tidak dipublikasikan, jadi poin di sini adalah penilaian kami tentang sikap terbaik, lengkap dengan alasannya. Pakai untuk latihan, bukan sebagai kunci resmi." },
+      { q: "Bagaimana kalau halaman tertutup?", a: "Jawaban tersimpan di browser ini dan bisa dilanjutkan. Pada simulasi penuh, waktu tetap berjalan seperti ujian sebenarnya dan jawaban dikumpulkan saat waktu habis." },
+    ],
+  },
+  'imsakiyah-ramadan': {
+    title: "Jadwal Imsakiyah Ramadan 2027 & Waktu Buka Puasa Hari Ini",
+    description: "Lihat berapa lama lagi berbuka atau imsak di kota Anda, waktu imsak, subuh, dan maghrib hari ini, serta jadwal imsakiyah Ramadan 1448 H / 2027 yang bisa dicetak atau diunduh PDF dan CSV.",
+    intro: "Halaman ini langsung menjawab: berapa lama lagi berbuka, atau berapa lama lagi imsak? Hitung mundur mengikuti jam kota yang Anda pilih (WIB, WITA, atau WIT), bukan jam perangkat, dan berganti sendiri dari imsak ke subuh, lalu ke berbuka, lalu ke hari berikutnya. Di bawahnya ada waktu hari ini dan jadwal imsakiyah lengkap Ramadan 1448 H yang bisa dicetak di satu halaman A4 atau disimpan sebagai PDF atau CSV. Waktunya dihitung dengan cara yang sama seperti halaman Jadwal Sholat kami, memakai metode Kemenag.",
+    howTo: [
+      "Pilih kota, atau pakai lokasi Anda.",
+      "Lihat hitung mundur dan waktu imsak, subuh, serta maghrib (berbuka) hari ini.",
+      "Kalau awal Ramadan resmi berbeda, ubah hari pertama atau lama puasanya.",
+      "Cetak jadwalnya, atau unduh sebagai PDF atau CSV.",
+    ],
+    faqs: [
+      { q: "Kapan awal puasa Ramadan 2027?", a: "Kalender Kemenag dan Muhammadiyah sama-sama menempatkan 1 Ramadan 1448 H pada Senin, 8 Februari 2027. Pemerintah menetapkannya lewat sidang isbat menjelang Ramadan." },
+      { q: "Kapan Idulfitri 2027?", a: "9 Maret 2027 menurut Muhammadiyah (puasa 29 hari) dan 10 Maret 2027 di kalender Kemenag (30 hari). Tanggal resminya ditetapkan sidang isbat. Anda bisa berganti antara kedua lama puasa itu." },
+      { q: "Seberapa akurat waktunya?", a: "Perhitungan memakai metode Kemenag dengan ihtiyat 2 menit dan umumnya cocok dengan jadwal resmi dalam selisih satu-dua menit. Kalau berbeda, ikuti jadwal kantor Kemenag atau masjid setempat." },
+      { q: "Apa itu imsak?", a: "Pengingat 10 menit sebelum Subuh yang lazim di Indonesia. Puasa sendiri dimulai saat Subuh." },
+      { q: "Apakah pengingat suara bekerja saat layar mati?", a: "Tidak bisa diandalkan. Halaman ini harus tetap terbuka, dan ponsel sering menghentikan halaman di latar belakang." },
+    ],
+  },
+  'snbp-rapor-calculator': {
+    title: "Kalkulator Nilai Rapor SNBP 2027 — Rata-rata & Kuota Sekolah",
+    description: "Hitung rata-rata nilai rapor per semester, per mata pelajaran, dan keseluruhan untuk SNBP 2027, lalu cek kuota siswa eligible menurut akreditasi sekolah. Gratis, di browser Anda.",
+    intro: "SNBP adalah jalur masuk PTN dengan nilai rapor. Sekolah memeringkat siswa kelas terakhir dari rata-rata semua mata pelajaran semester 1–5 (1–7 untuk SMK 4 tahun), lalu bisa mendaftarkan 40% siswa bila berakreditasi A, 30% bila B, dan 20% bila C atau lainnya, ditambah 5% bila PDSS diisi lengkap dengan e-Rapor. Kalkulator ini menghitung rata-rata dari nilai yang Anda ketik atau tempel dari spreadsheet, menampilkan trennya, dan menunjukkan apakah peringkat Anda masuk kuota. Tool ini tidak menebak peluang lolos, karena PTN tidak memublikasikan bobot penilaiannya.",
+    howTo: [
+      "Pilih sekolah 3 tahun atau 4 tahun.",
+      "Ketik nilai rapor, atau tempel baris yang disalin dari Excel atau Google Sheets.",
+      "Lihat rata-rata per semester, per mata pelajaran, dan keseluruhan beserta trennya.",
+      "Isi jumlah siswa kelas terakhir, akreditasi, dan peringkat Anda untuk mengecek kuota.",
+    ],
+    faqs: [
+      { q: "Apakah kalkulator ini bisa menunjukkan peluang lolos SNBP?", a: "Tidak, dan tidak ada kalkulator yang bisa. Setiap PTN menentukan sendiri pembagian bobot antara rata-rata semua mata pelajaran (minimal 50%) dan paling banyak dua mata pelajaran pendukung, portofolio, atau prestasi (maksimal 50%), dan tidak memublikasikannya." },
+      { q: "Bagaimana kuota sekolah SNBP dihitung?", a: "Menurut akreditasi: A 40% siswa kelas terakhir, B 30%, C dan lainnya 20%, ditambah 5% bila PDSS diisi lengkap dengan e-Rapor. SNPMB tidak menjelaskan cara pembulatannya, jadi tool ini membulatkan ke bawah. Angka resminya bisa dilihat sekolah di portal SNPMB." },
+      { q: "Kapan SNBP 2027 dibuka?", a: "Pendaftaran berlangsung 2–16 Februari 2027 dan hasilnya diumumkan 30 Maret 2027, menurut jadwal SNPMB." },
+      { q: "Apakah nilai TKA wajib?", a: "Ya. SNPMB mensyaratkan siswa eligible memiliki nilai Tes Kemampuan Akademik (TKA) yang lengkap." },
+      { q: "Bagaimana dengan mata pelajaran yang berubah setelah kelas 10?", a: "Kosongkan semester saat mata pelajaran itu tidak diajarkan; semester itu tidak ikut dirata-rata. Cara mengisi mata pelajaran gabungan di PDSS ditentukan oleh sekolah." },
+    ],
+  },
+  'grade-calculator': {
+    title: "Kalkulator Nilai Akhir — Hitung Bobot Tugas, UTS, UAS",
+    description: "Hitung nilai akhir dari bobot tugas, UTS, dan UAS, lalu lihat nilai UAS yang Anda perlukan untuk mendapat A atau target lain. Skala huruf bisa diubah. Gratis, di browser Anda.",
+    intro: "Kalkulator ini menjumlahkan komponen nilai mata kuliah atau mata pelajaran — tugas, kuis, kehadiran, UTS, UAS — sesuai bobot di silabus. Anda melihat nilai sementara, nilai akhir setelah semua komponen dinilai, dan nilai yang masih diperlukan untuk mencapai target, termasuk saat target sudah aman atau sudah tidak mungkin tercapai. Setiap komponen boleh punya nilai maksimal sendiri, dan skala huruf bisa diubah bebas dengan titik awal Indonesia (A, AB, B, BC…) maupun AS.",
+    howTo: [
+      "Pilih susunan komponen awal, atau ketik sendiri beserta bobotnya.",
+      "Isi nilai yang sudah keluar dan nilai maksimalnya. Kosongkan yang belum dinilai.",
+      "Ketik nilai akhir yang diinginkan untuk melihat nilai yang masih diperlukan.",
+      "Sesuaikan skala huruf dengan silabus Anda.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung nilai UAS yang diperlukan?", a: "Kalikan setiap nilai yang sudah ada dengan bobotnya lalu jumlahkan. Kurangkan dari nilai akhir yang diinginkan, kemudian bagi dengan bobot UAS. Kalkulator ini menghitungnya untuk Anda dan membulatkan ke atas, sehingga nilai itu pasti cukup." },
+      { q: "Bagaimana kalau total bobot bukan 100%?", a: "Anda akan melihat peringatan dan hasil dibagi dengan total bobot yang Anda isi. Tambahkan komponen yang kurang, atau tekan Skalakan ke 100% agar bobot disesuaikan secara proporsional." },
+      { q: "Skala huruf mana yang harus dipakai?", a: "Yang tertulis di silabus Anda. Tidak ada satu skala nasional, jadi skala yang tersedia hanya titik awal dan semua batasnya bisa diubah." },
+      { q: "Apakah ini sama dengan IPK?", a: "Tidak. Tool ini menghitung satu mata kuliah. Pakai Kalkulator IPK untuk menggabungkan nilai huruf beberapa mata kuliah." },
+      { q: "Apakah nilai saya diunggah?", a: "Tidak. Semuanya tetap di browser Anda, dan isian Anda diingat di perangkat Anda." },
+    ],
+  },
   'gold-calculator': {
     title: "Kalkulator Emas — Nilai per Karat, Kadar & Untung Buyback",
     description: "Hitung nilai emas Anda dari harga per gram hari ini, untuk 24K, 22K, 18K, 17K, dan karat lain. Ubah karat ke kadar dan hitung untung atau rugi buyback per tahun. Gratis, di browser Anda.",
