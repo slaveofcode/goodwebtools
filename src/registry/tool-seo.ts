@@ -1874,6 +1874,26 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How do I add a handwritten signature?', a: 'This tool adds typed text. For a drawn or uploaded signature, use the Sign PDF tool, which places a signature image onto the page.' },
     ],
   },
+  'pdf-edit': {
+    title: "Edit PDF Online — Add Text, Images & Shapes, Free & Private",
+    description: "Free online PDF editor: add text, images, signatures, shapes, arrows, highlights and drawings to any page, then save. The text stays selectable. Nothing is uploaded.",
+    intro: "Edit PDF lets you put things on the pages of a PDF: text in three fonts and any colour, pictures, your signature, rectangles, lines and arrows, highlights, freehand drawing, check and cross marks, and white-out. Select an item to move, resize, duplicate or delete it, undo any step, zoom in for precise work, and jump between pages with the thumbnails. The tool adds on top of the page and leaves the original content as it is, so the existing text stays selectable — but it can’t rewrite text that is already there. Everything happens in your browser.",
+    howTo: [
+      "Drop a PDF onto the box, or click to choose one.",
+      "Choose a tool such as Text, Highlight or Arrow, then tap or drag on the page. Use Image or Signature to add a picture.",
+      "Tap an item to select it: drag it to move, pull a handle to resize, or change its colour, font and thickness.",
+      "Pick other pages from the thumbnails and repeat.",
+      "Press Save PDF, check the preview, then download.",
+    ],
+    faqs: [
+      { q: "Is my PDF uploaded?", a: "No. The PDF is opened, edited and saved in your browser, and the file never leaves your device." },
+      { q: "Can I change text that is already in the PDF?", a: "No. This tool adds on top of the page. You can cover old text with White-out and type new text over it, but the old text stays in the file." },
+      { q: "Does White-out remove what is underneath?", a: "No. It only covers it: the text can still be copied or found by searching. To remove sensitive text for good, use the Redact PDF tool." },
+      { q: "Why does it say my PDF is protected?", a: "Files with a password or an editing lock can’t be changed directly. Remove the protection with the Unlock PDF tool first, then open the unlocked copy here." },
+      { q: "Can I type in Arabic, Chinese or use emoji?", a: "Yes, but the built-in PDF fonts only cover Latin letters, so such text is saved as a sharp picture and can’t be selected in the PDF." },
+      { q: "Does it work on a phone?", a: "Yes. Tap to add and select, drag with your finger to move or draw, and use the zoom buttons for small details." },
+    ],
+  },
   'pdf-sign': {
     title: 'Free Sign PDF — Add Your Signature to a PDF Online',
     description: 'Sign a PDF in your browser: draw or upload your signature, drag it onto the page, and download the signed file. Private — nothing is uploaded.',
@@ -6171,6 +6191,26 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bisakah mengisi formulir yang tidak punya field interaktif?', a: 'Bisa. Tool ini menempatkan teks Anda di mana saja pada halaman, jadi berfungsi pada formulir datar/hasil scan yang tidak punya field isian — cukup klik dan ketik di tempat yang Anda perlukan.' },
       { q: 'Bisakah menambahkan centang atau tanggal?', a: 'Bisa. "Tambah tanda ✕" meletakkan X yang bisa Anda tempatkan di kotak centang, dan "Tambah tanggal" mencap tanggal hari ini. Keduanya bisa diedit atau diubah ukurannya.' },
       { q: 'Bagaimana menambahkan tanda tangan tulisan tangan?', a: 'Tool ini menambahkan teks ketikan. Untuk tanda tangan gambar atau unggahan, gunakan tool Sign PDF yang menempatkan gambar tanda tangan pada halaman.' },
+    ],
+  },
+  'pdf-edit': {
+    title: "Edit PDF Online — Tambah Teks, Gambar & Bentuk, Gratis",
+    description: "Editor PDF online gratis: tambahkan teks, gambar, tanda tangan, bentuk, panah, stabilo, dan coretan ke halaman mana pun, lalu simpan. Teks tetap bisa dipilih. Tanpa unggahan.",
+    intro: "Edit PDF memungkinkan Anda menaruh sesuatu di halaman PDF: teks dengan tiga font dan warna bebas, gambar, tanda tangan, kotak, garis dan panah, stabilo, coretan bebas, tanda centang dan silang, serta penutup putih. Pilih item untuk memindahkan, mengubah ukuran, menggandakan, atau menghapusnya, urungkan setiap langkah, perbesar untuk pekerjaan teliti, dan berpindah halaman lewat thumbnail. Tool ini menambahkan di atas halaman dan membiarkan isi aslinya, jadi teks yang ada tetap bisa dipilih — tetapi teks yang sudah ada tidak bisa ditulis ulang. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan PDF di kotak, atau klik untuk memilihnya.",
+      "Pilih peralatan seperti Teks, Stabilo, atau Panah, lalu ketuk atau geser di halaman. Gunakan Gambar atau Tanda tangan untuk menambahkan gambar.",
+      "Ketuk item untuk memilihnya: geser untuk memindahkan, tarik pegangannya untuk mengubah ukuran, atau ubah warna, font, dan ketebalannya.",
+      "Pilih halaman lain dari thumbnail dan ulangi.",
+      "Tekan Simpan PDF, periksa pratinjaunya, lalu unduh.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. PDF dibuka, diedit, dan disimpan di browser Anda, dan berkasnya tidak pernah keluar dari perangkat." },
+      { q: "Bisakah saya mengubah teks yang sudah ada di PDF?", a: "Tidak. Tool ini menambahkan di atas halaman. Anda bisa menutup teks lama dengan Penutup putih lalu mengetik teks baru di atasnya, tetapi teks lamanya tetap ada di berkas." },
+      { q: "Apakah Penutup putih menghapus yang ada di bawahnya?", a: "Tidak. Hanya menutupi: teksnya masih bisa disalin atau ditemukan lewat pencarian. Untuk menghapus teks sensitif selamanya, gunakan tool Redaksi PDF." },
+      { q: "Mengapa PDF saya disebut dilindungi?", a: "Berkas dengan kata sandi atau kunci pengeditan tidak bisa diubah langsung. Hapus dulu perlindungannya dengan tool Buka Kunci PDF, lalu buka salinannya di sini." },
+      { q: "Bisakah saya mengetik huruf Arab, Tionghoa, atau emoji?", a: "Bisa, tetapi font bawaan PDF hanya mencakup huruf Latin, jadi teks seperti itu disimpan sebagai gambar tajam dan tidak bisa dipilih di PDF." },
+      { q: "Apakah bisa dipakai di ponsel?", a: "Bisa. Ketuk untuk menambah dan memilih, geser dengan jari untuk memindahkan atau mencoret, dan pakai tombol perbesar untuk detail kecil." },
     ],
   },
   'pdf-sign': {

@@ -132,6 +132,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "pdf-organize": { name: "Atur PDF", summary: "Seret untuk menata ulang atau hapus halaman PDF dan tambah nomor halaman" },
   "pdf-sign": { name: "Tanda Tangani PDF", summary: "Gambar atau unggah tanda tangan dan tempatkan pada PDF" },
   "pdf-fill": { name: "Isi PDF (Tambah Teks)", summary: "Ketik teks, centang, dan tanggal ke formulir PDF" },
+  "pdf-edit": { name: "Edit PDF", summary: "Tambahkan teks, gambar, tanda tangan, bentuk, stabilo, dan tanda ke halaman PDF" },
   "pdf-redact": { name: "Redaksi PDF", summary: "Hapus permanen teks dan gambar sensitif dari PDF" },
   "pdf-scrub-metadata": { name: "Pembersih Metadata PDF", summary: "Hapus metadata penulis, tanggal, dan XMP tersembunyi dari PDF" },
   "excel-to-pdf": { name: "Excel ke PDF", summary: "Ubah spreadsheet XLSX, XLS, ODS, atau CSV menjadi PDF dengan teks asli" },

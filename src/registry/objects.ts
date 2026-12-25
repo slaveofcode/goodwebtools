@@ -77,6 +77,7 @@ export const objects: ObjectDef[] = [
         a('pdf-booklet', 'Print as a booklet', 'Cetak sebagai buklet'),
       ]),
       g('edit', 'Edit & sign', 'Edit & tanda tangan', [
+        a('pdf-edit', 'Add text, images & drawings', 'Tambah teks, gambar & coretan'),
         a('pdf-sign', 'Sign', 'Tanda tangan'),
         a('pdf-fill', 'Fill in a form', 'Isi formulir'),
         a('pdf-redact', 'Redact (black out text)', 'Sensor (hitamkan teks)'),
