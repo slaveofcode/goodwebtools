@@ -7,6 +7,24 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'snbp-rapor-calculator': {
+    title: "SNBP 2027 Report Card Calculator — Averages & School Quota",
+    description: "Work out your rapor average per semester, per subject and overall for SNBP 2027, then see how many students your school can put forward by accreditation. Free, in your browser.",
+    intro: "SNBP is the report-card route into Indonesian state universities (PTN). Schools rank their final-year students on the average of all subjects over semesters 1–5 (1–7 at four-year SMK) and may put forward 40% of them with accreditation A, 30% with B and 20% with C or others, plus 5% when PDSS is filled in completely with e-Rapor. This calculator works out those averages from what you type or paste from a spreadsheet, shows the trend, and tells you whether your rank falls inside the quota. It does not guess your chance of being admitted, because PTNs do not publish their weights.",
+    howTo: [
+      "Choose a three-year or four-year school.",
+      "Type your scores, or paste rows copied from Excel or Google Sheets.",
+      "Read the average per semester, per subject and overall, and the trend.",
+      "Enter the number of final-year students, the accreditation and your rank to check the quota.",
+    ],
+    faqs: [
+      { q: "Can it tell me if I will be admitted?", a: "No, and no calculator can. Every PTN decides its own split between the average of all subjects (at least 50%) and up to two supporting subjects, portfolio or achievements (at most 50%), and does not publish it." },
+      { q: "How is the school quota worked out?", a: "By accreditation: 40% of final-year students for A, 30% for B, 20% for C and others, plus 5% for a complete e-Rapor PDSS. SNPMB does not say how fractions are rounded, so this tool rounds down. Schools see the official number in the SNPMB portal." },
+      { q: "When is SNBP 2027?", a: "Registration is 2–16 February 2027 and results come out on 30 March 2027, according to the SNPMB schedule." },
+      { q: "Do I need a TKA score?", a: "Yes. SNPMB requires eligible students to have complete Tes Kemampuan Akademik (TKA) scores." },
+      { q: "What about subjects that changed after year 10?", a: "Leave the semesters where a subject was not taught empty. They are left out of the averages. Your school decides how it enters combined subjects in PDSS." },
+    ],
+  },
   'grade-calculator': {
     title: "Grade Calculator — Weighted Grade & What You Need on the Final",
     description: "Work out your current and final grade from weighted parts, and the score you need on the final exam for the grade you want. Editable letter scales. Free, in your browser.",
@@ -4323,6 +4341,24 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'snbp-rapor-calculator': {
+    title: "Kalkulator Nilai Rapor SNBP 2027 — Rata-rata & Kuota Sekolah",
+    description: "Hitung rata-rata nilai rapor per semester, per mata pelajaran, dan keseluruhan untuk SNBP 2027, lalu cek kuota siswa eligible menurut akreditasi sekolah. Gratis, di browser Anda.",
+    intro: "SNBP adalah jalur masuk PTN dengan nilai rapor. Sekolah memeringkat siswa kelas terakhir dari rata-rata semua mata pelajaran semester 1–5 (1–7 untuk SMK 4 tahun), lalu bisa mendaftarkan 40% siswa bila berakreditasi A, 30% bila B, dan 20% bila C atau lainnya, ditambah 5% bila PDSS diisi lengkap dengan e-Rapor. Kalkulator ini menghitung rata-rata dari nilai yang Anda ketik atau tempel dari spreadsheet, menampilkan trennya, dan menunjukkan apakah peringkat Anda masuk kuota. Tool ini tidak menebak peluang lolos, karena PTN tidak memublikasikan bobot penilaiannya.",
+    howTo: [
+      "Pilih sekolah 3 tahun atau 4 tahun.",
+      "Ketik nilai rapor, atau tempel baris yang disalin dari Excel atau Google Sheets.",
+      "Lihat rata-rata per semester, per mata pelajaran, dan keseluruhan beserta trennya.",
+      "Isi jumlah siswa kelas terakhir, akreditasi, dan peringkat Anda untuk mengecek kuota.",
+    ],
+    faqs: [
+      { q: "Apakah kalkulator ini bisa menunjukkan peluang lolos SNBP?", a: "Tidak, dan tidak ada kalkulator yang bisa. Setiap PTN menentukan sendiri pembagian bobot antara rata-rata semua mata pelajaran (minimal 50%) dan paling banyak dua mata pelajaran pendukung, portofolio, atau prestasi (maksimal 50%), dan tidak memublikasikannya." },
+      { q: "Bagaimana kuota sekolah SNBP dihitung?", a: "Menurut akreditasi: A 40% siswa kelas terakhir, B 30%, C dan lainnya 20%, ditambah 5% bila PDSS diisi lengkap dengan e-Rapor. SNPMB tidak menjelaskan cara pembulatannya, jadi tool ini membulatkan ke bawah. Angka resminya bisa dilihat sekolah di portal SNPMB." },
+      { q: "Kapan SNBP 2027 dibuka?", a: "Pendaftaran berlangsung 2–16 Februari 2027 dan hasilnya diumumkan 30 Maret 2027, menurut jadwal SNPMB." },
+      { q: "Apakah nilai TKA wajib?", a: "Ya. SNPMB mensyaratkan siswa eligible memiliki nilai Tes Kemampuan Akademik (TKA) yang lengkap." },
+      { q: "Bagaimana dengan mata pelajaran yang berubah setelah kelas 10?", a: "Kosongkan semester saat mata pelajaran itu tidak diajarkan; semester itu tidak ikut dirata-rata. Cara mengisi mata pelajaran gabungan di PDSS ditentukan oleh sekolah." },
+    ],
+  },
   'grade-calculator': {
     title: "Kalkulator Nilai Akhir — Hitung Bobot Tugas, UTS, UAS",
     description: "Hitung nilai akhir dari bobot tugas, UTS, dan UAS, lalu lihat nilai UAS yang Anda perlukan untuk mendapat A atau target lain. Skala huruf bisa diubah. Gratis, di browser Anda.",

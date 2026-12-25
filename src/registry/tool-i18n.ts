@@ -106,6 +106,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "tes-kraepelin": { name: "Latihan Tes Kraepelin & Pauli", summary: "Latihan tes Kraepelin dan Pauli (tes koran) dengan lajur berwaktu dan grafik hasil" },
   "bmi-calculator": { name: "Kalkulator BMI", summary: "Hitung Indeks Massa Tubuh dan rentang berat sehat Anda" },
   "tdee-calculator": { name: "Kalkulator Kalori / TDEE", summary: "Perkirakan kalori harian (BMR & TDEE) untuk tujuan Anda" },
+  "snbp-rapor-calculator": { name: "Kalkulator Nilai Rapor SNBP 2027", summary: "Rata-rata nilai rapor per semester dan mata pelajaran, plus kuota sekolah SNBP 2027" },
   "grade-calculator": { name: "Kalkulator Nilai Akhir", summary: "Hitung nilai akhir berbobot dan nilai UAS yang Anda perlukan" },
   "gpa-calculator": { name: "Kalkulator IPK", summary: "Hitung IPK terbobot pada skala 4,0" },
   "date-duration": { name: "Kalkulator Selisih Tanggal", summary: "Hari antara dua tanggal, atau tambah/kurangi hari" },
