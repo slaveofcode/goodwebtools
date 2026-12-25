@@ -112,6 +112,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "kpr-calculator": { name: "Kalkulator KPR / Cicilan Rumah", summary: "Hitung cicilan bulanan KPR dan amortisasi" },
   "zakat-calculator": { name: "Kalkulator Zakat", summary: "Hitung zakat maal dan zakat penghasilan (2,5%)" },
   "waris-calculator": { name: "Kalkulator Waris Islam (Faraid)", summary: "Bagi harta warisan menurut hukum faraid: bagian ahli waris, ‘aul, radd, dan ahli waris yang terhalang" },
+  "gold-calculator": { name: "Kalkulator Emas", summary: "Hitung nilai emas dari berat dan karat, ubah karat ke kadar, dan lihat untung buyback" },
   "jadwal-sholat": { name: "Jadwal Sholat & Arah Kiblat", summary: "Jadwal sholat kota mana pun di Indonesia (metode Kemenag) dan arah kiblat" },
   "kalender-indonesia": { name: "Kalender 2027 & Hari Libur Nasional", summary: "Kalender 2027 dengan libur nasional, cuti bersama, pasaran Jawa, dan tanggal Hijriah" },
   "hijri-converter": { name: "Konversi Hijriah ⇄ Masehi", summary: "Ubah tanggal Hijriah ke Masehi dan sebaliknya, lengkap dengan nama hari dan pasaran" },

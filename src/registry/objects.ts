@@ -473,6 +473,7 @@ export const tasks: ObjectDef[] = [
         a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),
         a('zakat-calculator', 'Zakat', 'Zakat', false),
         a('waris-calculator', "Islamic inheritance (faraid)", "Pembagian waris Islam (faraid)", false),
+        a('gold-calculator', "Gold value & buyback", "Nilai emas & buyback", false),
         a('thr-calculator', 'THR', 'THR', false),
         a('salary-calculator', "Net salary (PPh 21 & BPJS)", "Gaji bersih (PPh 21 & BPJS)", false),
         a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),

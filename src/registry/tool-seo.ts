@@ -7,6 +7,23 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'gold-calculator': {
+    title: "Gold Calculator — Value by Karat, Purity & Buyback Profit",
+    description: "Find what your gold is worth from today’s price per gram, for 24K, 22K, 18K, 17K and other karats. Convert karat to purity and work out buyback profit or loss per year. Free, in your browser.",
+    intro: "This gold calculator works from the price you type — today’s 24K price per gram from Antam, a gold shop or the buyback board — so it is never out of date. Get the value of any weight at any karat (24K, 22K, 18K, 17K, 16K, 10K or your own purity), convert between karat and purity percentage, and see the profit or loss when you sell gold back: total gain, the return in percent and the yearly rate. A zakat tab shows the nisab of 85 grams at your price. Your last price is remembered on your device.",
+    howTo: [
+      "Type today’s 24K gold price per gram.",
+      "On Value, enter the weight and pick the karat to see what it is worth.",
+      "On Karat ⇄ purity, convert either way and see the price per gram for each karat.",
+      "On Buyback profit, enter what you paid, when, and the buyback price to see the gain and yearly return.",
+    ],
+    faqs: [
+      { q: "How is the price of 18K gold worked out?", a: "Karat is parts of gold in 24, so 18K is 18/24 = 75% gold. Its price per gram is 75% of the 24K price. Jewellery also carries a making charge, so shops may quote more." },
+      { q: "Why is there no live gold price?", a: "Prices differ between Antam, shops and buyback boards, and change during the day. Typing the price you actually see keeps the result honest. The last price you typed is remembered." },
+      { q: "Why did I lose money on gold I bought recently?", a: "The buyback price is lower than the selling price on the same day. That spread means gold usually needs some time to rise before you make a profit." },
+      { q: "What is the nisab for zakat on gold?", a: "85 grams of gold kept for a lunar year. The zakat tab shows its value at your price, and the zakat calculator covers other wealth." },
+    ],
+  },
   'waris-calculator': {
     title: "Islamic Inheritance Calculator (Faraid) — Shares in Rupiah",
     description: "Work out each heir’s share of an estate under Islamic law (faraid, Syafi’i): spouse, children, parents, grandparents and siblings, with ‘aul, radd and blocked heirs explained. Free, private, in your browser.",
@@ -4169,6 +4186,23 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'gold-calculator': {
+    title: "Kalkulator Emas — Nilai per Karat, Kadar & Untung Buyback",
+    description: "Hitung nilai emas Anda dari harga per gram hari ini, untuk 24K, 22K, 18K, 17K, dan karat lain. Ubah karat ke kadar dan hitung untung atau rugi buyback per tahun. Gratis, di browser Anda.",
+    intro: "Kalkulator emas ini memakai harga yang Anda ketik — harga 24K per gram hari ini dari Antam, toko emas, atau papan buyback — jadi tidak pernah ketinggalan. Hitung nilai berat berapa pun di karat apa pun (24K, 22K, 18K, 17K, 16K, 10K, atau kadar sendiri), ubah karat ke persentase kadar dan sebaliknya, dan lihat untung atau rugi saat emas dijual kembali: total keuntungan, imbal hasil dalam persen, dan rata-rata per tahun. Tab zakat menampilkan nisab 85 gram dengan harga Anda. Harga terakhir diingat di perangkat Anda.",
+    howTo: [
+      "Ketik harga emas 24K per gram hari ini.",
+      "Di Nilai emas, isi berat dan pilih karat untuk melihat nilainya.",
+      "Di Karat ⇄ kadar, ubah ke dua arah dan lihat harga per gram setiap karat.",
+      "Di Untung buyback, isi harga beli, tanggal beli, dan harga buyback untuk melihat untung dan imbal hasil per tahun.",
+    ],
+    faqs: [
+      { q: "Bagaimana menghitung harga emas 18K?", a: "Karat adalah bagian emas dari 24, jadi 18K berarti 18/24 = 75% emas. Harga per gramnya 75% dari harga 24K. Perhiasan juga dikenai ongkos bikin, jadi harga toko bisa lebih tinggi." },
+      { q: "Mengapa tidak ada harga emas otomatis?", a: "Harga Antam, toko, dan buyback berbeda-beda dan berubah dalam sehari. Mengetik harga yang benar-benar Anda lihat membuat hasilnya jujur. Harga terakhir yang Anda ketik diingat." },
+      { q: "Mengapa emas yang baru dibeli malah rugi?", a: "Harga buyback lebih rendah daripada harga jual di hari yang sama. Selisih (spread) itu membuat emas biasanya perlu waktu untuk naik sebelum untung." },
+      { q: "Berapa nisab zakat emas?", a: "85 gram emas yang tersimpan selama satu tahun hijriah. Tab zakat menampilkan nilainya dengan harga Anda, dan kalkulator zakat mencakup harta lainnya." },
+    ],
+  },
   'waris-calculator': {
     title: "Kalkulator Waris Islam (Faraid) — Pembagian dalam Rupiah",
     description: "Hitung bagian setiap ahli waris menurut hukum waris Islam (faraid, mazhab Syafi’i): suami/istri, anak, orang tua, kakek-nenek, dan saudara, lengkap dengan ‘aul, radd, dan ahli waris yang terhalang. Gratis, privat, di browser Anda.",
