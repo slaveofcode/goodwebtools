@@ -7,6 +7,24 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'waris-calculator': {
+    title: "Islamic Inheritance Calculator (Faraid) — Shares in Rupiah",
+    description: "Work out each heir’s share of an estate under Islamic law (faraid, Syafi’i): spouse, children, parents, grandparents and siblings, with ‘aul, radd and blocked heirs explained. Free, private, in your browser.",
+    intro: "This faraid calculator divides an estate the way Islamic inheritance law does, following the Syafi’i school used in Indonesia. Funeral costs and debts come off first, then the bequest (wasiat, at most one third). You choose the heirs — husband or up to four wives, sons and daughters, a son’s children, father and mother, grandparents and full, paternal or maternal brothers and sisters — and see every heir’s fraction and rupiah amount with a plain reason: the Qur’anic fixed shares, ‘asabah (the residue), who is blocked, and when ‘aul or radd applies. Classic cases such as al-‘Umariyyatain, al-Musytarakah and al-Akdariyyah are handled. It is an estimate for learning; disputes belong with a scholar or the Pengadilan Agama.",
+    howTo: [
+      "Enter the estate, funeral costs, debts and any bequest.",
+      "Say whether the deceased was a man or a woman, then add the heirs left behind.",
+      "Read each heir’s share as a fraction, a percentage and in rupiah, with the rule behind it.",
+      "Check the list of heirs who receive nothing and why.",
+    ],
+    faqs: [
+      { q: "Which school of law does it follow?", a: "The Sunni majority as taught in the Syafi’i school, which Indonesian courts mostly follow through the Kompilasi Hukum Islam. Where KHI differs (for example substitute heirs, Article 185) the classical rule is used and a court should be consulted." },
+      { q: "Why does a son get twice a daughter?", a: "That is the rule of an-Nisa’ 4:11 for children who inherit together as ‘asabah. The same 2:1 split applies to brothers and sisters inheriting together." },
+      { q: "What are ‘aul and radd?", a: "‘Aul happens when the fixed shares add up to more than the whole estate: every share is reduced in proportion. Radd is the opposite: when something is left and there is no residuary heir, it goes back to the heirs in proportion to their shares, but not to the husband or wife while others inherit." },
+      { q: "How much can a bequest (wasiat) be?", a: "At most one third of the estate after funeral costs and debts, and not to someone who already inherits. The calculator caps it at one third." },
+      { q: "Is this a legal ruling?", a: "No. It is an estimate for learning. For a binding division, especially in a dispute, ask a scholar or apply to the Pengadilan Agama." },
+    ],
+  },
   'hijri-converter': {
     title: "Hijri to Gregorian Date Converter (and Back)",
     description: "Convert a Gregorian date to the Hijri (Islamic) calendar or a Hijri date to Gregorian. See today’s Hijri date, the day name, Javanese pasaran and a whole Hijri month. Free, in your browser.",
@@ -4151,6 +4169,24 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'waris-calculator': {
+    title: "Kalkulator Waris Islam (Faraid) — Pembagian dalam Rupiah",
+    description: "Hitung bagian setiap ahli waris menurut hukum waris Islam (faraid, mazhab Syafi’i): suami/istri, anak, orang tua, kakek-nenek, dan saudara, lengkap dengan ‘aul, radd, dan ahli waris yang terhalang. Gratis, privat, di browser Anda.",
+    intro: "Kalkulator faraid ini membagi harta warisan sesuai hukum waris Islam mazhab Syafi’i yang dipakai di Indonesia. Biaya pengurusan jenazah dan utang dibayar lebih dulu, lalu wasiat (paling banyak sepertiga). Pilih ahli warisnya — suami atau hingga empat istri, anak laki-laki dan perempuan, cucu dari anak laki-laki, ayah dan ibu, kakek-nenek, serta saudara kandung, seayah, atau seibu — dan lihat pecahan serta jumlah rupiah setiap ahli waris dengan alasan yang mudah dipahami: bagian tetap dalam Al-Qur’an, ‘asabah (sisa), siapa yang terhalang (mahjub), dan kapan berlaku ‘aul atau radd. Kasus khusus seperti al-‘Umariyyatain, al-Musytarakah, dan al-Akdariyyah juga dihitung. Ini perkiraan untuk belajar; sengketa sebaiknya dibawa ke ulama atau Pengadilan Agama.",
+    howTo: [
+      "Masukkan nilai harta, biaya jenazah, utang, dan wasiat bila ada.",
+      "Pilih apakah pewaris laki-laki atau perempuan, lalu tambahkan ahli waris yang ditinggalkan.",
+      "Lihat bagian setiap ahli waris dalam pecahan, persen, dan rupiah beserta dasar hukumnya.",
+      "Periksa daftar ahli waris yang tidak mendapat bagian dan alasannya.",
+    ],
+    faqs: [
+      { q: "Mazhab apa yang dipakai?", a: "Pendapat jumhur Ahlussunnah sebagaimana diajarkan mazhab Syafi’i, yang umumnya diikuti pengadilan di Indonesia melalui Kompilasi Hukum Islam. Bila KHI berbeda (misalnya ahli waris pengganti, Pasal 185), dipakai ketentuan klasik dan sebaiknya berkonsultasi ke pengadilan." },
+      { q: "Mengapa anak laki-laki mendapat dua kali bagian anak perempuan?", a: "Itu ketentuan an-Nisa’ 4:11 untuk anak-anak yang mewarisi bersama sebagai ‘asabah. Pembagian 2:1 yang sama berlaku untuk saudara laki-laki dan perempuan yang mewarisi bersama." },
+      { q: "Apa itu ‘aul dan radd?", a: "‘Aul terjadi bila jumlah bagian tetap melebihi seluruh harta: setiap bagian dikurangi secara proporsional. Radd sebaliknya: bila ada sisa dan tidak ada ‘asabah, sisa dikembalikan kepada ahli waris sebanding bagiannya, tetapi tidak kepada suami/istri selama ada ahli waris lain." },
+      { q: "Berapa batas wasiat?", a: "Paling banyak sepertiga harta setelah biaya jenazah dan utang, dan tidak untuk orang yang sudah menjadi ahli waris. Kalkulator membatasinya sepertiga." },
+      { q: "Apakah ini putusan hukum?", a: "Bukan. Ini perkiraan untuk belajar. Untuk pembagian yang mengikat, terutama bila ada sengketa, tanyakan kepada ulama atau ajukan ke Pengadilan Agama." },
+    ],
+  },
   'hijri-converter': {
     title: "Konversi Tanggal Hijriah ke Masehi (dan Sebaliknya)",
     description: "Ubah tanggal Masehi ke kalender Hijriah atau tanggal Hijriah ke Masehi. Lihat tanggal Hijriah hari ini, nama hari, pasaran Jawa, dan tabel satu bulan Hijriah. Gratis, di browser Anda.",
