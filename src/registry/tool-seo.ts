@@ -3347,6 +3347,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is there a file size limit?', a: 'There\'s no fixed cap — because the file streams directly between devices rather than through a server, large files are practical as long as both devices stay connected.' },
     ],
   },
+  'my-ip': {
+    title: "What Is My IP Address? — IPv4 / IPv6, ISP & Location",
+    description: "See your public IP address instantly, whether you are on IPv4 or IPv6, your internet provider (ASN) and approximate location. Free, no ads, the IP is never stored.",
+    intro: "What Is My IP shows the public IP address websites see when you connect, whether it is IPv4 or IPv6, the network it belongs to (ASN and provider name), the approximate city and country, your time zone and the Cloudflare data centre that answered. For IPv6 it also shows the full form and your /64 network. Your browser only asks this site's own server, which reads the answer from the request itself; no other lookup service is used and the IP is not logged or stored.",
+    howTo: [
+      "Open the page; your public IP address appears at the top.",
+      "Press Copy IP to put it on the clipboard.",
+      "Read the address type (IPv4 or IPv6), provider, approximate location and connection details below it.",
+      "Turn a VPN on or off and press Check again to see the address change.",
+    ],
+    faqs: [
+      { q: "Is this my device's IP address?", a: "No. It is the public address of your internet connection, given by your provider, your mobile operator or your VPN. Devices at home usually share one public IPv4 address behind the router." },
+      { q: "Why is the location wrong?", a: "IP locations come from databases and usually point to the city of your provider's network hub. Mobile data in particular often shows a different city." },
+      { q: "How do I know if I have IPv6?", a: "If the page shows IPv6, your network and browser reached this site over IPv6. If it shows IPv4, your connection either has no IPv6 or the browser preferred IPv4." },
+      { q: "Is my IP stored?", a: "No. The site's own server reads it from your request and sends it back to you without logging or storing it, and no third-party service is asked." },
+    ],
+  },
   'speed-test': {
     title: "Internet Speed Test — Download, Upload, Ping & Jitter, Free",
     description: "Free internet speed test: download and upload speed, ping (latency) and jitter, measured against Cloudflare's global network. Quick mode for mobile data. No ads, no logging.",
@@ -7439,6 +7456,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa perbedaan antara mode otomatis dan manual?', a: 'Mode otomatis memberi Anda tautan untuk dibagikan dan menggunakan server sinyal kecil hanya untuk menghubungkan perangkat. Mode manual tidak menggunakan server — Anda sendiri yang menyalin-tempel kode offer dan kode answer antara kedua orang.' },
       { q: 'Mengapa koneksi tidak selesai?', a: 'Koneksi peer-to-peer bersifat best-effort dan bisa gagal pada jaringan yang ketat atau korporat. Menambahkan server TURN Anda sendiri di bawah Advanced settings membuat koneksi berhasil dalam kasus tersebut.' },
       { q: 'Apakah ada batasan ukuran berkas?', a: 'Tidak ada batas tetap — karena berkas dialirkan langsung antar perangkat alih-alih melalui server, berkas besar tetap praktis selama kedua perangkat tetap terhubung.' },
+    ],
+  },
+  'my-ip': {
+    title: "Cek IP Saya — Lihat Alamat IP Publik, IPv4 / IPv6 & Provider",
+    description: "Cek alamat IP publik Anda seketika, apakah IPv4 atau IPv6, penyedia internet (ASN), dan perkiraan lokasinya. Gratis, tanpa iklan, IP tidak disimpan.",
+    intro: "Cek IP Saya menampilkan alamat IP publik yang dilihat situs web saat Anda terhubung, apakah IPv4 atau IPv6, jaringan pemiliknya (ASN dan nama provider seperti Telkom, Indosat, XL, atau Biznet), perkiraan kota dan negara, zona waktu, serta pusat data Cloudflare yang menjawab. Untuk IPv6 juga ditampilkan bentuk lengkap dan jaringan /64 Anda. Browser Anda hanya bertanya ke server situs ini sendiri (goodwebtools.com, di Cloudflare), yang membaca jawabannya dari permintaan Anda; tidak ada layanan lain yang ditanya, dan IP Anda tidak dicatat atau disimpan.",
+    howTo: [
+      "Buka halaman ini; alamat IP publik Anda langsung muncul di atas.",
+      "Tekan Salin IP untuk menyalinnya.",
+      "Lihat jenis alamat (IPv4 atau IPv6), provider, perkiraan lokasi, dan detail koneksi di bawahnya.",
+      "Nyalakan atau matikan VPN lalu tekan Cek lagi untuk melihat alamatnya berubah.",
+    ],
+    faqs: [
+      { q: "Apakah ini IP perangkat saya?", a: "Bukan. Ini alamat publik koneksi internet Anda, yang diberikan provider, operator seluler, atau VPN. Perangkat di rumah biasanya berbagi satu alamat IPv4 publik di belakang router." },
+      { q: "Kenapa lokasinya tidak tepat?", a: "Lokasi IP berasal dari database dan biasanya menunjuk kota pusat jaringan provider. Terutama di data seluler, kota yang muncul sering berbeda." },
+      { q: "Bagaimana tahu apakah saya punya IPv6?", a: "Kalau halaman menampilkan IPv6, jaringan dan browser Anda menjangkau situs ini lewat IPv6. Kalau IPv4, koneksi Anda belum punya IPv6 atau browser memilih IPv4." },
+      { q: "Apakah IP saya disimpan?", a: "Tidak. Server situs ini membacanya dari permintaan Anda lalu mengirimkannya kembali tanpa mencatat atau menyimpannya, dan tidak ada layanan pihak ketiga yang ditanya." },
     ],
   },
   'speed-test': {

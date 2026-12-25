@@ -404,6 +404,7 @@ export const objects: ObjectDef[] = [
         a('cidr-calculator', 'CIDR / subnet', 'CIDR / subnet', false),
         a('linux-terminal', 'Linux terminal', 'Terminal Linux', false),
         a('dockerfile-build', 'Build a Dockerfile', 'Build Dockerfile'),
+        a('my-ip', 'What is my IP', 'Cek IP saya', false),
         a('browser-info', 'My browser info', 'Info browser saya', false),
         a('clipboard-inspector', 'Inspect the clipboard', 'Periksa clipboard', false),
       ]),
