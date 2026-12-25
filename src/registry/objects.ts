@@ -213,6 +213,7 @@ export const objects: ObjectDef[] = [
       g('convert', 'Convert & trim', 'Konversi & potong', [
         a('audio-convert', 'Change format (MP3, WAV…)', 'Ubah format (MP3, WAV…)'),
         a('media-trim', 'Trim', 'Potong durasi'),
+        a('audio-merge', 'Join several files into one', 'Gabung beberapa berkas jadi satu'),
         a('media-info', 'See its details', 'Lihat detailnya'),
       ]),
       g('speech', 'Record & transcribe', 'Rekam & transkripsi', [

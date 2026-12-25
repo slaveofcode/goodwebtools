@@ -227,6 +227,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "video-audio-replace": { name: "Hapus atau Ganti Audio", summary: "Bisukan video atau ganti audionya dengan file lain" },
   "hls-to-mp4": { name: "HLS / TS ke MP4", summary: "Gabungkan file .ts atau stream .m3u8 menjadi satu MP4 tanpa encode ulang" },
   "video-merge": { name: "Gabung Video", summary: "Gabungkan klip video menjadi satu \u2014 tanpa turun kualitas bila formatnya sama" },
+  "audio-merge": { name: "Gabung Audio / MP3", summary: "Gabungkan berkas audio menjadi satu MP3, M4A, atau WAV dengan jeda atau crossfade" },
   "video-crop": { name: "Crop Video", summary: "Potong area video, atau ke 9:16, 1:1, dan 4:5 untuk media sosial" },
   "video-compress": { name: "Kompres Video", summary: "Kompres video ke ukuran file target (sisi klien)" },
   "media-trim": { name: "Pemotong Audio & Video", summary: "Potong bagian dari audio atau video (sisi klien)" },

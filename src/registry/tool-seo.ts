@@ -3818,6 +3818,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I join clips from different phones?", a: "Yes. They're re-encoded to one MP4 so they play together smoothly." },
     ],
   },
+  'audio-merge': {
+    title: "Merge Audio Files Online — Join MP3s With Crossfade, Free",
+    description: "Free online audio joiner: merge MP3, M4A, WAV, OGG, OPUS and FLAC files into one MP3, M4A or WAV, with a gap or crossfade. Lossless for matching MP3s. Nothing uploaded.",
+    intro: "Merge Audio Files joins songs, voice notes, podcast parts or recordings into one file, in the order you choose. Add MP3, M4A, WAV, OGG, OPUS or FLAC files, drag them into order, and choose whether they play back to back, with a few seconds of silence between them, or with a smooth crossfade. The result is an MP3 at the bitrate you pick, an M4A (AAC) or a WAV. When every file is an MP3 with the same settings and they play back to back, they are joined frame by frame, instantly and with no quality loss. Everything happens in your browser.",
+    howTo: [
+      "Drop two or more audio files onto the box (you can add more later).",
+      "Put them in order by dragging or with the arrow buttons.",
+      "Choose Back to back, Silence gap or Crossfade, and the number of seconds.",
+      "Pick MP3, M4A or WAV and a bitrate, press Merge audio, listen, then Download.",
+    ],
+    faqs: [
+      { q: "Are my audio files uploaded?", a: "No. The files are joined in your browser and never leave your device." },
+      { q: "Does merging MP3s lower the quality?", a: "Not when the MP3s share a sample rate and channel count and play back to back: their frames are copied as they are. With a gap, a crossfade, mixed formats or another output format the audio is encoded once at the bitrate you choose." },
+      { q: "How does the crossfade work?", a: "The end of each track fades out while the next one fades in over the seconds you set, so there's no hard cut. A crossfade is never longer than half of the shorter track." },
+      { q: "Which formats can I add?", a: "MP3, M4A/AAC, WAV, OGG, OPUS and FLAC. Files of different formats, sample rates or channel counts can be mixed; the result is 44.1 kHz stereo." },
+    ],
+  },
   'video-crop': {
     title: "Crop Video Online — 9:16 for TikTok, Reels & Shorts, 1:1, 4:5",
     description: "Free online video cropper: crop to any area or to 9:16 for TikTok, Reels and Shorts, 1:1 or 4:5. Uses your device's hardware encoder. Nothing uploaded.",
@@ -7944,6 +7961,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah menggabungkan menurunkan kualitas?", a: "Tidak bila klipnya berformat sama: klip disalin apa adanya. Klip campuran di-encode ulang dengan kualitas tinggi menjadi satu MP4." },
       { q: "Bagaimana jika ukuran klipnya berbeda?", a: "Hasilnya mengikuti ukuran klip pertama; klip lain disesuaikan di dalamnya dengan bingkai hitam, jadi tidak ada yang tertarik atau terpotong." },
       { q: "Bisakah menggabungkan klip dari ponsel berbeda?", a: "Bisa. Klip di-encode ulang menjadi satu MP4 agar diputar mulus bersama." },
+    ],
+  },
+  'audio-merge': {
+    title: "Gabung Audio / MP3 Online — Satukan Lagu dengan Crossfade, Gratis",
+    description: "Tool online gratis untuk menggabungkan berkas MP3, M4A, WAV, OGG, OPUS, dan FLAC menjadi satu MP3, M4A, atau WAV, dengan jeda atau crossfade. Tanpa turun kualitas untuk MP3 yang sama. Tanpa unggahan.",
+    intro: "Gabung Audio / MP3 menyatukan lagu, pesan suara, potongan podcast, atau rekaman menjadi satu berkas, dengan urutan pilihan Anda. Tambahkan berkas MP3, M4A, WAV, OGG, OPUS, atau FLAC, seret untuk mengatur urutannya, lalu pilih apakah diputar langsung bersambung, dengan jeda hening beberapa detik, atau dengan crossfade yang halus. Hasilnya MP3 dengan bitrate pilihan Anda, M4A (AAC), atau WAV. Bila semua berkas MP3 dengan pengaturan sama dan diputar bersambung, berkas digabung per frame, instan dan tanpa turun kualitas. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan dua berkas audio atau lebih di kotak (Anda bisa menambah lagi nanti).",
+      "Atur urutannya dengan menyeret atau dengan tombol panah.",
+      "Pilih Langsung bersambung, Jeda hening, atau Crossfade, dan jumlah detiknya.",
+      "Pilih MP3, M4A, atau WAV dan bitrate-nya, tekan Gabungkan audio, dengarkan, lalu Unduh.",
+    ],
+    faqs: [
+      { q: "Apakah berkas audio saya diunggah?", a: "Tidak. Berkas digabung di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Apakah menggabungkan MP3 menurunkan kualitas?", a: "Tidak bila MP3-nya memiliki sample rate dan jumlah kanal yang sama dan diputar bersambung: frame-nya disalin apa adanya. Dengan jeda, crossfade, format campuran, atau format hasil lain, audio di-encode sekali dengan bitrate pilihan Anda." },
+      { q: "Bagaimana cara kerja crossfade?", a: "Akhir setiap lagu memudar sementara lagu berikutnya muncul perlahan selama detik yang Anda atur, jadi tidak ada potongan kasar. Crossfade tidak pernah lebih panjang dari setengah lagu yang lebih pendek." },
+      { q: "Format apa saja yang bisa ditambahkan?", a: "MP3, M4A/AAC, WAV, OGG, OPUS, dan FLAC. Berkas dengan format, sample rate, atau jumlah kanal berbeda bisa dicampur; hasilnya 44,1 kHz stereo." },
     ],
   },
   'video-crop': {

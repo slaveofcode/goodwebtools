@@ -2480,6 +2480,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'audio-merge',
+    name: "Merge Audio / MP3",
+    category: 'Media',
+    route: '/tools/audio-merge',
+    keywords: ["merge audio", "merge mp3", "join mp3", "combine audio", "audio joiner", "mp3 joiner", "concatenate audio", "crossfade", "join songs", "gabung audio", "gabung mp3", "menggabungkan lagu", "satukan audio"],
+    icon: ListMusic,
+    summary: "Join audio files into one MP3, M4A or WAV with an optional gap or crossfade",
+    load: () => import('@/islands/media/AudioMerge'),
+    status: 'beta'
+  },
+  {
     id: 'video-crop',
     name: "Crop Video",
     category: 'Media',
