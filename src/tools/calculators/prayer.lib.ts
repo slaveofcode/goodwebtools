@@ -2,7 +2,9 @@
 // device from the sun's position — no network, works offline.
 // Kemenag: Subuh at sun 20° below the horizon, Isya at 18°, Ashar Shafi'i
 // (shadow = object + noon shadow), Imsak = Subuh − 10 min, and an ihtiyat
-// (safety margin) of 2 minutes: later for prayers, earlier for sunrise.
+// (safety margin) of 2 minutes: later for prayers, earlier for sunrise. The
+// published timetables also give Dzuhur a third minute, take sunrise and sunset
+// at 1° below the horizon, and round sunrise down (fitted to the 2027 tables).
 
 export type PrayerName = 'imsak' | 'subuh' | 'terbit' | 'dhuha' | 'dzuhur' | 'ashar' | 'maghrib' | 'isya';
 /** Minutes after local midnight. */
@@ -52,6 +54,9 @@ export function prayerTimes(date: Date, lat: number, lng: number, tzHours: numbe
   const ihtiyat = opts.ihtiyat ?? 2;
   const fajrAngle = opts.fajrAngle ?? 20;
   const ishaAngle = opts.ishaAngle ?? 18;
+  // Without the margin these are the plain astronomical times.
+  const official = ihtiyat > 0;
+  const horizon = official ? 1 : 0.833;
   const jd = julian(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lng / (15 * 24);
 
   // Each time is refined once with the sun's position at its own approximate moment.
@@ -75,23 +80,24 @@ export function prayerTimes(date: Date, lat: number, lng: number, tzHours: numbe
 
   const local = {
     subuh: twice(h => hourAngleTime(fajrAngle, h, true), 5),
-    terbit: twice(h => hourAngleTime(0.833, h, true), 6),
+    terbit: twice(h => hourAngleTime(horizon, h, true), 6),
     dzuhur: twice(noon, 12),
     ashar: twice(asrTime, 13),
-    maghrib: twice(h => hourAngleTime(0.833, h, false), 18),
+    maghrib: twice(h => hourAngleTime(horizon, h, false), 18),
     isya: twice(h => hourAngleTime(ishaAngle, h, false), 18),
   };
   // Clock time = solar time + time-zone offset − longitude offset.
   const toMin = (h: number) => (h + tzHours - lng / 15) * 60;
   const subuh = toMin(local.subuh) + ihtiyat;
-  const terbit = toMin(local.terbit) - ihtiyat;
+  const sunrise = toMin(local.terbit) - ihtiyat;
+  const terbit = official ? Math.floor(sunrise) : sunrise;
   return {
     imsak: subuh - 10,
     subuh,
     terbit,
     // Dhuha: when the sun is 4.5° above the horizon (a common Kemenag reference).
     dhuha: toMin(twice(h => hourAngleTime(-4.5, h, true), 7)) + ihtiyat,
-    dzuhur: toMin(local.dzuhur) + ihtiyat,
+    dzuhur: toMin(local.dzuhur) + ihtiyat + (official ? 1 : 0),
     ashar: toMin(local.ashar) + ihtiyat,
     maghrib: toMin(local.maghrib) + ihtiyat,
     isya: toMin(local.isya) + ihtiyat,

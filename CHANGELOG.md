@@ -5,6 +5,10 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Exams and school:** **CPNS SKD Practice Test** (110 original questions in 100 minutes with the 2026/2027 passing grades, or short practice per section with explanations), **SNBP Report Card Calculator** (averages, trend and school quota) and **Grade Calculator** (weighted scores and the score you need on the final).
+- **Ramadan Imsak & Iftar Times 2027:** a live countdown to imsak and iftar for any Indonesian city, with the full Ramadan timetable to print or save as PDF or CSV.
+- **For online sellers:** **Marketplace Fee & Profit Calculator** (Shopee, Tokopedia and TikTok Shop side by side, every fee editable), **Production Cost (HPP) & Selling Price Calculator** and **Label Maker** (shipping, price and name labels for thermal printers and A4 sheets).
+- **Files:** **Edit PDF** (text, images, signatures, shapes, highlights and white-out), **Searchable PDF (OCR)** (an invisible text layer on scanned pages), **GIF Editor** (compress, resize, crop, trim and change speed) and **HTML to PDF** (scripts off, selectable text).
 - **Everyday helpers:** **WhatsApp Link Generator** (wa.me link with a pre-filled message, QR code and a website button), **Random Number, Dice & Coin** (fair, unbiased results from the browser's secure random source), **Hijri ⇄ Gregorian Converter** (both ways, with Javanese pasaran and a month table), **Islamic Inheritance (Faraid) Calculator** (fixed shares, 'asabah, blocking, 'aul and radd, in rupiah, for learning) and **Gold Calculator** (value by karat, karat ⇄ purity and buyback profit, using the price you enter).
 - **PDF and media:** **Crop PDF Pages** (drag box, margins in mm or auto-crop white margins), **Compare PDFs** (word-level text diff and a visual pixel diff), **Merge Audio / MP3** (reorder, gap or crossfade, lossless when the MP3s match) and **Photo to Video (Slideshow)** (Story, square or widescreen MP4 with crossfades and background music).
 - **Network:** **What Is My IP** (your public IP, IPv4/IPv6, provider and location as Cloudflare sees it; nothing is stored), **DNS Lookup & Propagation** (all common record types, compared across Cloudflare, Google and several regions) and **SSL Certificate Checker** (expiry, issuer, names and certificate history from public Certificate Transparency logs, plus a PEM decoder).
@@ -25,6 +29,9 @@ All notable changes to GoodWebTools are documented here.
 - **Android ADB & Fastboot (beta):** run the real adb and fastboot on an Android phone, in a Linux system in your browser tab (unkernel) with the phone attached through WebUSB (desktop Chrome or Edge). Quick actions list devices, install an APK, read the phone model and reboot to the bootloader or from fastboot, with a live log. Your files and phone data never leave your device.
 - **Code Scratchpad, Run (beta):** with the Linux engine switch on, run Python (.py) and shell (.sh) files from your tabs in a Linux system in your browser tab (unkernel). All open files are available to the script, with stdout, stderr and the exit code shown and a Stop button. No internet inside, and your code never leaves your device.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
+
+### Fixed
+- **Prayer times** now match the published Kemenag timetable to within a minute; Dzuhur and Maghrib ran slightly early and sunrise slightly late.
 
 ## Website & extension — October–November 2026
 
