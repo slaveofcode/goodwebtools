@@ -16,6 +16,8 @@ import { handleReport } from './report.js';
 import { handleWisp } from './wisp-relay.js';
 import { handleOci, handleNpm } from './oci-proxy.js';
 import { handleFx } from './fx.js';
+import { handleIp } from './ip.js';
+import { handleSsl } from './ssl.js';
 
 /** Parse a single `Range: bytes=…` header into an R2 range (`{offset,length}`, `{offset}`
  *  or `{suffix}`), or null when absent/unsupported (served as a whole GET). */
@@ -104,6 +106,16 @@ export default {
     // Daily ECB reference rates for the Currency Converter (rates only, cached 6 h).
     if (url.pathname === '/api/fx') {
       return handleFx(request, env, ctx);
+    }
+
+    // What Is My IP: the visitor's IP + request.cf facts (no lookup, never stored).
+    if (url.pathname === '/api/ip') {
+      return handleIp(request);
+    }
+
+    // SSL Certificate Checker: live HTTPS check + crt.sh CT lookup for one public host.
+    if (url.pathname === '/api/ssl') {
+      return handleSsl(request, env, ctx);
     }
 
     if (url.pathname === '/api/report') {

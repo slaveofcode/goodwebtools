@@ -20,12 +20,14 @@
     { "binding": "REPORTS", "bucket_name": "goodwebtools-reports" }
   ],
 
-  // Dockerfile build relay limits (keyed by CF-Connecting-IP, IPv6 by its /64):
-  // Wisp session opens, and /oci + /pkg registry requests. Repeated under
+  // Rate limits keyed by CF-Connecting-IP (IPv6 by its /64): Dockerfile build relay
+  // Wisp session opens, /oci + /pkg registry requests, and SSL checker lookups. Repeated under
   // `staging` because named environments don't inherit bindings.
   "ratelimits": [
     { "name": "BUILD_LIMIT", "namespace_id": "1101", "simple": { "limit": 10, "period": 60 } },
-    { "name": "REGISTRY_LIMIT", "namespace_id": "1102", "simple": { "limit": 600, "period": 60 } }
+    { "name": "REGISTRY_LIMIT", "namespace_id": "1102", "simple": { "limit": 600, "period": 60 } },
+    // SSL Certificate Checker lookups (/api/ssl cache misses: one live HTTPS check + one crt.sh query).
+    { "name": "NET_LIMIT", "namespace_id": "1103", "simple": { "limit": 20, "period": 60 } }
   ],
 
   // WebRTC signaling rendezvous for the P2P tools (file transfer, video call).
@@ -87,7 +89,8 @@
       ],
       "ratelimits": [
         { "name": "BUILD_LIMIT", "namespace_id": "1201", "simple": { "limit": 10, "period": 60 } },
-        { "name": "REGISTRY_LIMIT", "namespace_id": "1202", "simple": { "limit": 600, "period": 60 } }
+        { "name": "REGISTRY_LIMIT", "namespace_id": "1202", "simple": { "limit": 600, "period": 60 } },
+        { "name": "NET_LIMIT", "namespace_id": "1203", "simple": { "limit": 20, "period": 60 } }
       ],
       "durable_objects": {
         "bindings": [
