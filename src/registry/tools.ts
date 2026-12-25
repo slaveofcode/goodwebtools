@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1123,6 +1123,28 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'waris-calculator',
+    name: "Islamic Inheritance (Faraid) Calculator",
+    category: 'Calculators',
+    route: '/tools/waris-calculator',
+    keywords: ["islamic inheritance calculator", "faraid", "faraid calculator", "mirath", "inheritance shares", "kalkulator waris", "hitung warisan", "pembagian warisan", "waris islam", "ilmu faraid", "pembagian harta warisan", "hak waris anak perempuan", "ahli waris", "aul", "radd", "khi", "kompilasi hukum islam"],
+    icon: Split,
+    summary: "Divide an estate by Islamic inheritance rules (faraid): shares, 'aul, radd and blocked heirs",
+    load: () => import('@/islands/calculators/WarisCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'gold-calculator',
+    name: "Gold Calculator (Price, Karat, Buyback)",
+    category: 'Calculators',
+    route: '/tools/gold-calculator',
+    keywords: ["gold calculator", "gold price per gram", "gold value", "karat to purity", "18k gold", "24k", "gold buyback", "antam", "kalkulator emas", "hitung harga emas", "harga emas per gram", "emas 24 karat", "emas 18k", "kadar emas", "karat emas", "buyback emas", "untung emas", "investasi emas", "zakat emas"],
+    icon: Gem,
+    summary: "Value gold by weight and karat, convert karat to purity and see buyback profit",
+    load: () => import('@/islands/calculators/GoldCalculator'),
+    status: 'beta'
+  },
+  {
     id: 'jadwal-sholat',
     name: "Prayer Times & Qibla Direction",
     category: 'Calculators',
@@ -1142,6 +1164,17 @@ export const tools: ToolDef[] = [
     icon: CalendarRange,
     summary: "2027 calendar with national holidays, cuti bersama, Javanese pasaran and Hijri dates",
     load: () => import('@/islands/calculators/KalenderIndonesia'),
+    status: 'beta'
+  },
+  {
+    id: 'hijri-converter',
+    name: "Hijri ⇄ Gregorian Converter",
+    category: 'Calculators',
+    route: '/tools/hijri-converter',
+    keywords: ["hijri converter", "hijri to gregorian", "gregorian to hijri", "islamic calendar", "hijri date today", "konversi hijriah", "kalender hijriah", "tanggal hijriah hari ini", "masehi ke hijriah", "hijriah ke masehi", "kalender islam", "tanggal islam", "pasaran", "weton", "ramadan", "muharram"],
+    icon: MoonStar,
+    summary: "Convert dates between the Hijri and Gregorian calendars, with day name and pasaran",
+    load: () => import('@/islands/calculators/HijriConverter'),
     status: 'beta'
   },
   {
@@ -1197,6 +1230,17 @@ export const tools: ToolDef[] = [
     icon: PiggyBank,
     summary: "Monthly instalment with flat or annuity interest, schedule and comparison",
     load: () => import('@/islands/calculators/LoanCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'random-generator',
+    name: "Random Number, Dice & Coin",
+    category: 'Calculators',
+    route: '/tools/random-generator',
+    keywords: ["random number generator", "rng", "random number", "dice roller", "roll dice", "d20", "d6", "coin flip", "flip a coin", "heads or tails", "angka acak", "acak angka", "nomor acak", "lempar dadu", "dadu online", "lempar koin", "angka atau gambar", "undian angka", "kocok angka"],
+    icon: Dices,
+    summary: "Fair random numbers, dice rolls (d4–d20) and coin flips with a history",
+    load: () => import('@/islands/calculators/RandomGenerator'),
     status: 'beta'
   },
   {
@@ -1520,6 +1564,17 @@ export const tools: ToolDef[] = [
     status: 'stable'
   },
   {
+    id: 'whatsapp-link',
+    name: "WhatsApp Link Generator",
+    category: 'Dev',
+    route: '/tools/whatsapp-link',
+    keywords: ["whatsapp link", "wa.me", "click to chat", "whatsapp link generator", "whatsapp qr code", "whatsapp button", "link wa", "buat link wa", "link whatsapp", "link wa otomatis", "wa me", "pesan otomatis whatsapp", "nomor wa", "tombol whatsapp", "qr code whatsapp"],
+    icon: MessageCircle,
+    summary: "Make a wa.me click-to-chat link with a pre-filled message, QR code and website button",
+    load: () => import('@/islands/dev/WhatsAppLink'),
+    status: 'beta'
+  },
+  {
     id: 'qr-read',
     name: 'QR Code Reader',
     category: 'Dev',
@@ -1705,6 +1760,28 @@ export const tools: ToolDef[] = [
     summary: 'Rotate every page of a PDF',
     load: () => import('@/islands/pdf/PdfRotate'),
     status: 'stable'
+  },
+  {
+    id: 'pdf-crop',
+    name: "Crop PDF Pages",
+    category: 'PDF',
+    route: '/tools/pdf-crop',
+    keywords: ["crop pdf", "pdf cropper", "trim pdf margins", "cut pdf page", "remove white margins", "auto crop pdf", "cropbox", "potong pdf", "crop halaman pdf", "potong margin pdf", "hapus margin putih"],
+    icon: Crop,
+    summary: "Crop PDF pages with a drag box or margins in mm, or trim white margins automatically",
+    load: () => import('@/islands/pdf/PdfCrop'),
+    status: 'beta'
+  },
+  {
+    id: 'pdf-compare',
+    name: "Compare PDFs",
+    category: 'PDF',
+    route: '/tools/pdf-compare',
+    keywords: ["compare pdf", "pdf diff", "difference between two pdfs", "pdf compare online", "compare documents", "visual diff", "text diff", "contract changes", "bandingkan pdf", "perbandingan pdf", "cek perbedaan pdf", "beda dua pdf"],
+    icon: GitCompare,
+    summary: "Compare two PDFs side by side: word-level text changes and a visual pixel diff",
+    load: () => import('@/islands/pdf/PdfCompare'),
+    status: 'beta'
   },
   {
     id: 'pdf-to-image',
@@ -2171,6 +2248,39 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'my-ip',
+    name: "What Is My IP",
+    category: 'Network',
+    route: '/tools/my-ip',
+    keywords: ["what is my ip", "my ip", "my ip address", "ip address", "public ip", "ipv4", "ipv6", "ip lookup", "asn", "isp", "cek ip", "cek ip saya", "ip saya", "alamat ip", "ip publik", "berapa ip saya"],
+    icon: MapPin,
+    summary: "See your public IP address, IPv4 or IPv6, provider (ASN) and approximate location",
+    load: () => import('@/islands/network/MyIp'),
+    status: 'beta'
+  },
+  {
+    id: 'dns-lookup',
+    name: "DNS Lookup & Propagation",
+    category: 'Network',
+    route: '/tools/dns-lookup',
+    keywords: ["dns lookup", "dns checker", "dns propagation", "check dns", "mx lookup", "txt record", "spf", "dmarc", "nslookup", "dig", "reverse dns", "ptr", "cname", "aaaa", "caa", "srv", "cek dns", "cek propagasi dns", "cek record dns", "cek mx"],
+    icon: Signpost,
+    summary: "Look up A, AAAA, MX, TXT, NS and more records and compare resolvers around the world",
+    load: () => import('@/islands/network/DnsLookup'),
+    status: 'beta'
+  },
+  {
+    id: 'ssl-checker',
+    name: "SSL Certificate Checker",
+    category: 'Network',
+    route: '/tools/ssl-checker',
+    keywords: ["ssl checker", "ssl certificate checker", "check ssl", "tls certificate", "https certificate", "certificate expiry", "ssl expiry date", "certificate transparency", "crt.sh", "pem decoder", "x509 decoder", "certificate decoder", "san", "cek ssl", "cek sertifikat ssl", "sertifikat https", "ssl kedaluwarsa"],
+    icon: LockKeyhole,
+    summary: "Check a site's SSL certificate expiry, issuer and names, its CT log history, or decode a PEM",
+    load: () => import('@/islands/network/SslChecker'),
+    status: 'beta'
+  },
+  {
     id: 'video-call',
     name: 'Video Call',
     category: 'Network',
@@ -2455,6 +2565,28 @@ export const tools: ToolDef[] = [
     icon: Combine,
     summary: "Join video clips into one \u2014 lossless when they share a format",
     load: () => import('@/islands/media/VideoMerge'),
+    status: 'beta'
+  },
+  {
+    id: 'audio-merge',
+    name: "Merge Audio / MP3",
+    category: 'Media',
+    route: '/tools/audio-merge',
+    keywords: ["merge audio", "merge mp3", "join mp3", "combine audio", "audio joiner", "mp3 joiner", "concatenate audio", "crossfade", "join songs", "gabung audio", "gabung mp3", "menggabungkan lagu", "satukan audio"],
+    icon: ListMusic,
+    summary: "Join audio files into one MP3, M4A or WAV with an optional gap or crossfade",
+    load: () => import('@/islands/media/AudioMerge'),
+    status: 'beta'
+  },
+  {
+    id: 'photo-slideshow',
+    name: "Photo to Video (Slideshow)",
+    category: 'Media',
+    route: '/tools/photo-slideshow',
+    keywords: ["photo to video", "slideshow maker", "pictures to video", "images to mp4", "photo slideshow", "reels", "tiktok", "story video", "video from photos", "foto jadi video", "bikin video dari foto", "slideshow foto", "foto ke video", "video dari foto"],
+    icon: Clapperboard,
+    summary: "Turn photos into an MP4 slideshow with crossfades and music, sized for Reels, TikTok or Stories",
+    load: () => import('@/islands/media/PhotoSlideshow'),
     status: 'beta'
   },
   {

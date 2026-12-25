@@ -7,6 +7,92 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'gold-calculator': {
+    title: "Gold Calculator — Value by Karat, Purity & Buyback Profit",
+    description: "Find what your gold is worth from today’s price per gram, for 24K, 22K, 18K, 17K and other karats. Convert karat to purity and work out buyback profit or loss per year. Free, in your browser.",
+    intro: "This gold calculator works from the price you type — today’s 24K price per gram from Antam, a gold shop or the buyback board — so it is never out of date. Get the value of any weight at any karat (24K, 22K, 18K, 17K, 16K, 10K or your own purity), convert between karat and purity percentage, and see the profit or loss when you sell gold back: total gain, the return in percent and the yearly rate. A zakat tab shows the nisab of 85 grams at your price. Your last price is remembered on your device.",
+    howTo: [
+      "Type today’s 24K gold price per gram.",
+      "On Value, enter the weight and pick the karat to see what it is worth.",
+      "On Karat ⇄ purity, convert either way and see the price per gram for each karat.",
+      "On Buyback profit, enter what you paid, when, and the buyback price to see the gain and yearly return.",
+    ],
+    faqs: [
+      { q: "How is the price of 18K gold worked out?", a: "Karat is parts of gold in 24, so 18K is 18/24 = 75% gold. Its price per gram is 75% of the 24K price. Jewellery also carries a making charge, so shops may quote more." },
+      { q: "Why is there no live gold price?", a: "Prices differ between Antam, shops and buyback boards, and change during the day. Typing the price you actually see keeps the result honest. The last price you typed is remembered." },
+      { q: "Why did I lose money on gold I bought recently?", a: "The buyback price is lower than the selling price on the same day. That spread means gold usually needs some time to rise before you make a profit." },
+      { q: "What is the nisab for zakat on gold?", a: "85 grams of gold kept for a lunar year. The zakat tab shows its value at your price, and the zakat calculator covers other wealth." },
+    ],
+  },
+  'waris-calculator': {
+    title: "Islamic Inheritance Calculator (Faraid) — Shares in Rupiah",
+    description: "Work out each heir’s share of an estate under Islamic law (faraid, Syafi’i): spouse, children, parents, grandparents and siblings, with ‘aul, radd and blocked heirs explained. Free, private, in your browser.",
+    intro: "This faraid calculator divides an estate the way Islamic inheritance law does, following the Syafi’i school used in Indonesia. Funeral costs and debts come off first, then the bequest (wasiat, at most one third). You choose the heirs — husband or up to four wives, sons and daughters, a son’s children, father and mother, grandparents and full, paternal or maternal brothers and sisters — and see every heir’s fraction and rupiah amount with a plain reason: the Qur’anic fixed shares, ‘asabah (the residue), who is blocked, and when ‘aul or radd applies. Classic cases such as al-‘Umariyyatain, al-Musytarakah and al-Akdariyyah are handled. It is an estimate for learning; disputes belong with a scholar or the Pengadilan Agama.",
+    howTo: [
+      "Enter the estate, funeral costs, debts and any bequest.",
+      "Say whether the deceased was a man or a woman, then add the heirs left behind.",
+      "Read each heir’s share as a fraction, a percentage and in rupiah, with the rule behind it.",
+      "Check the list of heirs who receive nothing and why.",
+    ],
+    faqs: [
+      { q: "Which school of law does it follow?", a: "The Sunni majority as taught in the Syafi’i school, which Indonesian courts mostly follow through the Kompilasi Hukum Islam. Where KHI differs (for example substitute heirs, Article 185) the classical rule is used and a court should be consulted." },
+      { q: "Why does a son get twice a daughter?", a: "That is the rule of an-Nisa’ 4:11 for children who inherit together as ‘asabah. The same 2:1 split applies to brothers and sisters inheriting together." },
+      { q: "What are ‘aul and radd?", a: "‘Aul happens when the fixed shares add up to more than the whole estate: every share is reduced in proportion. Radd is the opposite: when something is left and there is no residuary heir, it goes back to the heirs in proportion to their shares, but not to the husband or wife while others inherit." },
+      { q: "How much can a bequest (wasiat) be?", a: "At most one third of the estate after funeral costs and debts, and not to someone who already inherits. The calculator caps it at one third." },
+      { q: "Is this a legal ruling?", a: "No. It is an estimate for learning. For a binding division, especially in a dispute, ask a scholar or apply to the Pengadilan Agama." },
+    ],
+  },
+  'hijri-converter': {
+    title: "Hijri to Gregorian Date Converter (and Back)",
+    description: "Convert a Gregorian date to the Hijri (Islamic) calendar or a Hijri date to Gregorian. See today’s Hijri date, the day name, Javanese pasaran and a whole Hijri month. Free, in your browser.",
+    intro: "This converter turns a Gregorian (Masehi) date into its Hijri date and back again. It shows today’s Hijri date, the weekday and the Javanese pasaran (Legi, Pahing, Pon, Wage, Kliwon), and a table of every day in the Hijri month so you can see when Ramadan or Zulhijah begins and ends. It uses the arithmetic (tabular) Islamic calendar — the same as our Indonesian Calendar — so both tools agree. Official dates in Indonesia are set by Kemenag’s sidang isbat and can differ by a day.",
+    howTo: [
+      "Choose Gregorian → Hijri or Hijri → Gregorian.",
+      "Pick the Gregorian date, or type the Hijri day, month and year.",
+      "Read the converted date, the day name and the pasaran.",
+      "Scroll the month table, or step to the previous or next Hijri month.",
+    ],
+    faqs: [
+      { q: "Which Hijri calendar is used?", a: "The arithmetic (tabular, “islamic-civil”) calendar: a 30-year cycle with 11 leap years, months of 30 and 29 days. It is predictable and matches what most software computes." },
+      { q: "Why can the date differ from the official one?", a: "In Indonesia the start of Ramadan, Idulfitri and Iduladha is decided by the Ministry of Religious Affairs (Kemenag) at the sidang isbat after the new moon is sighted. That can be a day earlier or later than a calculation." },
+      { q: "What is the pasaran?", a: "The five-day Javanese market week (Legi, Pahing, Pon, Wage, Kliwon). Together with the weekday it makes the weton, such as Jumat Legi." },
+      { q: "Is anything uploaded?", a: "No. All conversions happen in your browser." },
+    ],
+  },
+  'random-generator': {
+    title: "Random Number Generator, Dice Roller & Coin Flip",
+    description: "Generate random numbers in any range (with or without repeats), roll 1–10 dice from d4 to d20, or flip up to 100 coins. Fair, cryptographic randomness in your browser.",
+    intro: "Need a random number for a giveaway, a dice roll for a board game or a quick coin toss? Pick numbers from any range — one or many, with no repeats and sorted if you like — roll up to ten d4, d6, d8, d10, d12 or d20 dice and see the total, or flip up to 100 coins and count heads and tails. Results come from your browser’s cryptographic random source with rejection sampling, so no number is more likely than another. Your last ten results stay in a short history.",
+    howTo: [
+      "Choose Numbers, Dice or Coin flip.",
+      "Set the range and how many numbers, or the number and kind of dice, or the number of coins.",
+      "Press Generate, Roll or Flip.",
+      "Read the result; the last ten results are listed below.",
+    ],
+    faqs: [
+      { q: "Is it really random?", a: "It uses crypto.getRandomValues, the browser’s cryptographic random generator, and rejection sampling, which throws away the few raw values that would make low numbers slightly more likely. Every number in the range has exactly the same chance." },
+      { q: "Can I draw numbers without repeats?", a: "Yes. Tick “No repeats” for a lottery-style draw. You cannot ask for more numbers than the range holds." },
+      { q: "Which dice can I roll?", a: "One to ten dice of 4, 6, 8, 10, 12 or 20 sides. The total is added up for you." },
+      { q: "Is the animation required?", a: "No. If your device asks for reduced motion, results appear without animation." },
+    ],
+  },
+  'whatsapp-link': {
+    title: "WhatsApp Link Generator — wa.me Link, QR Code & Button",
+    description: "Create a wa.me click-to-chat WhatsApp link for any number, with a pre-filled message. Get a QR code and an HTML button for your website. Free, no sign-up, in your browser.",
+    intro: "This WhatsApp link generator turns your phone number into a wa.me click-to-chat link. Type the number the way you normally write it — 0812-3456-7890, +62 812 3456 7890 or with another country code — and it is cleaned up into the international format WhatsApp needs. Add a message that is already typed when the chat opens, then copy the link, open it, download a QR code for posters and menus, or paste a ready-made button on your website. Everything happens in your browser.",
+    howTo: [
+      "Pick the country code (Indonesia +62 is the default) and type the WhatsApp number.",
+      "Optionally write the message that should be typed in when the chat opens.",
+      "Copy the link or open it to test it.",
+      "Download the QR code or copy the HTML button for your website.",
+    ],
+    faqs: [
+      { q: "How do I write an Indonesian number?", a: "Any way you like: 0812…, 812…, 62812… or +62 812… all become 62812…, the format wa.me needs. Spaces, dots, dashes and brackets are removed." },
+      { q: "Can I use emoji and new lines in the message?", a: "Yes. The message is URL-encoded, so emoji, line breaks, & and question marks arrive exactly as you typed them." },
+      { q: "Does the number need WhatsApp?", a: "Yes. The link opens a chat with that number only if it is registered on WhatsApp or WhatsApp Business." },
+      { q: "Is my number sent anywhere?", a: "No. The link, QR code and button are made in your browser." },
+    ],
+  },
   'pdf-to-docx': {
     title: 'Free PDF to Word Converter — PDF to DOCX Online',
     description: 'Convert a PDF to an editable Word (.docx) document in your browser — with OCR for scanned pages. 100% private; nothing is uploaded.',
@@ -2691,6 +2777,40 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does the tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps rotating PDFs with no internet connection.' },
     ],
   },
+  'pdf-crop': {
+    title: "Crop PDF Pages Online — Trim Margins, Free & Private",
+    description: "Free online tool to crop PDF pages: drag a box or type margins in mm, apply to one, all, odd or even pages, or trim white margins automatically. Nothing uploaded.",
+    intro: "Crop PDF Pages cuts the white edges, scanner borders or unwanted parts off the pages of a PDF. Drag the crop box on the page preview, or type each margin in millimetres, then apply it to the page you are on, every page, or only odd or even pages (handy for scanned books). Auto-crop finds the white margins for you. By default the cut part is only hidden (the PDF's CropBox); tick Really cut to remove it for every viewer and printer. Everything happens in your browser.",
+    howTo: [
+      "Drop a PDF onto the box, or click to choose one.",
+      "Pick a page from the thumbnails and drag the box or its handles, or type the margins in mm.",
+      "Choose This page, All pages, Odd pages or Even pages and press Apply crop — or press Auto-crop white margins.",
+      "Press Crop PDF, check the preview, then download.",
+    ],
+    faqs: [
+      { q: "Is my PDF uploaded?", a: "No. The pages are cropped in your browser and the file never leaves your device." },
+      { q: "Is the cut part really gone?", a: "By default the crop only hides it, as most PDF tools do, so it can be restored later in a PDF editor. Tick “Really cut the pages” to also shrink the MediaBox so the part is gone for every viewer and printer." },
+      { q: "Can I crop odd and even pages differently?", a: "Yes. Set the box for an odd page and apply it to Odd pages, then do the same for an even page with Even pages — useful for scanned books with a wider inner margin." },
+      { q: "Does cropping lower the quality?", a: "No. The text and images are not re-rendered; only the visible page area changes, so the text stays selectable." },
+    ],
+  },
+  'pdf-compare': {
+    title: "Compare PDFs Online — Find Text & Visual Differences, Free",
+    description: "Free online tool to compare two PDFs: word-by-word text changes page by page, and a visual pixel diff with slider and onion skin. In your browser — nothing uploaded.",
+    intro: "Compare PDFs shows what changed between two versions of a document, such as a contract, a quote or a thesis draft. The text of every page is compared word by word, with removed words in red and added words in green, and a summary lists the pages that differ. The visual mode renders the same page of both PDFs and paints every changed pixel red, or lets you slide or fade between them to spot layout and image changes. PDFs with different page counts are handled, and you can download the differences as a text report. Everything happens in your browser.",
+    howTo: [
+      "Drop the original PDF in the first box and the new version in the second.",
+      "Read the summary of changed pages and the word-by-word differences.",
+      "Switch to Visual differences to see changed areas in red, or use the slider and onion skin.",
+      "Download the report if you want to keep or share the list of changes.",
+    ],
+    faqs: [
+      { q: "Are my PDFs uploaded?", a: "No. Both files are read and compared in your browser and never leave your device." },
+      { q: "Can it compare scanned PDFs?", a: "The visual mode can, since it compares the pages as pictures. The text mode needs PDFs with real text; a scan without OCR has no text to compare." },
+      { q: "What if the PDFs have a different number of pages?", a: "Pages are compared in order, and pages that exist in only one PDF are marked as only in the first or only in the second." },
+      { q: "Why does the visual mode show changes when the text is the same?", a: "Fonts, spacing, images or colours may differ even when the words are the same. Use the slider or onion skin to see what moved." },
+    ],
+  },
   'pdf-to-image': {
     title: 'Free PDF to Image Tool — PDF to PNG & JPG',
     description: 'A free PDF to image tool that renders every PDF page to a PNG or JPG. Converts in your browser with nothing uploaded, and downloads all pages as a ZIP.',
@@ -3347,6 +3467,57 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is there a file size limit?', a: 'There\'s no fixed cap — because the file streams directly between devices rather than through a server, large files are practical as long as both devices stay connected.' },
     ],
   },
+  'my-ip': {
+    title: "What Is My IP Address? — IPv4 / IPv6, ISP & Location",
+    description: "See your public IP address instantly, whether you are on IPv4 or IPv6, your internet provider (ASN) and approximate location. Free, no ads, the IP is never stored.",
+    intro: "What Is My IP shows the public IP address websites see when you connect, whether it is IPv4 or IPv6, the network it belongs to (ASN and provider name), the approximate city and country, your time zone and the Cloudflare data centre that answered. For IPv6 it also shows the full form and your /64 network. Your browser only asks this site's own server, which reads the answer from the request itself; no other lookup service is used and the IP is not logged or stored.",
+    howTo: [
+      "Open the page; your public IP address appears at the top.",
+      "Press Copy IP to put it on the clipboard.",
+      "Read the address type (IPv4 or IPv6), provider, approximate location and connection details below it.",
+      "Turn a VPN on or off and press Check again to see the address change.",
+    ],
+    faqs: [
+      { q: "Is this my device's IP address?", a: "No. It is the public address of your internet connection, given by your provider, your mobile operator or your VPN. Devices at home usually share one public IPv4 address behind the router." },
+      { q: "Why is the location wrong?", a: "IP locations come from databases and usually point to the city of your provider's network hub. Mobile data in particular often shows a different city." },
+      { q: "How do I know if I have IPv6?", a: "If the page shows IPv6, your network and browser reached this site over IPv6. If it shows IPv4, your connection either has no IPv6 or the browser preferred IPv4." },
+      { q: "Is my IP stored?", a: "No. The site's own server reads it from your request and sends it back to you without logging or storing it, and no third-party service is asked." },
+    ],
+  },
+  'dns-lookup': {
+    title: "DNS Lookup & Propagation Checker — A, MX, TXT, NS, CNAME",
+    description: "Free DNS lookup and propagation checker: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV and reverse DNS (PTR), with TTLs, compared across Cloudflare, Google and several regions.",
+    intro: "DNS Lookup & Propagation looks up the records of any domain, A, AAAA, CNAME, MX, TXT (SPF, DKIM, DMARC), NS, SOA, CAA and SRV, and shows each record's TTL. The propagation table asks Cloudflare 1.1.1.1, Google 8.8.8.8 and Google as seen from Indonesia, Singapore, Japan, Australia, Germany and the United States, then marks which answers match, so you can see whether a change has spread. Type an IP address to get its reverse DNS (PTR) name. Your browser asks the two resolvers directly over encrypted DNS-over-HTTPS; this site's server is not involved.",
+    howTo: [
+      "Type a domain (for example example.com or _dmarc.example.com) or an IP address.",
+      "Choose the record type: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA or SRV.",
+      "Press Look up to see the records and their TTLs from Cloudflare.",
+      "Read the Propagation table: each resolver and region is marked Same or Different.",
+    ],
+    faqs: [
+      { q: "How long does DNS propagation take?", a: "Resolvers keep an answer for its TTL. After you change a record, resolvers that cached the old one keep returning it until that TTL runs out, from a few minutes to 48 hours for long TTLs." },
+      { q: "Why do the regions show different IP addresses?", a: "Sites behind a CDN or geo DNS give each region the nearest server, so different answers are normal for them. For a plain record that you just changed, a different answer means the old value is still cached." },
+      { q: "How do I check SPF or DMARC?", a: "Choose TXT. SPF is on the domain itself (v=spf1 ...); DMARC is on _dmarc.yourdomain; DKIM is on selector._domainkey.yourdomain." },
+      { q: "What is sent, and where?", a: "Only the name you look up, straight from your browser to Cloudflare (cloudflare-dns.com) and Google (dns.google) over HTTPS. This site's server sees nothing and nothing is stored." },
+    ],
+  },
+  'ssl-checker': {
+    title: "SSL Certificate Checker — Expiry Date, Issuer, SANs & CT History",
+    description: "Check any website's SSL/TLS certificate: days until expiry, issuer, the names it covers, a live HTTPS check and its Certificate Transparency history. Also decodes pasted PEM certificates in your browser.",
+    intro: "SSL Certificate Checker tells you when a website's certificate expires, who issued it (Let's Encrypt, DigiCert, Sectigo, Google Trust Services…), which names (SANs) it covers and whether the domain you checked is one of them. It warns when a certificate has expired, expires within 30 days or does not cover the name. A live check confirms the site answers over HTTPS, and the history table lists the certificates logged for the name in public Certificate Transparency logs (via crt.sh). You can also paste a PEM certificate to read its subject, issuer, validity, SANs, key type, signature and SHA-256 fingerprint; that part runs entirely in your browser.",
+    howTo: [
+      "Type a domain name such as example.com (a full URL works too) and press Check.",
+      "Read the live HTTPS result and the days left on the certificate in use.",
+      "Check the warnings, the issuer and the list of names the certificate covers.",
+      "Scroll to the history for earlier certificates, or switch to Decode a certificate and paste a PEM.",
+    ],
+    faqs: [
+      { q: "Where does the certificate information come from?", a: "From Certificate Transparency logs, the public record every trusted certificate authority must publish to, searched through crt.sh. The certificate in use is the newest one valid now that covers the name." },
+      { q: "What does \"temporarily unavailable\" mean?", a: "crt.sh is a free public service and is sometimes slow or down. The live HTTPS check still runs; try again a minute later for the certificate details." },
+      { q: "Why is my wildcard certificate missing?", a: "Only certificates logged for the exact name are listed. A *.example.com certificate is logged under example.com, so check that name too." },
+      { q: "What is sent, and where?", a: "Only the domain name, to this site's server (goodwebtools.com on Cloudflare), which opens https://domain/ once and asks crt.sh. Answers are cached for an hour per domain without your IP. Pasted PEM certificates never leave your browser." },
+    ],
+  },
   'speed-test': {
     title: "Internet Speed Test — Download, Upload, Ping & Jitter, Free",
     description: "Free internet speed test: download and upload speed, ping (latency) and jitter, measured against Cloudflare's global network. Quick mode for mobile data. No ads, no logging.",
@@ -3784,6 +3955,40 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I join clips from different phones?", a: "Yes. They're re-encoded to one MP4 so they play together smoothly." },
     ],
   },
+  'audio-merge': {
+    title: "Merge Audio Files Online — Join MP3s With Crossfade, Free",
+    description: "Free online audio joiner: merge MP3, M4A, WAV, OGG, OPUS and FLAC files into one MP3, M4A or WAV, with a gap or crossfade. Lossless for matching MP3s. Nothing uploaded.",
+    intro: "Merge Audio Files joins songs, voice notes, podcast parts or recordings into one file, in the order you choose. Add MP3, M4A, WAV, OGG, OPUS or FLAC files, drag them into order, and choose whether they play back to back, with a few seconds of silence between them, or with a smooth crossfade. The result is an MP3 at the bitrate you pick, an M4A (AAC) or a WAV. When every file is an MP3 with the same settings and they play back to back, they are joined frame by frame, instantly and with no quality loss. Everything happens in your browser.",
+    howTo: [
+      "Drop two or more audio files onto the box (you can add more later).",
+      "Put them in order by dragging or with the arrow buttons.",
+      "Choose Back to back, Silence gap or Crossfade, and the number of seconds.",
+      "Pick MP3, M4A or WAV and a bitrate, press Merge audio, listen, then Download.",
+    ],
+    faqs: [
+      { q: "Are my audio files uploaded?", a: "No. The files are joined in your browser and never leave your device." },
+      { q: "Does merging MP3s lower the quality?", a: "Not when the MP3s share a sample rate and channel count and play back to back: their frames are copied as they are. With a gap, a crossfade, mixed formats or another output format the audio is encoded once at the bitrate you choose." },
+      { q: "How does the crossfade work?", a: "The end of each track fades out while the next one fades in over the seconds you set, so there's no hard cut. A crossfade is never longer than half of the shorter track." },
+      { q: "Which formats can I add?", a: "MP3, M4A/AAC, WAV, OGG, OPUS and FLAC. Files of different formats, sample rates or channel counts can be mixed; the result is 44.1 kHz stereo." },
+    ],
+  },
+  'photo-slideshow': {
+    title: "Photo to Video Slideshow Maker — MP4 for Reels & TikTok, Free",
+    description: "Free online slideshow maker: turn photos into an MP4 video with crossfades and background music, in 1080×1920 for Reels, TikTok and Stories, square or landscape. Nothing uploaded.",
+    intro: "Photo to Video turns your photos into an MP4 slideshow, ready for Instagram Reels, TikTok, Stories, YouTube Shorts or WhatsApp. Put the photos in order, choose how long each one shows (3 seconds by default), and pick a crossfade or a straight cut. Photos are fitted whole over a blurred copy of themselves, or fill the frame, in 1080×1920 (vertical), 1080×1080 (square) or 1920×1080 (landscape). Add a song and it is trimmed to the video's length and faded out at the end. The video is H.264 with AAC sound, made with your device's own encoder when the browser supports it. Everything happens in your browser.",
+    howTo: [
+      "Drop your photos onto the box, then drag them or use the arrows to put them in order.",
+      "Set the seconds for each photo, or one value for all.",
+      "Pick a transition, a fit (whole photo or fill) and the video size.",
+      "Optionally add background music, press Make video, watch the preview, then Download MP4.",
+    ],
+    faqs: [
+      { q: "Are my photos uploaded?", a: "No. The video is made in your browser and your photos never leave your device." },
+      { q: "Which size should I pick for Reels or TikTok?", a: "1080×1920 (Story / Reels / TikTok). Use 1080×1080 for a square feed post and 1920×1080 for YouTube or a TV." },
+      { q: "What happens to photos that don't match the video's shape?", a: "With “Whole photo, blurred background” the whole photo is shown over a blurred, darkened copy of itself, so nothing is cut off. With “Fill the frame” the photo is enlarged to fill the frame and the edges are cropped." },
+      { q: "What if my song is longer or shorter than the video?", a: "A longer song is cut to the video's length and fades out over the last two seconds. A shorter song repeats until the video ends." },
+    ],
+  },
   'video-crop': {
     title: "Crop Video Online — 9:16 for TikTok, Reels & Shorts, 1:1, 4:5",
     description: "Free online video cropper: crop to any area or to 9:16 for TikTok, Reels and Shorts, 1:1 or 4:5. Uses your device's hardware encoder. Nothing uploaded.",
@@ -4100,6 +4305,92 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'gold-calculator': {
+    title: "Kalkulator Emas — Nilai per Karat, Kadar & Untung Buyback",
+    description: "Hitung nilai emas Anda dari harga per gram hari ini, untuk 24K, 22K, 18K, 17K, dan karat lain. Ubah karat ke kadar dan hitung untung atau rugi buyback per tahun. Gratis, di browser Anda.",
+    intro: "Kalkulator emas ini memakai harga yang Anda ketik — harga 24K per gram hari ini dari Antam, toko emas, atau papan buyback — jadi tidak pernah ketinggalan. Hitung nilai berat berapa pun di karat apa pun (24K, 22K, 18K, 17K, 16K, 10K, atau kadar sendiri), ubah karat ke persentase kadar dan sebaliknya, dan lihat untung atau rugi saat emas dijual kembali: total keuntungan, imbal hasil dalam persen, dan rata-rata per tahun. Tab zakat menampilkan nisab 85 gram dengan harga Anda. Harga terakhir diingat di perangkat Anda.",
+    howTo: [
+      "Ketik harga emas 24K per gram hari ini.",
+      "Di Nilai emas, isi berat dan pilih karat untuk melihat nilainya.",
+      "Di Karat ⇄ kadar, ubah ke dua arah dan lihat harga per gram setiap karat.",
+      "Di Untung buyback, isi harga beli, tanggal beli, dan harga buyback untuk melihat untung dan imbal hasil per tahun.",
+    ],
+    faqs: [
+      { q: "Bagaimana menghitung harga emas 18K?", a: "Karat adalah bagian emas dari 24, jadi 18K berarti 18/24 = 75% emas. Harga per gramnya 75% dari harga 24K. Perhiasan juga dikenai ongkos bikin, jadi harga toko bisa lebih tinggi." },
+      { q: "Mengapa tidak ada harga emas otomatis?", a: "Harga Antam, toko, dan buyback berbeda-beda dan berubah dalam sehari. Mengetik harga yang benar-benar Anda lihat membuat hasilnya jujur. Harga terakhir yang Anda ketik diingat." },
+      { q: "Mengapa emas yang baru dibeli malah rugi?", a: "Harga buyback lebih rendah daripada harga jual di hari yang sama. Selisih (spread) itu membuat emas biasanya perlu waktu untuk naik sebelum untung." },
+      { q: "Berapa nisab zakat emas?", a: "85 gram emas yang tersimpan selama satu tahun hijriah. Tab zakat menampilkan nilainya dengan harga Anda, dan kalkulator zakat mencakup harta lainnya." },
+    ],
+  },
+  'waris-calculator': {
+    title: "Kalkulator Waris Islam (Faraid) — Pembagian dalam Rupiah",
+    description: "Hitung bagian setiap ahli waris menurut hukum waris Islam (faraid, mazhab Syafi’i): suami/istri, anak, orang tua, kakek-nenek, dan saudara, lengkap dengan ‘aul, radd, dan ahli waris yang terhalang. Gratis, privat, di browser Anda.",
+    intro: "Kalkulator faraid ini membagi harta warisan sesuai hukum waris Islam mazhab Syafi’i yang dipakai di Indonesia. Biaya pengurusan jenazah dan utang dibayar lebih dulu, lalu wasiat (paling banyak sepertiga). Pilih ahli warisnya — suami atau hingga empat istri, anak laki-laki dan perempuan, cucu dari anak laki-laki, ayah dan ibu, kakek-nenek, serta saudara kandung, seayah, atau seibu — dan lihat pecahan serta jumlah rupiah setiap ahli waris dengan alasan yang mudah dipahami: bagian tetap dalam Al-Qur’an, ‘asabah (sisa), siapa yang terhalang (mahjub), dan kapan berlaku ‘aul atau radd. Kasus khusus seperti al-‘Umariyyatain, al-Musytarakah, dan al-Akdariyyah juga dihitung. Ini perkiraan untuk belajar; sengketa sebaiknya dibawa ke ulama atau Pengadilan Agama.",
+    howTo: [
+      "Masukkan nilai harta, biaya jenazah, utang, dan wasiat bila ada.",
+      "Pilih apakah pewaris laki-laki atau perempuan, lalu tambahkan ahli waris yang ditinggalkan.",
+      "Lihat bagian setiap ahli waris dalam pecahan, persen, dan rupiah beserta dasar hukumnya.",
+      "Periksa daftar ahli waris yang tidak mendapat bagian dan alasannya.",
+    ],
+    faqs: [
+      { q: "Mazhab apa yang dipakai?", a: "Pendapat jumhur Ahlussunnah sebagaimana diajarkan mazhab Syafi’i, yang umumnya diikuti pengadilan di Indonesia melalui Kompilasi Hukum Islam. Bila KHI berbeda (misalnya ahli waris pengganti, Pasal 185), dipakai ketentuan klasik dan sebaiknya berkonsultasi ke pengadilan." },
+      { q: "Mengapa anak laki-laki mendapat dua kali bagian anak perempuan?", a: "Itu ketentuan an-Nisa’ 4:11 untuk anak-anak yang mewarisi bersama sebagai ‘asabah. Pembagian 2:1 yang sama berlaku untuk saudara laki-laki dan perempuan yang mewarisi bersama." },
+      { q: "Apa itu ‘aul dan radd?", a: "‘Aul terjadi bila jumlah bagian tetap melebihi seluruh harta: setiap bagian dikurangi secara proporsional. Radd sebaliknya: bila ada sisa dan tidak ada ‘asabah, sisa dikembalikan kepada ahli waris sebanding bagiannya, tetapi tidak kepada suami/istri selama ada ahli waris lain." },
+      { q: "Berapa batas wasiat?", a: "Paling banyak sepertiga harta setelah biaya jenazah dan utang, dan tidak untuk orang yang sudah menjadi ahli waris. Kalkulator membatasinya sepertiga." },
+      { q: "Apakah ini putusan hukum?", a: "Bukan. Ini perkiraan untuk belajar. Untuk pembagian yang mengikat, terutama bila ada sengketa, tanyakan kepada ulama atau ajukan ke Pengadilan Agama." },
+    ],
+  },
+  'hijri-converter': {
+    title: "Konversi Tanggal Hijriah ke Masehi (dan Sebaliknya)",
+    description: "Ubah tanggal Masehi ke kalender Hijriah atau tanggal Hijriah ke Masehi. Lihat tanggal Hijriah hari ini, nama hari, pasaran Jawa, dan tabel satu bulan Hijriah. Gratis, di browser Anda.",
+    intro: "Konverter ini mengubah tanggal Masehi menjadi tanggal Hijriah dan sebaliknya. Tersedia tanggal Hijriah hari ini, nama hari dan pasaran Jawa (Legi, Pahing, Pon, Wage, Kliwon), serta tabel setiap hari dalam satu bulan Hijriah sehingga Anda bisa melihat kapan Ramadan atau Zulhijah mulai dan berakhir. Perhitungannya memakai kalender Hijriah aritmetika (tabular) — sama dengan Kalender Indonesia kami — jadi keduanya selalu sama. Tanggal resmi di Indonesia ditetapkan lewat sidang isbat Kemenag dan bisa berbeda satu hari.",
+    howTo: [
+      "Pilih Masehi → Hijriah atau Hijriah → Masehi.",
+      "Pilih tanggal Masehi, atau ketik tanggal, bulan, dan tahun Hijriah.",
+      "Lihat tanggal hasil konversi, nama hari, dan pasarannya.",
+      "Gulir tabel bulan, atau pindah ke bulan Hijriah sebelum dan sesudahnya.",
+    ],
+    faqs: [
+      { q: "Kalender Hijriah apa yang dipakai?", a: "Kalender aritmetika (tabular, “islamic-civil”): siklus 30 tahun dengan 11 tahun kabisat, bulan berumur 30 dan 29 hari. Hasilnya bisa diperkirakan dan sama dengan perhitungan kebanyakan perangkat lunak." },
+      { q: "Mengapa bisa berbeda dengan tanggal resmi?", a: "Di Indonesia, awal Ramadan, Idulfitri, dan Iduladha ditetapkan Kementerian Agama (Kemenag) dalam sidang isbat setelah rukyatul hilal. Hasilnya bisa sehari lebih awal atau lebih lambat dari perhitungan." },
+      { q: "Apa itu pasaran?", a: "Pekan pasar Jawa lima hari (Legi, Pahing, Pon, Wage, Kliwon). Bersama nama hari, pasaran membentuk weton, misalnya Jumat Legi." },
+      { q: "Apakah ada yang diunggah?", a: "Tidak. Semua konversi berlangsung di browser Anda." },
+    ],
+  },
+  'random-generator': {
+    title: "Angka Acak, Lempar Dadu & Lempar Koin Online",
+    description: "Buat angka acak di rentang apa pun (boleh tanpa angka kembar), lempar 1–10 dadu dari d4 sampai d20, atau lempar hingga 100 koin. Acak yang adil dan kriptografis, di browser Anda.",
+    intro: "Perlu angka acak untuk giveaway atau undian, lempar dadu untuk permainan papan, atau sekadar lempar koin angka atau gambar? Pilih angka dari rentang mana pun — satu atau banyak, tanpa angka kembar dan diurutkan bila mau — lempar hingga sepuluh dadu d4, d6, d8, d10, d12, atau d20 dan lihat totalnya, atau lempar hingga 100 koin dan hitung berapa gambar dan angka. Hasilnya dari sumber acak kriptografis browser dengan rejection sampling, jadi tidak ada angka yang lebih sering muncul. Sepuluh hasil terakhir tersimpan di riwayat.",
+    howTo: [
+      "Pilih Angka, Dadu, atau Lempar koin.",
+      "Atur rentang dan jumlah angka, atau jumlah dan jenis dadu, atau jumlah koin.",
+      "Tekan Acak atau Lempar.",
+      "Lihat hasilnya; sepuluh hasil terakhir tercantum di bawah.",
+    ],
+    faqs: [
+      { q: "Apakah benar-benar acak?", a: "Ya. Memakai crypto.getRandomValues, pembangkit acak kriptografis di browser, dan rejection sampling yang membuang sedikit nilai mentah yang bisa membuat angka kecil sedikit lebih sering muncul. Setiap angka di rentang itu punya peluang yang sama persis." },
+      { q: "Bisakah mengundi angka tanpa kembar?", a: "Bisa. Centang “Tanpa angka kembar” untuk undian seperti lotre. Jumlah angka tidak boleh melebihi isi rentangnya." },
+      { q: "Dadu apa saja yang bisa dilempar?", a: "Satu sampai sepuluh dadu bersisi 4, 6, 8, 10, 12, atau 20. Totalnya langsung dijumlahkan." },
+      { q: "Apakah animasinya wajib?", a: "Tidak. Bila perangkat Anda meminta gerakan dikurangi, hasil muncul tanpa animasi." },
+    ],
+  },
+  'whatsapp-link': {
+    title: "Buat Link WhatsApp — Link wa.me, Kode QR & Tombol",
+    description: "Buat link chat WhatsApp wa.me untuk nomor apa pun, lengkap dengan pesan otomatis. Dapatkan kode QR dan tombol HTML untuk situs Anda. Gratis, tanpa daftar, di browser Anda.",
+    intro: "Pembuat link WhatsApp ini mengubah nomor HP Anda menjadi link chat wa.me. Ketik nomor seperti biasa — 0812-3456-7890, +62 812 3456 7890, atau dengan kode negara lain — dan nomornya dirapikan ke format internasional yang dibutuhkan WhatsApp. Tambahkan pesan yang langsung terisi saat chat dibuka, lalu salin linknya, buka untuk mencoba, unduh kode QR untuk poster atau menu, atau pasang tombol siap pakai di situs Anda. Semuanya berjalan di browser Anda.",
+    howTo: [
+      "Pilih kode negara (Indonesia +62 sudah terpilih) dan ketik nomor WhatsApp.",
+      "Bila perlu, tulis pesan yang otomatis terisi saat chat dibuka.",
+      "Salin link atau buka untuk mencobanya.",
+      "Unduh kode QR atau salin tombol HTML untuk situs Anda.",
+    ],
+    faqs: [
+      { q: "Bagaimana menulis nomor Indonesia?", a: "Bebas: 0812…, 812…, 62812…, atau +62 812… semuanya menjadi 62812…, format yang dibutuhkan wa.me. Spasi, titik, tanda hubung, dan kurung dihapus." },
+      { q: "Apakah pesan bisa memakai emoji dan baris baru?", a: "Bisa. Pesan di-encode untuk URL, jadi emoji, baris baru, tanda & dan tanda tanya sampai persis seperti yang Anda ketik." },
+      { q: "Apakah nomornya harus punya WhatsApp?", a: "Ya. Link hanya membuka chat bila nomor itu terdaftar di WhatsApp atau WhatsApp Business." },
+      { q: "Apakah nomor saya dikirim ke server?", a: "Tidak. Link, kode QR, dan tombolnya dibuat di browser Anda." },
+    ],
+  },
   'pdf-to-docx': {
     title: 'Konverter PDF ke Word Gratis — PDF ke DOCX Online',
     description: 'Konversi PDF menjadi dokumen Word (.docx) yang dapat diedit di browser Anda — dengan OCR untuk halaman hasil pindaian. 100% privat; tidak ada yang diunggah.',
@@ -6785,6 +7076,40 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah tool ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat ia terus memutar PDF tanpa koneksi internet.' },
     ],
   },
+  'pdf-crop': {
+    title: "Potong Halaman PDF Online — Buang Margin, Gratis & Privat",
+    description: "Tool online gratis untuk memotong halaman PDF: geser kotak atau ketik margin dalam mm, terapkan ke satu, semua, ganjil, atau genap, atau buang margin putih otomatis. Tanpa unggahan.",
+    intro: "Potong Halaman PDF membuang tepi putih, bingkai hasil scan, atau bagian yang tidak diinginkan dari halaman PDF. Geser kotak potong di pratinjau halaman, atau ketik tiap margin dalam milimeter, lalu terapkan ke halaman yang sedang dibuka, semua halaman, atau hanya halaman ganjil atau genap (berguna untuk buku hasil scan). Potong otomatis mencari margin putihnya untuk Anda. Secara bawaan bagian yang dipotong hanya disembunyikan (CropBox PDF); centang Benar-benar potong untuk menghapusnya bagi semua penampil dan printer. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan PDF di kotak, atau klik untuk memilihnya.",
+      "Pilih halaman dari thumbnail lalu geser kotak atau pegangannya, atau ketik margin dalam mm.",
+      "Pilih Halaman ini, Semua halaman, Halaman ganjil, atau Halaman genap lalu tekan Terapkan potongan — atau tekan Potong margin putih otomatis.",
+      "Tekan Potong PDF, periksa pratinjaunya, lalu unduh.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. Halaman dipotong di browser Anda dan berkasnya tidak pernah keluar dari perangkat." },
+      { q: "Apakah bagian yang dipotong benar-benar hilang?", a: "Secara bawaan potongan hanya menyembunyikannya, seperti kebanyakan aplikasi PDF, jadi bisa dikembalikan nanti di editor PDF. Centang “Benar-benar potong halaman” untuk ikut memperkecil MediaBox sehingga bagian itu hilang bagi semua penampil dan printer." },
+      { q: "Bisakah halaman ganjil dan genap dipotong berbeda?", a: "Bisa. Atur kotak di halaman ganjil lalu terapkan ke Halaman ganjil, kemudian lakukan hal yang sama di halaman genap dengan Halaman genap — berguna untuk buku hasil scan yang margin dalamnya lebih lebar." },
+      { q: "Apakah kualitasnya turun?", a: "Tidak. Teks dan gambar tidak dirender ulang; hanya area halaman yang terlihat yang berubah, jadi teks tetap bisa dipilih." },
+    ],
+  },
+  'pdf-compare': {
+    title: "Bandingkan PDF Online — Cek Perbedaan Teks & Tampilan, Gratis",
+    description: "Tool online gratis untuk membandingkan dua PDF: perubahan teks kata demi kata per halaman, dan perbedaan visual per piksel dengan geser dan tumpuk transparan. Di browser — tanpa unggahan.",
+    intro: "Bandingkan PDF menunjukkan apa yang berubah di antara dua versi dokumen, misalnya kontrak, penawaran harga, atau draf skripsi. Teks setiap halaman dibandingkan kata demi kata, dengan kata yang dihapus berwarna merah dan kata yang ditambah berwarna hijau, dan ringkasannya menyebutkan halaman yang berbeda. Mode visual merender halaman yang sama dari kedua PDF dan mewarnai setiap piksel yang berubah dengan merah, atau memungkinkan Anda menggeser dan menumpuk keduanya untuk melihat perubahan tata letak dan gambar. PDF dengan jumlah halaman berbeda tetap bisa dibandingkan, dan perbedaannya bisa diunduh sebagai laporan teks. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan PDF asli di kotak pertama dan versi barunya di kotak kedua.",
+      "Baca ringkasan halaman yang berubah dan perbedaan kata demi kata.",
+      "Pindah ke Perbedaan visual untuk melihat area yang berubah berwarna merah, atau pakai geser dan tumpuk transparan.",
+      "Unduh laporannya bila ingin menyimpan atau membagikan daftar perubahan.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. Kedua berkas dibaca dan dibandingkan di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Bisakah membandingkan PDF hasil scan?", a: "Mode visual bisa, karena halaman dibandingkan sebagai gambar. Mode teks membutuhkan PDF yang berisi teks asli; hasil scan tanpa OCR tidak punya teks untuk dibandingkan." },
+      { q: "Bagaimana jika jumlah halamannya berbeda?", a: "Halaman dibandingkan berurutan, dan halaman yang hanya ada di salah satu PDF ditandai hanya di PDF pertama atau hanya di PDF kedua." },
+      { q: "Kenapa mode visual menunjukkan perubahan padahal teksnya sama?", a: "Huruf, jarak, gambar, atau warna bisa berbeda meski kata-katanya sama. Pakai geser atau tumpuk transparan untuk melihat apa yang bergeser." },
+    ],
+  },
   'pdf-to-image': {
     title: 'Tool PDF ke Gambar Gratis — PDF ke PNG & JPG',
     description: 'Tool PDF ke gambar gratis yang merender setiap halaman PDF menjadi PNG atau JPG. Mengonversi di browser Anda tanpa unggahan, dan mengunduh semua halaman sebagai ZIP.',
@@ -7441,6 +7766,57 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah ada batasan ukuran berkas?', a: 'Tidak ada batas tetap — karena berkas dialirkan langsung antar perangkat alih-alih melalui server, berkas besar tetap praktis selama kedua perangkat tetap terhubung.' },
     ],
   },
+  'my-ip': {
+    title: "Cek IP Saya — Lihat Alamat IP Publik, IPv4 / IPv6 & Provider",
+    description: "Cek alamat IP publik Anda seketika, apakah IPv4 atau IPv6, penyedia internet (ASN), dan perkiraan lokasinya. Gratis, tanpa iklan, IP tidak disimpan.",
+    intro: "Cek IP Saya menampilkan alamat IP publik yang dilihat situs web saat Anda terhubung, apakah IPv4 atau IPv6, jaringan pemiliknya (ASN dan nama provider seperti Telkom, Indosat, XL, atau Biznet), perkiraan kota dan negara, zona waktu, serta pusat data Cloudflare yang menjawab. Untuk IPv6 juga ditampilkan bentuk lengkap dan jaringan /64 Anda. Browser Anda hanya bertanya ke server situs ini sendiri (goodwebtools.com, di Cloudflare), yang membaca jawabannya dari permintaan Anda; tidak ada layanan lain yang ditanya, dan IP Anda tidak dicatat atau disimpan.",
+    howTo: [
+      "Buka halaman ini; alamat IP publik Anda langsung muncul di atas.",
+      "Tekan Salin IP untuk menyalinnya.",
+      "Lihat jenis alamat (IPv4 atau IPv6), provider, perkiraan lokasi, dan detail koneksi di bawahnya.",
+      "Nyalakan atau matikan VPN lalu tekan Cek lagi untuk melihat alamatnya berubah.",
+    ],
+    faqs: [
+      { q: "Apakah ini IP perangkat saya?", a: "Bukan. Ini alamat publik koneksi internet Anda, yang diberikan provider, operator seluler, atau VPN. Perangkat di rumah biasanya berbagi satu alamat IPv4 publik di belakang router." },
+      { q: "Kenapa lokasinya tidak tepat?", a: "Lokasi IP berasal dari database dan biasanya menunjuk kota pusat jaringan provider. Terutama di data seluler, kota yang muncul sering berbeda." },
+      { q: "Bagaimana tahu apakah saya punya IPv6?", a: "Kalau halaman menampilkan IPv6, jaringan dan browser Anda menjangkau situs ini lewat IPv6. Kalau IPv4, koneksi Anda belum punya IPv6 atau browser memilih IPv4." },
+      { q: "Apakah IP saya disimpan?", a: "Tidak. Server situs ini membacanya dari permintaan Anda lalu mengirimkannya kembali tanpa mencatat atau menyimpannya, dan tidak ada layanan pihak ketiga yang ditanya." },
+    ],
+  },
+  'dns-lookup': {
+    title: "Cek DNS & Propagasi DNS — Record A, MX, TXT, NS, CNAME",
+    description: "Cek DNS dan propagasi DNS gratis: record A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV, dan reverse DNS (PTR) beserta TTL, dibandingkan di Cloudflare, Google, dan beberapa negara termasuk Indonesia.",
+    intro: "Cek DNS & Propagasi menampilkan record sebuah domain, A, AAAA, CNAME, MX, TXT (SPF, DKIM, DMARC), NS, SOA, CAA, dan SRV, lengkap dengan TTL tiap record. Tabel propagasi menanyakan Cloudflare 1.1.1.1, Google 8.8.8.8, dan Google dilihat dari Indonesia, Singapura, Jepang, Australia, Jerman, dan Amerika Serikat, lalu menandai jawaban yang sama atau berbeda, jadi Anda tahu apakah perubahan DNS (misalnya setelah pindah hosting atau mengganti nameserver) sudah menyebar. Ketik alamat IP untuk melihat nama reverse DNS (PTR)-nya. Browser Anda bertanya langsung ke Cloudflare (cloudflare-dns.com) dan Google (dns.google) lewat DNS-over-HTTPS yang terenkripsi; server situs ini tidak terlibat.",
+    howTo: [
+      "Ketik domain (misalnya contoh.co.id atau _dmarc.contoh.co.id) atau alamat IP.",
+      "Pilih jenis record: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, atau SRV.",
+      "Tekan Cek untuk melihat record dan TTL-nya dari Cloudflare.",
+      "Lihat tabel Propagasi: tiap resolver dan negara ditandai Sama atau Berbeda.",
+    ],
+    faqs: [
+      { q: "Berapa lama propagasi DNS?", a: "Resolver menyimpan jawaban selama TTL-nya. Setelah record diubah, resolver yang masih menyimpan jawaban lama akan terus memberikannya sampai TTL habis, dari beberapa menit sampai 48 jam untuk TTL panjang." },
+      { q: "Kenapa tiap negara menampilkan IP berbeda?", a: "Situs yang memakai CDN atau geo DNS memberi tiap wilayah server terdekat, jadi jawaban berbeda itu wajar. Untuk record biasa yang baru Anda ubah, jawaban berbeda berarti nilai lama masih tersimpan." },
+      { q: "Bagaimana cara cek SPF atau DMARC?", a: "Pilih TXT. SPF ada di domain itu sendiri (v=spf1 ...); DMARC ada di _dmarc.domainanda; DKIM ada di selector._domainkey.domainanda." },
+      { q: "Apa yang dikirim, dan ke mana?", a: "Hanya nama yang Anda cek, langsung dari browser Anda ke Cloudflare (cloudflare-dns.com) dan Google (dns.google) lewat HTTPS. Server situs ini tidak melihat apa pun dan tidak ada yang disimpan." },
+    ],
+  },
+  'ssl-checker': {
+    title: "Cek SSL — Cek Masa Berlaku & Penerbit Sertifikat SSL Situs",
+    description: "Cek sertifikat SSL/TLS situs mana pun: sisa hari sebelum kedaluwarsa, penerbit, nama (SAN) yang dicakup, cek HTTPS langsung, dan riwayat log Certificate Transparency. Bisa juga membaca sertifikat PEM di browser.",
+    intro: "Cek SSL memberi tahu kapan sertifikat sebuah situs kedaluwarsa, siapa penerbitnya (Let's Encrypt, DigiCert, Sectigo, Google Trust Services…), nama (SAN) apa saja yang dicakup, dan apakah domain yang Anda cek termasuk di dalamnya. Ada peringatan bila sertifikat sudah kedaluwarsa, akan kedaluwarsa dalam 30 hari, atau tidak mencakup nama tersebut. Cek langsung memastikan situs menjawab lewat HTTPS, dan tabel riwayat menampilkan sertifikat yang tercatat untuk nama itu di log Certificate Transparency publik (lewat crt.sh). Yang dikirim hanya nama domainnya: ke server situs ini (goodwebtools.com, di Cloudflare), yang membuka https://domain/ sekali dan bertanya ke crt.sh. Anda juga bisa menempel sertifikat PEM untuk membaca subjek, penerbit, masa berlaku, SAN, jenis kunci, tanda tangan, dan sidik jari SHA-256; bagian ini sepenuhnya berjalan di browser Anda.",
+    howTo: [
+      "Ketik nama domain seperti contoh.co.id (URL lengkap juga bisa) lalu tekan Cek.",
+      "Lihat hasil cek HTTPS dan sisa hari sertifikat yang dipakai.",
+      "Periksa peringatan, penerbit, dan daftar nama yang dicakup sertifikat.",
+      "Gulir ke riwayat untuk sertifikat sebelumnya, atau pilih Baca sertifikat (PEM) dan tempel sertifikatnya.",
+    ],
+    faqs: [
+      { q: "Dari mana info sertifikatnya?", a: "Dari log Certificate Transparency, catatan publik yang wajib diisi setiap penerbit sertifikat tepercaya, dicari lewat crt.sh. Sertifikat yang dipakai adalah yang terbaru, masih berlaku, dan mencakup nama tersebut." },
+      { q: "Apa arti \"sementara tidak tersedia\"?", a: "crt.sh adalah layanan publik gratis yang kadang lambat atau gangguan. Cek HTTPS tetap berjalan; coba lagi semenit kemudian untuk detail sertifikat." },
+      { q: "Kenapa sertifikat wildcard saya tidak muncul?", a: "Hanya sertifikat yang tercatat untuk nama persis itu yang ditampilkan. Sertifikat *.contoh.co.id tercatat di contoh.co.id, jadi cek juga nama itu." },
+      { q: "Apa yang dikirim, dan ke mana?", a: "Hanya nama domainnya, ke server situs ini (goodwebtools.com di Cloudflare), yang membuka https://domain/ sekali dan bertanya ke crt.sh. Hasilnya disimpan di cache satu jam per domain tanpa IP Anda. Sertifikat PEM yang ditempel tidak pernah keluar dari browser Anda." },
+    ],
+  },
   'speed-test': {
     title: "Tes Kecepatan Internet — Unduh, Unggah, Ping & Jitter, Gratis",
     description: "Tes kecepatan internet gratis: kecepatan unduh dan unggah, ping (latensi), dan jitter, diukur ke jaringan global Cloudflare. Mode cepat untuk kuota seluler. Tanpa iklan, tanpa pencatatan.",
@@ -7876,6 +8252,40 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah menggabungkan menurunkan kualitas?", a: "Tidak bila klipnya berformat sama: klip disalin apa adanya. Klip campuran di-encode ulang dengan kualitas tinggi menjadi satu MP4." },
       { q: "Bagaimana jika ukuran klipnya berbeda?", a: "Hasilnya mengikuti ukuran klip pertama; klip lain disesuaikan di dalamnya dengan bingkai hitam, jadi tidak ada yang tertarik atau terpotong." },
       { q: "Bisakah menggabungkan klip dari ponsel berbeda?", a: "Bisa. Klip di-encode ulang menjadi satu MP4 agar diputar mulus bersama." },
+    ],
+  },
+  'audio-merge': {
+    title: "Gabung Audio / MP3 Online — Satukan Lagu dengan Crossfade, Gratis",
+    description: "Tool online gratis untuk menggabungkan berkas MP3, M4A, WAV, OGG, OPUS, dan FLAC menjadi satu MP3, M4A, atau WAV, dengan jeda atau crossfade. Tanpa turun kualitas untuk MP3 yang sama. Tanpa unggahan.",
+    intro: "Gabung Audio / MP3 menyatukan lagu, pesan suara, potongan podcast, atau rekaman menjadi satu berkas, dengan urutan pilihan Anda. Tambahkan berkas MP3, M4A, WAV, OGG, OPUS, atau FLAC, seret untuk mengatur urutannya, lalu pilih apakah diputar langsung bersambung, dengan jeda hening beberapa detik, atau dengan crossfade yang halus. Hasilnya MP3 dengan bitrate pilihan Anda, M4A (AAC), atau WAV. Bila semua berkas MP3 dengan pengaturan sama dan diputar bersambung, berkas digabung per frame, instan dan tanpa turun kualitas. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan dua berkas audio atau lebih di kotak (Anda bisa menambah lagi nanti).",
+      "Atur urutannya dengan menyeret atau dengan tombol panah.",
+      "Pilih Langsung bersambung, Jeda hening, atau Crossfade, dan jumlah detiknya.",
+      "Pilih MP3, M4A, atau WAV dan bitrate-nya, tekan Gabungkan audio, dengarkan, lalu Unduh.",
+    ],
+    faqs: [
+      { q: "Apakah berkas audio saya diunggah?", a: "Tidak. Berkas digabung di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Apakah menggabungkan MP3 menurunkan kualitas?", a: "Tidak bila MP3-nya memiliki sample rate dan jumlah kanal yang sama dan diputar bersambung: frame-nya disalin apa adanya. Dengan jeda, crossfade, format campuran, atau format hasil lain, audio di-encode sekali dengan bitrate pilihan Anda." },
+      { q: "Bagaimana cara kerja crossfade?", a: "Akhir setiap lagu memudar sementara lagu berikutnya muncul perlahan selama detik yang Anda atur, jadi tidak ada potongan kasar. Crossfade tidak pernah lebih panjang dari setengah lagu yang lebih pendek." },
+      { q: "Format apa saja yang bisa ditambahkan?", a: "MP3, M4A/AAC, WAV, OGG, OPUS, dan FLAC. Berkas dengan format, sample rate, atau jumlah kanal berbeda bisa dicampur; hasilnya 44,1 kHz stereo." },
+    ],
+  },
+  'photo-slideshow': {
+    title: "Foto Jadi Video (Slideshow) — MP4 untuk Reels & TikTok, Gratis",
+    description: "Tool online gratis untuk membuat slideshow: ubah foto menjadi video MP4 dengan crossfade dan musik latar, ukuran 1080×1920 untuk Reels, TikTok, dan Story, persegi, atau lanskap. Tanpa unggahan.",
+    intro: "Foto Jadi Video mengubah foto-foto Anda menjadi slideshow MP4, siap untuk Instagram Reels, TikTok, Story, YouTube Shorts, atau WhatsApp. Atur urutan foto, pilih berapa lama tiap foto tampil (bawaan 3 detik), dan pilih crossfade atau pergantian langsung. Foto ditampilkan utuh di atas salinannya yang diburamkan, atau memenuhi bingkai, dalam ukuran 1080×1920 (vertikal), 1080×1080 (persegi), atau 1920×1080 (lanskap). Tambahkan lagu dan lagunya akan dipotong sesuai durasi video lalu memudar di akhir. Videonya H.264 dengan suara AAC, dibuat dengan encoder perangkat Anda sendiri bila browser mendukung. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan foto di kotak, lalu seret atau pakai tombol panah untuk mengatur urutannya.",
+      "Atur detik untuk tiap foto, atau satu nilai untuk semuanya.",
+      "Pilih transisi, penyesuaian (foto utuh atau penuhi bingkai), dan ukuran video.",
+      "Bila mau, tambahkan musik latar, tekan Buat video, tonton pratinjaunya, lalu Unduh MP4.",
+    ],
+    faqs: [
+      { q: "Apakah foto saya diunggah?", a: "Tidak. Video dibuat di browser Anda dan foto Anda tidak pernah keluar dari perangkat." },
+      { q: "Ukuran mana yang cocok untuk Reels atau TikTok?", a: "1080×1920 (Story / Reels / TikTok). Pakai 1080×1080 untuk unggahan feed persegi dan 1920×1080 untuk YouTube atau TV." },
+      { q: "Bagaimana dengan foto yang bentuknya tidak sama dengan video?", a: "Dengan “Foto utuh, latar diburamkan” seluruh foto ditampilkan di atas salinannya yang diburamkan dan digelapkan, jadi tidak ada yang terpotong. Dengan “Penuhi bingkai” foto diperbesar hingga memenuhi bingkai dan tepinya dipotong." },
+      { q: "Bagaimana jika lagunya lebih panjang atau lebih pendek dari video?", a: "Lagu yang lebih panjang dipotong sesuai durasi video dan memudar di dua detik terakhir. Lagu yang lebih pendek diulang sampai video selesai." },
     ],
   },
   'video-crop': {
