@@ -64,7 +64,7 @@ test('says the CT log is temporarily unavailable and retries', async ({ page }) 
     ? { json: { host: h, checkedAt: new Date().toISOString(), live: { ok: true, status: 200 }, ct: { status: 'unavailable', reason: 'timeout' } } }
     : { json: answer(h, [cert({})]) }));
   await checkHost(page, 'example.com');
-  await expect(page.getByTestId('ssl-ct-down')).toContainText('Certificate Transparency log temporarily unavailable');
+  await expect(page.getByTestId('ssl-ct-down')).toContainText('Certificate Transparency logs temporarily unavailable');
   await expect(page.getByTestId('ssl-live')).toContainText('status 200');
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByTestId('ssl-days')).toBeVisible();
@@ -105,4 +105,22 @@ test('the Indonesian page reads in Bahasa', async ({ page }) => {
   await expect(page.getByText('Sertifikat yang dipakai (terbaru yang berlaku)')).toBeVisible();
   await expect(page.getByTestId('ssl-history').locator('tbody tr').nth(1)).toContainText('Kedaluwarsa');
   await expect(page.getByText('nama domain yang Anda ketik dikirim ke server situs ini').first()).toBeVisible();
+});
+
+test('a Cert Spotter answer shows the SHA-256 fingerprint and links each certificate', async ({ page }) => {
+  const sha = 'bb22'.repeat(16);
+  await open(page, '/tools/ssl-checker/', h => ({
+    json: {
+      ...answer(h, [cert({ id: 0, serial: '', sha256: sha, commonName: null, loggedAt: null }), cert({ id: 0, serial: '', sha256: 'aa11'.repeat(16), notBefore: iso(-110), notAfter: iso(-20) })]),
+      ct: { status: 'ok', source: 'certspotter', certs: [cert({ id: 0, serial: '', sha256: sha, commonName: null, loggedAt: null }), cert({ id: 0, serial: '', sha256: 'aa11'.repeat(16), notBefore: iso(-110), notAfter: iso(-20) })], total: 2, truncated: false },
+    },
+  }));
+  await checkHost(page, 'example.com');
+  await expect(page.getByTestId('ssl-current')).toContainText('SHA-256 fingerprint');
+  await expect(page.getByTestId('ssl-current')).toContainText(sha);
+  await expect(page.getByTestId('ssl-current')).not.toContainText('Serial');
+  const rows = page.getByTestId('ssl-history').locator('tbody tr');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first().getByRole('link', { name: 'View on crt.sh' })).toHaveAttribute('href', `https://crt.sh/?q=${sha}`);
+  await expect(page.getByTestId('ssl-source')).toContainText('Cert Spotter');
 });

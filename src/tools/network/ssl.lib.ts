@@ -9,14 +9,16 @@ export interface CtCert {
   sans: string[];
   notBefore: string;
   notAfter: string;
+  /** Empty when the source (Cert Spotter) doesn't give it; then sha256 is set. */
   serial: string;
+  sha256?: string;
   loggedAt: string | null;
 }
 export type LiveResult =
-  | { ok: true; status: number; location?: string | null; ms?: number }
+  | { ok: true; status: number; location?: string | null; ms?: number; self?: boolean }
   | { ok: false; error: 'timeout' | 'tls' | 'dns' | 'network'; status?: number; message?: string };
 export type CtResult =
-  | { status: 'ok'; certs: CtCert[]; total: number; truncated: boolean }
+  | { status: 'ok'; source?: 'certspotter' | 'crt.sh'; certs: CtCert[]; total: number; truncated: boolean }
   | { status: 'unavailable'; reason: 'timeout' | 'upstream' | 'too-large' };
 export interface SslAnswer { host: string; checkedAt: string; live: LiveResult; ct: CtResult }
 
