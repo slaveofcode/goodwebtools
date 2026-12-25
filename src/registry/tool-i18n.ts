@@ -160,6 +160,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "pdf-merge": { name: "Gabung PDF", summary: "Gabungkan beberapa PDF menjadi satu" },
   "pdf-split": { name: "Pisah PDF", summary: "Ekstrak rentang halaman menjadi PDF baru" },
   "pdf-rotate": { name: "Putar PDF", summary: "Putar setiap halaman PDF" },
+  "pdf-crop": { name: "Potong Halaman PDF", summary: "Potong halaman PDF dengan kotak geser atau margin dalam mm, atau buang margin putih otomatis" },
   "pdf-to-image": { name: "PDF ke Gambar", summary: "Render setiap halaman PDF menjadi gambar PNG" },
   "images-to-pdf": { name: "Gambar ke PDF", summary: "Gabungkan gambar PNG/JPG menjadi PDF" },
   "pdf-delete": { name: "Hapus Halaman PDF", summary: "Hapus halaman dari PDF" },

@@ -1707,6 +1707,17 @@ export const tools: ToolDef[] = [
     status: 'stable'
   },
   {
+    id: 'pdf-crop',
+    name: "Crop PDF Pages",
+    category: 'PDF',
+    route: '/tools/pdf-crop',
+    keywords: ["crop pdf", "pdf cropper", "trim pdf margins", "cut pdf page", "remove white margins", "auto crop pdf", "cropbox", "potong pdf", "crop halaman pdf", "potong margin pdf", "hapus margin putih"],
+    icon: Crop,
+    summary: "Crop PDF pages with a drag box or margins in mm, or trim white margins automatically",
+    load: () => import('@/islands/pdf/PdfCrop'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-to-image',
     name: 'PDF to Images',
     category: 'PDF',

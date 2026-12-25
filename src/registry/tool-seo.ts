@@ -2691,6 +2691,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does the tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps rotating PDFs with no internet connection.' },
     ],
   },
+  'pdf-crop': {
+    title: "Crop PDF Pages Online — Trim Margins, Free & Private",
+    description: "Free online tool to crop PDF pages: drag a box or type margins in mm, apply to one, all, odd or even pages, or trim white margins automatically. Nothing uploaded.",
+    intro: "Crop PDF Pages cuts the white edges, scanner borders or unwanted parts off the pages of a PDF. Drag the crop box on the page preview, or type each margin in millimetres, then apply it to the page you are on, every page, or only odd or even pages (handy for scanned books). Auto-crop finds the white margins for you. By default the cut part is only hidden (the PDF's CropBox); tick Really cut to remove it for every viewer and printer. Everything happens in your browser.",
+    howTo: [
+      "Drop a PDF onto the box, or click to choose one.",
+      "Pick a page from the thumbnails and drag the box or its handles, or type the margins in mm.",
+      "Choose This page, All pages, Odd pages or Even pages and press Apply crop — or press Auto-crop white margins.",
+      "Press Crop PDF, check the preview, then download.",
+    ],
+    faqs: [
+      { q: "Is my PDF uploaded?", a: "No. The pages are cropped in your browser and the file never leaves your device." },
+      { q: "Is the cut part really gone?", a: "By default the crop only hides it, as most PDF tools do, so it can be restored later in a PDF editor. Tick “Really cut the pages” to also shrink the MediaBox so the part is gone for every viewer and printer." },
+      { q: "Can I crop odd and even pages differently?", a: "Yes. Set the box for an odd page and apply it to Odd pages, then do the same for an even page with Even pages — useful for scanned books with a wider inner margin." },
+      { q: "Does cropping lower the quality?", a: "No. The text and images are not re-rendered; only the visible page area changes, so the text stays selectable." },
+    ],
+  },
   'pdf-to-image': {
     title: 'Free PDF to Image Tool — PDF to PNG & JPG',
     description: 'A free PDF to image tool that renders every PDF page to a PNG or JPG. Converts in your browser with nothing uploaded, and downloads all pages as a ZIP.',
@@ -6783,6 +6800,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah ini memutar semua halaman atau hanya satu?', a: 'Ia memutar setiap halaman dalam dokumen sesuai sudut yang Anda pilih. Ini ideal untuk hasil pindai atau ekspor yang keluar dengan orientasi miring atau terbalik.' },
       { q: 'Rotasi mana yang harus saya pilih?', a: 'Pilih 90° untuk memutar halaman seperempat searah jarum jam, 270° untuk seperempat berlawanan arah jarum jam, atau 180° untuk membalik halaman yang terbalik menjadi tegak.' },
       { q: 'Apakah tool ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat ia terus memutar PDF tanpa koneksi internet.' },
+    ],
+  },
+  'pdf-crop': {
+    title: "Potong Halaman PDF Online — Buang Margin, Gratis & Privat",
+    description: "Tool online gratis untuk memotong halaman PDF: geser kotak atau ketik margin dalam mm, terapkan ke satu, semua, ganjil, atau genap, atau buang margin putih otomatis. Tanpa unggahan.",
+    intro: "Potong Halaman PDF membuang tepi putih, bingkai hasil scan, atau bagian yang tidak diinginkan dari halaman PDF. Geser kotak potong di pratinjau halaman, atau ketik tiap margin dalam milimeter, lalu terapkan ke halaman yang sedang dibuka, semua halaman, atau hanya halaman ganjil atau genap (berguna untuk buku hasil scan). Potong otomatis mencari margin putihnya untuk Anda. Secara bawaan bagian yang dipotong hanya disembunyikan (CropBox PDF); centang Benar-benar potong untuk menghapusnya bagi semua penampil dan printer. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan PDF di kotak, atau klik untuk memilihnya.",
+      "Pilih halaman dari thumbnail lalu geser kotak atau pegangannya, atau ketik margin dalam mm.",
+      "Pilih Halaman ini, Semua halaman, Halaman ganjil, atau Halaman genap lalu tekan Terapkan potongan — atau tekan Potong margin putih otomatis.",
+      "Tekan Potong PDF, periksa pratinjaunya, lalu unduh.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. Halaman dipotong di browser Anda dan berkasnya tidak pernah keluar dari perangkat." },
+      { q: "Apakah bagian yang dipotong benar-benar hilang?", a: "Secara bawaan potongan hanya menyembunyikannya, seperti kebanyakan aplikasi PDF, jadi bisa dikembalikan nanti di editor PDF. Centang “Benar-benar potong halaman” untuk ikut memperkecil MediaBox sehingga bagian itu hilang bagi semua penampil dan printer." },
+      { q: "Bisakah halaman ganjil dan genap dipotong berbeda?", a: "Bisa. Atur kotak di halaman ganjil lalu terapkan ke Halaman ganjil, kemudian lakukan hal yang sama di halaman genap dengan Halaman genap — berguna untuk buku hasil scan yang margin dalamnya lebih lebar." },
+      { q: "Apakah kualitasnya turun?", a: "Tidak. Teks dan gambar tidak dirender ulang; hanya area halaman yang terlihat yang berubah, jadi teks tetap bisa dipilih." },
     ],
   },
   'pdf-to-image': {

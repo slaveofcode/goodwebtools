@@ -73,6 +73,7 @@ export const objects: ObjectDef[] = [
         a('pdf-organize', 'Reorder pages', 'Atur ulang halaman'),
         a('pdf-delete', 'Delete pages', 'Hapus halaman'),
         a('pdf-rotate', 'Rotate', 'Putar'),
+        a('pdf-crop', 'Crop pages / cut margins', 'Potong halaman / margin'),
         a('pdf-booklet', 'Print as a booklet', 'Cetak sebagai buklet'),
       ]),
       g('edit', 'Edit & sign', 'Edit & tanda tangan', [
