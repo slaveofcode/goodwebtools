@@ -406,6 +406,7 @@ export const objects: ObjectDef[] = [
         a('dockerfile-build', 'Build a Dockerfile', 'Build Dockerfile'),
         a('my-ip', 'What is my IP', 'Cek IP saya', false),
         a('dns-lookup', 'DNS lookup & propagation', 'Cek DNS & propagasi', false),
+        a('ssl-checker', 'Check an SSL certificate', 'Cek sertifikat SSL', false),
         a('browser-info', 'My browser info', 'Info browser saya', false),
         a('clipboard-inspector', 'Inspect the clipboard', 'Periksa clipboard', false),
       ]),
