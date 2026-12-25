@@ -1612,6 +1612,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is anything uploaded?", a: "No. The calculation runs in your browser, and your numbers are saved only on your device." },
     ],
   },
+  'hpp-calculator': {
+    title: "HPP & Selling Price Calculator for Small Businesses",
+    description: "Free recipe and production cost calculator. Add materials, labour, overhead and waste to get the cost per unit, then price it from markup or margin.",
+    intro: "The Production Cost (HPP) Calculator works out what one unit of your product costs to make. Enter what you paid for each material and how much you used — grams and kilograms, millilitres and litres, pieces and dozens are converted for you — then add labour, overhead, the number of units and any waste. It suggests a selling price from a markup or a margin, shows wholesale prices, and tells you how many units cover your monthly fixed costs. Recipes stay on your device.",
+    howTo: [
+      "Add each material with its pack price, pack size and the amount one batch uses.",
+      "Enter labour and overhead per batch, how many units you get, and the percentage lost to waste.",
+      "Read the HPP per unit, then set a markup or a margin and a rounding step to get the selling price.",
+      "Add wholesale levels and your monthly fixed costs, then save, export or send the HPP to the marketplace calculator.",
+    ],
+    faqs: [
+      { q: "What is HPP?", a: "HPP (harga pokok produksi) is the cost to make one unit: materials, labour and overhead for a batch, divided by the units you can sell." },
+      { q: "What is the difference between markup and margin?", a: "Markup is a percentage of your cost, margin is a percentage of the selling price. On a Rp10.000 cost, a 50% markup sells for Rp15.000, while a 50% margin sells for Rp20.000." },
+      { q: "How is waste counted?", a: "Waste lowers the number of units you can sell, so each good unit carries more of the cost. Twenty units with 5% waste leaves 19 to share the batch cost." },
+      { q: "Where are my recipes saved?", a: "In your browser on this device. Export them as JSON to back them up or move them to another device." },
+    ],
+  },
   'kalender-indonesia': {
     title: "Indonesian Calendar 2027 — Public Holidays & Collective Leave",
     description: "Free 2027 Indonesian calendar with every public holiday and cuti bersama from the official decree, long weekends, Javanese pasaran and Hijri dates. Print or add to your calendar.",
@@ -5926,6 +5943,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana cara kerja batas maksimal biaya?", a: "Sebagian biaya persen berhenti naik di batas tertentu per barang. Contohnya komisi dinamis, maksimal Rp60.000 per barang sejak 16 September 2026. Kalkulator menerapkan batas itu per barang, termasuk saat mencari harga yang dibutuhkan." },
       { q: "Saya UMK terverifikasi. Apakah biaya saya lebih rendah?", a: "Bisa jadi. Shopee menjelaskan insentif 50% biaya administrasi untuk penjual UMK terverifikasi yang menjual produk lokal, mulai 13 November 2026. Jika pengajuan Anda disetujui, isi tarif yang lebih rendah di daftar biaya." },
       { q: "Apakah ada yang diunggah?", a: "Tidak. Perhitungan berjalan di browser Anda, dan angka Anda hanya disimpan di perangkat sendiri." },
+    ],
+  },
+  'hpp-calculator': {
+    title: "Kalkulator HPP & Harga Jual untuk UMKM",
+    description: "Kalkulator HPP gratis untuk usaha makanan dan produk rumahan. Isi bahan, tenaga kerja, overhead, dan susut, lalu dapatkan modal per unit dan harga jualnya.",
+    intro: "Kalkulator HPP menghitung modal untuk membuat satu unit produk Anda. Isi harga beli setiap bahan dan jumlah yang dipakai — gram dan kilogram, mililiter dan liter, pcs dan lusin dikonversi otomatis — lalu tambahkan tenaga kerja, overhead, jumlah hasil, dan susutnya. Anda mendapat saran harga jual dari markup atau margin, harga grosir, dan jumlah unit yang harus terjual untuk menutup biaya tetap bulanan. Resep tersimpan di perangkat Anda.",
+    howTo: [
+      "Tambahkan setiap bahan dengan harga beli, isi kemasan, dan jumlah yang dipakai satu batch.",
+      "Isi tenaga kerja dan overhead per batch, jumlah hasil, dan persentase susutnya.",
+      "Lihat HPP per unit, lalu atur markup atau margin serta pembulatan untuk mendapat harga jual.",
+      "Tambahkan tingkat harga grosir dan biaya tetap bulanan, lalu simpan, ekspor, atau kirim HPP ke kalkulator marketplace.",
+    ],
+    faqs: [
+      { q: "Apa itu HPP?", a: "HPP (harga pokok produksi) adalah modal untuk membuat satu unit: bahan, tenaga kerja, dan overhead satu batch dibagi jumlah unit yang bisa dijual." },
+      { q: "Apa bedanya markup dan margin?", a: "Markup adalah persentase dari modal, margin adalah persentase dari harga jual. Dengan modal Rp10.000, markup 50% dijual Rp15.000, sedangkan margin 50% dijual Rp20.000." },
+      { q: "Bagaimana susut dihitung?", a: "Susut mengurangi jumlah unit yang bisa dijual, jadi setiap unit yang bagus menanggung modal lebih besar. Dua puluh unit dengan susut 5% menyisakan 19 unit untuk membagi biaya batch." },
+      { q: "Di mana resep saya disimpan?", a: "Di browser pada perangkat ini. Ekspor sebagai JSON untuk cadangan atau dipindahkan ke perangkat lain." },
     ],
   },
   'kalender-indonesia': {

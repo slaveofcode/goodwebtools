@@ -489,6 +489,7 @@ export const tasks: ObjectDef[] = [
       ]),
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
+        a('hpp-calculator', 'Production cost (HPP) & selling price', 'HPP & harga jual', false),
       ]),
       g('dates', 'Dates', 'Tanggal', [
         a('date-duration', 'Days between dates', 'Selisih hari', false),
