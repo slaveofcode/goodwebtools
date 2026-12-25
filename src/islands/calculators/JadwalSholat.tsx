@@ -29,7 +29,7 @@ const TR: Record<Lang, {
     compassNone: 'No compass on this device — use the degrees with a compass app, or face the angle shown from north.', turn: 'Qibla',
     hijriNote: 'Hijri date is approximate (±1 day); official dates are set by Kemenag.',
     method: 'Method: Kemenag RI — Subuh 20°, Isya 18°, Ashar Shafi’i, Imsak 10 minutes before Subuh.',
-    ramadan: 'Fasting?', ramadanLink: 'Ramadan 2027 imsak & iftar times with a live countdown',
+    ramadan: 'Fasting?', ramadanLink: 'Ramadan imsak & iftar times with a live countdown',
   },
   id: {
     intro: 'Jadwal sholat untuk kota mana pun di Indonesia (atau lokasi Anda sekarang) dan arah kiblat, dihitung di perangkat Anda dengan metode Kemenag RI. Bekerja offline; lokasi Anda tidak pernah keluar dari perangkat.',
@@ -40,7 +40,7 @@ const TR: Record<Lang, {
     compassNone: 'Perangkat ini tidak punya kompas — pakai derajatnya dengan aplikasi kompas, atau hadap ke sudut yang ditampilkan dari utara.', turn: 'Kiblat',
     hijriNote: 'Tanggal Hijriah perkiraan (±1 hari); tanggal resmi ditetapkan Kemenag.',
     method: 'Metode: Kemenag RI — Subuh 20°, Isya 18°, Ashar Syafi’i, Imsak 10 menit sebelum Subuh.',
-    ramadan: 'Sedang puasa?', ramadanLink: 'Jadwal imsakiyah & buka puasa Ramadan 2027 dengan hitung mundur',
+    ramadan: 'Sedang puasa?', ramadanLink: 'Jadwal imsakiyah & buka puasa Ramadan dengan hitung mundur',
   },
 };
 

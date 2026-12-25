@@ -124,3 +124,37 @@ test('on a phone Imsak, Maghrib and Isya are visible without scrolling the table
   await expect(page.getByRole('columnheader', { name: 'Ashar' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+test('after Ramadan it moves on to the next one by itself, and old choices do not follow', async ({ page }) => {
+  await open(page, '2027-03-12T05:00:00Z');
+  await expect(page.getByTestId('hero')).toContainText('Ramadan 1448 H is over');
+  await page.getByLabel('Length').selectOption('29');
+  // The page is still open a week after Idulfitri.
+  await page.clock.setFixedTime(new Date('2027-03-17T05:00:00Z'));
+  await expect(page.getByTestId('next-label')).toHaveText('Ramadan starts in');
+  await expect(page.getByTestId('next-sub')).toContainText('28 January 2028');
+  await expect(page.getByTestId('ramadan-table').locator('tbody tr')).toHaveCount(30);
+  await expect(page.getByLabel('First day of fasting').locator('option')).toHaveCount(3);
+  await expect(page.getByRole('main').getByText('Expected dates: fasting starts on 28 January 2028 and Idulfitri is on 27 February 2028')).toBeVisible();
+  await expect(page.getByTestId('hero')).not.toContainText('1448');
+});
+
+test('Ramadan 2028 counts down to iftar, and a different official start can be chosen', async ({ page }) => {
+  await page.addInitScript(() => { delete (window as unknown as { showSaveFilePicker?: unknown }).showSaveFilePicker; });
+  await open(page, '2028-02-01T08:00:00Z', '/id/tools/imsakiyah-ramadan/'); // 15:00 WIB
+  await expect(page.getByTestId('next-label')).toHaveText('Berbuka dalam');
+  await expect(page.getByTestId('next-sub')).toContainText('Puasa hari ke-5 dari 30');
+  await expect(page.getByTestId('today-date')).toContainText('1 Februari 2028 · 5 Ramadan 1449 H');
+  await page.getByLabel('Hari pertama puasa').selectOption('2028-01-29');
+  await expect(page.getByTestId('next-sub')).toContainText('Puasa hari ke-4 dari 30');
+  const [pdf] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Unduh PDF' }).click()]);
+  expect(pdf.suggestedFilename()).toBe('imsakiyah-ramadan-2028-jakarta.pdf');
+  await page.reload();
+  await expect(page.getByTestId('next-sub')).toContainText('Puasa hari ke-4 dari 30');
+});
+
+test('the second Ramadan of 2030 runs over New Year', async ({ page }) => {
+  await open(page, '2031-01-02T05:00:00Z');
+  await expect(page.getByTestId('today-date')).toContainText('2 January 2031 · 8 Ramadan 1452 H');
+  await expect(page.locator('main')).toContainText('1452 H / 2030–2031');
+});

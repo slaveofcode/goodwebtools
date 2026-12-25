@@ -1,18 +1,13 @@
 /**
- * Ramadan 1448 H / 2027 imsakiyah: the fasting-day table and "what comes next".
+ * Ramadan imsakiyah: the fasting-day table and "what comes next", for any year.
  * All prayer times come from prayer.lib (same method as Jadwal Sholat); this file
  * only places them on the Ramadan calendar. Pure: the current time is passed in.
- *
- * Start of Ramadan: 8 February 2027 in both the Kemenag calendar (sihat.kemenag.go.id)
- * and Muhammadiyah's KHGT (muhammadiyah.or.id). Kemenag confirms it at the sidang isbat.
- * Idulfitri: 9 March (Muhammadiyah, 29 days) or 10 March (Kemenag calendar, 30 days).
+ * Which Ramadan, and when it starts, comes from ramadan-dates.lib.
  */
 import { fmtTime, prayerTimes, type PrayerName, type PrayerTimes } from './prayer.lib';
 import type { Place } from './prayer-place';
 import { WEEKDAYS } from './hijri.lib';
 
-export const RAMADAN_YEAR = 1448;
-export const START_OPTIONS = ['2027-02-08', '2027-02-09'];
 export type IsoDate = string;
 
 export interface Settings {
