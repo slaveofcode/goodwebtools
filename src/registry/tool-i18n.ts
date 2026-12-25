@@ -159,6 +159,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "contrast-checker": { name: "Pemeriksa Kontras WCAG", summary: "Periksa kontras warna teks/latar terhadap WCAG AA & AAA" },
   "braille-converter": { name: "Konverter Braille", summary: "Konversi teks menjadi braille Unicode Grade 1" },
   "url-cleaner": { name: "Penghapus Pelacak URL", summary: "Hapus parameter pelacak utm_, fbclid, gclid, dan lainnya dari tautan" },
+  "label-maker": { name: "Pembuat Label (Pengiriman, Harga, Nama)", summary: "Buat label pengiriman, harga, dan nama untuk printer thermal atau A4, satu atau banyak sekaligus" },
   "kuitansi-generator": { name: "Buat Kuitansi", summary: "Buat kuitansi klasik lengkap dengan terbilang, simpan sebagai PDF, PNG, atau cetak" },
   "surat-generator": { name: "Buat Surat (Template)", summary: "Surat resmi (izin, kuasa, pernyataan, resign, cuti…) siap unduh sebagai PDF atau DOCX" },
   "invoice-generator": { name: "Pembuat Invoice", summary: "Buat invoice siap cetak dengan pajak (PPN) dan simpan sebagai PDF" },

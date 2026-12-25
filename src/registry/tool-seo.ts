@@ -793,6 +793,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my data uploaded?', a: 'No. The CV, the PDF and the Word file are all made in your browser; nothing leaves your device.' },
     ],
   },
+  'label-maker': {
+    title: "Label Maker — Shipping, Price & Name Labels to Print",
+    description: "Free label maker for thermal printers and A4 sticker sheets. Make shipping, price and name labels, paste many from a spreadsheet, and save an exact-size PDF.",
+    intro: "The Label Maker creates shipping labels, price tags and name or address labels at the exact size of your paper: thermal rolls such as 100 × 150 mm and 58 × 40 mm, common A4 sticker sheets, or your own size. Fill in one label, or paste a whole table from your spreadsheet and match the columns. Long addresses shrink to fit, and you can add a barcode or QR code. The shipping label is a plain address label, not an official courier waybill. Everything stays in your browser.",
+    howTo: [
+      "Choose shipping, price tag or name label, then the thermal or A4 size you print on.",
+      "Fill in the label, or open Paste many and paste cells from your spreadsheet, then match the columns.",
+      "Add a barcode or QR code if you need one, and on A4 choose which sticker to start at.",
+      "Check the preview, then print at 100% scale or download the PDF.",
+    ],
+    faqs: [
+      { q: "Can I use this as a courier waybill?", a: "No. It prints the sender and recipient neatly for the parcel, but the courier still needs its own waybill (resi) from the marketplace or courier." },
+      { q: "Why does my printout come out the wrong size?", a: "The PDF page is exactly the label size. In the print window, choose the same paper size, set the scale to 100% (not Fit to page) and turn margins off." },
+      { q: "Can I use a half-used sticker sheet?", a: "Yes. Choose an A4 size and set Start at label to the first unused sticker, counting from left to right, then down." },
+      { q: "How many labels can I make at once?", a: "Up to 500 different labels, with up to 100 copies of each." },
+      { q: "Are my customers' addresses uploaded?", a: "No. The labels are made in your browser. Your draft is saved on this device only, and you can delete it with Delete all labels." },
+    ],
+  },
   'kuitansi-generator': {
     title: 'Kuitansi Generator — Make an Indonesian Receipt (PDF, PNG)',
     description: 'Free kuitansi (receipt) generator: the amount in words (terbilang) is written for you, with an optional signature and meterai box. Print 1–3 per A4 page or save as PDF or PNG.',
@@ -5124,6 +5142,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Perlukah memasang foto?', a: 'Banyak perusahaan di Indonesia memintanya, jadi pilihannya tersedia, tetapi mati secara bawaan: software ATS mengabaikan foto dan banyak perusahaan internasional lebih suka CV tanpa foto.' },
       { q: 'Bisakah CV diedit lagi nanti?', a: 'Bisa. Draf tersimpan otomatis di browser ini, dan Simpan data (JSON) memberi Anda berkas yang bisa diimpor lagi di perangkat mana pun.' },
       { q: 'Apakah data saya diunggah?', a: 'Tidak. CV, PDF, dan berkas Word semuanya dibuat di browser Anda; tidak ada yang keluar dari perangkat Anda.' },
+    ],
+  },
+  'label-maker': {
+    title: "Buat Label Pengiriman, Harga & Nama Siap Cetak",
+    description: "Buat label gratis untuk printer thermal dan stiker A4. Label pengiriman, harga, dan nama, bisa tempel banyak dari spreadsheet, dan simpan PDF ukuran pas.",
+    intro: "Pembuat Label membuat label pengiriman, label harga, dan label nama atau alamat dengan ukuran yang pas dengan kertas Anda: label thermal seperti 100 × 150 mm dan 58 × 40 mm, kertas stiker A4 yang umum, atau ukuran sendiri. Isi satu label, atau tempel satu tabel dari spreadsheet lalu cocokkan kolomnya. Alamat panjang otomatis mengecil agar muat, dan Anda bisa menambahkan barcode atau QR. Label pengirimannya adalah label alamat biasa, bukan resi resmi kurir. Semuanya tetap di browser Anda.",
+    howTo: [
+      "Pilih label pengiriman, harga, atau nama, lalu ukuran thermal atau A4 yang Anda pakai.",
+      "Isi labelnya, atau buka Tempel banyak dan tempel sel dari spreadsheet, lalu cocokkan kolomnya.",
+      "Tambahkan barcode atau QR jika perlu, dan pada A4 pilih mulai dari stiker ke berapa.",
+      "Periksa pratinjau, lalu cetak dengan skala 100% atau unduh PDF-nya.",
+    ],
+    faqs: [
+      { q: "Apakah ini bisa dipakai sebagai resi kurir?", a: "Tidak. Label ini mencetak pengirim dan penerima dengan rapi untuk paket, tetapi kurir tetap membutuhkan resi dari marketplace atau kurirnya." },
+      { q: "Kenapa hasil cetaknya salah ukuran?", a: "Halaman PDF sama persis dengan ukuran label. Di jendela cetak, pilih ukuran kertas yang sama, atur skala 100% (bukan Sesuaikan halaman), dan matikan margin." },
+      { q: "Bisakah memakai lembar stiker yang sudah terpakai sebagian?", a: "Bisa. Pilih ukuran A4 lalu isi Mulai dari label ke dengan stiker pertama yang masih kosong, dihitung dari kiri ke kanan, lalu ke bawah." },
+      { q: "Berapa banyak label sekaligus?", a: "Sampai 500 label berbeda, masing-masing sampai 100 lembar." },
+      { q: "Apakah alamat pelanggan saya diunggah?", a: "Tidak. Label dibuat di browser Anda. Drafnya hanya disimpan di perangkat ini, dan bisa dihapus dengan Hapus semua label." },
     ],
   },
   'kuitansi-generator': {

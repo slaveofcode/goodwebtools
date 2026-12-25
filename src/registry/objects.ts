@@ -261,6 +261,7 @@ export const objects: ObjectDef[] = [
         a('cv-maker', 'Make a CV', 'Buat CV', false),
         a('surat-lamaran', 'Write a job application letter', 'Buat surat lamaran kerja', false),
         a('kuitansi-generator', 'Make a receipt (kuitansi)', 'Buat kuitansi', false),
+        a('label-maker', 'Make shipping, price or name labels', 'Buat label pengiriman, harga, atau nama', false),
         a('surat-generator', 'Write a formal letter (izin, kuasa, resign…)', 'Buat surat (izin, kuasa, resign…)', false),
       ]),
     ],
@@ -490,6 +491,7 @@ export const tasks: ObjectDef[] = [
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
         a('hpp-calculator', 'Production cost (HPP) & selling price', 'HPP & harga jual', false),
+        a('label-maker', 'Shipping & price labels', 'Label pengiriman & harga', false),
       ]),
       g('dates', 'Dates', 'Tanggal', [
         a('date-duration', 'Days between dates', 'Selisih hari', false),
