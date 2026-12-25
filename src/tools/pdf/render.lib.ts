@@ -13,10 +13,14 @@ export interface PdfRenderer {
     mimeType?: string,
     quality?: number
   ): Promise<RenderedPage>;
+  /** Render to a canvas on white, turned `extraRotation`° clockwise on top of the page's own rotation. */
+  renderCanvas(pageNumber: number, scale: number, extraRotation?: number): Promise<HTMLCanvasElement>;
   /** Size in points of a 1-indexed page as shown (rotation and CropBox applied). */
   pageSize(pageNumber: number): Promise<{ width: number; height: number }>;
   /** The text of a 1-indexed page, in reading order, one string per text run. */
   pageText(pageNumber: number): Promise<string[]>;
+  /** The text of a 1-indexed page with its line breaks. */
+  pageLines(pageNumber: number): Promise<string>;
   /** Tear down the pdf.js document and its worker. */
   destroy(): void;
 }
@@ -60,6 +64,17 @@ export async function openPdfRenderer(data: ArrayBuffer | Uint8Array): Promise<P
       );
       return { blob, width: canvas.width, height: canvas.height };
     },
+    async renderCanvas(pageNumber, scale, extraRotation = 0) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale, rotation: (page.rotate + extraRotation) % 360 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Canvas not supported');
+      await page.render({ canvasContext: context, viewport, canvas, background: '#ffffff' }).promise;
+      return canvas;
+    },
     async pageSize(pageNumber) {
       const { width, height } = (await pdf.getPage(pageNumber)).getViewport({ scale: 1 });
       return { width, height };
@@ -67,6 +82,10 @@ export async function openPdfRenderer(data: ArrayBuffer | Uint8Array): Promise<P
     async pageText(pageNumber) {
       const content = await (await pdf.getPage(pageNumber)).getTextContent();
       return content.items.map(item => ('str' in item ? item.str : '')).filter(Boolean);
+    },
+    async pageLines(pageNumber) {
+      const content = await (await pdf.getPage(pageNumber)).getTextContent();
+      return content.items.map(item => ('str' in item ? item.str + (item.hasEOL ? '\n' : '') : '')).join('').trim();
     },
     destroy() {
       loadingTask.destroy();

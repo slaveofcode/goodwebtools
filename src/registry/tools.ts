@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1068,6 +1068,39 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'cpns-skd-simulator',
+    name: "CPNS SKD Practice Test",
+    category: 'Calculators',
+    route: '/tools/cpns-skd-simulator',
+    keywords: ["cpns", "simulasi cpns", "simulasi skd", "simulasi cat cpns", "skd", "cat bkn", "twk", "tiu", "tkp", "soal cpns", "latihan soal cpns", "tryout cpns", "nilai ambang batas", "passing grade cpns", "soal twk", "soal tiu", "soal tkp", "civil service test"],
+    icon: ClipboardCheck,
+    summary: "110 practice questions in 100 minutes, scored against the 2026 passing grades",
+    load: () => import('@/islands/calculators/CpnsSkd'),
+    status: 'beta'
+  },
+  {
+    id: 'snbp-rapor-calculator',
+    name: "SNBP Report Card Calculator",
+    category: 'Calculators',
+    route: '/tools/snbp-rapor-calculator',
+    keywords: ["snbp", "snbp 2027", "kalkulator snbp", "nilai rapor", "rata-rata rapor", "hitung rata rata rapor", "kuota snbp", "siswa eligible", "eligible snbp", "kuota sekolah", "akreditasi", "e-rapor", "pdss", "tka", "jadwal snbp 2027", "snpmb", "report card average", "ptn"],
+    icon: School,
+    summary: "Report card averages per semester and subject, plus the SNBP 2027 school quota",
+    load: () => import('@/islands/calculators/SnbpRapor'),
+    status: 'beta'
+  },
+  {
+    id: 'grade-calculator',
+    name: "Grade Calculator",
+    category: 'Calculators',
+    route: '/tools/grade-calculator',
+    keywords: ["grade calculator", "final grade calculator", "weighted grade", "what do i need on my final", "grade needed", "letter grade", "kalkulator nilai", "nilai akhir", "hitung nilai akhir", "nilai uas", "nilai uts", "bobot nilai", "nilai huruf", "tugas uts uas", "nilai kuliah"],
+    icon: Target,
+    summary: "Work out your weighted grade and the score you need on the final",
+    load: () => import('@/islands/calculators/GradeCalculator'),
+    status: 'beta'
+  },
+  {
     id: 'gpa-calculator',
     name: 'GPA Calculator',
     category: 'Calculators',
@@ -1156,6 +1189,28 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'marketplace-profit',
+    name: "Marketplace Fee & Profit Calculator",
+    category: 'Calculators',
+    route: '/tools/marketplace-profit',
+    keywords: ["marketplace fee calculator", "shopee fee", "biaya admin shopee", "tokopedia", "tiktok shop", "komisi dinamis", "komisi platform", "kalkulator shopee", "laba jualan online", "harga jual shopee", "seller profit", "break even price", "margin", "potongan marketplace", "biaya proses pesanan"],
+    icon: Store,
+    summary: "Compare fees, payout, profit and the price you need on Shopee, Tokopedia and TikTok Shop",
+    load: () => import('@/islands/calculators/MarketplaceProfit'),
+    status: 'beta'
+  },
+  {
+    id: 'hpp-calculator',
+    name: "Production Cost (HPP) & Selling Price Calculator",
+    category: 'Calculators',
+    route: '/tools/hpp-calculator',
+    keywords: ["hpp", "harga pokok produksi", "harga pokok penjualan", "kalkulator hpp", "cara menghitung hpp", "harga jual", "markup", "margin", "recipe cost calculator", "food cost", "production cost", "selling price", "wholesale price", "harga grosir", "break even", "titik impas", "umkm"],
+    icon: ChefHat,
+    summary: "Cost per unit from materials, labour and overhead, then the price from markup or margin",
+    load: () => import('@/islands/calculators/HppCalculator'),
+    status: 'beta'
+  },
+  {
     id: 'kalender-indonesia',
     name: "Indonesian Calendar 2027 & Holidays",
     category: 'Calculators',
@@ -1164,6 +1219,17 @@ export const tools: ToolDef[] = [
     icon: CalendarRange,
     summary: "2027 calendar with national holidays, cuti bersama, Javanese pasaran and Hijri dates",
     load: () => import('@/islands/calculators/KalenderIndonesia'),
+    status: 'beta'
+  },
+  {
+    id: 'imsakiyah-ramadan',
+    name: "Ramadan Imsak & Iftar Times 2027",
+    category: 'Calculators',
+    route: '/tools/imsakiyah-ramadan',
+    keywords: ["imsakiyah", "jadwal imsakiyah", "jadwal imsakiyah 2027", "jadwal buka puasa", "buka puasa", "berbuka", "waktu berbuka", "imsak", "imsak hari ini", "ramadan 2027", "ramadhan 2027", "puasa 2027", "ramadan 1448", "iftar time", "iftar", "suhoor", "sahur", "fasting times", "ramadan timetable", "subuh", "maghrib"],
+    icon: Sunset,
+    summary: "Live countdown to iftar and Imsak for any Indonesian city, with the full Ramadan 2027 timetable",
+    load: () => import('@/islands/calculators/ImsakiyahRamadan'),
     status: 'beta'
   },
   {
@@ -1376,6 +1442,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'pdf-edit',
+    name: "Edit PDF",
+    category: 'PDF',
+    route: '/tools/pdf-edit',
+    keywords: ["edit pdf", "pdf editor", "add text to pdf", "annotate pdf", "draw on pdf", "highlight pdf", "add image to pdf", "pdf markup", "white out pdf", "arrow", "shapes", "edit pdf online", "tambah teks pdf", "tulis di pdf", "coret pdf", "stabilo pdf", "tambah gambar pdf"],
+    icon: Pencil,
+    summary: "Add text, images, signatures, shapes, highlights and marks to PDF pages",
+    load: () => import('@/islands/pdf/PdfEdit'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-page-numbers',
     name: 'Add Page Numbers to PDF',
     category: 'PDF',
@@ -1417,6 +1494,17 @@ export const tools: ToolDef[] = [
     icon: FileSpreadsheet,
     summary: "Convert XLSX, XLS, ODS or CSV spreadsheets to PDF with real text",
     load: () => import('@/islands/pdf/ExcelToPdf'),
+    status: 'beta'
+  },
+  {
+    id: 'html-to-pdf',
+    name: "HTML to PDF",
+    category: 'PDF',
+    route: '/tools/html-to-pdf',
+    keywords: ["html to pdf", "convert html to pdf", "html file to pdf", "html code to pdf", "print html", "save html as pdf", "webpage to pdf", "html ke pdf", "ubah html ke pdf", "konversi html pdf", "cetak html", "simpan html jadi pdf"],
+    icon: FileCode2,
+    summary: "Paste HTML or open an .html file, set the page, and save it as a PDF with selectable text",
+    load: () => import('@/islands/pdf/HtmlToPdf'),
     status: 'beta'
   },
   {
@@ -1674,6 +1762,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'label-maker',
+    name: "Label Maker (Shipping, Price, Name)",
+    category: 'Documents',
+    route: '/tools/label-maker',
+    keywords: ["label maker", "shipping label", "label pengiriman", "label alamat", "label harga", "price tag", "label nama", "name label", "thermal label", "label thermal 100x150", "stiker", "sticker sheet", "label a4", "cetak label", "barcode label", "olshop", "label undangan", "address label"],
+    icon: Tag,
+    summary: "Make shipping, price and name labels for thermal printers or A4 sheets, one or many at once",
+    load: () => import('@/islands/documents/LabelMaker'),
+    status: 'beta'
+  },
+  {
     id: 'kuitansi-generator',
     name: 'Receipt (Kuitansi) Generator',
     category: 'Documents',
@@ -1770,6 +1869,17 @@ export const tools: ToolDef[] = [
     icon: Crop,
     summary: "Crop PDF pages with a drag box or margins in mm, or trim white margins automatically",
     load: () => import('@/islands/pdf/PdfCrop'),
+    status: 'beta'
+  },
+  {
+    id: 'pdf-ocr',
+    name: "Searchable PDF (OCR)",
+    category: 'PDF',
+    route: '/tools/pdf-ocr',
+    keywords: ["pdf ocr", "searchable pdf", "ocr pdf", "scanned pdf to text", "make pdf searchable", "scan to searchable pdf", "text layer", "extract text from scanned pdf", "copy text from scan", "ocr pdf hasil scan", "pdf bisa dicari", "pdf scan ke teks", "salin teks pdf scan"],
+    icon: TextSelect,
+    summary: "Add an invisible text layer to a scanned PDF so you can search and copy it",
+    load: () => import('@/islands/pdf/PdfOcr'),
     status: 'beta'
   },
   {
@@ -1971,6 +2081,17 @@ export const tools: ToolDef[] = [
     summary: 'Shrink image file size by re-encoding',
     load: () => import('@/islands/image/ImageCompress'),
     status: 'stable'
+  },
+  {
+    id: 'gif-editor',
+    name: "GIF Editor",
+    category: 'Image',
+    route: '/tools/gif-editor',
+    keywords: ["gif editor", "compress gif", "gif compressor", "optimize gif", "resize gif", "crop gif", "trim gif", "gif speed", "reverse gif", "gif loop", "reduce gif size", "make gif smaller", "kompres gif", "perkecil gif", "edit gif", "potong gif", "ubah ukuran gif", "percepat gif", "gif mundur"],
+    icon: Clapperboard,
+    summary: "Compress, resize, crop, trim, speed up or reverse an animated GIF with a live preview",
+    load: () => import('@/islands/image/GifEditor'),
+    status: 'beta'
   },
   {
     id: 'image-resize',

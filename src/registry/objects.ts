@@ -77,6 +77,7 @@ export const objects: ObjectDef[] = [
         a('pdf-booklet', 'Print as a booklet', 'Cetak sebagai buklet'),
       ]),
       g('edit', 'Edit & sign', 'Edit & tanda tangan', [
+        a('pdf-edit', 'Add text, images & drawings', 'Tambah teks, gambar & coretan'),
         a('pdf-sign', 'Sign', 'Tanda tangan'),
         a('pdf-fill', 'Fill in a form', 'Isi formulir'),
         a('pdf-redact', 'Redact (black out text)', 'Sensor (hitamkan teks)'),
@@ -85,6 +86,7 @@ export const objects: ObjectDef[] = [
         a('pdf-compare', 'Compare two versions', 'Bandingkan dua versi', false),
       ]),
       g('into', 'Turn it into…', 'Ubah menjadi…', [
+        a('pdf-ocr', 'Searchable PDF (read a scan)', 'PDF bisa dicari (baca hasil scan)'),
         a('pdf-to-docx', 'Word (.docx)', 'Word (.docx)'),
         a('pdf-to-image', 'Images', 'Gambar'),
         a('pdf-to-excel', 'Excel', 'Excel'),
@@ -94,6 +96,7 @@ export const objects: ObjectDef[] = [
         a('images-to-pdf', 'Images', 'Gambar', false),
         a('docx-to-pdf', 'Word', 'Word', false),
         a('excel-to-pdf', 'Excel', 'Excel', false),
+        a('html-to-pdf', 'HTML', 'HTML', false),
         a('pptx-to-pdf', 'PowerPoint', 'PowerPoint', false),
       ]),
       g('privacy', 'Privacy & lock', 'Privasi & kunci', [
@@ -118,6 +121,7 @@ export const objects: ObjectDef[] = [
         a('image-compress', 'Compress', 'Kompres'),
         a('compress-to-size', 'Shrink to an exact size (e.g. under 200 KB)', 'Perkecil ke ukuran tertentu (mis. di bawah 200 KB)'),
         a('image-resize', 'Resize', 'Ubah ukuran'),
+        a('gif-editor', 'Compress or edit a GIF', 'Kompres atau edit GIF'),
         a('image-crop', 'Crop', 'Potong'),
         a('social-image-resize', 'Fit for social media', 'Sesuaikan untuk media sosial'),
         a('favicon-generator', 'Make a website icon (favicon)', 'Buat ikon situs (favicon)'),
@@ -261,6 +265,7 @@ export const objects: ObjectDef[] = [
         a('cv-maker', 'Make a CV', 'Buat CV', false),
         a('surat-lamaran', 'Write a job application letter', 'Buat surat lamaran kerja', false),
         a('kuitansi-generator', 'Make a receipt (kuitansi)', 'Buat kuitansi', false),
+        a('label-maker', 'Make shipping, price or name labels', 'Buat label pengiriman, harga, atau nama', false),
         a('surat-generator', 'Write a formal letter (izin, kuasa, resign…)', 'Buat surat (izin, kuasa, resign…)', false),
       ]),
     ],
@@ -476,6 +481,11 @@ export const tasks: ObjectDef[] = [
         a('tdee-calculator', 'Daily calories (TDEE)', 'Kalori harian (TDEE)', false),
         a('gpa-calculator', 'GPA / IPK', 'IPK', false),
       ]),
+      g('study', 'School & exams', 'Sekolah & ujian', [
+        a('cpns-skd-simulator', "CPNS SKD practice test", "Simulasi SKD CPNS", false),
+        a('snbp-rapor-calculator', "Report card average & SNBP quota", "Rata-rata rapor & kuota SNBP", false),
+        a('grade-calculator', "Final grade & what you need on the exam", "Nilai akhir & nilai UAS yang diperlukan", false),
+      ]),
       g('money', 'Money (Indonesia)', 'Uang (Indonesia)', [
         a('kpr-calculator', 'Mortgage (KPR)', 'KPR', false),
         a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),
@@ -487,12 +497,18 @@ export const tasks: ObjectDef[] = [
         a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
+      g('selling', 'Selling & small business', 'Jualan & usaha', [
+        a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
+        a('hpp-calculator', 'Production cost (HPP) & selling price', 'HPP & harga jual', false),
+        a('label-maker', 'Shipping & price labels', 'Label pengiriman & harga', false),
+      ]),
       g('dates', 'Dates', 'Tanggal', [
         a('date-duration', 'Days between dates', 'Selisih hari', false),
         a('timezone-converter', 'Time zones', 'Zona waktu', false),
         a('kalender-indonesia', 'Indonesian calendar & holidays', 'Kalender & libur nasional', false),
         a('hijri-converter', "Hijri ⇄ Gregorian dates", "Tanggal Hijriah ⇄ Masehi", false),
         a('jadwal-sholat', 'Prayer times', 'Jadwal sholat', false),
+        a('imsakiyah-ramadan', "Ramadan imsak & iftar times", "Jadwal imsakiyah & buka puasa", false),
       ]),
     ],
   },
