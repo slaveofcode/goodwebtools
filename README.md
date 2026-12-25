@@ -14,7 +14,7 @@
 
 <table>
   <tr>
-    <td width="58%"><img src="docs/images/hero.png" alt="GoodWebTools on desktop — searchable grid of 236 privacy-first browser tools across Image, PDF, Dev, Media and more"></td>
+    <td width="58%"><img src="docs/images/hero.png" alt="GoodWebTools on desktop — searchable grid of 248 privacy-first browser tools across Image, PDF, Dev, Media and more"></td>
     <td width="21%"><img src="docs/images/mobile-hero.png" alt="GoodWebTools on mobile — responsive tool grid that works in any phone browser"></td>
     <td width="21%"><img src="docs/images/mobile-menu.png" alt="GoodWebTools mobile floating category menu for quick navigation between tool categories"></td>
   </tr>
@@ -41,7 +41,7 @@ Most "online tools" quietly **upload your files to a server**. GoodWebTools does
 
 ## Tools
 
-**236 tools across 13 categories.** Here's a taste — [**browse them all at goodwebtools.com**](https://goodwebtools.com).
+**248 tools across 13 categories.** Here's a taste — [**browse them all at goodwebtools.com**](https://goodwebtools.com).
 
 | Category | Preview | Popular tools |
 |---|---|---|

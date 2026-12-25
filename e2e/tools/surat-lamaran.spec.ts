@@ -12,6 +12,8 @@ async function open(page: Page, path = '/tools/surat-lamaran/') {
 }
 
 test('the Indonesian formal letter has the standard layout', async ({ page }) => {
+  // The letter is dated today; pin the clock so the expected date doesn't drift.
+  await page.clock.setFixedTime(new Date('2026-12-24T10:00:00'));
   await open(page, '/id/tools/surat-lamaran/');
   await expect(page.getByTestId('letter-template')).toHaveValue('id-formal');
   await page.getByTestId('letter-example').click();
