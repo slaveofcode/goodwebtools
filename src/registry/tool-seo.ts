@@ -7,6 +7,23 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'hijri-converter': {
+    title: "Hijri to Gregorian Date Converter (and Back)",
+    description: "Convert a Gregorian date to the Hijri (Islamic) calendar or a Hijri date to Gregorian. See today’s Hijri date, the day name, Javanese pasaran and a whole Hijri month. Free, in your browser.",
+    intro: "This converter turns a Gregorian (Masehi) date into its Hijri date and back again. It shows today’s Hijri date, the weekday and the Javanese pasaran (Legi, Pahing, Pon, Wage, Kliwon), and a table of every day in the Hijri month so you can see when Ramadan or Zulhijah begins and ends. It uses the arithmetic (tabular) Islamic calendar — the same as our Indonesian Calendar — so both tools agree. Official dates in Indonesia are set by Kemenag’s sidang isbat and can differ by a day.",
+    howTo: [
+      "Choose Gregorian → Hijri or Hijri → Gregorian.",
+      "Pick the Gregorian date, or type the Hijri day, month and year.",
+      "Read the converted date, the day name and the pasaran.",
+      "Scroll the month table, or step to the previous or next Hijri month.",
+    ],
+    faqs: [
+      { q: "Which Hijri calendar is used?", a: "The arithmetic (tabular, “islamic-civil”) calendar: a 30-year cycle with 11 leap years, months of 30 and 29 days. It is predictable and matches what most software computes." },
+      { q: "Why can the date differ from the official one?", a: "In Indonesia the start of Ramadan, Idulfitri and Iduladha is decided by the Ministry of Religious Affairs (Kemenag) at the sidang isbat after the new moon is sighted. That can be a day earlier or later than a calculation." },
+      { q: "What is the pasaran?", a: "The five-day Javanese market week (Legi, Pahing, Pon, Wage, Kliwon). Together with the weekday it makes the weton, such as Jumat Legi." },
+      { q: "Is anything uploaded?", a: "No. All conversions happen in your browser." },
+    ],
+  },
   'random-generator': {
     title: "Random Number Generator, Dice Roller & Coin Flip",
     description: "Generate random numbers in any range (with or without repeats), roll 1–10 dice from d4 to d20, or flip up to 100 coins. Fair, cryptographic randomness in your browser.",
@@ -4134,6 +4151,23 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'hijri-converter': {
+    title: "Konversi Tanggal Hijriah ke Masehi (dan Sebaliknya)",
+    description: "Ubah tanggal Masehi ke kalender Hijriah atau tanggal Hijriah ke Masehi. Lihat tanggal Hijriah hari ini, nama hari, pasaran Jawa, dan tabel satu bulan Hijriah. Gratis, di browser Anda.",
+    intro: "Konverter ini mengubah tanggal Masehi menjadi tanggal Hijriah dan sebaliknya. Tersedia tanggal Hijriah hari ini, nama hari dan pasaran Jawa (Legi, Pahing, Pon, Wage, Kliwon), serta tabel setiap hari dalam satu bulan Hijriah sehingga Anda bisa melihat kapan Ramadan atau Zulhijah mulai dan berakhir. Perhitungannya memakai kalender Hijriah aritmetika (tabular) — sama dengan Kalender Indonesia kami — jadi keduanya selalu sama. Tanggal resmi di Indonesia ditetapkan lewat sidang isbat Kemenag dan bisa berbeda satu hari.",
+    howTo: [
+      "Pilih Masehi → Hijriah atau Hijriah → Masehi.",
+      "Pilih tanggal Masehi, atau ketik tanggal, bulan, dan tahun Hijriah.",
+      "Lihat tanggal hasil konversi, nama hari, dan pasarannya.",
+      "Gulir tabel bulan, atau pindah ke bulan Hijriah sebelum dan sesudahnya.",
+    ],
+    faqs: [
+      { q: "Kalender Hijriah apa yang dipakai?", a: "Kalender aritmetika (tabular, “islamic-civil”): siklus 30 tahun dengan 11 tahun kabisat, bulan berumur 30 dan 29 hari. Hasilnya bisa diperkirakan dan sama dengan perhitungan kebanyakan perangkat lunak." },
+      { q: "Mengapa bisa berbeda dengan tanggal resmi?", a: "Di Indonesia, awal Ramadan, Idulfitri, dan Iduladha ditetapkan Kementerian Agama (Kemenag) dalam sidang isbat setelah rukyatul hilal. Hasilnya bisa sehari lebih awal atau lebih lambat dari perhitungan." },
+      { q: "Apa itu pasaran?", a: "Pekan pasar Jawa lima hari (Legi, Pahing, Pon, Wage, Kliwon). Bersama nama hari, pasaran membentuk weton, misalnya Jumat Legi." },
+      { q: "Apakah ada yang diunggah?", a: "Tidak. Semua konversi berlangsung di browser Anda." },
+    ],
+  },
   'random-generator': {
     title: "Angka Acak, Lempar Dadu & Lempar Koin Online",
     description: "Buat angka acak di rentang apa pun (boleh tanpa angka kembar), lempar 1–10 dadu dari d4 sampai d20, atau lempar hingga 100 koin. Acak yang adil dan kriptografis, di browser Anda.",

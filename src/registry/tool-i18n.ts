@@ -113,6 +113,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "zakat-calculator": { name: "Kalkulator Zakat", summary: "Hitung zakat maal dan zakat penghasilan (2,5%)" },
   "jadwal-sholat": { name: "Jadwal Sholat & Arah Kiblat", summary: "Jadwal sholat kota mana pun di Indonesia (metode Kemenag) dan arah kiblat" },
   "kalender-indonesia": { name: "Kalender 2027 & Hari Libur Nasional", summary: "Kalender 2027 dengan libur nasional, cuti bersama, pasaran Jawa, dan tanggal Hijriah" },
+  "hijri-converter": { name: "Konversi Hijriah ⇄ Masehi", summary: "Ubah tanggal Hijriah ke Masehi dan sebaliknya, lengkap dengan nama hari dan pasaran" },
   "thr-calculator": { name: "Kalkulator THR", summary: "Hitung THR (tunjangan hari raya), penuh atau prorata" },
   "salary-calculator": { name: "Kalkulator Gaji Bersih (PPh 21 & BPJS)", summary: "Hitung gaji bersih setelah potongan BPJS dan PPh 21 (TER bulanan dan penghitungan Desember)" },
   "currency-converter": { name: "Konversi Mata Uang (Kurs Rupiah)", summary: "Konversi rupiah ke mata uang lain dan sebaliknya dengan kurs referensi harian ECB" },
