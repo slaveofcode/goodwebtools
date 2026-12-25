@@ -6,7 +6,8 @@ const START = new Date('2027-01-05T09:00:00+07:00');
 
 async function open(page: Page, path = '/tools/cpns-skd-simulator/') {
   await page.goto(path);
-  await waitForHydration(page.locator('main astro-island button').first());
+  // Not the first button: that is Share, which is ready before the tool itself.
+  await waitForHydration(page.getByRole('button', { name: /^(Start full test|New test|Mulai)/ }).first());
 }
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Question list' });
 

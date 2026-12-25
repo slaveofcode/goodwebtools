@@ -1223,12 +1223,12 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'imsakiyah-ramadan',
-    name: "Ramadan Imsak & Iftar Times 2027",
+    name: "Ramadan Imsak & Iftar Times",
     category: 'Calculators',
     route: '/tools/imsakiyah-ramadan',
-    keywords: ["imsakiyah", "jadwal imsakiyah", "jadwal imsakiyah 2027", "jadwal buka puasa", "buka puasa", "berbuka", "waktu berbuka", "imsak", "imsak hari ini", "ramadan 2027", "ramadhan 2027", "puasa 2027", "ramadan 1448", "iftar time", "iftar", "suhoor", "sahur", "fasting times", "ramadan timetable", "subuh", "maghrib"],
+    keywords: ["imsakiyah", "jadwal imsakiyah", "jadwal imsakiyah 2027", "jadwal buka puasa", "buka puasa", "berbuka", "waktu berbuka", "imsak", "imsak hari ini", "ramadan 2027", "ramadhan 2027", "puasa 2027", "ramadan 1448", "ramadan 2028", "ramadhan 2028", "puasa 2028", "awal puasa", "jadwal puasa", "iftar time", "iftar", "suhoor", "sahur", "fasting times", "ramadan timetable", "subuh", "maghrib"],
     icon: Sunset,
-    summary: "Live countdown to iftar and Imsak for any Indonesian city, with the full Ramadan 2027 timetable",
+    summary: "Live countdown to iftar and Imsak for any Indonesian city, with the full Ramadan timetable",
     load: () => import('@/islands/calculators/ImsakiyahRamadan'),
     status: 'beta'
   },
