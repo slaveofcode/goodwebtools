@@ -476,6 +476,9 @@ export const tasks: ObjectDef[] = [
         a('tdee-calculator', 'Daily calories (TDEE)', 'Kalori harian (TDEE)', false),
         a('gpa-calculator', 'GPA / IPK', 'IPK', false),
       ]),
+      g('study', 'School & exams', 'Sekolah & ujian', [
+        a('grade-calculator', "Final grade & what you need on the exam", "Nilai akhir & nilai UAS yang diperlukan", false),
+      ]),
       g('money', 'Money (Indonesia)', 'Uang (Indonesia)', [
         a('kpr-calculator', 'Mortgage (KPR)', 'KPR', false),
         a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),

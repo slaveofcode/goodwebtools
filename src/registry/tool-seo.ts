@@ -7,6 +7,24 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'grade-calculator': {
+    title: "Grade Calculator — Weighted Grade & What You Need on the Final",
+    description: "Work out your current and final grade from weighted parts, and the score you need on the final exam for the grade you want. Editable letter scales. Free, in your browser.",
+    intro: "This grade calculator adds up the parts of a course — homework, quizzes, midterm, final, or tugas, UTS and UAS — using the weights in your syllabus. It shows your grade so far, your final grade once everything is graded, and the score you still need for the result you want, including when a target is already secured or can no longer be reached. Every part can have its own maximum, and the letter scale is fully editable with Indonesian (A, AB, B, BC…) and US starting points.",
+    howTo: [
+      "Pick a starting set of parts, or type your own with the weight of each.",
+      "Enter the scores you have and what each was out of. Leave ungraded parts empty.",
+      "Type the final grade you want to see what you need on what is left.",
+      "Change the letter scale to match your syllabus.",
+    ],
+    faqs: [
+      { q: "How do I work out what I need on the final exam?", a: "Multiply each graded part by its weight and add them up. Take that away from the grade you want, then divide by the weight of the final. The calculator does this for you and rounds the answer up, so scoring it is always enough." },
+      { q: "What if my weights do not add up to 100%?", a: "You see a warning and the results divide by the total you entered. Add the missing part, or press Scale to 100% to stretch the weights in proportion." },
+      { q: "Which letter scale should I use?", a: "The one in your syllabus. Indonesia and the US have no single national scale, so the presets are only starting points and every cut-off can be changed." },
+      { q: "Is this the same as a GPA?", a: "No. This works out one course. Use the GPA calculator to combine the letter grades of several courses." },
+      { q: "Are my grades uploaded?", a: "No. Everything stays in your browser, and what you typed is remembered on your device." },
+    ],
+  },
   'gold-calculator': {
     title: "Gold Calculator — Value by Karat, Purity & Buyback Profit",
     description: "Find what your gold is worth from today’s price per gram, for 24K, 22K, 18K, 17K and other karats. Convert karat to purity and work out buyback profit or loss per year. Free, in your browser.",
@@ -4305,6 +4323,24 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'grade-calculator': {
+    title: "Kalkulator Nilai Akhir — Hitung Bobot Tugas, UTS, UAS",
+    description: "Hitung nilai akhir dari bobot tugas, UTS, dan UAS, lalu lihat nilai UAS yang Anda perlukan untuk mendapat A atau target lain. Skala huruf bisa diubah. Gratis, di browser Anda.",
+    intro: "Kalkulator ini menjumlahkan komponen nilai mata kuliah atau mata pelajaran — tugas, kuis, kehadiran, UTS, UAS — sesuai bobot di silabus. Anda melihat nilai sementara, nilai akhir setelah semua komponen dinilai, dan nilai yang masih diperlukan untuk mencapai target, termasuk saat target sudah aman atau sudah tidak mungkin tercapai. Setiap komponen boleh punya nilai maksimal sendiri, dan skala huruf bisa diubah bebas dengan titik awal Indonesia (A, AB, B, BC…) maupun AS.",
+    howTo: [
+      "Pilih susunan komponen awal, atau ketik sendiri beserta bobotnya.",
+      "Isi nilai yang sudah keluar dan nilai maksimalnya. Kosongkan yang belum dinilai.",
+      "Ketik nilai akhir yang diinginkan untuk melihat nilai yang masih diperlukan.",
+      "Sesuaikan skala huruf dengan silabus Anda.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung nilai UAS yang diperlukan?", a: "Kalikan setiap nilai yang sudah ada dengan bobotnya lalu jumlahkan. Kurangkan dari nilai akhir yang diinginkan, kemudian bagi dengan bobot UAS. Kalkulator ini menghitungnya untuk Anda dan membulatkan ke atas, sehingga nilai itu pasti cukup." },
+      { q: "Bagaimana kalau total bobot bukan 100%?", a: "Anda akan melihat peringatan dan hasil dibagi dengan total bobot yang Anda isi. Tambahkan komponen yang kurang, atau tekan Skalakan ke 100% agar bobot disesuaikan secara proporsional." },
+      { q: "Skala huruf mana yang harus dipakai?", a: "Yang tertulis di silabus Anda. Tidak ada satu skala nasional, jadi skala yang tersedia hanya titik awal dan semua batasnya bisa diubah." },
+      { q: "Apakah ini sama dengan IPK?", a: "Tidak. Tool ini menghitung satu mata kuliah. Pakai Kalkulator IPK untuk menggabungkan nilai huruf beberapa mata kuliah." },
+      { q: "Apakah nilai saya diunggah?", a: "Tidak. Semuanya tetap di browser Anda, dan isian Anda diingat di perangkat Anda." },
+    ],
+  },
   'gold-calculator': {
     title: "Kalkulator Emas — Nilai per Karat, Kadar & Untung Buyback",
     description: "Hitung nilai emas Anda dari harga per gram hari ini, untuk 24K, 22K, 18K, 17K, dan karat lain. Ubah karat ke kadar dan hitung untung atau rugi buyback per tahun. Gratis, di browser Anda.",
