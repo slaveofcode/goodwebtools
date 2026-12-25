@@ -200,6 +200,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "image-scrub": { name: "Pembersih Metadata Gambar", summary: "Hapus EXIF, GPS, dan semua metadata dari gambar" },
   "file-transfer": { name: "Transfer File P2P", summary: "Kirim file langsung ke perangkat lain, peer-to-peer" },
   "my-ip": { name: "Cek IP Saya", summary: "Lihat alamat IP publik Anda, IPv4 atau IPv6, penyedia (ASN), dan perkiraan lokasi" },
+  "dns-lookup": { name: "Cek DNS & Propagasi", summary: "Cek record A, AAAA, MX, TXT, NS, dan lainnya serta bandingkan jawaban resolver di berbagai negara" },
   "speed-test": { name: "Tes Kecepatan Internet", summary: "Tes kecepatan unduh, unggah, ping, dan jitter (jaringan Cloudflare)" },
   "screen-share": { name: "Berbagi Layar", summary: "Bagikan layar Anda ke satu penonton lewat tautan — Anda yang mengizinkan, P2P" },
   "video-call": { name: "Panggilan Video", summary: "Panggilan video peer-to-peer dengan berbagi layar dan chat" },

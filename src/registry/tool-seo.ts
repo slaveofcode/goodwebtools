@@ -3364,6 +3364,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my IP stored?", a: "No. The site's own server reads it from your request and sends it back to you without logging or storing it, and no third-party service is asked." },
     ],
   },
+  'dns-lookup': {
+    title: "DNS Lookup & Propagation Checker — A, MX, TXT, NS, CNAME",
+    description: "Free DNS lookup and propagation checker: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV and reverse DNS (PTR), with TTLs, compared across Cloudflare, Google and several regions.",
+    intro: "DNS Lookup & Propagation looks up the records of any domain, A, AAAA, CNAME, MX, TXT (SPF, DKIM, DMARC), NS, SOA, CAA and SRV, and shows each record's TTL. The propagation table asks Cloudflare 1.1.1.1, Google 8.8.8.8 and Google as seen from Indonesia, Singapore, Japan, Australia, Germany and the United States, then marks which answers match, so you can see whether a change has spread. Type an IP address to get its reverse DNS (PTR) name. Your browser asks the two resolvers directly over encrypted DNS-over-HTTPS; this site's server is not involved.",
+    howTo: [
+      "Type a domain (for example example.com or _dmarc.example.com) or an IP address.",
+      "Choose the record type: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA or SRV.",
+      "Press Look up to see the records and their TTLs from Cloudflare.",
+      "Read the Propagation table: each resolver and region is marked Same or Different.",
+    ],
+    faqs: [
+      { q: "How long does DNS propagation take?", a: "Resolvers keep an answer for its TTL. After you change a record, resolvers that cached the old one keep returning it until that TTL runs out, from a few minutes to 48 hours for long TTLs." },
+      { q: "Why do the regions show different IP addresses?", a: "Sites behind a CDN or geo DNS give each region the nearest server, so different answers are normal for them. For a plain record that you just changed, a different answer means the old value is still cached." },
+      { q: "How do I check SPF or DMARC?", a: "Choose TXT. SPF is on the domain itself (v=spf1 ...); DMARC is on _dmarc.yourdomain; DKIM is on selector._domainkey.yourdomain." },
+      { q: "What is sent, and where?", a: "Only the name you look up, straight from your browser to Cloudflare (cloudflare-dns.com) and Google (dns.google) over HTTPS. This site's server sees nothing and nothing is stored." },
+    ],
+  },
   'speed-test': {
     title: "Internet Speed Test — Download, Upload, Ping & Jitter, Free",
     description: "Free internet speed test: download and upload speed, ping (latency) and jitter, measured against Cloudflare's global network. Quick mode for mobile data. No ads, no logging.",
@@ -7473,6 +7490,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kenapa lokasinya tidak tepat?", a: "Lokasi IP berasal dari database dan biasanya menunjuk kota pusat jaringan provider. Terutama di data seluler, kota yang muncul sering berbeda." },
       { q: "Bagaimana tahu apakah saya punya IPv6?", a: "Kalau halaman menampilkan IPv6, jaringan dan browser Anda menjangkau situs ini lewat IPv6. Kalau IPv4, koneksi Anda belum punya IPv6 atau browser memilih IPv4." },
       { q: "Apakah IP saya disimpan?", a: "Tidak. Server situs ini membacanya dari permintaan Anda lalu mengirimkannya kembali tanpa mencatat atau menyimpannya, dan tidak ada layanan pihak ketiga yang ditanya." },
+    ],
+  },
+  'dns-lookup': {
+    title: "Cek DNS & Propagasi DNS — Record A, MX, TXT, NS, CNAME",
+    description: "Cek DNS dan propagasi DNS gratis: record A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV, dan reverse DNS (PTR) beserta TTL, dibandingkan di Cloudflare, Google, dan beberapa negara termasuk Indonesia.",
+    intro: "Cek DNS & Propagasi menampilkan record sebuah domain, A, AAAA, CNAME, MX, TXT (SPF, DKIM, DMARC), NS, SOA, CAA, dan SRV, lengkap dengan TTL tiap record. Tabel propagasi menanyakan Cloudflare 1.1.1.1, Google 8.8.8.8, dan Google dilihat dari Indonesia, Singapura, Jepang, Australia, Jerman, dan Amerika Serikat, lalu menandai jawaban yang sama atau berbeda, jadi Anda tahu apakah perubahan DNS (misalnya setelah pindah hosting atau mengganti nameserver) sudah menyebar. Ketik alamat IP untuk melihat nama reverse DNS (PTR)-nya. Browser Anda bertanya langsung ke Cloudflare (cloudflare-dns.com) dan Google (dns.google) lewat DNS-over-HTTPS yang terenkripsi; server situs ini tidak terlibat.",
+    howTo: [
+      "Ketik domain (misalnya contoh.co.id atau _dmarc.contoh.co.id) atau alamat IP.",
+      "Pilih jenis record: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, atau SRV.",
+      "Tekan Cek untuk melihat record dan TTL-nya dari Cloudflare.",
+      "Lihat tabel Propagasi: tiap resolver dan negara ditandai Sama atau Berbeda.",
+    ],
+    faqs: [
+      { q: "Berapa lama propagasi DNS?", a: "Resolver menyimpan jawaban selama TTL-nya. Setelah record diubah, resolver yang masih menyimpan jawaban lama akan terus memberikannya sampai TTL habis, dari beberapa menit sampai 48 jam untuk TTL panjang." },
+      { q: "Kenapa tiap negara menampilkan IP berbeda?", a: "Situs yang memakai CDN atau geo DNS memberi tiap wilayah server terdekat, jadi jawaban berbeda itu wajar. Untuk record biasa yang baru Anda ubah, jawaban berbeda berarti nilai lama masih tersimpan." },
+      { q: "Bagaimana cara cek SPF atau DMARC?", a: "Pilih TXT. SPF ada di domain itu sendiri (v=spf1 ...); DMARC ada di _dmarc.domainanda; DKIM ada di selector._domainkey.domainanda." },
+      { q: "Apa yang dikirim, dan ke mana?", a: "Hanya nama yang Anda cek, langsung dari browser Anda ke Cloudflare (cloudflare-dns.com) dan Google (dns.google) lewat HTTPS. Server situs ini tidak melihat apa pun dan tidak ada yang disimpan." },
     ],
   },
   'speed-test': {
