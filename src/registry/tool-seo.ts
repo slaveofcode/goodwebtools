@@ -7,6 +7,25 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'cpns-skd-simulator': {
+    title: "CPNS SKD Practice Test — 110 Questions, 100 Minutes",
+    description: "Free SKD CAT simulation for the CPNS selection: 110 original questions with a timer, 2026 passing grades per track, scores per section and an explanation for every answer.",
+    intro: "The SKD is the first computer-based test of the CPNS selection: 30 TWK, 35 TIU and 45 TKP questions in 100 minutes. This simulator rebuilds that format with original questions, a clock that keeps running if you reload, a question list with a flag for the ones you doubt, and a result checked against the 2026 passing grade of your track. You can also practise ten questions of one section and read the explanation straight away. It is a practice tool, not an official test.",
+    howTo: [
+      "Choose your selection track to see its passing grade.",
+      "Start the full test, or a ten-question practice of TWK, TIU or TKP.",
+      "Answer the questions, flag the ones you doubt and jump between them in the question list.",
+      "Finish the test, or let the clock submit it for you.",
+      "Read your score per section and the explanation of every question.",
+    ],
+    faqs: [
+      { q: "Is this an official BKN test?", a: "No. It is an unofficial practice tool with no connection to BKN or KemenPANRB. The questions were written for this site and are not real or leaked test questions." },
+      { q: "What is the passing grade for the 2026 SKD?", a: "On the general track TWK 65, TIU 80 and TKP 166. Cum laude and diaspora applicants need a total of 311 with TIU at least 85. Applicants on the disability and Papua tracks need a total of 286 with TIU at least 60. Check the announcement of your own selection, because the rules can change." },
+      { q: "How is the test scored?", a: "A right TWK or TIU answer is worth 5 points and a wrong or blank one 0. TKP options are worth 1 to 5 points, and a blank 0. The maximum is 550. Never leave a question blank: there is no penalty for a wrong answer." },
+      { q: "How were the TKP points decided?", a: "The official key is not public, so the points here are our own judgement of the best attitude, with the reason given. Use them to practise, not as the official answer." },
+      { q: "What happens if I close the page?", a: "Your answers are kept in this browser and you can continue. In the full test the clock keeps running, as in the real test, and the test is submitted when the time is up." },
+    ],
+  },
   'imsakiyah-ramadan': {
     title: "Ramadan 2027 Imsak & Iftar Times in Indonesia — Live Countdown",
     description: "See how long until iftar or Imsak in your city, today’s Imsak, Subuh and Maghrib times, and the full Ramadan 1448 H / 2027 timetable to print or download as PDF or CSV. Free.",
@@ -4359,6 +4378,25 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'cpns-skd-simulator': {
+    title: "Simulasi SKD CPNS (CAT) — 110 Soal, 100 Menit, Gratis",
+    description: "Simulasi SKD CPNS gratis tanpa daftar: 110 soal TWK, TIU, dan TKP dengan batas waktu, nilai ambang batas 2026 per jalur, skor per bagian, dan pembahasan setiap soal.",
+    intro: "SKD adalah tes CAT pertama dalam seleksi CPNS: 30 soal TWK, 35 soal TIU, dan 45 soal TKP dalam 100 menit. Simulasi ini memakai format yang sama dengan soal buatan sendiri, waktu yang tetap berjalan walaupun halaman dimuat ulang, daftar soal dengan tanda ragu-ragu, dan hasil yang dibandingkan dengan nilai ambang batas 2026 sesuai jalur Anda. Anda juga bisa berlatih sepuluh soal per bagian dan langsung membaca pembahasannya. Ini latihan, bukan tes resmi.",
+    howTo: [
+      "Pilih jalur formasi untuk melihat nilai ambang batasnya.",
+      "Mulai simulasi penuh, atau latihan sepuluh soal TWK, TIU, atau TKP.",
+      "Jawab soal, tandai yang masih ragu, dan berpindah lewat daftar soal.",
+      "Selesaikan ujian, atau biarkan terkumpul otomatis saat waktu habis.",
+      "Lihat skor per bagian dan baca pembahasan setiap soal.",
+    ],
+    faqs: [
+      { q: "Apakah ini simulasi resmi BKN?", a: "Bukan. Ini latihan tidak resmi yang tidak berafiliasi dengan BKN maupun KemenPANRB. Soalnya ditulis khusus untuk situs ini, bukan soal asli atau bocoran." },
+      { q: "Berapa nilai ambang batas SKD CPNS 2026?", a: "Jalur umum: TWK 65, TIU 80, dan TKP 166. Cumlaude dan diaspora: total 311 dengan TIU minimal 85. Penyandang disabilitas dan putra/putri Papua: total 286 dengan TIU minimal 60. Periksa pengumuman seleksi yang Anda ikuti karena aturannya bisa berubah." },
+      { q: "Bagaimana cara menghitung skor SKD?", a: "Jawaban benar TWK dan TIU bernilai 5, salah atau kosong 0. Pilihan TKP bernilai 1 sampai 5, kosong 0. Skor maksimalnya 550. Jangan kosongkan soal, karena jawaban salah tidak mengurangi nilai." },
+      { q: "Dari mana poin TKP di simulasi ini?", a: "Kunci resminya tidak dipublikasikan, jadi poin di sini adalah penilaian kami tentang sikap terbaik, lengkap dengan alasannya. Pakai untuk latihan, bukan sebagai kunci resmi." },
+      { q: "Bagaimana kalau halaman tertutup?", a: "Jawaban tersimpan di browser ini dan bisa dilanjutkan. Pada simulasi penuh, waktu tetap berjalan seperti ujian sebenarnya dan jawaban dikumpulkan saat waktu habis." },
+    ],
+  },
   'imsakiyah-ramadan': {
     title: "Jadwal Imsakiyah Ramadan 2027 & Waktu Buka Puasa Hari Ini",
     description: "Lihat berapa lama lagi berbuka atau imsak di kota Anda, waktu imsak, subuh, dan maghrib hari ini, serta jadwal imsakiyah Ramadan 1448 H / 2027 yang bisa dicetak atau diunduh PDF dan CSV.",

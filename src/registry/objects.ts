@@ -477,6 +477,7 @@ export const tasks: ObjectDef[] = [
         a('gpa-calculator', 'GPA / IPK', 'IPK', false),
       ]),
       g('study', 'School & exams', 'Sekolah & ujian', [
+        a('cpns-skd-simulator', "CPNS SKD practice test", "Simulasi SKD CPNS", false),
         a('snbp-rapor-calculator', "Report card average & SNBP quota", "Rata-rata rapor & kuota SNBP", false),
         a('grade-calculator', "Final grade & what you need on the exam", "Nilai akhir & nilai UAS yang diperlukan", false),
       ]),
