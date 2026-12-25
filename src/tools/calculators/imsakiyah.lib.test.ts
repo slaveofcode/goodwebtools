@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { CITIES, fmtTime, prayerTimes } from './prayer.lib';
-import { addDays, countdownParts, dueReminder, fastingState, imsakiyahCsv, imsakiyahPdf, imsakiyahRows, START_OPTIONS, zonedNow, type Settings } from './imsakiyah.lib';
+import { addDays, countdownParts, dueReminder, fastingState, imsakiyahCsv, imsakiyahPdf, imsakiyahRows, zonedNow, type Settings } from './imsakiyah.lib';
 
 const city = (n: string) => CITIES.find(c => c.name === n)!;
 const jkt: Settings = { start: '2027-02-08', length: 30, place: city('Jakarta'), ihtiyat: 2 };
@@ -20,7 +20,6 @@ describe('dates', () => {
   it('30 days from 8 February end on 9 March, 29 days on 8 March', () => {
     expect(addDays('2027-02-08', 29)).toBe('2027-03-09');
     expect(addDays('2027-02-08', 28)).toBe('2027-03-08');
-    expect(START_OPTIONS).toEqual(['2027-02-08', '2027-02-09']);
   });
   it('the date in the city, not on the device', () => {
     const t = Date.parse('2027-02-10T16:30:00Z'); // 23:30 WIB, 01:30 WIT next day

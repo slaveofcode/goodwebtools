@@ -120,7 +120,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "marketplace-profit": { name: "Kalkulator Biaya & Laba Marketplace", summary: "Bandingkan biaya, dana cair, laba, dan harga yang dibutuhkan di Shopee, Tokopedia, dan TikTok Shop" },
   "hpp-calculator": { name: "Kalkulator HPP & Harga Jual", summary: "Hitung modal per unit dari bahan, tenaga kerja, dan overhead, lalu harga jual dari markup atau margin" },
   "kalender-indonesia": { name: "Kalender 2027 & Hari Libur Nasional", summary: "Kalender 2027 dengan libur nasional, cuti bersama, pasaran Jawa, dan tanggal Hijriah" },
-  "imsakiyah-ramadan": { name: "Jadwal Imsakiyah & Buka Puasa Ramadan 2027", summary: "Hitung mundur berbuka dan imsak untuk kota mana pun di Indonesia, plus jadwal imsakiyah Ramadan 2027 lengkap" },
+  "imsakiyah-ramadan": { name: "Jadwal Imsakiyah & Buka Puasa Ramadan", summary: "Hitung mundur berbuka dan imsak untuk kota mana pun di Indonesia, plus jadwal imsakiyah Ramadan lengkap" },
   "hijri-converter": { name: "Konversi Hijriah ⇄ Masehi", summary: "Ubah tanggal Hijriah ke Masehi dan sebaliknya, lengkap dengan nama hari dan pasaran" },
   "thr-calculator": { name: "Kalkulator THR", summary: "Hitung THR (tunjangan hari raya), penuh atau prorata" },
   "salary-calculator": { name: "Kalkulator Gaji Bersih (PPh 21 & BPJS)", summary: "Hitung gaji bersih setelah potongan BPJS dan PPh 21 (TER bulanan dan penghitungan Desember)" },

@@ -18,6 +18,9 @@ const BUILD_SHA = (() => {
   try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'dev'; }
 })();
 process.env.PUBLIC_BUILD_SHA = BUILD_SHA;
+// The moment of the build, for pages that render a year on the server (imsakiyah):
+// the browser starts from the same value, then switches to its own clock.
+process.env.PUBLIC_BUILD_TIME ||= String(Date.now());
 
 // --- Deploy-context gating ---------------------------------------------------
 // Production and staging share one Cloudflare Worker, so we can't tell them apart
