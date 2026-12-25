@@ -77,6 +77,7 @@ export const objects: ObjectDef[] = [
         a('pdf-booklet', 'Print as a booklet', 'Cetak sebagai buklet'),
       ]),
       g('edit', 'Edit & sign', 'Edit & tanda tangan', [
+        a('pdf-edit', 'Add text, images & drawings', 'Tambah teks, gambar & coretan'),
         a('pdf-sign', 'Sign', 'Tanda tangan'),
         a('pdf-fill', 'Fill in a form', 'Isi formulir'),
         a('pdf-redact', 'Redact (black out text)', 'Sensor (hitamkan teks)'),
@@ -85,6 +86,7 @@ export const objects: ObjectDef[] = [
         a('pdf-compare', 'Compare two versions', 'Bandingkan dua versi', false),
       ]),
       g('into', 'Turn it into…', 'Ubah menjadi…', [
+        a('pdf-ocr', 'Searchable PDF (read a scan)', 'PDF bisa dicari (baca hasil scan)'),
         a('pdf-to-docx', 'Word (.docx)', 'Word (.docx)'),
         a('pdf-to-image', 'Images', 'Gambar'),
         a('pdf-to-excel', 'Excel', 'Excel'),
@@ -94,6 +96,7 @@ export const objects: ObjectDef[] = [
         a('images-to-pdf', 'Images', 'Gambar', false),
         a('docx-to-pdf', 'Word', 'Word', false),
         a('excel-to-pdf', 'Excel', 'Excel', false),
+        a('html-to-pdf', 'HTML', 'HTML', false),
         a('pptx-to-pdf', 'PowerPoint', 'PowerPoint', false),
       ]),
       g('privacy', 'Privacy & lock', 'Privasi & kunci', [
@@ -118,6 +121,7 @@ export const objects: ObjectDef[] = [
         a('image-compress', 'Compress', 'Kompres'),
         a('compress-to-size', 'Shrink to an exact size (e.g. under 200 KB)', 'Perkecil ke ukuran tertentu (mis. di bawah 200 KB)'),
         a('image-resize', 'Resize', 'Ubah ukuran'),
+        a('gif-editor', 'Compress or edit a GIF', 'Kompres atau edit GIF'),
         a('image-crop', 'Crop', 'Potong'),
         a('social-image-resize', 'Fit for social media', 'Sesuaikan untuk media sosial'),
         a('favicon-generator', 'Make a website icon (favicon)', 'Buat ikon situs (favicon)'),
