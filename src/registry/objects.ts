@@ -159,6 +159,7 @@ export const objects: ObjectDef[] = [
         a('meme-generator', 'Make a meme', 'Buat meme'),
         a('twibbon-maker', 'Put it in a twibbon frame', 'Pasang bingkai twibbon'),
         a('photo-collage', 'Make a collage', 'Buat kolase'),
+        a('photo-slideshow', 'Make a video slideshow', 'Jadikan video slideshow'),
         a('image-qr', 'Put a QR code on it', 'Tempel kode QR'),
         a('pas-foto', 'Make a pas foto (ID photo)', 'Buat pas foto'),
       ]),
@@ -186,6 +187,7 @@ export const objects: ObjectDef[] = [
         a('video-crop', 'Crop', 'Crop'),
         a('video-rotate', 'Rotate', 'Putar'),
         a('video-merge', 'Join videos', 'Gabung video'),
+        a('photo-slideshow', 'Make a video from photos', 'Buat video dari foto', false),
         a('video-audio-replace', 'Replace the sound', 'Ganti suara'),
       ]),
       g('extract', 'Get audio or frames', 'Ambil audio atau frame', [

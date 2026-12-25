@@ -3835,6 +3835,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Which formats can I add?", a: "MP3, M4A/AAC, WAV, OGG, OPUS and FLAC. Files of different formats, sample rates or channel counts can be mixed; the result is 44.1 kHz stereo." },
     ],
   },
+  'photo-slideshow': {
+    title: "Photo to Video Slideshow Maker — MP4 for Reels & TikTok, Free",
+    description: "Free online slideshow maker: turn photos into an MP4 video with crossfades and background music, in 1080×1920 for Reels, TikTok and Stories, square or landscape. Nothing uploaded.",
+    intro: "Photo to Video turns your photos into an MP4 slideshow, ready for Instagram Reels, TikTok, Stories, YouTube Shorts or WhatsApp. Put the photos in order, choose how long each one shows (3 seconds by default), and pick a crossfade or a straight cut. Photos are fitted whole over a blurred copy of themselves, or fill the frame, in 1080×1920 (vertical), 1080×1080 (square) or 1920×1080 (landscape). Add a song and it is trimmed to the video's length and faded out at the end. The video is H.264 with AAC sound, made with your device's own encoder when the browser supports it. Everything happens in your browser.",
+    howTo: [
+      "Drop your photos onto the box, then drag them or use the arrows to put them in order.",
+      "Set the seconds for each photo, or one value for all.",
+      "Pick a transition, a fit (whole photo or fill) and the video size.",
+      "Optionally add background music, press Make video, watch the preview, then Download MP4.",
+    ],
+    faqs: [
+      { q: "Are my photos uploaded?", a: "No. The video is made in your browser and your photos never leave your device." },
+      { q: "Which size should I pick for Reels or TikTok?", a: "1080×1920 (Story / Reels / TikTok). Use 1080×1080 for a square feed post and 1920×1080 for YouTube or a TV." },
+      { q: "What happens to photos that don't match the video's shape?", a: "With “Whole photo, blurred background” the whole photo is shown over a blurred, darkened copy of itself, so nothing is cut off. With “Fill the frame” the photo is enlarged to fill the frame and the edges are cropped." },
+      { q: "What if my song is longer or shorter than the video?", a: "A longer song is cut to the video's length and fades out over the last two seconds. A shorter song repeats until the video ends." },
+    ],
+  },
   'video-crop': {
     title: "Crop Video Online — 9:16 for TikTok, Reels & Shorts, 1:1, 4:5",
     description: "Free online video cropper: crop to any area or to 9:16 for TikTok, Reels and Shorts, 1:1 or 4:5. Uses your device's hardware encoder. Nothing uploaded.",
@@ -7978,6 +7995,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah menggabungkan MP3 menurunkan kualitas?", a: "Tidak bila MP3-nya memiliki sample rate dan jumlah kanal yang sama dan diputar bersambung: frame-nya disalin apa adanya. Dengan jeda, crossfade, format campuran, atau format hasil lain, audio di-encode sekali dengan bitrate pilihan Anda." },
       { q: "Bagaimana cara kerja crossfade?", a: "Akhir setiap lagu memudar sementara lagu berikutnya muncul perlahan selama detik yang Anda atur, jadi tidak ada potongan kasar. Crossfade tidak pernah lebih panjang dari setengah lagu yang lebih pendek." },
       { q: "Format apa saja yang bisa ditambahkan?", a: "MP3, M4A/AAC, WAV, OGG, OPUS, dan FLAC. Berkas dengan format, sample rate, atau jumlah kanal berbeda bisa dicampur; hasilnya 44,1 kHz stereo." },
+    ],
+  },
+  'photo-slideshow': {
+    title: "Foto Jadi Video (Slideshow) — MP4 untuk Reels & TikTok, Gratis",
+    description: "Tool online gratis untuk membuat slideshow: ubah foto menjadi video MP4 dengan crossfade dan musik latar, ukuran 1080×1920 untuk Reels, TikTok, dan Story, persegi, atau lanskap. Tanpa unggahan.",
+    intro: "Foto Jadi Video mengubah foto-foto Anda menjadi slideshow MP4, siap untuk Instagram Reels, TikTok, Story, YouTube Shorts, atau WhatsApp. Atur urutan foto, pilih berapa lama tiap foto tampil (bawaan 3 detik), dan pilih crossfade atau pergantian langsung. Foto ditampilkan utuh di atas salinannya yang diburamkan, atau memenuhi bingkai, dalam ukuran 1080×1920 (vertikal), 1080×1080 (persegi), atau 1920×1080 (lanskap). Tambahkan lagu dan lagunya akan dipotong sesuai durasi video lalu memudar di akhir. Videonya H.264 dengan suara AAC, dibuat dengan encoder perangkat Anda sendiri bila browser mendukung. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan foto di kotak, lalu seret atau pakai tombol panah untuk mengatur urutannya.",
+      "Atur detik untuk tiap foto, atau satu nilai untuk semuanya.",
+      "Pilih transisi, penyesuaian (foto utuh atau penuhi bingkai), dan ukuran video.",
+      "Bila mau, tambahkan musik latar, tekan Buat video, tonton pratinjaunya, lalu Unduh MP4.",
+    ],
+    faqs: [
+      { q: "Apakah foto saya diunggah?", a: "Tidak. Video dibuat di browser Anda dan foto Anda tidak pernah keluar dari perangkat." },
+      { q: "Ukuran mana yang cocok untuk Reels atau TikTok?", a: "1080×1920 (Story / Reels / TikTok). Pakai 1080×1080 untuk unggahan feed persegi dan 1920×1080 untuk YouTube atau TV." },
+      { q: "Bagaimana dengan foto yang bentuknya tidak sama dengan video?", a: "Dengan “Foto utuh, latar diburamkan” seluruh foto ditampilkan di atas salinannya yang diburamkan dan digelapkan, jadi tidak ada yang terpotong. Dengan “Penuhi bingkai” foto diperbesar hingga memenuhi bingkai dan tepinya dipotong." },
+      { q: "Bagaimana jika lagunya lebih panjang atau lebih pendek dari video?", a: "Lagu yang lebih panjang dipotong sesuai durasi video dan memudar di dua detik terakhir. Lagu yang lebih pendek diulang sampai video selesai." },
     ],
   },
   'video-crop': {
