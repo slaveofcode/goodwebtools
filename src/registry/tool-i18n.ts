@@ -143,6 +143,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "pdf-to-docx": { name: "PDF ke Word (DOCX)", summary: "Konversi PDF menjadi dokumen Word yang bisa diedit (dengan OCR untuk hasil scan)" },
   "markdown": { name: "Markdown Preview", summary: "Editor dan pratinjau Markdown secara langsung" },
   "qr-gen": { name: "QR Code Generator", summary: "Buat QR code dari teks atau URL" },
+  "whatsapp-link": { name: "Buat Link WhatsApp", summary: "Buat link chat wa.me dengan pesan otomatis, kode QR, dan tombol untuk situs" },
   "qr-read": { name: "QR Code Reader", summary: "Decode QR code dari gambar" },
   "barcode-scanner": { name: "Barcode Scanner", summary: "Pindai & decode barcode dan QR code dari kamera atau gambar" },
   "barcode-generator": { name: "Barcode Generator", summary: "Buat barcode Code 128, EAN, UPC, dan lainnya sebagai PNG/SVG" },

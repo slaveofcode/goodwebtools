@@ -7,6 +7,23 @@ import type { Lang } from '@/i18n/config';
  * a locale entry is missing. Feeds on-page copy + HowTo/FAQPage structured data.
  */
 const en: Record<string, ToolSeoContent> = {
+  'whatsapp-link': {
+    title: "WhatsApp Link Generator — wa.me Link, QR Code & Button",
+    description: "Create a wa.me click-to-chat WhatsApp link for any number, with a pre-filled message. Get a QR code and an HTML button for your website. Free, no sign-up, in your browser.",
+    intro: "This WhatsApp link generator turns your phone number into a wa.me click-to-chat link. Type the number the way you normally write it — 0812-3456-7890, +62 812 3456 7890 or with another country code — and it is cleaned up into the international format WhatsApp needs. Add a message that is already typed when the chat opens, then copy the link, open it, download a QR code for posters and menus, or paste a ready-made button on your website. Everything happens in your browser.",
+    howTo: [
+      "Pick the country code (Indonesia +62 is the default) and type the WhatsApp number.",
+      "Optionally write the message that should be typed in when the chat opens.",
+      "Copy the link or open it to test it.",
+      "Download the QR code or copy the HTML button for your website.",
+    ],
+    faqs: [
+      { q: "How do I write an Indonesian number?", a: "Any way you like: 0812…, 812…, 62812… or +62 812… all become 62812…, the format wa.me needs. Spaces, dots, dashes and brackets are removed." },
+      { q: "Can I use emoji and new lines in the message?", a: "Yes. The message is URL-encoded, so emoji, line breaks, & and question marks arrive exactly as you typed them." },
+      { q: "Does the number need WhatsApp?", a: "Yes. The link opens a chat with that number only if it is registered on WhatsApp or WhatsApp Business." },
+      { q: "Is my number sent anywhere?", a: "No. The link, QR code and button are made in your browser." },
+    ],
+  },
   'pdf-to-docx': {
     title: 'Free PDF to Word Converter — PDF to DOCX Online',
     description: 'Convert a PDF to an editable Word (.docx) document in your browser — with OCR for scanned pages. 100% private; nothing is uploaded.',
@@ -4100,6 +4117,23 @@ const en: Record<string, ToolSeoContent> = {
 };
 
 const id: Record<string, ToolSeoContent> = {
+  'whatsapp-link': {
+    title: "Buat Link WhatsApp — Link wa.me, Kode QR & Tombol",
+    description: "Buat link chat WhatsApp wa.me untuk nomor apa pun, lengkap dengan pesan otomatis. Dapatkan kode QR dan tombol HTML untuk situs Anda. Gratis, tanpa daftar, di browser Anda.",
+    intro: "Pembuat link WhatsApp ini mengubah nomor HP Anda menjadi link chat wa.me. Ketik nomor seperti biasa — 0812-3456-7890, +62 812 3456 7890, atau dengan kode negara lain — dan nomornya dirapikan ke format internasional yang dibutuhkan WhatsApp. Tambahkan pesan yang langsung terisi saat chat dibuka, lalu salin linknya, buka untuk mencoba, unduh kode QR untuk poster atau menu, atau pasang tombol siap pakai di situs Anda. Semuanya berjalan di browser Anda.",
+    howTo: [
+      "Pilih kode negara (Indonesia +62 sudah terpilih) dan ketik nomor WhatsApp.",
+      "Bila perlu, tulis pesan yang otomatis terisi saat chat dibuka.",
+      "Salin link atau buka untuk mencobanya.",
+      "Unduh kode QR atau salin tombol HTML untuk situs Anda.",
+    ],
+    faqs: [
+      { q: "Bagaimana menulis nomor Indonesia?", a: "Bebas: 0812…, 812…, 62812…, atau +62 812… semuanya menjadi 62812…, format yang dibutuhkan wa.me. Spasi, titik, tanda hubung, dan kurung dihapus." },
+      { q: "Apakah pesan bisa memakai emoji dan baris baru?", a: "Bisa. Pesan di-encode untuk URL, jadi emoji, baris baru, tanda & dan tanda tanya sampai persis seperti yang Anda ketik." },
+      { q: "Apakah nomornya harus punya WhatsApp?", a: "Ya. Link hanya membuka chat bila nomor itu terdaftar di WhatsApp atau WhatsApp Business." },
+      { q: "Apakah nomor saya dikirim ke server?", a: "Tidak. Link, kode QR, dan tombolnya dibuat di browser Anda." },
+    ],
+  },
   'pdf-to-docx': {
     title: 'Konverter PDF ke Word Gratis — PDF ke DOCX Online',
     description: 'Konversi PDF menjadi dokumen Word (.docx) yang dapat diedit di browser Anda — dengan OCR untuk halaman hasil pindaian. 100% privat; tidak ada yang diunggah.',
