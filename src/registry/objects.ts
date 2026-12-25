@@ -73,6 +73,7 @@ export const objects: ObjectDef[] = [
         a('pdf-organize', 'Reorder pages', 'Atur ulang halaman'),
         a('pdf-delete', 'Delete pages', 'Hapus halaman'),
         a('pdf-rotate', 'Rotate', 'Putar'),
+        a('pdf-crop', 'Crop pages / cut margins', 'Potong halaman / margin'),
         a('pdf-booklet', 'Print as a booklet', 'Cetak sebagai buklet'),
       ]),
       g('edit', 'Edit & sign', 'Edit & tanda tangan', [
@@ -81,6 +82,7 @@ export const objects: ObjectDef[] = [
         a('pdf-redact', 'Redact (black out text)', 'Sensor (hitamkan teks)'),
         a('pdf-watermark', 'Add a watermark', 'Tambah watermark'),
         a('pdf-page-numbers', 'Add page numbers', 'Tambah nomor halaman'),
+        a('pdf-compare', 'Compare two versions', 'Bandingkan dua versi', false),
       ]),
       g('into', 'Turn it into…', 'Ubah menjadi…', [
         a('pdf-to-docx', 'Word (.docx)', 'Word (.docx)'),
@@ -157,6 +159,7 @@ export const objects: ObjectDef[] = [
         a('meme-generator', 'Make a meme', 'Buat meme'),
         a('twibbon-maker', 'Put it in a twibbon frame', 'Pasang bingkai twibbon'),
         a('photo-collage', 'Make a collage', 'Buat kolase'),
+        a('photo-slideshow', 'Make a video slideshow', 'Jadikan video slideshow'),
         a('image-qr', 'Put a QR code on it', 'Tempel kode QR'),
         a('pas-foto', 'Make a pas foto (ID photo)', 'Buat pas foto'),
       ]),
@@ -184,6 +187,7 @@ export const objects: ObjectDef[] = [
         a('video-crop', 'Crop', 'Crop'),
         a('video-rotate', 'Rotate', 'Putar'),
         a('video-merge', 'Join videos', 'Gabung video'),
+        a('photo-slideshow', 'Make a video from photos', 'Buat video dari foto', false),
         a('video-audio-replace', 'Replace the sound', 'Ganti suara'),
       ]),
       g('extract', 'Get audio or frames', 'Ambil audio atau frame', [
@@ -211,6 +215,7 @@ export const objects: ObjectDef[] = [
       g('convert', 'Convert & trim', 'Konversi & potong', [
         a('audio-convert', 'Change format (MP3, WAV…)', 'Ubah format (MP3, WAV…)'),
         a('media-trim', 'Trim', 'Potong durasi'),
+        a('audio-merge', 'Join several files into one', 'Gabung beberapa berkas jadi satu'),
         a('media-info', 'See its details', 'Lihat detailnya'),
       ]),
       g('speech', 'Record & transcribe', 'Rekam & transkripsi', [

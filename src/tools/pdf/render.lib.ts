@@ -13,6 +13,10 @@ export interface PdfRenderer {
     mimeType?: string,
     quality?: number
   ): Promise<RenderedPage>;
+  /** Size in points of a 1-indexed page as shown (rotation and CropBox applied). */
+  pageSize(pageNumber: number): Promise<{ width: number; height: number }>;
+  /** The text of a 1-indexed page, in reading order, one string per text run. */
+  pageText(pageNumber: number): Promise<string[]>;
   /** Tear down the pdf.js document and its worker. */
   destroy(): void;
 }
@@ -55,6 +59,14 @@ export async function openPdfRenderer(data: ArrayBuffer | Uint8Array): Promise<P
         )
       );
       return { blob, width: canvas.width, height: canvas.height };
+    },
+    async pageSize(pageNumber) {
+      const { width, height } = (await pdf.getPage(pageNumber)).getViewport({ scale: 1 });
+      return { width, height };
+    },
+    async pageText(pageNumber) {
+      const content = await (await pdf.getPage(pageNumber)).getTextContent();
+      return content.items.map(item => ('str' in item ? item.str : '')).filter(Boolean);
     },
     destroy() {
       loadingTask.destroy();

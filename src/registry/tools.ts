@@ -1,4 +1,4 @@
-import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole } from 'lucide-react';
+import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1762,6 +1762,28 @@ export const tools: ToolDef[] = [
     status: 'stable'
   },
   {
+    id: 'pdf-crop',
+    name: "Crop PDF Pages",
+    category: 'PDF',
+    route: '/tools/pdf-crop',
+    keywords: ["crop pdf", "pdf cropper", "trim pdf margins", "cut pdf page", "remove white margins", "auto crop pdf", "cropbox", "potong pdf", "crop halaman pdf", "potong margin pdf", "hapus margin putih"],
+    icon: Crop,
+    summary: "Crop PDF pages with a drag box or margins in mm, or trim white margins automatically",
+    load: () => import('@/islands/pdf/PdfCrop'),
+    status: 'beta'
+  },
+  {
+    id: 'pdf-compare',
+    name: "Compare PDFs",
+    category: 'PDF',
+    route: '/tools/pdf-compare',
+    keywords: ["compare pdf", "pdf diff", "difference between two pdfs", "pdf compare online", "compare documents", "visual diff", "text diff", "contract changes", "bandingkan pdf", "perbandingan pdf", "cek perbedaan pdf", "beda dua pdf"],
+    icon: GitCompare,
+    summary: "Compare two PDFs side by side: word-level text changes and a visual pixel diff",
+    load: () => import('@/islands/pdf/PdfCompare'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-to-image',
     name: 'PDF to Images',
     category: 'PDF',
@@ -2543,6 +2565,28 @@ export const tools: ToolDef[] = [
     icon: Combine,
     summary: "Join video clips into one \u2014 lossless when they share a format",
     load: () => import('@/islands/media/VideoMerge'),
+    status: 'beta'
+  },
+  {
+    id: 'audio-merge',
+    name: "Merge Audio / MP3",
+    category: 'Media',
+    route: '/tools/audio-merge',
+    keywords: ["merge audio", "merge mp3", "join mp3", "combine audio", "audio joiner", "mp3 joiner", "concatenate audio", "crossfade", "join songs", "gabung audio", "gabung mp3", "menggabungkan lagu", "satukan audio"],
+    icon: ListMusic,
+    summary: "Join audio files into one MP3, M4A or WAV with an optional gap or crossfade",
+    load: () => import('@/islands/media/AudioMerge'),
+    status: 'beta'
+  },
+  {
+    id: 'photo-slideshow',
+    name: "Photo to Video (Slideshow)",
+    category: 'Media',
+    route: '/tools/photo-slideshow',
+    keywords: ["photo to video", "slideshow maker", "pictures to video", "images to mp4", "photo slideshow", "reels", "tiktok", "story video", "video from photos", "foto jadi video", "bikin video dari foto", "slideshow foto", "foto ke video", "video dari foto"],
+    icon: Clapperboard,
+    summary: "Turn photos into an MP4 slideshow with crossfades and music, sized for Reels, TikTok or Stories",
+    load: () => import('@/islands/media/PhotoSlideshow'),
     status: 'beta'
   },
   {
