@@ -1594,6 +1594,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it work offline?", a: "Yes. Once the page has loaded it calculates everything without a connection, like every GoodWebTools tool." },
     ],
   },
+  'marketplace-profit': {
+    title: "Shopee, Tokopedia & TikTok Shop Fee Calculator",
+    description: "Free marketplace profit calculator for Indonesian sellers. Compare every fee, your payout, profit, break-even price and the price you need for a target margin.",
+    intro: "The Marketplace Fee & Profit Calculator shows what is left of a sale on Shopee, Tokopedia and TikTok Shop, side by side. It takes your price, cost, packaging, voucher, ads and affiliate commission, subtracts each marketplace fee line by line, and works out your break-even price and the price that gives the margin you want. The example rates link to the official seller pages, and you can edit every rate, cap and fixed fee. It is an estimate and is not affiliated with any marketplace.",
+    howTo: [
+      "Enter your selling price, cost per item, packaging and how many items are in the order.",
+      "Add your own voucher, ad spend and affiliate commission if you use them.",
+      "Pick the closest product category, then replace the example fees with the rates in your seller centre and tick the programmes you joined.",
+      "Compare the payout, profit and margin, and read the break-even price and the price for your target margin.",
+    ],
+    faqs: [
+      { q: "Where do the example fees come from?", a: "From the public seller education pages of Shopee and of Tokopedia & TikTok Shop, checked on 25 December 2026. Each fee has a link to its official page. Rates change often and depend on category and shop type, so check your own seller centre." },
+      { q: "Why do Tokopedia and TikTok Shop show the same fees?", a: "They share one seller centre and one published fee table. You can still edit each one separately." },
+      { q: "How does the fee cap work?", a: "Some percentage fees stop growing at a maximum per item. For example, the dynamic commission is at most Rp60.000 per item since 16 September 2026. The calculator applies each cap per item, also when it works out the price you need." },
+      { q: "I am a verified micro or small business. Is my fee lower?", a: "It can be. Shopee describes a 50% admin fee incentive for verified UMK sellers of local products from 13 November 2026. If you were approved, enter your lower rate in the fee list." },
+      { q: "Is anything uploaded?", a: "No. The calculation runs in your browser, and your numbers are saved only on your device." },
+    ],
+  },
   'kalender-indonesia': {
     title: "Indonesian Calendar 2027 — Public Holidays & Collective Leave",
     description: "Free 2027 Indonesian calendar with every public holiday and cuti bersama from the official decree, long weekends, Javanese pasaran and Hijri dates. Print or add to your calendar.",
@@ -5890,6 +5908,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah lokasi saya dikirim ke mana-mana?", a: "Tidak. Dengan Pakai lokasi saya, posisi Anda dibaca oleh browser dan jadwal dihitung di perangkat Anda. Tidak ada yang diunggah." },
       { q: "Kenapa waktunya bisa sedikit berbeda dengan masjid saya?", a: "Masjid kadang membulatkan berbeda atau memakai koreksi setempat. Selisih satu-dua menit itu wajar." },
       { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, semuanya dihitung tanpa koneksi, seperti semua tool GoodWebTools." },
+    ],
+  },
+  'marketplace-profit': {
+    title: "Kalkulator Biaya Admin Shopee, Tokopedia & TikTok Shop",
+    description: "Kalkulator laba marketplace gratis untuk penjual online. Bandingkan setiap potongan, dana cair, laba, harga impas, dan harga jual untuk margin yang Anda mau.",
+    intro: "Kalkulator Biaya & Laba Marketplace menunjukkan sisa uang dari satu penjualan di Shopee, Tokopedia, dan TikTok Shop secara berdampingan. Isi harga, modal, kemasan, voucher, iklan, dan komisi afiliasi, lalu setiap biaya marketplace dikurangi satu per satu. Anda juga mendapat harga impas dan harga jual untuk margin yang diinginkan. Contoh tarifnya bertautan ke halaman resmi penjual, dan setiap tarif, batas maksimal, serta biaya tetap bisa diubah. Hasilnya perkiraan dan tidak berafiliasi dengan marketplace mana pun.",
+    howTo: [
+      "Isi harga jual, modal per barang, kemasan, dan jumlah barang dalam satu pesanan.",
+      "Tambahkan voucher Anda sendiri, biaya iklan, dan komisi afiliasi jika ada.",
+      "Pilih kategori produk yang paling dekat, lalu ganti contoh biaya dengan tarif di seller centre Anda dan centang program yang Anda ikuti.",
+      "Bandingkan dana cair, laba, dan margin, lalu lihat harga impas dan harga untuk margin target Anda.",
+    ],
+    faqs: [
+      { q: "Dari mana contoh biayanya?", a: "Dari halaman edukasi penjual Shopee serta Tokopedia & TikTok Shop yang terbuka untuk umum, dicek pada 25 Desember 2026. Setiap biaya punya tautan ke halaman resminya. Tarif sering berubah dan tergantung kategori serta jenis toko, jadi cek seller centre Anda." },
+      { q: "Kenapa biaya Tokopedia dan TikTok Shop sama?", a: "Keduanya memakai satu seller center dan satu tabel biaya. Anda tetap bisa mengubah masing-masing." },
+      { q: "Bagaimana cara kerja batas maksimal biaya?", a: "Sebagian biaya persen berhenti naik di batas tertentu per barang. Contohnya komisi dinamis, maksimal Rp60.000 per barang sejak 16 September 2026. Kalkulator menerapkan batas itu per barang, termasuk saat mencari harga yang dibutuhkan." },
+      { q: "Saya UMK terverifikasi. Apakah biaya saya lebih rendah?", a: "Bisa jadi. Shopee menjelaskan insentif 50% biaya administrasi untuk penjual UMK terverifikasi yang menjual produk lokal, mulai 13 November 2026. Jika pengajuan Anda disetujui, isi tarif yang lebih rendah di daftar biaya." },
+      { q: "Apakah ada yang diunggah?", a: "Tidak. Perhitungan berjalan di browser Anda, dan angka Anda hanya disimpan di perangkat sendiri." },
     ],
   },
   'kalender-indonesia': {

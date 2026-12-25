@@ -487,6 +487,9 @@ export const tasks: ObjectDef[] = [
         a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
+      g('selling', 'Selling & small business', 'Jualan & usaha', [
+        a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
+      ]),
       g('dates', 'Dates', 'Tanggal', [
         a('date-duration', 'Days between dates', 'Selisih hari', false),
         a('timezone-converter', 'Time zones', 'Zona waktu', false),
