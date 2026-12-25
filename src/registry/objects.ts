@@ -82,6 +82,7 @@ export const objects: ObjectDef[] = [
         a('pdf-redact', 'Redact (black out text)', 'Sensor (hitamkan teks)'),
         a('pdf-watermark', 'Add a watermark', 'Tambah watermark'),
         a('pdf-page-numbers', 'Add page numbers', 'Tambah nomor halaman'),
+        a('pdf-compare', 'Compare two versions', 'Bandingkan dua versi', false),
       ]),
       g('into', 'Turn it into…', 'Ubah menjadi…', [
         a('pdf-to-docx', 'Word (.docx)', 'Word (.docx)'),

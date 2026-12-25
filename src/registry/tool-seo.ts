@@ -2708,6 +2708,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does cropping lower the quality?", a: "No. The text and images are not re-rendered; only the visible page area changes, so the text stays selectable." },
     ],
   },
+  'pdf-compare': {
+    title: "Compare PDFs Online — Find Text & Visual Differences, Free",
+    description: "Free online tool to compare two PDFs: word-by-word text changes page by page, and a visual pixel diff with slider and onion skin. In your browser — nothing uploaded.",
+    intro: "Compare PDFs shows what changed between two versions of a document, such as a contract, a quote or a thesis draft. The text of every page is compared word by word, with removed words in red and added words in green, and a summary lists the pages that differ. The visual mode renders the same page of both PDFs and paints every changed pixel red, or lets you slide or fade between them to spot layout and image changes. PDFs with different page counts are handled, and you can download the differences as a text report. Everything happens in your browser.",
+    howTo: [
+      "Drop the original PDF in the first box and the new version in the second.",
+      "Read the summary of changed pages and the word-by-word differences.",
+      "Switch to Visual differences to see changed areas in red, or use the slider and onion skin.",
+      "Download the report if you want to keep or share the list of changes.",
+    ],
+    faqs: [
+      { q: "Are my PDFs uploaded?", a: "No. Both files are read and compared in your browser and never leave your device." },
+      { q: "Can it compare scanned PDFs?", a: "The visual mode can, since it compares the pages as pictures. The text mode needs PDFs with real text; a scan without OCR has no text to compare." },
+      { q: "What if the PDFs have a different number of pages?", a: "Pages are compared in order, and pages that exist in only one PDF are marked as only in the first or only in the second." },
+      { q: "Why does the visual mode show changes when the text is the same?", a: "Fonts, spacing, images or colours may differ even when the words are the same. Use the slider or onion skin to see what moved." },
+    ],
+  },
   'pdf-to-image': {
     title: 'Free PDF to Image Tool — PDF to PNG & JPG',
     description: 'A free PDF to image tool that renders every PDF page to a PNG or JPG. Converts in your browser with nothing uploaded, and downloads all pages as a ZIP.',
@@ -6817,6 +6834,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah bagian yang dipotong benar-benar hilang?", a: "Secara bawaan potongan hanya menyembunyikannya, seperti kebanyakan aplikasi PDF, jadi bisa dikembalikan nanti di editor PDF. Centang “Benar-benar potong halaman” untuk ikut memperkecil MediaBox sehingga bagian itu hilang bagi semua penampil dan printer." },
       { q: "Bisakah halaman ganjil dan genap dipotong berbeda?", a: "Bisa. Atur kotak di halaman ganjil lalu terapkan ke Halaman ganjil, kemudian lakukan hal yang sama di halaman genap dengan Halaman genap — berguna untuk buku hasil scan yang margin dalamnya lebih lebar." },
       { q: "Apakah kualitasnya turun?", a: "Tidak. Teks dan gambar tidak dirender ulang; hanya area halaman yang terlihat yang berubah, jadi teks tetap bisa dipilih." },
+    ],
+  },
+  'pdf-compare': {
+    title: "Bandingkan PDF Online — Cek Perbedaan Teks & Tampilan, Gratis",
+    description: "Tool online gratis untuk membandingkan dua PDF: perubahan teks kata demi kata per halaman, dan perbedaan visual per piksel dengan geser dan tumpuk transparan. Di browser — tanpa unggahan.",
+    intro: "Bandingkan PDF menunjukkan apa yang berubah di antara dua versi dokumen, misalnya kontrak, penawaran harga, atau draf skripsi. Teks setiap halaman dibandingkan kata demi kata, dengan kata yang dihapus berwarna merah dan kata yang ditambah berwarna hijau, dan ringkasannya menyebutkan halaman yang berbeda. Mode visual merender halaman yang sama dari kedua PDF dan mewarnai setiap piksel yang berubah dengan merah, atau memungkinkan Anda menggeser dan menumpuk keduanya untuk melihat perubahan tata letak dan gambar. PDF dengan jumlah halaman berbeda tetap bisa dibandingkan, dan perbedaannya bisa diunduh sebagai laporan teks. Semuanya terjadi di browser Anda.",
+    howTo: [
+      "Letakkan PDF asli di kotak pertama dan versi barunya di kotak kedua.",
+      "Baca ringkasan halaman yang berubah dan perbedaan kata demi kata.",
+      "Pindah ke Perbedaan visual untuk melihat area yang berubah berwarna merah, atau pakai geser dan tumpuk transparan.",
+      "Unduh laporannya bila ingin menyimpan atau membagikan daftar perubahan.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. Kedua berkas dibaca dan dibandingkan di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Bisakah membandingkan PDF hasil scan?", a: "Mode visual bisa, karena halaman dibandingkan sebagai gambar. Mode teks membutuhkan PDF yang berisi teks asli; hasil scan tanpa OCR tidak punya teks untuk dibandingkan." },
+      { q: "Bagaimana jika jumlah halamannya berbeda?", a: "Halaman dibandingkan berurutan, dan halaman yang hanya ada di salah satu PDF ditandai hanya di PDF pertama atau hanya di PDF kedua." },
+      { q: "Kenapa mode visual menunjukkan perubahan padahal teksnya sama?", a: "Huruf, jarak, gambar, atau warna bisa berbeda meski kata-katanya sama. Pakai geser atau tumpuk transparan untuk melihat apa yang bergeser." },
     ],
   },
   'pdf-to-image': {

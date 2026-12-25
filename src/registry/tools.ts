@@ -1718,6 +1718,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'pdf-compare',
+    name: "Compare PDFs",
+    category: 'PDF',
+    route: '/tools/pdf-compare',
+    keywords: ["compare pdf", "pdf diff", "difference between two pdfs", "pdf compare online", "compare documents", "visual diff", "text diff", "contract changes", "bandingkan pdf", "perbandingan pdf", "cek perbedaan pdf", "beda dua pdf"],
+    icon: GitCompare,
+    summary: "Compare two PDFs side by side: word-level text changes and a visual pixel diff",
+    load: () => import('@/islands/pdf/PdfCompare'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-to-image',
     name: 'PDF to Images',
     category: 'PDF',
