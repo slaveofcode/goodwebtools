@@ -1431,6 +1431,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'html-to-pdf',
+    name: "HTML to PDF",
+    category: 'PDF',
+    route: '/tools/html-to-pdf',
+    keywords: ["html to pdf", "convert html to pdf", "html file to pdf", "html code to pdf", "print html", "save html as pdf", "webpage to pdf", "html ke pdf", "ubah html ke pdf", "konversi html pdf", "cetak html", "simpan html jadi pdf"],
+    icon: FileCode2,
+    summary: "Paste HTML or open an .html file, set the page, and save it as a PDF with selectable text",
+    load: () => import('@/islands/pdf/HtmlToPdf'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-to-excel',
     name: 'PDF to Excel (CSV)',
     category: 'PDF',

@@ -2095,6 +2095,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Why do some characters show as “?”", a: "The PDF uses a standard font that covers Western languages such as English and Indonesian. Characters from other scripts (e.g. Chinese or Arabic) appear as “?”, and the tool tells you when that happens." },
     ],
   },
+  'html-to-pdf': {
+    title: "HTML to PDF Online — Paste HTML or Open a File, Free",
+    description: "Convert HTML code or an .html file to PDF free in your browser. Live preview, A4, Letter, F4 and more, margins and extra CSS. Selectable text, no upload.",
+    intro: "HTML to PDF turns HTML code or a saved .html file into a PDF. Paste the code or open the file, add your own CSS if you like, and set the paper size, orientation and margins while the preview follows. Your browser’s own “Save as PDF” makes the file, so the text stays sharp and can be selected and searched, and links keep working. Scripts in the HTML never run, and pictures, styles and fonts from other websites stay blocked until you allow them. Nothing is uploaded.",
+    howTo: [
+      "Paste your HTML, or drop an .html file onto the box.",
+      "Choose the paper size, orientation and margins, and add extra CSS if you need it.",
+      "If pictures or fonts come from other websites, decide whether to load them.",
+      "Press Save as PDF, choose “Save as PDF” as the printer, and save.",
+    ],
+    faqs: [
+      { q: "Is my HTML uploaded?", a: "No. It is shown and printed by your own browser. A draft stays in this browser until you press Clear." },
+      { q: "Why does a print window open instead of a download?", a: "The browser’s print function is the only way to make a PDF on your device that keeps real, selectable text and your page’s styles. A direct download would be a picture of the page." },
+      { q: "Can I convert a web address?", a: "No. Browsers don’t let one website read another’s pages. Open the page and print it to PDF there, or save it as an .html file and open that here." },
+      { q: "Why are pictures missing?", a: "Pictures from other websites are blocked until you allow them, and pictures stored in a folder next to the .html file can’t be reached. Pictures inside the HTML as data: addresses always work." },
+      { q: "Does JavaScript run?", a: "No. For your safety scripts are removed, so content that a script draws, such as some charts, does not appear." },
+      { q: "How do I force a new page?", a: "Add break-before: page or break-after: page to an element in your CSS." },
+    ],
+  },
   'pdf-to-excel': {
     title: 'PDF to Excel — Extract PDF Tables to CSV (Free, Private)',
     description: 'Extract tables and text from a PDF into a CSV you can open in Excel or Google Sheets. Best-effort, runs in your browser — your PDF is never uploaded.',
@@ -6452,6 +6471,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana dengan sheet yang sangat lebar?", a: "Kolom dikecilkan agar pas dengan lebar halaman; bila teks jadi terlalu kecil, sheet dibagi menjadi beberapa kelompok kolom di halaman terpisah." },
       { q: "Apakah rumus, warna, dan grafik ikut?", a: "PDF menampilkan nilai setiap sel seperti yang ditampilkan Excel. Rumus ditampilkan hasilnya; warna sel, gambar, dan grafik tidak disertakan." },
       { q: "Kenapa ada karakter yang tampil sebagai “?”", a: "PDF memakai font standar yang mencakup bahasa seperti Inggris dan Indonesia. Karakter dari aksara lain (mis. Tionghoa atau Arab) tampil sebagai “?”, dan tool ini memberi tahu bila hal itu terjadi." },
+    ],
+  },
+  'html-to-pdf': {
+    title: "HTML ke PDF Online — Tempel HTML atau Buka Berkas, Gratis",
+    description: "Ubah kode HTML atau berkas .html menjadi PDF gratis di browser. Pratinjau langsung, A4, Letter, F4, margin, dan CSS tambahan. Teks bisa dipilih, tanpa unggahan.",
+    intro: "HTML ke PDF mengubah kode HTML atau berkas .html menjadi PDF. Tempel kodenya atau buka berkasnya, tambahkan CSS sendiri bila perlu, lalu atur ukuran kertas, orientasi, dan margin sambil melihat pratinjaunya. Berkasnya dibuat dengan fitur “Simpan sebagai PDF” di browser Anda, jadi teksnya tetap tajam, bisa dipilih dan dicari, dan tautannya tetap berfungsi. Skrip di dalam HTML tidak pernah dijalankan, dan gambar, gaya, serta font dari situs lain tetap diblokir sampai Anda mengizinkannya. Tidak ada yang diunggah.",
+    howTo: [
+      "Tempel HTML Anda, atau letakkan berkas .html di kotak.",
+      "Pilih ukuran kertas, orientasi, dan margin, lalu tambahkan CSS bila perlu.",
+      "Bila ada gambar atau font dari situs lain, tentukan apakah akan dimuat.",
+      "Tekan Simpan sebagai PDF, pilih “Simpan sebagai PDF” sebagai printer, lalu simpan.",
+    ],
+    faqs: [
+      { q: "Apakah HTML saya diunggah?", a: "Tidak. HTML ditampilkan dan dicetak oleh browser Anda sendiri. Drafnya tersimpan di browser ini sampai Anda menekan Kosongkan." },
+      { q: "Mengapa yang terbuka jendela cetak, bukan unduhan?", a: "Fitur cetak browser adalah satu-satunya cara membuat PDF di perangkat Anda dengan teks asli yang bisa dipilih dan gaya halaman yang utuh. Unduhan langsung hanya akan berupa gambar halaman." },
+      { q: "Bisakah mengubah alamat web?", a: "Tidak. Browser tidak mengizinkan sebuah situs membaca halaman situs lain. Buka halamannya lalu cetak ke PDF di sana, atau simpan sebagai berkas .html dan buka di sini." },
+      { q: "Mengapa ada gambar yang hilang?", a: "Gambar dari situs lain diblokir sampai Anda mengizinkannya, dan gambar di folder di samping berkas .html tidak bisa dijangkau. Gambar yang ada di dalam HTML sebagai alamat data: selalu tampil." },
+      { q: "Apakah JavaScript dijalankan?", a: "Tidak. Demi keamanan, skrip dihapus, jadi isi yang digambar oleh skrip, seperti sebagian grafik, tidak muncul." },
+      { q: "Bagaimana memaksa halaman baru?", a: "Tambahkan break-before: page atau break-after: page pada elemen di CSS Anda." },
     ],
   },
   'pdf-to-excel': {

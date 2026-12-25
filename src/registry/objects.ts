@@ -96,6 +96,7 @@ export const objects: ObjectDef[] = [
         a('images-to-pdf', 'Images', 'Gambar', false),
         a('docx-to-pdf', 'Word', 'Word', false),
         a('excel-to-pdf', 'Excel', 'Excel', false),
+        a('html-to-pdf', 'HTML', 'HTML', false),
         a('pptx-to-pdf', 'PowerPoint', 'PowerPoint', false),
       ]),
       g('privacy', 'Privacy & lock', 'Privasi & kunci', [
