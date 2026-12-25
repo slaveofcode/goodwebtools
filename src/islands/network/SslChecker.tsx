@@ -22,7 +22,8 @@ const TR = {
     live: 'Live HTTPS check',
     liveOk: (s: number) => `The site answers over HTTPS (status ${s}).`, redirects: (l: string) => `It redirects to ${l}`,
     liveErr: { timeout: 'The site did not answer over HTTPS in time.', tls: 'The HTTPS connection failed: the certificate or TLS setup is not accepted.', dns: 'The domain name could not be resolved.', network: 'The site could not be reached over HTTPS.' },
-    ctDown: 'Certificate Transparency log temporarily unavailable (crt.sh is busy or down). The live check above still worked; try again in a minute for the certificate details.',
+    ctDown: 'Certificate Transparency logs temporarily unavailable (Cert Spotter and crt.sh are busy or down). The live check above still worked; try again in a minute for the certificate details.',
+    source: (s: string): string => s === 'certspotter' ? 'From Cert Spotter (certificates that have not expired yet).' : 'From crt.sh (full history).',
     retry: 'Try again',
     ctNone: 'No certificates for this exact name were found in the Certificate Transparency logs.',
     current: 'Certificate in use (newest valid)', noValid: 'None of the logged certificates for this name is valid right now. The log search can lag a few days behind brand-new certificates, so check the live result above too.',
@@ -42,7 +43,7 @@ const TR = {
     pem: 'PEM certificate', pemPh: '-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----',
     pemErr: 'No certificate found. Paste the text between and including the BEGIN CERTIFICATE and END CERTIFICATE lines.',
     pemBad: 'This certificate could not be read.', certN: (i: number) => `Certificate ${i}`,
-    privacy: 'Website check: the domain name you type is sent to this site’s server (goodwebtools.com, on Cloudflare), which opens https://<domain>/ once and asks crt.sh (a public Certificate Transparency log search) for its certificates. The answer is cached for an hour per domain, without your IP. Pasted PEM certificates are read in your browser and never sent anywhere.',
+    privacy: 'Website check: the domain name you type is sent to this site’s server (goodwebtools.com, on Cloudflare), which opens https://<domain>/ once and asks Cert Spotter or crt.sh (public Certificate Transparency log searches) for its certificates. The answer is cached for an hour per domain, without your IP. Pasted PEM certificates are read in your browser and never sent anywhere.',
   },
   id: {
     intro: 'Cek sertifikat SSL/TLS sebuah situs: kapan kedaluwarsa, siapa penerbitnya, nama apa saja yang dicakup, dan sertifikat yang terbit sebelumnya. Atau tempel sertifikat PEM untuk membacanya.',
@@ -55,7 +56,8 @@ const TR = {
     live: 'Cek HTTPS langsung',
     liveOk: (s: number) => `Situs menjawab lewat HTTPS (status ${s}).`, redirects: (l: string) => `Dialihkan ke ${l}`,
     liveErr: { timeout: 'Situs tidak menjawab lewat HTTPS tepat waktu.', tls: 'Koneksi HTTPS gagal: sertifikat atau pengaturan TLS-nya tidak diterima.', dns: 'Nama domain tidak bisa di-resolve.', network: 'Situs tidak bisa dihubungi lewat HTTPS.' },
-    ctDown: 'Log Certificate Transparency sementara tidak tersedia (crt.sh sedang sibuk atau gangguan). Cek HTTPS di atas tetap berhasil; coba lagi sebentar lagi untuk detail sertifikat.',
+    ctDown: 'Log Certificate Transparency sementara tidak tersedia (Cert Spotter dan crt.sh sedang sibuk atau gangguan). Cek HTTPS di atas tetap berhasil; coba lagi sebentar lagi untuk detail sertifikat.',
+    source: (s: string): string => s === 'certspotter' ? 'Dari Cert Spotter (sertifikat yang belum kedaluwarsa).' : 'Dari crt.sh (riwayat lengkap).',
     retry: 'Coba lagi',
     ctNone: 'Tidak ada sertifikat untuk nama persis ini di log Certificate Transparency.',
     current: 'Sertifikat yang dipakai (terbaru yang berlaku)', noValid: 'Tidak ada sertifikat tercatat untuk nama ini yang berlaku saat ini. Pencarian log bisa tertinggal beberapa hari dari sertifikat yang baru terbit, jadi lihat juga hasil cek langsung di atas.',
@@ -75,7 +77,7 @@ const TR = {
     pem: 'Sertifikat PEM', pemPh: '-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----',
     pemErr: 'Sertifikat tidak ditemukan. Tempel teksnya mulai dari baris BEGIN CERTIFICATE sampai END CERTIFICATE.',
     pemBad: 'Sertifikat ini tidak bisa dibaca.', certN: (i: number) => `Sertifikat ${i}`,
-    privacy: 'Cek situs: nama domain yang Anda ketik dikirim ke server situs ini (goodwebtools.com, di Cloudflare), yang lalu membuka https://<domain>/ sekali dan menanyakan sertifikatnya ke crt.sh (pencarian log Certificate Transparency publik). Hasilnya disimpan di cache selama satu jam per domain, tanpa IP Anda. Sertifikat PEM yang Anda tempel dibaca di browser Anda saja dan tidak dikirim ke mana pun.',
+    privacy: 'Cek situs: nama domain yang Anda ketik dikirim ke server situs ini (goodwebtools.com, di Cloudflare), yang lalu membuka https://<domain>/ sekali dan menanyakan sertifikatnya ke Cert Spotter atau crt.sh (pencarian log Certificate Transparency publik). Hasilnya disimpan di cache selama satu jam per domain, tanpa IP Anda. Sertifikat PEM yang Anda tempel dibaca di browser Anda saja dan tidak dikirim ke mana pun.',
   },
 };
 type T = typeof TR.en;
@@ -205,7 +207,9 @@ export default function SslChecker({ lang = 'en' }: { lang?: Lang }) {
                         <Field label={t.validFrom}>{fmt(cur.notBefore)}</Field>
                         <Field label={t.validTo}>{fmt(cur.notAfter)}</Field>
                         <Field label={t.names}><span data-testid="ssl-sans" className="font-mono text-xs">{cur.sans.join(', ')}</span></Field>
-                        <Field label={t.serial}><span className="font-mono text-xs">{cur.serial}</span></Field>
+                        {cur.serial
+                          ? <Field label={t.serial}><span className="font-mono text-xs">{cur.serial}</span></Field>
+                          : cur.sha256 ? <Field label={t.fp}><span className="break-all font-mono text-xs">{cur.sha256}</span></Field> : null}
                       </dl>
                     </>
                   ) : <p data-testid="ssl-no-valid" className="border-2 border-border bg-red-400 p-2 text-sm font-medium text-black">{t.noValid}</p>}
@@ -222,9 +226,9 @@ export default function SslChecker({ lang = 'en' }: { lang?: Lang }) {
                         {certs.map(c => {
                           const st = new Date(c.notAfter).getTime() <= now ? 'expired' : new Date(c.notBefore).getTime() > now ? 'future' : 'valid';
                           return (
-                            <tr key={c.serial} className="border-t border-border align-top">
+                            <tr key={c.serial || c.sha256} className="border-t border-border align-top">
                               <td className="p-2 text-xs">{issuerLabel(c.issuer)}
-                                {c.id > 0 && <a className="mt-0.5 flex items-center gap-1 underline" href={`https://crt.sh/?id=${c.id}`} target="_blank" rel="noopener noreferrer">{t.view}<ExternalLink className="h-3 w-3" /></a>}
+                                {(c.id > 0 || c.sha256) && <a className="mt-0.5 flex items-center gap-1 underline" href={c.id > 0 ? `https://crt.sh/?id=${c.id}` : `https://crt.sh/?q=${c.sha256}`} target="_blank" rel="noopener noreferrer">{t.view}<ExternalLink className="h-3 w-3" /></a>}
                               </td>
                               <td className="p-2 text-xs"><span className="whitespace-nowrap">{day(c.notBefore)} –</span> <span className="whitespace-nowrap">{day(c.notAfter)}</span></td>
                               <td className="p-2"><span className={`border-2 border-border px-1.5 text-xs font-bold text-black ${st === 'valid' ? 'bg-green-400' : st === 'expired' ? 'bg-red-400' : 'bg-yellow-300'}`}>{t[st]}</span></td>
@@ -234,6 +238,7 @@ export default function SslChecker({ lang = 'en' }: { lang?: Lang }) {
                       </tbody>
                     </table>
                   </div>
+                  {ct.source && <p data-testid="ssl-source" className="text-xs text-muted-foreground">{t.source(ct.source)}</p>}
                   <p className="text-xs text-muted-foreground">{t.wildcard}</p>
                 </section>
               )}
