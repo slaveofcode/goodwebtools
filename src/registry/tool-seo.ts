@@ -2814,6 +2814,26 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does cropping lower the quality?", a: "No. The text and images are not re-rendered; only the visible page area changes, so the text stays selectable." },
     ],
   },
+  'pdf-ocr': {
+    title: "Searchable PDF (OCR) Online — Free, Private, No Upload",
+    description: "Free online OCR for scanned PDFs: adds an invisible text layer so you can search, select and copy the words. The pages look the same. Runs in your browser, no upload.",
+    intro: "Searchable PDF reads the words on scanned pages and adds them as an invisible layer on top of the picture. You can then search the document, select a sentence and copy it, while the pages look exactly as before: the scan itself is not compressed or redrawn. Pages that already have text are skipped, you can choose which pages to read, and the text can also be saved as a .txt file. The reading is done on your device; only the text reader itself is downloaded on first use.",
+    howTo: [
+      "Drop a scanned PDF onto the box, or click to choose one.",
+      "Leave Pages to read empty for the whole document, or type a range such as 1-3, 5.",
+      "If the text on the scan runs sideways, choose its direction.",
+      "Press Make it searchable and wait; you can cancel at any time.",
+      "Download the searchable PDF, or the text as a .txt file.",
+    ],
+    faqs: [
+      { q: "Is my PDF uploaded?", a: "No. The pages are read in your browser. On first use the text reader (about 6 MB) is downloaded from a public server, but your file is never sent anywhere." },
+      { q: "Will the pages look different or lose quality?", a: "No. The original page content is kept as it is, and only invisible text is added, so the file grows by a small amount." },
+      { q: "Which languages does it read?", a: "It works best with printed text in Latin letters such as English and Indonesian. Other scripts and handwriting are less reliable." },
+      { q: "Why was a page skipped?", a: "It already has text. Tick “Also read pages that already have text” to read it anyway, for example when the existing text is garbled." },
+      { q: "Is the text always correct?", a: "No. OCR makes mistakes, especially on blurry or low-resolution scans. Check names, numbers and amounts against the page." },
+      { q: "The words don’t line up exactly when I select them. Why?", a: "The reader finds whole lines, and the place of each word in a line is estimated from its letters. In some fonts the highlight can be a few letters off." },
+    ],
+  },
   'pdf-compare': {
     title: "Compare PDFs Online — Find Text & Visual Differences, Free",
     description: "Free online tool to compare two PDFs: word-by-word text changes page by page, and a visual pixel diff with slider and onion skin. In your browser — nothing uploaded.",
@@ -7131,6 +7151,26 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah bagian yang dipotong benar-benar hilang?", a: "Secara bawaan potongan hanya menyembunyikannya, seperti kebanyakan aplikasi PDF, jadi bisa dikembalikan nanti di editor PDF. Centang “Benar-benar potong halaman” untuk ikut memperkecil MediaBox sehingga bagian itu hilang bagi semua penampil dan printer." },
       { q: "Bisakah halaman ganjil dan genap dipotong berbeda?", a: "Bisa. Atur kotak di halaman ganjil lalu terapkan ke Halaman ganjil, kemudian lakukan hal yang sama di halaman genap dengan Halaman genap — berguna untuk buku hasil scan yang margin dalamnya lebih lebar." },
       { q: "Apakah kualitasnya turun?", a: "Tidak. Teks dan gambar tidak dirender ulang; hanya area halaman yang terlihat yang berubah, jadi teks tetap bisa dipilih." },
+    ],
+  },
+  'pdf-ocr': {
+    title: "PDF Bisa Dicari (OCR) Online — Gratis, Privat, Tanpa Unggah",
+    description: "OCR online gratis untuk PDF hasil scan: menambahkan lapisan teks tak terlihat agar kata bisa dicari, dipilih, dan disalin. Tampilan halaman tetap sama. Berjalan di browser Anda.",
+    intro: "PDF Bisa Dicari membaca kata-kata di halaman hasil scan dan menambahkannya sebagai lapisan tak terlihat di atas gambarnya. Setelah itu dokumen bisa dicari, kalimatnya bisa dipilih dan disalin, sementara tampilan halaman tetap sama persis: hasil scannya tidak dikompres atau digambar ulang. Halaman yang sudah berisi teks dilewati, Anda bisa memilih halaman yang dibaca, dan teksnya juga bisa disimpan sebagai berkas .txt. Pembacaan dilakukan di perangkat Anda; hanya pembaca teksnya yang diunduh saat pertama dipakai.",
+    howTo: [
+      "Letakkan PDF hasil scan di kotak, atau klik untuk memilihnya.",
+      "Kosongkan Halaman yang dibaca untuk seluruh dokumen, atau ketik rentang seperti 1-3, 5.",
+      "Bila teks di hasil scan menyamping, pilih arahnya.",
+      "Tekan Jadikan bisa dicari dan tunggu; Anda bisa membatalkannya kapan saja.",
+      "Unduh PDF yang bisa dicari, atau teksnya sebagai berkas .txt.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. Halaman dibaca di browser Anda. Saat pertama dipakai, pembaca teks (sekitar 6 MB) diunduh dari server publik, tetapi berkas Anda tidak pernah dikirim ke mana pun." },
+      { q: "Apakah tampilan atau kualitas halaman berubah?", a: "Tidak. Isi asli halaman dibiarkan apa adanya dan hanya teks tak terlihat yang ditambahkan, jadi ukuran berkas hanya bertambah sedikit." },
+      { q: "Bahasa apa yang bisa dibaca?", a: "Paling baik untuk teks cetak berhuruf Latin seperti bahasa Indonesia dan Inggris. Aksara lain dan tulisan tangan kurang bisa diandalkan." },
+      { q: "Mengapa ada halaman yang dilewati?", a: "Halaman itu sudah berisi teks. Centang “Baca juga halaman yang sudah berisi teks” untuk tetap membacanya, misalnya bila teks yang ada kacau." },
+      { q: "Apakah teksnya selalu benar?", a: "Tidak. OCR bisa keliru, terutama pada hasil scan yang buram atau beresolusi rendah. Cocokkan nama, angka, dan jumlah uang dengan halamannya." },
+      { q: "Mengapa sorotan kata tidak tepat saat saya memilihnya?", a: "Pembaca menemukan baris utuh, dan letak tiap kata dalam baris diperkirakan dari huruf-hurufnya. Pada font tertentu sorotannya bisa bergeser beberapa huruf." },
     ],
   },
   'pdf-compare': {

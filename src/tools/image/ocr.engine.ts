@@ -22,6 +22,21 @@ export interface OcrEngine {
  * which already match our RawLine shape; `flatten: true` yields them in reading order.
  */
 export async function createEngine(): Promise<OcrEngine> {
+  // E2E hook: scripted lines injected by Playwright, one list per call. Behind
+  // import.meta.env.DEV so it is tree-shaken from production.
+  if (import.meta.env.DEV) {
+    const script = (globalThis as { __E2E_OCR__?: { pages: RawLine[][]; delayMs?: number } }).__E2E_OCR__;
+    if (script) {
+      let call = 0;
+      return {
+        backend: 'wasm',
+        async recognize() {
+          await new Promise(r => setTimeout(r, script.delayMs ?? 0));
+          return script.pages[call++ % script.pages.length];
+        },
+      };
+    }
+  }
   const { PaddleOcrService, isWebGpuAvailable } = await import('ppu-paddle-ocr/web');
   const backend: OcrBackend = (await isWebGpuAvailable()) ? 'webgpu' : 'wasm';
   const service = new PaddleOcrService();
