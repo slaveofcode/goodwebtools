@@ -118,7 +118,7 @@ export function ShellIsland() {
                 className="flex h-9 items-center gap-1.5 border-2 border-border bg-muted px-2.5 text-sm font-bold uppercase tracking-wide text-muted-foreground shadow-brutal-sm press-brutal"
               >
                 <Search className="h-4 w-4" />
-                <span className="hidden md:inline">
+                <span className="hidden whitespace-nowrap xl:inline">
                   {s.searchPre}{' '}
                   <kbd className="border-2 border-border bg-background px-1.5 py-0.5 text-xs">⌘K</kbd> {s.searchPost}
                 </span>
@@ -131,11 +131,11 @@ export function ShellIsland() {
                 className="flex h-9 items-center gap-1.5 border-2 border-border bg-accent px-2.5 text-sm font-bold uppercase tracking-wide text-accent-foreground shadow-brutal-sm press-brutal"
               >
                 <Sparkles className="h-4 w-4" />
-                <span className="hidden md:inline">{s.askAgent}</span>
+                <span className="hidden whitespace-nowrap lg:inline">{s.askAgent}</span>
               </button>
 
-              {/* Secondary actions — inline on ≥sm, in an overflow menu on mobile. */}
-              <div className="hidden items-center gap-2 sm:flex sm:gap-3">
+              {/* Secondary actions — inline on ≥md, in an overflow menu on mobile. */}
+              <div className="hidden items-center gap-3 md:flex">
                 {isDesktop && (
                   <a href="/settings/" aria-label={s.settings} title={s.settings} className={iconBtn}>
                     <Settings className="h-4 w-4" />
@@ -163,13 +163,13 @@ export function ShellIsland() {
                 </button>
               </div>
 
-              {/* Language + theme inline on ≥sm; folded into the overflow menu on mobile. */}
-              <div className="hidden items-center gap-2 sm:flex sm:gap-3">
+              {/* Language + theme inline on ≥md; folded into the overflow menu on mobile. */}
+              <div className="hidden items-center gap-3 md:flex">
                 <LangSwitcher />
                 <ThemeToggle />
               </div>
 
-              <div className="relative sm:hidden" ref={menuRef}>
+              <div className="relative md:hidden" ref={menuRef}>
                 <button onClick={() => setMenuOpen(o => !o)} aria-label={s.more} aria-haspopup="menu" aria-expanded={menuOpen} className={iconBtn}>
                   <MoreVertical className="h-4 w-4" />
                 </button>

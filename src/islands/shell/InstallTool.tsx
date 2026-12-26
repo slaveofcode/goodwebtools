@@ -32,12 +32,12 @@ export default function InstallTool({ toolId, name, lang = 'en' }: { toolId: str
         type="button"
         onClick={() => (isIOS ? setShowIOS(v => !v) : void promptInstall())}
         title={`${t.install}: ${name}`}
-        className="inline-flex items-center gap-1.5 border-2 border-border bg-muted px-3 py-1.5 text-xs font-bold uppercase tracking-wide shadow-brutal-sm press-brutal hover:bg-accent hover:text-accent-foreground"
+        className="inline-flex items-center gap-1.5 border-2 border-border bg-muted px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-foreground shadow-brutal-sm press-brutal hover:bg-accent hover:text-accent-foreground"
       >
         {isIOS ? <Share className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
         {t.install}
       </button>
-      <button type="button" aria-label={t.dismiss} onClick={dismiss} className="text-muted-foreground hover:text-foreground">
+      <button type="button" aria-label={t.dismiss} onClick={dismiss} className="p-1 opacity-70 hover:opacity-100">
         <X className="h-3.5 w-3.5" />
       </button>
       {showIOS && (

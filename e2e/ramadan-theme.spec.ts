@@ -51,3 +51,18 @@ test('the banner does not cut off or cover the share menu', async ({ page }) => 
     return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
   })).toBe(true);
 });
+
+test('the install button is readable on the banner and no lantern hangs behind the buttons', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/id/tools/jadwal-sholat/');
+  const install = page.getByRole('button', { name: 'Instal tool ini' });
+  await expect(async () => {
+    await page.evaluate(() => window.dispatchEvent(new Event('gwt-installable')));
+    await expect(install).toBeVisible({ timeout: 500 });
+  }).toPass();
+  const css = await install.evaluate(e => { const c = getComputedStyle(e); return [c.color, c.backgroundColor]; });
+  expect(css).toEqual(['rgb(10, 10, 10)', 'rgb(255, 255, 255)']);
+  const bottom = (await install.boundingBox())!;
+  const tops = await page.locator('.ramadan-lantern .ramadan-glow').evaluateAll(els => els.map(e => e.getBoundingClientRect().top));
+  expect(Math.min(...tops)).toBeGreaterThan(bottom.y + bottom.height);
+});
