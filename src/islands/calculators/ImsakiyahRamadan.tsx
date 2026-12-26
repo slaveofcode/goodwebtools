@@ -200,14 +200,14 @@ export default function ImsakiyahRamadan({ lang = 'en' }: { lang?: Lang }) {
       </div>
       {locMsg && (locMsg === t.locating ? <p className="text-sm text-muted-foreground">{locMsg}</p> : <Alert variant="error">{locMsg}</Alert>)}
 
-      <section data-testid="hero" className="border-2 border-border bg-lime-100 p-4 text-center text-black shadow-brutal dark:bg-lime-900/40 dark:text-white">
+      <section data-testid="hero" className="ramadan-night border-2 border-border p-4 text-center shadow-brutal">
         {!state || now === null ? <p className="py-6 text-sm">{t.loading}</p> : state.phase === 'after' ? (
           <p className="py-4 text-xl font-black">{t.after(ramadan.year)}</p>
         ) : (
           <>
             {justBroke && <p data-testid="break-now" className="mb-2 text-lg font-black">{t.now(place.name)}</p>}
             <p data-testid="next-label" className="text-lg font-black uppercase tracking-wide">{state.phase === 'before' ? t.before : t.inText[state.next]}</p>
-            <p data-testid="countdown" role="timer" className="text-5xl font-black tabular-nums sm:text-7xl">
+            <p data-testid="countdown" role="timer" className="text-amber-300 text-5xl font-black tabular-nums sm:text-7xl">
               {left!.days > 0 && <span className="block text-3xl sm:text-5xl">{t.days(left!.days)} </span>}{left!.clock}
             </p>
             <p data-testid="next-sub" className="text-sm font-semibold">
@@ -262,7 +262,7 @@ export default function ImsakiyahRamadan({ lang = 'en' }: { lang?: Lang }) {
             <tbody>
               {rows.map(r => (
                 <tr key={r.day} data-today={r.iso === todayIso || undefined} aria-current={r.iso === todayIso ? 'date' : undefined}
-                  className={`border-t border-border ${r.iso === todayIso ? 'bg-lime-200 font-bold text-black dark:bg-lime-900/60 dark:text-white' : ''}`}>
+                  className={`border-t border-border ${r.iso === todayIso ? 'bg-amber-200 font-bold text-black' : ''}`}>
                   <td className="px-1 py-1 font-bold sm:px-2">{r.day}</td>
                   <td className="whitespace-nowrap px-1 py-1 sm:px-2">{WEEKDAYS[L][r.weekday].slice(0, 3)}, {shortDate(r.iso)}</td>
                   {TABLE_COLUMNS.map(c => <td key={c} className={`px-1 py-1 font-mono sm:px-2 ${colClass(c)} ${c === 'imsak' || c === 'maghrib' ? 'font-bold' : ''}`}>{fmtTime(r.times[c])}</td>)}

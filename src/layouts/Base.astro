@@ -34,6 +34,8 @@ export interface Props {
   lang?: Lang;
   /** Public page available in every locale → emit hreflang alternates. */
   localized?: boolean;
+  /** Page theme, set on <body> (see global.css). */
+  theme?: 'ramadan';
 }
 
 const {
@@ -51,6 +53,7 @@ const {
   localized = false,
   manifestHref = '/manifest.webmanifest',
   appleTouchIcon = '/apple-touch-icon.png',
+  theme,
 } = Astro.props;
 
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
@@ -306,7 +309,7 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
       })();
     </script>
   </head>
-  <body class="bg-background text-foreground min-h-screen">
+  <body class="bg-background text-foreground min-h-screen" data-theme={theme}>
     <GlobalHotkeyInit client:load transition:persist />
     <ShellIsland client:load transition:persist />
     <slot />
