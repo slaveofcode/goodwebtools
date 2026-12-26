@@ -48,4 +48,6 @@ export interface ToolDef {
   desktopOnly?: boolean;
   assets?: AssetRef[];
   status: 'stable' | 'beta' | 'experimental';
+  /** Special look for the tool's page: `ramadan` for the Muslim tools (see global.css). */
+  theme?: 'ramadan';
 }

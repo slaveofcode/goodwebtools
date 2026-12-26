@@ -198,3 +198,41 @@ html.embed astro-island[component-url*="ConsentRibbon"] {
 html.embed main.page-container {
   padding: 0.75rem;
 }
+
+/*
+ * Ramadan theme, for the Muslim tools (`theme: 'ramadan'` in the registry). Same brutalist
+ * shapes, with emerald and gold instead of violet. Set on <body>, so the header follows.
+ */
+body[data-theme='ramadan'] {
+  --background: 244 250 243;
+  --muted-foreground: 71 85 80;
+  --accent: 4 120 87; /* emerald */
+  --ramadan-night: 6 46 48;
+  --ramadan-hill: 3 27 31;
+  --ramadan-gold: 252 211 77;
+}
+.dark body[data-theme='ramadan'] {
+  --background: 5 18 18;
+  --muted: 11 36 34;
+  --muted-foreground: 160 182 175;
+  --accent: 252 211 77; /* gold */
+  --accent-foreground: 10 10 10;
+}
+.ramadan-banner,
+.ramadan-night { background-color: rgb(var(--ramadan-night)); color: rgb(255 255 255); }
+.ramadan-star { fill: rgb(255 255 255); animation: ramadanTwinkle 4s ease-in-out infinite; }
+.ramadan-moon { fill: rgb(var(--ramadan-gold)); }
+.ramadan-skyline { fill: rgb(var(--ramadan-hill)); }
+.ramadan-gold { fill: rgb(var(--ramadan-gold)); }
+.ramadan-glow { fill: rgb(251 146 60); }
+.ramadan-line { fill: none; stroke: rgb(var(--ramadan-gold)); stroke-width: 2; }
+.ramadan-lantern { transform-origin: top center; animation: ramadanSway 5s ease-in-out infinite; }
+@keyframes ramadanTwinkle { 50% { opacity: 0.25; } }
+@keyframes ramadanSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ramadan-star, .ramadan-lantern { animation: none; }
+}
+@media print {
+  .ramadan-banner { background: none; color: #000; border: 0; box-shadow: none; }
+  .ramadan-art { display: none; }
+}

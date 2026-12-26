@@ -1153,7 +1153,8 @@ export const tools: ToolDef[] = [
     icon: HeartHandshake,
     summary: 'Calculate zakat maal and zakat penghasilan (2.5%)',
     load: () => import('@/islands/calculators/ZakatCalculator'),
-    status: 'beta'
+    status: 'beta',
+    theme: 'ramadan'
   },
   {
     id: 'waris-calculator',
@@ -1164,7 +1165,8 @@ export const tools: ToolDef[] = [
     icon: Split,
     summary: "Divide an estate by Islamic inheritance rules (faraid): shares, 'aul, radd and blocked heirs",
     load: () => import('@/islands/calculators/WarisCalculator'),
-    status: 'beta'
+    status: 'beta',
+    theme: 'ramadan'
   },
   {
     id: 'gold-calculator',
@@ -1186,7 +1188,8 @@ export const tools: ToolDef[] = [
     icon: Compass,
     summary: "Prayer times for any Indonesian city (Kemenag method) and the Qibla direction",
     load: () => import('@/islands/calculators/JadwalSholat'),
-    status: 'beta'
+    status: 'beta',
+    theme: 'ramadan'
   },
   {
     id: 'marketplace-profit',
@@ -1230,7 +1233,8 @@ export const tools: ToolDef[] = [
     icon: Sunset,
     summary: "Live countdown to iftar and Imsak for any Indonesian city, with the full Ramadan timetable",
     load: () => import('@/islands/calculators/ImsakiyahRamadan'),
-    status: 'beta'
+    status: 'beta',
+    theme: 'ramadan'
   },
   {
     id: 'hijri-converter',
@@ -1241,7 +1245,8 @@ export const tools: ToolDef[] = [
     icon: MoonStar,
     summary: "Convert dates between the Hijri and Gregorian calendars, with day name and pasaran",
     load: () => import('@/islands/calculators/HijriConverter'),
-    status: 'beta'
+    status: 'beta',
+    theme: 'ramadan'
   },
   {
     id: 'thr-calculator',

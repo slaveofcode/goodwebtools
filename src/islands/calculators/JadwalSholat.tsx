@@ -111,7 +111,7 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
       <p className="text-sm text-muted-foreground print:hidden">{t.intro}</p>
 
       <div className="flex flex-wrap items-end gap-3 print:hidden">
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex max-w-full flex-col gap-1 text-sm">
           <span className="font-bold uppercase tracking-wide text-muted-foreground">{t.city}</span>
           <select aria-label={t.city} value={cityValue} onChange={e => { const c = CITIES.find(x => x.name === e.target.value); if (c) setPlace(c); }}
             className="h-10 border-2 border-border bg-muted px-2 text-sm">

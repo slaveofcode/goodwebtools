@@ -1,6 +1,7 @@
 ---
 import { ChevronRight } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
+import RamadanBanner from '@/components/RamadanBanner.astro';
 import ToolHost from '@/islands/ToolHost';
 import ShareButton from '@/islands/share/ShareButton';
 import InstallTool from '@/islands/shell/InstallTool';
@@ -45,6 +46,10 @@ const catLabel = t(lang, 'category.heading', { category: catName });
 const relatedTools = tools
   .filter(t2 => t2.category === tool.category && t2.id !== tool.id && !t2.desktopOnly)
   .slice(0, 6);
+
+// The Muslim tools get a night-sky header; the festive lanterns stay off the inheritance page.
+const Header = tool.theme === 'ramadan' ? RamadanBanner : Fragment;
+const headerProps = tool.theme === 'ramadan' ? { lanterns: tool.id !== 'waris-calculator' } : {};
 
 const softwareJsonLd = {
   '@context': 'https://schema.org',
@@ -94,6 +99,7 @@ if (seo?.faqs && seo.faqs.length > 0) {
   jsonLd={jsonLd}
   lang={lang}
   localized
+  theme={tool.theme}
   manifestHref={`/manifests/${tool.id}.webmanifest`}
   appleTouchIcon={`/manifests/icons/${tool.id}-180.png`}
   markdownHref={tool.desktopOnly ? undefined : `/tools/${tool.id}.md`}
@@ -114,21 +120,23 @@ if (seo?.faqs && seo.faqs.length > 0) {
     </nav>
 
     <div class="mb-6" data-embed-hide>
-      <div class="mb-1 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-3xl font-bold uppercase tracking-tight">{label.name}</h1>
-          {tool.status !== 'stable' && (
-            <span class="border-2 border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-accent-foreground">
-              {tool.status}
-            </span>
-          )}
+      <Header {...headerProps}>
+        <div class="mb-1 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-3xl font-bold uppercase tracking-tight">{label.name}</h1>
+            {tool.status !== 'stable' && (
+              <span class="border-2 border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-accent-foreground">
+                {tool.status}
+              </span>
+            )}
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <InstallTool client:idle toolId={tool.id} name={label.name} lang={lang} />
+            <ShareButton client:idle url={toolUrl} title={`${label.name} — ${SITE_NAME}`} text={label.summary} />
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <InstallTool client:idle toolId={tool.id} name={label.name} lang={lang} />
-          <ShareButton client:idle url={toolUrl} title={`${label.name} — ${SITE_NAME}`} text={label.summary} />
-        </div>
-      </div>
-      <p class="max-w-3xl text-muted-foreground">{lead}</p>
+        <p class={`max-w-3xl ${tool.theme ? 'text-white/90 print:text-black' : 'text-muted-foreground'}`}>{lead}</p>
+      </Header>
     </div>
 
     <ToolHost client:load toolId={toolId} lang={lang} />
