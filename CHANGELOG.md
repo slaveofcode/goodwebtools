@@ -5,6 +5,7 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Maths and investing:** **Fraction**, **Statistics**, **GCD & LCM**, **Matrix**, **Equation Solver**, **Graphing**, **Area & Volume** and **Compound Interest & Investment** (with Indonesian deposito and tax) calculators.
 - **Health and time:** **Pregnancy Due Date (HPL)**, **Ovulation & Fertile Window**, **Body Fat & Ideal Weight**, **Water Intake**, **Sleep**, **Running Pace**, **Calories Burned** and a **Time Calculator** with a weekly timesheet. General information, not medical advice.
 - **Work, tax and home costs in Indonesia:** **Severance Pay (Pesangon)** and **Overtime Pay (Lembur)** under the new UU 27/2026, **Annual Income Tax (SPT)** with a small-business mode, **Vehicle Tax & Late Fine**, **Electricity Token & Bill (PLN)** with appliance costs, **Fuel Cost (BBM)**, **Split Bill** and **Javanese Weton & Neptu**. Rates can be edited and show their source.
 - **Exams and school:** **CPNS SKD Practice Test** (110 original questions in 100 minutes with the 2026/2027 passing grades, or short practice per section with explanations), **SNBP Report Card Calculator** (averages, trend and school quota) and **Grade Calculator** (weighted scores and the score you need on the final).
@@ -36,6 +37,7 @@ All notable changes to GoodWebTools are documented here.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ### Fixed
+- **Scientific Calculator:** `-2^2` is now -4 (it gave 4), and functions work without brackets, as in `sin 30 + 1`.
 - **Prayer times** now match the published Kemenag timetable to within a minute; Dzuhur and Maghrib ran slightly early and sunrise slightly late.
 
 ## Website & extension — October–November 2026

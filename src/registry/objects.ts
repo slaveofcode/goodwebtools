@@ -476,6 +476,15 @@ export const tasks: ObjectDef[] = [
         a('random-generator', "Random number, dice & coin", "Angka acak, dadu & koin", false),
         a('split-bill', "Split a bill with friends", "Split bill / patungan", false),
       ]),
+      g('maths', 'Maths', 'Matematika', [
+        a('fraction-calculator', "Fractions with steps", "Pecahan & caranya", false),
+        a('gcd-lcm-calculator', "GCD, LCM & prime factors", "FPB, KPK & faktor prima", false),
+        a('equation-solver', "Solve an equation", "Selesaikan persamaan", false),
+        a('graphing-calculator', "Draw the graph of a function", "Gambar grafik fungsi", false),
+        a('area-volume-calculator', "Area, volume, tiles & paint", "Luas, volume, keramik & cat", false),
+        a('matrix-calculator', "Matrices", "Matriks", false),
+        a('statistics-calculator', "Average, median & standard deviation", "Rata-rata, median & simpangan baku", false),
+      ]),
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),
         a('due-date-calculator', "Pregnancy due date", "HPL & usia kehamilan", false),
@@ -497,6 +506,7 @@ export const tasks: ObjectDef[] = [
       g('money', 'Money (Indonesia)', 'Uang (Indonesia)', [
         a('kpr-calculator', 'Mortgage (KPR)', 'KPR', false),
         a('loan-calculator', "Loan instalment (flat / annuity)", "Cicilan pinjaman (flat / anuitas)", false),
+        a('compound-interest-calculator', "Compound interest & investment", "Bunga majemuk & investasi", false),
         a('zakat-calculator', 'Zakat', 'Zakat', false),
         a('waris-calculator', "Islamic inheritance (faraid)", "Pembagian waris Islam (faraid)", false),
         a('gold-calculator', "Gold value & buyback", "Nilai emas & buyback", false),
