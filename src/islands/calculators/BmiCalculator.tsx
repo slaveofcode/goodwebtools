@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { computeBmi, bmiCategory, healthyWeightRange, lbToKg, ftInToCm } from '@/tools/calculators/bmi.lib';
-import type { Lang } from '@/i18n/config';
+import { localizePath, type Lang } from '@/i18n/config';
 
 const TR: Record<Lang, Record<string, string>> = {
   en: {
@@ -9,6 +9,7 @@ const TR: Record<Lang, Record<string, string>> = {
     cm: 'cm', kg: 'kg', ft: 'ft', in: 'in', lb: 'lb',
     result: 'Your BMI', healthy: 'Healthy weight for your height',
     underweight: 'Underweight', normal: 'Normal', overweight: 'Overweight', obese: 'Obese',
+    more: 'Measure body fat and compare ideal weight formulas',
   },
   id: {
     intro: 'Hitung Indeks Massa Tubuh (BMI) dari tinggi dan berat badan Anda. Semua dihitung di browser Anda — tidak ada yang dikirim ke mana pun.',
@@ -16,6 +17,7 @@ const TR: Record<Lang, Record<string, string>> = {
     cm: 'cm', kg: 'kg', ft: 'ft', in: 'in', lb: 'lb',
     result: 'BMI Anda', healthy: 'Berat sehat untuk tinggi Anda',
     underweight: 'Kurus', normal: 'Normal', overweight: 'Berlebih', obese: 'Obesitas',
+    more: 'Ukur lemak tubuh dan bandingkan rumus berat badan ideal',
   },
 };
 
@@ -83,6 +85,7 @@ export default function BmiCalculator({ lang = 'en' }: { lang?: Lang }) {
           <div className="mt-2 text-xs opacity-80">{t.healthy}: {kgToUnit(range.min)} – {kgToUnit(range.max)}</div>
         </div>
       )}
+      <p className="text-sm"><a href={localizePath('/tools/body-fat-calculator', lang)} className="font-bold underline">{t.more}</a></p>
     </div>
   );
 }
