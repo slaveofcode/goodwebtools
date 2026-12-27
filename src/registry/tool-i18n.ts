@@ -251,6 +251,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "video-crop": { name: "Crop Video", summary: "Potong area video, atau ke 9:16, 1:1, dan 4:5 untuk media sosial" },
   "video-speed": { name: "Ubah Kecepatan Video", summary: "Percepat atau perlambat video dari 0,25× sampai 4× dengan suara tetap wajar" },
   "video-subtitle": { name: "Tambah Subtitle ke Video", summary: "Tempelkan subtitle SRT, VTT, atau ketikan sendiri ke video dengan ukuran, warna, dan posisi pilihan Anda" },
+  "video-text": { name: "Tambah Teks / Logo ke Video", summary: "Pasang judul, watermark, atau logo di video, lengkap dengan posisi, kepekatan, dan rentang waktu" },
   "video-compress": { name: "Kompres Video", summary: "Kompres video ke ukuran file target (sisi klien)" },
   "media-trim": { name: "Pemotong Audio & Video", summary: "Potong bagian dari audio atau video (sisi klien)" },
   "video-to-audio": { name: "Video → Audio", summary: "Ekstrak trek audio dari video (sisi klien)" },

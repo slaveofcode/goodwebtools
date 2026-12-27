@@ -4257,6 +4257,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it work with vertical videos?", a: "Yes. The size is measured against the shorter side, so text stays readable in 9:16 videos, and long lines wrap on their own." },
     ],
   },
+  'video-text': {
+    title: "Add Text or Logo to Video Online — Free Video Watermark",
+    description: "Put text, a watermark or your logo on a video. Drag it into place, set size, opacity and when it shows. Free, in your browser, no upload and no added branding.",
+    intro: "Add Text or Logo to Video puts titles, captions, a copyright line or your own logo on top of a clip. Drag each item into place on the preview or snap it to a corner, set its size and opacity, and choose the seconds during which it shows — or leave it on for the whole video as a watermark. You can stack several texts and pictures. PNG logos keep their transparent background.",
+    howTo: [
+      "Drop a video onto the box, or click to choose one.",
+      "Type your text, or press Add logo / image and pick a picture.",
+      "Drag it on the preview or pick a corner, then set size, opacity and colours.",
+      "Choose from when until when it shows; leave the end empty to keep it on.",
+      "Press Save video, then Download the MP4.",
+    ],
+    faqs: [
+      { q: "Is my video uploaded?", a: "No. The video and your logo are processed in your browser and never leave your device." },
+      { q: "Do you add your own watermark?", a: "No. Only what you add appears in the video." },
+      { q: "Which logo format is best?", a: "A PNG or SVG with a transparent background. A JPG shows its background as a rectangle." },
+      { q: "Can I show a text for a few seconds only?", a: "Yes. Set “Show from” and “until”, for example 0:05 until 0:09. Add more texts for other moments." },
+      { q: "Is the sound kept?", a: "Yes. The sound is copied as it is whenever the MP4 format allows it." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8795,6 +8814,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Subtitle saya terlalu cepat atau terlambat. Bagaimana?", a: "Ubah waktu mulai dan selesai di daftar, atau geser semua baris sekaligus di Editor Subtitle lalu muat file barunya di sini." },
       { q: "Bagaimana membuat subtitle dari rekaman sendiri?", a: "Pakai tool Suara ke Teks untuk mengubah ucapan menjadi file SRT, periksa isinya, lalu muat di sini." },
       { q: "Apakah cocok untuk video vertikal?", a: "Ya. Ukuran dihitung dari sisi terpendek, jadi teks tetap terbaca di video 9:16, dan baris panjang dilipat otomatis." },
+    ],
+  },
+  'video-text': {
+    title: "Tambah Teks & Logo ke Video Online — Watermark Video Gratis",
+    description: "Pasang teks, watermark, atau logo di video. Geser ke tempatnya, atur ukuran, kepekatan, dan kapan tampil. Gratis di browser, tanpa unggah dan tanpa merek tambahan.",
+    intro: "Tambah Teks / Logo ke Video menaruh judul, keterangan, tulisan hak cipta, atau logo Anda di atas klip. Geser tiap item di pratinjau atau tempelkan ke sudut, atur ukuran dan kepekatannya, lalu pilih detik ke berapa ia tampil — atau biarkan sepanjang video sebagai watermark. Anda bisa menumpuk beberapa teks dan gambar. Logo PNG tetap mempertahankan latar transparannya.",
+    howTo: [
+      "Letakkan video di kotak, atau klik untuk memilihnya.",
+      "Ketik teks Anda, atau tekan Tambah logo / gambar lalu pilih gambarnya.",
+      "Geser di pratinjau atau pilih sudut, lalu atur ukuran, kepekatan, dan warna.",
+      "Tentukan dari kapan sampai kapan tampil; kosongkan akhirnya agar terus tampil.",
+      "Tekan Simpan video, lalu Unduh MP4-nya.",
+    ],
+    faqs: [
+      { q: "Apakah video saya diunggah?", a: "Tidak. Video dan logo Anda diproses di browser dan tidak pernah keluar dari perangkat." },
+      { q: "Apakah hasilnya diberi watermark GoodWebTools?", a: "Tidak. Yang muncul di video hanya yang Anda tambahkan." },
+      { q: "Format logo apa yang terbaik?", a: "PNG atau SVG dengan latar transparan. JPG akan menampilkan latarnya sebagai kotak." },
+      { q: "Bisakah teks tampil hanya beberapa detik?", a: "Bisa. Isi “Tampil dari” dan “sampai”, misalnya 0:05 sampai 0:09. Tambahkan teks lain untuk momen lainnya." },
+      { q: "Apakah suaranya tetap ada?", a: "Ya. Suara disalin apa adanya selama format MP4 memungkinkan." },
     ],
   },
   'video-compress': {

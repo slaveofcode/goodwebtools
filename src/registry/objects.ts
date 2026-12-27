@@ -195,6 +195,7 @@ export const objects: ObjectDef[] = [
         a('photo-slideshow', 'Make a video from photos', 'Buat video dari foto', false),
         a('video-audio-replace', 'Replace the sound', 'Ganti suara'),
         a('video-subtitle', 'Add subtitles', 'Tambah subtitle'),
+        a('video-text', 'Add text or a logo', 'Tambah teks atau logo'),
       ]),
       g('extract', 'Get audio or frames', 'Ambil audio atau frame', [
         a('video-to-audio', 'Extract the audio', 'Ambil audionya'),

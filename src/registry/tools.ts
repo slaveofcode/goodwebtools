@@ -2750,6 +2750,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'video-text',
+    name: "Add Text or Logo to Video",
+    category: 'Media',
+    route: '/tools/video-text',
+    keywords: ["add text to video", "watermark video", "add logo to video", "video watermark", "put text on video", "title on video", "image on video", "overlay", "brand video", "tambah teks ke video", "tambah logo ke video", "watermark video", "tulisan di video", "teks di video", "kasih watermark video"],
+    icon: Stamp,
+    summary: "Put a title, watermark or logo on a video, with position, opacity and time range",
+    load: () => import('@/islands/media/VideoText'),
+    status: 'beta'
+  },
+  {
     id: 'video-compress',
     name: 'Video Compressor',
     category: 'Media',
