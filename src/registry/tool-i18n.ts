@@ -114,6 +114,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "scientific-calculator": { name: "Kalkulator Ilmiah", summary: "Kalkulator ilmiah dengan fungsi, pangkat & konstanta" },
   "fraction-calculator": { name: "Kalkulator Pecahan", summary: "Hitung, sederhanakan, dan bandingkan pecahan lengkap dengan langkahnya" },
   "statistics-calculator": { name: "Kalkulator Rata-rata, Median & Simpangan Baku", summary: "Hitung mean, median, modus, kuartil, dan simpangan baku, termasuk data kelompok" },
+  "gcd-lcm-calculator": { name: "Kalkulator FPB, KPK & Faktor Prima", summary: "Cari FPB, KPK, faktor prima, dan cek bilangan prima lengkap dengan caranya" },
   "kpr-calculator": { name: "Kalkulator KPR / Cicilan Rumah", summary: "Hitung cicilan bulanan KPR dan amortisasi" },
   "zakat-calculator": { name: "Kalkulator Zakat", summary: "Hitung zakat maal dan zakat penghasilan (2,5%)" },
   "waris-calculator": { name: "Kalkulator Waris Islam (Faraid)", summary: "Bagi harta warisan menurut hukum faraid: bagian ahli waris, ‘aul, radd, dan ahli waris yang terhalang" },

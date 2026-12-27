@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 
-/** Text with every "3/4" drawn as a stacked fraction. The text content stays "3/4". */
+/** Text with every "3/4" drawn as a stacked fraction and "2^3" with a raised power. The text content stays the same. */
 export function MathText({ children }: { children: string }) {
   return (
     <>
-      {children.split(/(-?\d+\/-?\d+)/).map((part, i) => {
+      {children.split(/(-?\d+\/-?\d+|\^-?\d+)/).map((part, i) => {
         if (i % 2 === 0) return part;
+        if (part.startsWith('^')) return <sup key={i}><span className="sr-only">^</span>{part.slice(1)}</sup>;
         const [n, d] = part.split('/'), minus = n.startsWith('-');
         return (
           <span key={i} className="whitespace-nowrap">

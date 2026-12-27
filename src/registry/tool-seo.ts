@@ -1994,6 +1994,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "What counts as an outlier here?", a: "A value more than 1.5 times the interquartile range below Q1 or above Q3. It is a signal to check the value, not proof that it is wrong." },
     ],
   },
+  'gcd-lcm-calculator': {
+    title: "GCD & LCM Calculator — Prime Factors, Factor Tree & Steps",
+    description: "Find the GCD (HCF) and LCM of two or more numbers, with prime factors, all divisors, a prime check, factor trees, a division table and Euclid's steps.",
+    intro: "Enter up to 12 whole numbers and get their greatest common divisor and least common multiple straight away. Each number is also split into prime factors, checked for being prime and listed with all its divisors, and you can follow the working as prime powers, a division table, a factor tree or Euclid's algorithm.",
+    howTo: [
+      "Type your numbers with spaces or commas between them. One number is enough for prime factors.",
+      "Read the GCD and LCM in the two boxes at the top.",
+      "Look below for the prime factors, the prime check and the divisors of each number.",
+      "Pick a method to see the steps the way your class writes them.",
+    ],
+    faqs: [
+      { q: "Are GCD, GCF and HCF the same thing?", a: "Yes. Greatest common divisor, greatest common factor and highest common factor are three names for the largest whole number that divides all the given numbers." },
+      { q: "How are the GCD and LCM connected?", a: "For two numbers, GCD × LCM equals the product of the numbers. For 12 and 18: 6 × 36 = 216 = 12 × 18. This shortcut does not hold for three or more numbers." },
+      { q: "When do I need the LCM and when the GCD?", a: "Use the LCM for things that repeat and must meet again, such as two bells ringing every 12 and 18 minutes, or a common denominator. Use the GCD to share or cut things into the largest equal groups with nothing left over." },
+      { q: "Is 1 a prime number?", a: "No. A prime has exactly two divisors, 1 and itself. The number 1 has only one divisor, so it is neither prime nor composite." },
+      { q: "How large can the numbers be?", a: "Up to 20 digits each. The arithmetic is exact and the prime check is certain for that size, not a guess." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6532,6 +6550,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana kalau modusnya dua atau tidak ada?", a: "Semua nilai dengan frekuensi tertinggi akan ditampilkan. Jika setiap nilai muncul sama banyak, data itu tidak punya modus." },
       { q: "Bagaimana mencari median data kelompok?", a: "Dengan interpolasi di kelas yang memuat data tengah: L + ((n/2 − F) / f) × p, dengan L tepi bawah kelas, F frekuensi kumulatif sebelum kelas itu, f frekuensi kelasnya, dan p panjang kelas. Hasilnya perkiraan karena data aslinya tidak diketahui." },
       { q: "Apa yang dianggap pencilan?", a: "Nilai yang lebih dari 1,5 kali jangkauan antarkuartil di bawah Q1 atau di atas Q3. Ini tanda untuk memeriksa datanya, bukan bukti bahwa datanya salah." },
+    ],
+  },
+  'gcd-lcm-calculator': {
+    title: "Kalkulator FPB dan KPK — Faktor Prima & Pohon Faktor",
+    description: "Cari FPB dan KPK dari dua bilangan atau lebih, lengkap dengan faktor prima, semua faktor, cek bilangan prima, pohon faktor, tabel pembagian, dan cara Euclid.",
+    intro: "Masukkan sampai 12 bilangan bulat dan langsung lihat FPB serta KPK-nya. Setiap bilangan juga diuraikan menjadi faktor prima, dicek apakah prima, dan didaftar semua faktornya. Cara pengerjaannya bisa dilihat dengan pangkat faktor prima, tabel pembagian, pohon faktor, atau algoritma Euclid.",
+    howTo: [
+      "Ketik bilangan dengan spasi atau koma di antaranya. Satu bilangan saja cukup untuk mencari faktor prima.",
+      "Baca FPB dan KPK di dua kotak paling atas.",
+      "Lihat faktor prima, cek prima, dan semua faktor setiap bilangan di bawahnya.",
+      "Pilih cara pengerjaan yang sesuai dengan yang diajarkan di kelas.",
+    ],
+    faqs: [
+      { q: "Apa bedanya FPB dan KPK?", a: "FPB adalah bilangan terbesar yang bisa membagi semua bilangan itu. KPK adalah bilangan terkecil yang bisa dibagi oleh semua bilangan itu. Untuk 12 dan 18, FPB-nya 6 dan KPK-nya 36." },
+      { q: "Apa hubungan FPB dan KPK?", a: "Untuk dua bilangan, FPB × KPK sama dengan hasil kali kedua bilangan. Contoh 12 dan 18: 6 × 36 = 216 = 12 × 18. Cara cepat ini tidak berlaku untuk tiga bilangan atau lebih." },
+      { q: "Kapan memakai KPK dan kapan memakai FPB?", a: "KPK dipakai untuk kejadian berulang yang bertemu lagi, misalnya dua lampu yang menyala tiap 12 dan 18 menit, atau menyamakan penyebut. FPB dipakai untuk membagi barang menjadi kelompok sama besar sebanyak mungkin tanpa sisa." },
+      { q: "Apakah 1 termasuk bilangan prima?", a: "Tidak. Bilangan prima punya tepat dua faktor, yaitu 1 dan dirinya sendiri. Angka 1 hanya punya satu faktor, jadi bukan prima dan bukan komposit." },
+      { q: "Seberapa besar bilangan yang bisa dihitung?", a: "Sampai 20 digit per bilangan. Perhitungannya tepat, dan cek bilangan primanya pasti benar untuk ukuran itu." },
     ],
   },
   'typing-test': {
