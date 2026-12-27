@@ -84,6 +84,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "slugify": { name: "Slugify", summary: "Ubah teks atau judul apa pun menjadi slug yang rapi dan aman untuk URL" },
   "morse-code": { name: "Penerjemah Kode Morse", summary: "Teks ke kode Morse dan sebaliknya, dengan suara, cahaya berkedip, dan berkas WAV" },
   "text-to-binary": { name: "Teks ke Biner & Sandi", summary: "Teks ke biner, hex, oktal, dan desimal serta sebaliknya, plus sandi Caesar, ROT13, Vigenère, dan Atbash" },
+  "text-repeater": { name: "Pengulang Teks", summary: "Ulangi teks atau emoji sebanyak yang Anda mau, dan salin karakter kosong" },
   "http-status": { name: "Kode Status HTTP", summary: "Cari kode status HTTP apa pun — angka, kelas, atau nama" },
   "mime-lookup": { name: "Pencarian Tipe MIME", summary: "Temukan tipe MIME untuk ekstensi berkas (dan sebaliknya)" },
   "lorem-ipsum": { name: "Generator Lorem Ipsum", summary: "Buat teks placeholder Lorem Ipsum per paragraf, kalimat, atau kata" },

@@ -355,6 +355,7 @@ export const objects: ObjectDef[] = [
         a('emoji-picker', 'Find an emoji', 'Cari emoji', false),
         a('morse-code', "Morse code", "Kode Morse"),
         a('text-to-binary', "Binary code & ciphers", "Kode biner & sandi"),
+        a('text-repeater', "Repeat text, blank characters", "Ulangi teks, karakter kosong"),
       ]),
     ],
   },

@@ -1190,6 +1190,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my text uploaded?", a: "No. Everything is converted in your browser." },
     ],
   },
+  'text-repeater': {
+    title: "Text Repeater — Repeat Text & Copy Blank Characters",
+    description: "Repeat any text or emoji up to thousands of times with a new line, space or your own separator, then copy it. Also copies invisible blank characters. Free.",
+    intro: "Repeat a word, sentence or emoji a hundred or ten thousand times and copy it in one go. Choose what goes between the copies and number them if you like. The second tab has blank characters that look like nothing, handy for an empty chat message or a gap that will not collapse, and it can also find hidden characters in text you paste.",
+    howTo: [
+      "Type the text or emoji you want to repeat.",
+      "Set how many times, and what goes between the copies.",
+      "Copy the result or save it as a text file.",
+      "For an empty message or name, open Blank characters and copy one.",
+    ],
+    faqs: [
+      { q: "How do I send a blank message on WhatsApp?", a: "Open Blank characters, copy Braille Pattern Blank or Hangul Filler, paste it in the chat and send. A normal space does not work because the app removes it." },
+      { q: "Is there a limit?", a: "The result can hold up to one million characters. Chat apps have their own limits: WhatsApp, for example, cuts a message off at 65,536 characters." },
+      { q: "Which blank character should I use?", a: "Hangul Filler and Braille Pattern Blank take up space and are accepted in many places. Zero-width characters take no room at all. Each app decides what it allows, so try another one if the first is refused." },
+      { q: "Why does my copied text contain hidden characters?", a: "Web pages and documents often use zero-width or no-break spaces for layout. They can break searches, passwords and code. Paste the text in the finder to see which ones are there." },
+      { q: "Is my text uploaded?", a: "No. It stays in your browser." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5727,6 +5745,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana memecahkan sandi Caesar tanpa tahu geserannya?", a: "Pilih Caesar, lalu Dekripsi, dan buka daftar 25 kemungkinan. Biasanya hanya satu yang terbaca sebagai kata sungguhan." },
       { q: "Apakah ROT13 atau Vigenère aman untuk rahasia?", a: "Tidak. Semua sandi di sini cepat dipecahkan dan ditujukan untuk teka-teki, Pramuka, dan pelajaran. Pakai enkripsi sungguhan seperti AES untuk hal yang privat." },
       { q: "Apakah teks saya diunggah?", a: "Tidak. Semuanya diubah di browser Anda." },
+    ],
+  },
+  'text-repeater': {
+    title: "Pengulang Teks — Ulangi Teks & Salin Karakter Kosong",
+    description: "Ulangi teks atau emoji ribuan kali dengan baris baru, spasi, atau pemisah sendiri, lalu salin. Tersedia juga karakter kosong untuk pesan kosong WhatsApp. Gratis.",
+    intro: "Ulangi kata, kalimat, atau emoji seratus sampai puluhan ribu kali lalu salin sekaligus. Atur pemisah di antara salinan dan beri nomor jika perlu. Tab kedua berisi karakter kosong yang tidak terlihat, berguna untuk pesan kosong di chat atau jarak yang tidak menyusut, dan bisa juga menemukan karakter tersembunyi di teks yang Anda tempel.",
+    howTo: [
+      "Ketik teks atau emoji yang ingin diulang.",
+      "Atur jumlah pengulangan dan pemisah di antara salinan.",
+      "Salin hasilnya atau simpan sebagai berkas teks.",
+      "Untuk pesan atau nama kosong, buka Karakter kosong lalu salin salah satunya.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara mengirim pesan kosong di WhatsApp?", a: "Buka Karakter kosong, salin Braille Pattern Blank atau Hangul Filler, tempel di chat, lalu kirim. Spasi biasa tidak bisa karena dihapus oleh aplikasinya." },
+      { q: "Apakah ada batasnya?", a: "Hasilnya bisa memuat hingga satu juta karakter. Aplikasi chat punya batas sendiri: WhatsApp, misalnya, memotong pesan pada 65.536 karakter." },
+      { q: "Karakter kosong mana yang sebaiknya dipakai?", a: "Hangul Filler dan Braille Pattern Blank memakan tempat dan diterima di banyak aplikasi. Karakter tanpa lebar tidak memakan tempat sama sekali. Setiap aplikasi punya aturan sendiri, jadi coba yang lain jika ditolak." },
+      { q: "Mengapa teks yang saya salin berisi karakter tersembunyi?", a: "Halaman web dan dokumen sering memakai spasi tanpa lebar atau spasi tak terputus untuk tata letak. Karakter itu bisa mengacaukan pencarian, kata sandi, dan kode. Tempel teksnya di pencari untuk melihat karakter apa saja yang ada." },
+      { q: "Apakah teks saya diunggah?", a: "Tidak. Teks tetap di browser Anda." },
     ],
   },
   'http-status': {
