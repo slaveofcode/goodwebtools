@@ -722,6 +722,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. As a PWA it works with no connection once loaded.' },
     ],
   },
+  'cps-test': {
+    title: "Click Speed Test (CPS) — 1, 5, 10 & 60 Seconds",
+    description: "Test your clicks per second over 1, 5, 10 or 60 seconds with a mouse, touch screen or spacebar. See your best second and keep your personal records.",
+    intro: "Click as fast as you can and see your clicks per second. The clock starts with your first click, so nothing is lost to a countdown. After the test you see your average, your best single second and how your speed changed along the way. It works with a mouse, a touch screen and the spacebar, and your records are kept on your device.",
+    howTo: [
+      "Choose 1, 5, 10 or 60 seconds, and clicking or the spacebar.",
+      "Click the large area to start the clock.",
+      "Keep clicking until the time is up.",
+      "Read your CPS and try to beat your record.",
+    ],
+    faqs: [
+      { q: "What is a good CPS score?", a: "Many people reach about 5 to 7 clicks per second in a five second test. Above 9 is very fast. Take this as a rough guide, because there is no official scale." },
+      { q: "Why is my score lower in the longer tests?", a: "Your finger gets tired. The one second test shows your peak, the 60 second test your stamina. Compare only scores of the same length." },
+      { q: "What are jitter, butterfly and drag clicking?", a: "They are ways to click faster: tensing the arm so that the hand shakes, using two fingers in turn, or dragging a finger so that the button bounces. They strain the hand, and some games do not allow them." },
+      { q: "Does tapping with two fingers count?", a: "Yes. Every touch and every press of the left mouse button counts. Holding down the spacebar does not, only new presses do." },
+      { q: "Can this damage my mouse or my hand?", a: "A mouse button is made for millions of clicks. Your hand is not: take breaks, and stop if it hurts." },
+    ],
+  },
   'screen-test': {
     title: 'Free Dead Pixel Test — Fullscreen Screen Test Online',
     description: 'Test your screen for dead or stuck pixels, backlight bleed and uniformity. Cycle fullscreen solid colours in your browser. Nothing is uploaded.',
@@ -5439,6 +5457,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa itu geser klik ganda?', a: 'Pada mouse aus, dua klik dari klik ganda mendarat terlalu jauh atau terlalu lambat, sehingga aplikasi membacanya sebagai dua klik tunggal. Tes menandai saat klik ganda tidak terdaftar bersih.' },
       { q: 'Mengapa menu klik-kanan dinonaktifkan?', a: 'Menu konteks dinonaktifkan hanya di dalam kotak tes agar Anda bisa menguji tombol kanan tanpa menu muncul.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. Sebagai PWA tetap berjalan tanpa koneksi setelah dimuat.' },
+    ],
+  },
+  'cps-test': {
+    title: "Tes Kecepatan Klik (CPS) — 1, 5, 10 & 60 Detik",
+    description: "Tes jumlah klik per detik selama 1, 5, 10, atau 60 detik dengan mouse, layar sentuh, atau spasi. Lihat detik terbaik dan simpan rekor pribadi Anda.",
+    intro: "Klik secepat mungkin dan lihat jumlah klik per detik Anda. Waktu mulai berjalan sejak klik pertama, jadi tidak ada yang terbuang untuk hitung mundur. Setelah tes selesai, Anda melihat rata-rata, satu detik terbaik, dan perubahan kecepatan sepanjang tes. Bisa dengan mouse, layar sentuh, maupun tombol spasi, dan rekor Anda disimpan di perangkat sendiri.",
+    howTo: [
+      "Pilih 1, 5, 10, atau 60 detik, serta klik atau spasi.",
+      "Klik area besar untuk memulai waktu.",
+      "Terus klik sampai waktu habis.",
+      "Baca nilai CPS Anda dan coba pecahkan rekornya.",
+    ],
+    faqs: [
+      { q: "Berapa nilai CPS yang bagus?", a: "Banyak orang mencapai sekitar 5 sampai 7 klik per detik pada tes lima detik. Di atas 9 sudah sangat cepat. Anggap ini patokan kasar karena tidak ada skala resmi." },
+      { q: "Mengapa nilai saya lebih rendah di tes yang lebih lama?", a: "Jari Anda lelah. Tes satu detik menunjukkan puncaknya, tes 60 detik menunjukkan daya tahannya. Bandingkan hanya nilai dengan lama tes yang sama." },
+      { q: "Apa itu jitter, butterfly, dan drag clicking?", a: "Itu cara mengklik lebih cepat: menegangkan lengan sampai tangan bergetar, memakai dua jari bergantian, atau menggeser jari sehingga tombol memantul. Cara ini membebani tangan dan dilarang di sebagian game." },
+      { q: "Apakah mengetuk dengan dua jari dihitung?", a: "Ya. Setiap sentuhan dan setiap tekanan tombol kiri mouse dihitung. Menahan tombol spasi tidak dihitung, hanya tekanan baru." },
+      { q: "Apakah ini bisa merusak mouse atau tangan?", a: "Tombol mouse dibuat untuk jutaan klik. Tangan Anda tidak: beristirahatlah, dan berhenti jika sakit." },
     ],
   },
   'screen-test': {
