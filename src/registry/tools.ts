@@ -1,5 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
-import { RadioTower, FileDigit, Repeat, ShieldQuestion, AtSign, Megaphone, Route, FileJson2, DatabaseZap, FileLock2 } from 'lucide-react';
+import { RadioTower, FileDigit, Repeat, ShieldQuestion, AtSign, Megaphone, Route, FileJson2, DatabaseZap, FileLock2, Ratio } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -912,6 +912,17 @@ export const tools: ToolDef[] = [
     icon: FileLock2,
     summary: "Linux file permissions in octal, rwx and commands, in plain words",
     load: () => import('@/islands/dev/ChmodCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'aspect-ratio-calculator',
+    name: "Aspect Ratio & PPI Calculator",
+    category: 'Calculators',
+    route: '/tools/aspect-ratio-calculator',
+    keywords: ["aspect ratio calculator", "aspect ratio", "16:9", "9:16", "4:5", "ppi calculator", "pixel density", "dpi", "screen size", "resolution calculator", "resize calculator", "letterbox", "dot pitch", "rasio aspek", "kalkulator rasio", "ukuran layar", "kerapatan piksel", "rasio gambar", "rasio video"],
+    icon: Ratio,
+    summary: "Aspect ratio, matching sizes, letterbox bars and screen PPI",
+    load: () => import('@/islands/dev/AspectRatioCalculator'),
     status: 'beta'
   },
   {

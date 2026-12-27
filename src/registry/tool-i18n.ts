@@ -93,6 +93,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "fake-data-generator": { name: "Pembuat Data Dummy", summary: "Nama, alamat, pesanan, dan angka karangan sebagai CSV, JSON, atau SQL" },
   "html-viewer": { name: "HTML Viewer Online", summary: "Tulis HTML, CSS, dan JavaScript lalu lihat hasilnya langsung, lengkap dengan konsol" },
   "chmod-calculator": { name: "Kalkulator Chmod", summary: "Izin berkas Linux dalam oktal, rwx, dan perintah, dengan penjelasan biasa" },
+  "aspect-ratio-calculator": { name: "Kalkulator Rasio Aspek & PPI", summary: "Rasio aspek, ukuran yang sepadan, bilah hitam, dan PPI layar" },
   "http-status": { name: "Kode Status HTTP", summary: "Cari kode status HTTP apa pun — angka, kelas, atau nama" },
   "mime-lookup": { name: "Pencarian Tipe MIME", summary: "Temukan tipe MIME untuk ekstensi berkas (dan sebaliknya)" },
   "lorem-ipsum": { name: "Generator Lorem Ipsum", summary: "Buat teks placeholder Lorem Ipsum per paragraf, kalimat, atau kata" },

@@ -486,6 +486,7 @@ export const tasks: ObjectDef[] = [
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),
         a('wheel-spinner', 'Pick at random (wheel)', 'Pilih acak (roda)', false),
         a('random-generator', "Random number, dice & coin", "Angka acak, dadu & koin", false),
+        a('aspect-ratio-calculator', "Aspect ratio & screen PPI", "Rasio aspek & PPI layar", false),
       ]),
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),

@@ -1352,6 +1352,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How do I change a folder and everything in it?", a: "Avoid chmod -R 755, because it makes every file executable. Use the two find commands shown for a folder: one for folders and one for files." },
     ],
   },
+  'aspect-ratio-calculator': {
+    title: "Aspect Ratio Calculator & PPI Calculator",
+    description: "Find the aspect ratio of any size, resize without distortion, get sizes for 16:9, 9:16 or 4:5, and work out the PPI and real size of a screen. Free.",
+    intro: "Enter a width and height to see the aspect ratio and get matching sizes that do not stretch the picture. You can also start from a ratio such as 9:16 or 4:5, see how wide the black bars will be or how much is cropped in another frame, and work out the pixel density of a phone, monitor or TV with its real width and height in centimetres.",
+    howTo: [
+      "Enter the width and height of your picture, video or screen.",
+      "Read the ratio, then change one side of the new size and the other follows.",
+      "To fit another frame, enter its size and compare bars with cropping.",
+      "For a screen, open Screen PPI and enter the diagonal in inches.",
+    ],
+    faqs: [
+      { q: "What aspect ratio is 1920 × 1080?", a: "It is 16:9. Both sides divide by 120, which leaves 16 and 9. The sizes 1280 × 720 and 3840 × 2160 have the same shape." },
+      { q: "Which size should I use for Reels, TikTok and Shorts?", a: "These are upright videos in 9:16, usually 1080 × 1920 pixels. For a portrait post in a feed, 4:5 at 1080 × 1350 is common." },
+      { q: "How is PPI calculated?", a: "Take the diagonal in pixels, the square root of width squared plus height squared, and divide it by the diagonal in inches. A 24 inch Full HD monitor has about 92 PPI." },
+      { q: "Why is my 21:9 monitor not exactly 21:9?", a: "It is a sales name. A 3440 × 1440 screen is really 43:18, about 2.39:1, and a 2560 × 1080 screen is 64:27, about 2.37:1." },
+      { q: "Is PPI the same as DPI?", a: "PPI counts pixels on a screen or in an image. DPI counts the ink dots of a printer. Many programs write DPI when they mean PPI." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -6051,6 +6069,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa chmod 777 berbahaya?", a: "Setiap pengguna dan program di mesin itu bisa mengubah berkasnya. Jika sebuah situs web meminta 777, masalah sebenarnya biasanya pada pemiliknya: berikan folder ke pengguna server web dan pakai 755 atau 775." },
       { q: "Apa fungsi x pada folder?", a: "Mengizinkan Anda masuk ke folder dan membuka berkas di dalamnya. Tanpa x, folder yang punya r hanya menampilkan daftar nama." },
       { q: "Bagaimana mengubah folder beserta isinya?", a: "Hindari chmod -R 755 karena semua berkas menjadi bisa dijalankan. Pakai dua perintah find yang ditampilkan untuk folder: satu untuk folder dan satu untuk berkas." },
+    ],
+  },
+  'aspect-ratio-calculator': {
+    title: "Kalkulator Rasio Aspek & PPI Layar Online",
+    description: "Cari rasio aspek dari ukuran apa pun, ubah ukuran tanpa gepeng, dapatkan ukuran 16:9, 9:16, atau 4:5, dan hitung PPI serta ukuran asli layar. Gratis.",
+    intro: "Isi lebar dan tinggi untuk melihat rasio aspeknya dan mendapat ukuran sepadan yang tidak membuat gambar gepeng. Anda juga bisa mulai dari rasio seperti 9:16 atau 4:5, melihat lebar bilah hitam atau bagian yang terpotong di bingkai lain, serta menghitung kerapatan piksel HP, monitor, atau TV beserta lebar dan tinggi aslinya dalam sentimeter.",
+    howTo: [
+      "Isi lebar dan tinggi gambar, video, atau layar Anda.",
+      "Baca rasionya, lalu ubah satu sisi ukuran baru dan sisi lainnya mengikuti.",
+      "Untuk bingkai lain, isi ukurannya dan bandingkan bilah hitam dengan pemotongan.",
+      "Untuk layar, buka PPI layar dan isi diagonalnya dalam inci.",
+    ],
+    faqs: [
+      { q: "Berapa rasio aspek 1920 × 1080?", a: "16:9. Kedua sisi habis dibagi 120 sehingga tersisa 16 dan 9. Ukuran 1280 × 720 dan 3840 × 2160 punya bentuk yang sama." },
+      { q: "Ukuran berapa untuk Reels, TikTok, dan Shorts?", a: "Semuanya video tegak 9:16, biasanya 1080 × 1920 piksel. Untuk postingan potret di feed, 4:5 dengan ukuran 1080 × 1350 sering dipakai." },
+      { q: "Bagaimana cara menghitung PPI?", a: "Hitung diagonal dalam piksel, yaitu akar dari lebar kuadrat ditambah tinggi kuadrat, lalu bagi dengan diagonal dalam inci. Monitor Full HD 24 inci punya sekitar 92 PPI." },
+      { q: "Mengapa monitor 21:9 saya tidak persis 21:9?", a: "Itu nama dagang. Layar 3440 × 1440 sebenarnya 43:18, sekitar 2,39:1, dan layar 2560 × 1080 adalah 64:27, sekitar 2,37:1." },
+      { q: "Apakah PPI sama dengan DPI?", a: "PPI menghitung piksel di layar atau gambar. DPI menghitung titik tinta printer. Banyak program menulis DPI padahal maksudnya PPI." },
     ],
   },
   'http-status': {
