@@ -893,6 +893,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'html-viewer',
+    name: "HTML Viewer & Live Editor",
+    category: 'Dev',
+    route: '/tools/html-viewer',
+    keywords: ["html viewer", "html editor", "live html editor", "html preview", "online html editor", "html css js", "run html", "html runner", "css editor", "javascript playground", "codepen", "jsfiddle", "html tester", "console", "html viewer online", "jalankan html", "editor html", "lihat html", "buka file html", "coba kode html"],
+    icon: AppWindow,
+    summary: "Write HTML, CSS and JavaScript and see the page live, with a console",
+    load: () => import('@/islands/dev/HtmlViewer'),
+    status: 'beta'
+  },
+  {
     id: 'http-status',
     name: 'HTTP Status Codes',
     category: 'Dev',

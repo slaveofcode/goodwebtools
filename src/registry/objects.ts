@@ -381,6 +381,7 @@ export const objects: ObjectDef[] = [
         a('minifier', 'Minify code', 'Perkecil kode (minify)'),
         a('regex-tester', 'Test a regex', 'Uji regex'),
         a('cron-expression', 'Read a cron schedule', 'Baca jadwal cron'),
+        a('html-viewer', "HTML, CSS & JS live preview", "Pratinjau langsung HTML, CSS & JS"),
       ]),
       g('convert', 'Convert', 'Konversi', [
         a('json-yaml', 'JSON ↔ YAML', 'JSON ↔ YAML'),

@@ -1316,6 +1316,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is anything sent to a server?", a: "No. The rows are made in your browser and your column setup is remembered on your device only." },
     ],
   },
+  'html-viewer': {
+    title: "HTML Viewer & Live HTML, CSS, JS Editor Online",
+    description: "Paste or open HTML and see it at once. Edit HTML, CSS and JavaScript with live preview, phone and tablet widths, and a console with error lines. Free.",
+    intro: "See what a piece of HTML looks like, or build a small page from scratch. HTML, CSS and JavaScript each have their own editor and the preview follows as you type. The console shows your console.log messages and points to the line of an error, and you can check the page at phone and tablet width before you download it as a single file.",
+    howTo: [
+      "Paste your HTML, or load an .html file. Styles and scripts are split into their own tabs.",
+      "Edit any tab and watch the preview change. Turn off “Run while I type” for heavy scripts.",
+      "Switch the preview width to see the page as on a phone or tablet.",
+      "Read the console for messages and errors, then copy or download the page as one file.",
+    ],
+    faqs: [
+      { q: "Can I open an HTML file from my phone or computer?", a: "Yes. Load the .html file and it appears in the preview. Pictures and styles stored next to it on your disk cannot be loaded, only those with a full web address or inside the file." },
+      { q: "Is it safe to run code from someone else?", a: "The preview is a sandboxed frame without access to this site, your cookies or your saved data. It can still load things from the internet and show misleading content, so do not type passwords into it." },
+      { q: "Why does localStorage give an error?", a: "The sandbox has no storage, so localStorage and cookies throw an error there. That is the price of keeping the code apart from the rest of the site. Test those parts on your own server." },
+      { q: "What if my code has an endless loop?", a: "The page may freeze. Reload it: your code is still there, nothing starts by itself, and you can fix the loop before you press Run." },
+      { q: "Is my code uploaded?", a: "No. It stays in your browser and is remembered on this device until you clear it." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5979,6 +5997,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa gunanya seed?", a: "Seed membuat data acak bisa diulang. Dengan seed dan kolom yang sama Anda mendapat baris yang sama, sehingga pengujian otomatis tetap stabil. Tanggal juga bergantung pada hari ini kecuali Anda mengatur rentang tahunnya." },
       { q: "SQL-nya cocok untuk database apa?", a: "PostgreSQL, SQLite, dan MySQL atau MariaDB. Pilih database Anda agar nama dan garis miring terbalik ditulis dengan benar. Daftar panjang dipecah menjadi insert per 500 baris." },
       { q: "Apakah ada yang dikirim ke server?", a: "Tidak. Semua baris dibuat di browser Anda dan susunan kolom hanya diingat di perangkat Anda." },
+    ],
+  },
+  'html-viewer': {
+    title: "HTML Viewer Online — Editor HTML, CSS, JS Langsung",
+    description: "Tempel atau buka HTML dan lihat hasilnya seketika. Edit HTML, CSS, dan JavaScript dengan pratinjau langsung, lebar HP dan tablet, serta konsol error.",
+    intro: "Lihat tampilan sebuah kode HTML, atau buat halaman kecil dari nol. HTML, CSS, dan JavaScript masing-masing punya editor sendiri dan pratinjaunya berubah saat Anda mengetik. Konsol menampilkan pesan console.log dan menunjukkan baris yang error, dan Anda bisa memeriksa halaman pada lebar HP dan tablet sebelum mengunduhnya sebagai satu berkas.",
+    howTo: [
+      "Tempel HTML Anda, atau muat berkas .html. Gaya dan skrip dibagi ke tab masing-masing.",
+      "Edit tab mana pun dan lihat pratinjaunya berubah. Matikan “Jalankan saat mengetik” untuk skrip yang berat.",
+      "Ganti lebar pratinjau untuk melihat halaman seperti di HP atau tablet.",
+      "Baca pesan dan error di konsol, lalu salin atau unduh halamannya sebagai satu berkas.",
+    ],
+    faqs: [
+      { q: "Bisakah membuka berkas HTML dari HP atau komputer?", a: "Bisa. Muat berkas .html dan hasilnya tampil di pratinjau. Gambar dan gaya yang tersimpan terpisah di disk Anda tidak bisa dimuat, hanya yang memakai alamat web lengkap atau berada di dalam berkas." },
+      { q: "Amankah menjalankan kode dari orang lain?", a: "Pratinjau adalah bingkai sandbox tanpa akses ke situs ini, cookie, atau data tersimpan Anda. Kode di dalamnya tetap bisa memuat sesuatu dari internet dan menampilkan isi yang menipu, jadi jangan mengetik kata sandi di sana." },
+      { q: "Mengapa localStorage menghasilkan error?", a: "Sandbox tidak punya penyimpanan, jadi localStorage dan cookie menghasilkan error. Itulah konsekuensi agar kode terpisah dari bagian situs lainnya. Uji bagian itu di server Anda sendiri." },
+      { q: "Bagaimana jika kode saya berulang tanpa akhir?", a: "Halaman bisa macet. Muat ulang saja: kode Anda masih ada, tidak ada yang berjalan sendiri, dan Anda bisa memperbaikinya sebelum menekan Jalankan." },
+      { q: "Apakah kode saya diunggah?", a: "Tidak. Kode tetap di browser Anda dan diingat di perangkat ini sampai Anda mengosongkannya." },
     ],
   },
   'http-status': {
