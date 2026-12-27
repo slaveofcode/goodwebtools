@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { DecimalInput } from './DecimalInput';
 import type { Lang } from '@/i18n/config';
 
 /** Small building blocks shared by the health and time calculators. */
@@ -80,6 +81,40 @@ export function Sources({ lang, checked, items }: { lang: Lang; checked: string;
       <ul className="list-inside list-disc space-y-0.5">
         {items.map(s => <li key={s.name}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline">{s.name}</a> : s.name}</li>)}
       </ul>
+    </div>
+  );
+}
+
+export type Units = 'metric' | 'imperial';
+
+export function UnitChoice({ lang, value, onChange }: { lang: Lang; value: Units; onChange: (u: Units) => void }) {
+  return <Choice label={lang === 'id' ? 'Satuan' : 'Units'} value={value} onChange={onChange}
+    options={[{ id: 'metric', label: lang === 'id' ? 'Metrik (cm, kg)' : 'Metric (cm, kg)' }, { id: 'imperial', label: lang === 'id' ? 'Imperial (in, lb)' : 'Imperial (in, lb)' }]} />;
+}
+
+// Values are kept in cm and kg; two decimals are enough to show them in inches or pounds.
+const shown = (n: number) => Math.round(n * 100) / 100;
+const CM = 2.54, KG = 0.45359237;
+
+export function LengthInput({ label, cm, onChange, units, lang }: { label: string; cm: number; onChange: (cm: number) => void; units: Units; lang: Lang }) {
+  return units === 'metric'
+    ? <DecimalInput key="cm" label={label} value={cm} onChange={onChange} lang={lang} suffix="cm" />
+    : <DecimalInput key="in" label={label} value={shown(cm / CM)} onChange={n => onChange(n * CM)} lang={lang} suffix="in" />;
+}
+
+export function WeightInput({ label, kg, onChange, units, lang }: { label: string; kg: number; onChange: (kg: number) => void; units: Units; lang: Lang }) {
+  return units === 'metric'
+    ? <DecimalInput key="kg" label={label} value={shown(kg)} onChange={onChange} lang={lang} suffix="kg" />
+    : <DecimalInput key="lb" label={label} value={shown(kg / KG)} onChange={n => onChange(n * KG)} lang={lang} suffix="lb" />;
+}
+
+export function HeightInput({ label, cm, onChange, units, lang }: { label: string; cm: number; onChange: (cm: number) => void; units: Units; lang: Lang }) {
+  if (units === 'metric') return <LengthInput label={label} cm={cm} onChange={onChange} units={units} lang={lang} />;
+  const total = shown(cm / CM), ft = Math.floor(total / 12), inch = shown(total - ft * 12);
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <DecimalInput label={`${label} (ft)`} value={ft} onChange={n => onChange((Math.floor(n) * 12 + inch) * CM)} lang={lang} />
+      <DecimalInput label={`${label} (in)`} value={inch} onChange={n => onChange((ft * 12 + Math.min(n, 11.99)) * CM)} lang={lang} />
     </div>
   );
 }

@@ -1943,6 +1943,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Are my dates stored anywhere?", a: "No. The dates stay on the page and disappear when you close it. Nothing is sent to a server." },
     ],
   },
+  'body-fat-calculator': {
+    title: "Body Fat Calculator & Ideal Weight by Height (US Navy)",
+    description: "Measure body fat with a tape (US Navy method) and find your ideal weight by height: Broca, Devine, Robinson and healthy BMI ranges. Metric or imperial.",
+    intro: "This body fat calculator uses the US Navy tape method: height, neck and waist, plus hips for women. It also answers “what should I weigh?” by showing the healthy range for your height under international, Indonesian and Asia-Pacific BMI limits next to the Broca, Devine and Robinson formulas. A waist-to-height check tells you whether belly fat raises your health risk.",
+    howTo: [
+      "Choose your sex and units.",
+      "Measure your neck and waist, and your hips if you are a woman. Open “How to measure” for tips.",
+      "Enter your height and weight.",
+      "Read your body fat, its category, and the healthy weight ranges for your height.",
+    ],
+    faqs: [
+      { q: "How accurate is the US Navy method?", a: "For most adults it lands within about 3 to 4 percentage points of a laboratory measurement. It is best for tracking change: measure in the same place, at the same time of day." },
+      { q: "What is a healthy body fat percentage?", a: "The American Council on Exercise lists 14 to 17% for fit men and 21 to 24% for fit women, with averages of 18 to 24% and 25 to 31%. Women naturally carry more essential fat." },
+      { q: "Why are there three healthy weight ranges?", a: "Many Asian people develop diabetes and heart disease at a lower BMI, so some guidelines use lower limits. Indonesia’s 2014 rule calls a BMI up to 25.0 normal. A 2023 Ministry of Health guide uses the Asia-Pacific limit of 22.9." },
+      { q: "Which ideal weight formula is right?", a: "None of them is exact. Broca is a quick rule of thumb, and Devine and Robinson were designed for medicine doses. Use them as reference points and aim for the healthy range." },
+      { q: "What is a good waist-to-height ratio?", a: "NICE, the British health institute, advises keeping your waist under half your height. A ratio of 0.5 to 0.59 means a raised risk and 0.6 or more a high risk." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6481,6 +6499,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah ovulasi selalu pada hari ke-14?", a: "Tidak. Hari ke-14 hanya cocok untuk siklus rata-rata 28 hari. Pada siklus 32 hari, ovulasi biasanya sekitar hari ke-18, karena jarak dari ovulasi ke haid lebih tetap daripada jarak sebelum ovulasi." },
       { q: "Bagaimana jika haid saya tidak teratur?", a: "Pilih “Berubah-ubah” lalu isi siklus terpendek dan terpanjang dari beberapa bulan terakhir. Rentang masa subur menjadi lebih panjang karena ovulasi bisa terjadi di lebih banyak hari. Tes ovulasi lebih akurat jika siklus Anda sering berubah." },
       { q: "Apakah tanggal haid saya disimpan?", a: "Tidak. Tanggal hanya ada di halaman ini dan hilang saat ditutup. Tidak ada yang dikirim ke server." },
+    ],
+  },
+  'body-fat-calculator': {
+    title: "Kalkulator Lemak Tubuh & Berat Badan Ideal (Rumus Broca)",
+    description: "Hitung persentase lemak tubuh dengan pita ukur dan berat badan ideal menurut tinggi: Broca, Devine, Robinson, dan batas IMT Kemenkes serta Asia-Pasifik.",
+    intro: "Kalkulator lemak tubuh ini memakai metode US Navy: tinggi, lingkar leher, dan lingkar perut, ditambah pinggul untuk wanita. Anda juga bisa melihat berat badan ideal menurut tinggi dengan batas IMT WHO, Kemenkes, dan Asia-Pasifik, bersama rumus Broca, Devine, dan Robinson. Rasio lingkar perut dan tinggi menunjukkan apakah lemak perut menambah risiko kesehatan.",
+    howTo: [
+      "Pilih jenis kelamin dan satuan.",
+      "Ukur lingkar leher dan perut, serta pinggul untuk wanita. Buka “Cara mengukur” untuk panduannya.",
+      "Isi tinggi dan berat badan Anda.",
+      "Baca persentase lemak tubuh, kategorinya, dan rentang berat sehat untuk tinggi Anda.",
+    ],
+    faqs: [
+      { q: "Seberapa akurat metode US Navy?", a: "Untuk kebanyakan orang dewasa, hasilnya meleset sekitar 3 sampai 4 poin persen dari pengukuran laboratorium. Metode ini paling berguna untuk memantau perubahan. Ukur di titik dan waktu yang sama setiap kali." },
+      { q: "Berapa persen lemak tubuh yang sehat?", a: "American Council on Exercise mencantumkan 14 sampai 17% untuk pria bugar dan 21 sampai 24% untuk wanita bugar. Rata-ratanya 18 sampai 24% untuk pria dan 25 sampai 31% untuk wanita. Wanita secara alami punya lemak esensial lebih banyak." },
+      { q: "Mengapa ada tiga rentang berat sehat?", a: "Banyak orang Asia terkena diabetes dan penyakit jantung pada IMT yang lebih rendah, jadi sebagian pedoman memakai batas lebih rendah. Permenkes 41/2014 menyebut IMT sampai 25,0 normal. Petunjuk Kementerian Kesehatan tahun 2023 memakai batas Asia-Pasifik, yaitu 22,9." },
+      { q: "Bagaimana rumus Broca untuk berat badan ideal?", a: "Tinggi badan dalam cm dikurangi 100, lalu dikurangi lagi 10% untuk pria atau 15% untuk wanita. Pria dengan tinggi 170 cm mendapat 63 kg, dan wanita dengan tinggi 160 cm mendapat 51 kg." },
+      { q: "Berapa lingkar perut yang aman?", a: "Kementerian Kesehatan memakai batas 90 cm untuk pria dan 80 cm untuk wanita. Cara lain adalah menjaga lingkar perut di bawah setengah tinggi badan Anda." },
     ],
   },
   'gpa-calculator': {

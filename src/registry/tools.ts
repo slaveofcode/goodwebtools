@@ -1,5 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
-import { Baby, CalendarHeart } from 'lucide-react';
+import { Baby, CalendarHeart, PersonStanding } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1088,6 +1088,17 @@ export const tools: ToolDef[] = [
     icon: CalendarHeart,
     summary: "See your fertile days, ovulation and next periods for six cycles",
     load: () => import('@/islands/calculators/OvulationCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'body-fat-calculator',
+    name: "Body Fat & Ideal Weight Calculator",
+    category: 'Calculators',
+    route: '/tools/body-fat-calculator',
+    keywords: ["body fat calculator", "body fat percentage", "ideal weight calculator", "navy body fat", "ideal body weight", "waist to height ratio", "lean body mass", "devine", "robinson", "broca", "healthy weight", "kalkulator lemak tubuh", "persentase lemak tubuh", "berat badan ideal", "kalkulator berat badan ideal", "rumus broca", "lingkar perut", "lingkar pinggang", "berat ideal"],
+    icon: PersonStanding,
+    summary: "Body fat with a tape measure, plus healthy weight for your height",
+    load: () => import('@/islands/calculators/BodyFatCalculator'),
     status: 'beta'
   },
   {
