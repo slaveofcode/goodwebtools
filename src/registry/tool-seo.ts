@@ -2012,6 +2012,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How large can the numbers be?", a: "Up to 20 digits each. The arithmetic is exact and the prime check is certain for that size, not a guess." },
     ],
   },
+  'matrix-calculator': {
+    title: "Matrix Calculator — Multiply, Inverse, Determinant, RREF",
+    description: "Free matrix calculator up to 6 × 6: multiply, add, determinant, inverse, transpose, rank, powers and RREF. Exact fractions, with every row operation shown.",
+    intro: "Work with matrices up to 6 × 6 without rounding errors: entries and results are kept as exact fractions, and you can switch to decimals whenever you like. The determinant, inverse, rank and row reduction come with each step, so you can compare them with your own working.",
+    howTo: [
+      "Pick the operation, such as A × B, determinant or inverse.",
+      "Set the number of rows and columns, then fill in the cells. You can paste a block from a spreadsheet.",
+      "Read the result as fractions, or tick Show decimals.",
+      "Follow the steps, copy the result, or use it as matrix A for the next calculation.",
+    ],
+    faqs: [
+      { q: "When can two matrices be multiplied?", a: "Only when the first has as many columns as the second has rows. A 2 × 3 matrix times a 3 × 4 matrix gives a 2 × 4 matrix. The order matters: A × B is usually not the same as B × A." },
+      { q: "When does a matrix have no inverse?", a: "When its determinant is 0, or when it is not square. Such a matrix is called singular, and its rows depend on each other." },
+      { q: "What is RREF used for?", a: "Reduced row echelon form shows the rank of a matrix at a glance and solves systems of linear equations: write the constants as the last column and read the solution from the reduced matrix." },
+      { q: "How are 3 × 3 determinants worked out here?", a: "With the rule of Sarrus, which adds three diagonal products and subtracts three others. From 4 × 4 upwards the page makes the matrix triangular and multiplies its diagonal." },
+      { q: "Can I type fractions and decimals?", a: "Yes. Use 3/4, 0.75 or a mix. Decimals are turned into exact fractions, so nothing is rounded along the way." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6568,6 +6586,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kapan memakai KPK dan kapan memakai FPB?", a: "KPK dipakai untuk kejadian berulang yang bertemu lagi, misalnya dua lampu yang menyala tiap 12 dan 18 menit, atau menyamakan penyebut. FPB dipakai untuk membagi barang menjadi kelompok sama besar sebanyak mungkin tanpa sisa." },
       { q: "Apakah 1 termasuk bilangan prima?", a: "Tidak. Bilangan prima punya tepat dua faktor, yaitu 1 dan dirinya sendiri. Angka 1 hanya punya satu faktor, jadi bukan prima dan bukan komposit." },
       { q: "Seberapa besar bilangan yang bisa dihitung?", a: "Sampai 20 digit per bilangan. Perhitungannya tepat, dan cek bilangan primanya pasti benar untuk ukuran itu." },
+    ],
+  },
+  'matrix-calculator': {
+    title: "Kalkulator Matriks — Perkalian, Invers, Determinan, RREF",
+    description: "Kalkulator matriks gratis sampai ordo 6 × 6: perkalian, penjumlahan, determinan, invers, transpos, rank, pangkat, dan RREF, dengan langkah operasi barisnya.",
+    intro: "Hitung matriks sampai ordo 6 × 6 tanpa salah pembulatan: isi dan hasilnya disimpan sebagai pecahan tepat, dan bisa ditampilkan sebagai desimal kapan saja. Determinan, invers, rank, dan eliminasi baris disertai setiap langkahnya, jadi mudah dicocokkan dengan pekerjaan Anda.",
+    howTo: [
+      "Pilih operasinya, misalnya A × B, determinan, atau invers.",
+      "Atur jumlah baris dan kolom, lalu isi selnya. Blok dari spreadsheet bisa langsung ditempel.",
+      "Baca hasilnya sebagai pecahan, atau centang Tampilkan desimal.",
+      "Ikuti langkahnya, salin hasilnya, atau pakai sebagai matriks A untuk hitungan berikutnya.",
+    ],
+    faqs: [
+      { q: "Kapan dua matriks bisa dikalikan?", a: "Hanya jika jumlah kolom matriks pertama sama dengan jumlah baris matriks kedua. Matriks 2 × 3 dikali 3 × 4 menghasilkan matriks 2 × 4. Urutannya penting: A × B biasanya tidak sama dengan B × A." },
+      { q: "Kapan matriks tidak punya invers?", a: "Jika determinannya 0 atau matriksnya bukan matriks persegi. Matriks seperti itu disebut matriks singular, dan barisnya saling bergantung." },
+      { q: "Apa gunanya RREF?", a: "Bentuk eselon baris tereduksi langsung menunjukkan rank matriks dan bisa dipakai menyelesaikan sistem persamaan linear: tulis konstantanya di kolom terakhir, lalu baca penyelesaiannya dari matriks hasil." },
+      { q: "Bagaimana determinan 3 × 3 dihitung di sini?", a: "Dengan aturan Sarrus, yaitu menjumlahkan tiga hasil kali diagonal lalu mengurangi tiga hasil kali diagonal lainnya. Untuk ordo 4 × 4 ke atas, matriks dibuat segitiga lalu diagonalnya dikalikan." },
+      { q: "Bisakah mengisi pecahan dan desimal?", a: "Bisa. Tulis 3/4, 0,75, atau campuran keduanya. Desimal diubah menjadi pecahan tepat, jadi tidak ada pembulatan di tengah jalan." },
     ],
   },
   'typing-test': {
