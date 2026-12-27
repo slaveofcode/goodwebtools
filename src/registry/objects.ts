@@ -474,6 +474,7 @@ export const tasks: ObjectDef[] = [
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),
         a('wheel-spinner', 'Pick at random (wheel)', 'Pilih acak (roda)', false),
         a('random-generator', "Random number, dice & coin", "Angka acak, dadu & koin", false),
+        a('split-bill', "Split a bill with friends", "Split bill / patungan", false),
       ]),
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),
@@ -497,6 +498,16 @@ export const tasks: ObjectDef[] = [
         a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
+      g('work', "Work & tax (Indonesia)", "Kerja & pajak", [
+        a('pesangon-calculator', "Severance pay (pesangon)", "Pesangon PHK", false),
+        a('lembur-calculator', "Overtime pay", "Upah lembur", false),
+        a('spt-tahunan-calculator', "Annual tax return (SPT) & 0.5% UMKM", "SPT Tahunan & pajak UMKM 0,5%", false),
+      ]),
+      g('home', "Home & vehicle costs", "Biaya rumah & kendaraan", [
+        a('pajak-kendaraan-calculator', "Vehicle tax & late fine", "Pajak kendaraan & denda", false),
+        a('token-listrik-calculator', "Electricity token & bill (PLN)", "Token & tagihan listrik", false),
+        a('bbm-calculator', "Fuel cost of a trip", "Biaya bensin perjalanan", false),
+      ]),
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
         a('hpp-calculator', 'Production cost (HPP) & selling price', 'HPP & harga jual', false),
@@ -509,6 +520,7 @@ export const tasks: ObjectDef[] = [
         a('hijri-converter', "Hijri ⇄ Gregorian dates", "Tanggal Hijriah ⇄ Masehi", false),
         a('jadwal-sholat', 'Prayer times', 'Jadwal sholat', false),
         a('imsakiyah-ramadan', "Ramadan imsak & iftar times", "Jadwal imsakiyah & buka puasa", false),
+        a('weton-calculator', "Javanese weton & selamatan days", "Weton, neptu & selamatan", false),
       ]),
     ],
   },
