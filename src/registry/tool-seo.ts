@@ -2286,6 +2286,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it work with two columns?", a: "Usually yes. The text is read in the order in which it was stored, and most programs store one column after the other. Check the result, because a PDF doesn’t have to follow that order." },
     ],
   },
+  'epub-to-pdf': {
+    title: "EPUB to PDF Converter — Free, Private, Selectable Text",
+    description: "Convert an EPUB e-book to PDF with real, selectable text and chapter bookmarks. Choose page size, letter size, margins and spacing. No upload, no sign-up.",
+    intro: "EPUB to PDF lays an e-book out on real pages so you can print it, read it on a device without an e-book app, or make notes in a PDF reader. You decide how the pages look: A4, A5, B5, Letter or a 6 × 9 inch book, the size and kind of letters, the margins, the line spacing and page numbers. The words stay real text that you can search, select and copy, pictures are kept, chapters become bookmarks and links in the book keep working. The whole conversion runs on your device, and scripts inside a book are never run. Books with a copy lock from a shop can’t be converted, and the tool tells you when it finds one.",
+    howTo: [
+      "Drop an .epub file onto the box.",
+      "Choose the page size. A5 reads well on a tablet and prints two to a sheet of A4.",
+      "Set the letter size, margins and line spacing you like.",
+      "Press Make the PDF and wait for the pages to be laid out.",
+      "Download the PDF, and look through it once before printing.",
+    ],
+    faqs: [
+      { q: "Is my book uploaded?", a: "No. It is opened and converted inside your browser. Only the page engine (about 10 MB) is loaded from this site, once." },
+      { q: "Why can’t my book from a shop be converted?", a: "Many shops lock their books with DRM, so that only their own app can read the text. This tool doesn’t remove such locks. Books without a lock work." },
+      { q: "Can I convert Kindle or MOBI files?", a: "Not here. This tool reads EPUB. Kindle formats such as AZW3 and MOBI are different files." },
+      { q: "Why does the PDF look different from my reading app?", a: "An EPUB has no fixed pages; every app lays it out in its own way. Simple text comes out well, but unusual designs, comics and fixed-layout books can change." },
+      { q: "Does it work with Arabic, Hebrew or Thai text?", a: "Not reliably. The engine has letters for Latin, Cyrillic, Greek, Chinese, Japanese and Korean. Other scripts appear only when the book carries a font for them. You get a warning before converting." },
+    ],
+  },
   'pdf-scrub-metadata': {
     title: 'Free PDF Metadata Scrubber — Remove Author, Dates & XMP',
     description: 'Remove hidden metadata from a PDF — author, original file name, software, timestamps and the XMP block. See what it carries, then scrub it. Private, in your browser.',
@@ -6938,6 +6957,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa teksnya menjadi simbol aneh?", a: "Sebagian PDF memakai font yang tidak menyebutkan huruf apa yang diwakili simbolnya. Menyalin dari penampil PDF mana pun hasilnya sama. Membaca halamannya dengan OCR biasanya menyelesaikan masalah ini." },
       { q: "Bisakah formatnya dipertahankan?", a: "Berkas .txt tidak punya huruf tebal, warna, atau gambar. Pakai PDF ke Word bila membutuhkannya, atau PDF ke Excel untuk tabel yang mau dihitung." },
       { q: "Apakah bisa untuk PDF dua kolom?", a: "Umumnya bisa. Teks dibaca menurut urutan penyimpanannya, dan kebanyakan program menyimpan satu kolom lalu kolom berikutnya. Tetap periksa hasilnya karena PDF tidak wajib mengikuti urutan itu." },
+    ],
+  },
+  'epub-to-pdf': {
+    title: "EPUB ke PDF — Ubah E-book ke PDF Gratis, Teks Bisa Disalin",
+    description: "Ubah e-book EPUB ke PDF dengan teks asli yang bisa dipilih dan bookmark bab. Atur ukuran halaman, huruf, margin, dan jarak baris. Tanpa unggah, tanpa daftar.",
+    intro: "EPUB ke PDF menyusun e-book ke halaman sungguhan supaya bisa dicetak, dibaca di perangkat tanpa aplikasi e-book, atau diberi catatan di pembaca PDF. Tampilannya Anda yang menentukan: A4, A5, B5, Letter, atau buku 6 × 9 inci, ukuran dan jenis huruf, margin, jarak baris, serta nomor halaman. Kata-katanya tetap teks asli yang bisa dicari, dipilih, dan disalin; gambar ikut terbawa, bab menjadi bookmark, dan tautan di buku tetap berfungsi. Seluruh prosesnya berjalan di perangkat Anda, dan skrip di dalam buku tidak pernah dijalankan. Buku yang dikunci oleh toko tidak bisa diubah, dan tool ini memberi tahu bila menemukannya.",
+    howTo: [
+      "Letakkan berkas .epub di kotak.",
+      "Pilih ukuran halaman. A5 nyaman dibaca di tablet dan bisa dicetak dua halaman per lembar A4.",
+      "Atur ukuran huruf, margin, dan jarak baris sesuai selera.",
+      "Tekan Buat PDF dan tunggu halamannya disusun.",
+      "Unduh PDF-nya, lalu periksa sekilas sebelum dicetak.",
+    ],
+    faqs: [
+      { q: "Apakah buku saya diunggah?", a: "Tidak. Buku dibuka dan diubah di dalam browser Anda. Hanya mesin halamannya (sekitar 10 MB) yang dimuat dari situs ini, sekali saja." },
+      { q: "Mengapa buku dari toko tidak bisa diubah?", a: "Banyak toko mengunci bukunya dengan DRM supaya teksnya hanya bisa dibaca di aplikasi mereka. Tool ini tidak membuka kunci itu. Buku tanpa kunci bisa diubah." },
+      { q: "Bisakah mengubah berkas Kindle atau MOBI?", a: "Tidak di sini. Tool ini membaca EPUB. Format Kindle seperti AZW3 dan MOBI adalah jenis berkas yang berbeda." },
+      { q: "Mengapa PDF-nya tampak berbeda dari aplikasi baca saya?", a: "EPUB tidak punya halaman tetap; setiap aplikasi menyusunnya dengan cara sendiri. Teks sederhana hasilnya bagus, tetapi desain yang tidak biasa, komik, dan buku berhalaman tetap bisa berubah." },
+      { q: "Apakah bisa untuk teks Arab, Ibrani, atau Thai?", a: "Belum tentu. Mesinnya punya huruf Latin, Kiril, Yunani, Tionghoa, Jepang, dan Korea. Aksara lain hanya muncul bila bukunya membawa font sendiri. Anda akan diberi peringatan sebelum mengubahnya." },
     ],
   },
   'pdf-scrub-metadata': {

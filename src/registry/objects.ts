@@ -99,6 +99,7 @@ export const objects: ObjectDef[] = [
         a('excel-to-pdf', 'Excel', 'Excel', false),
         a('html-to-pdf', 'HTML', 'HTML', false),
         a('pptx-to-pdf', 'PowerPoint', 'PowerPoint', false),
+        a('epub-to-pdf', 'E-book (EPUB)', 'E-book (EPUB)', false),
       ]),
       g('privacy', 'Privacy & lock', 'Privasi & kunci', [
         a('pdf-protect', 'Add a password', 'Tambah kata sandi'),
@@ -267,6 +268,7 @@ export const objects: ObjectDef[] = [
         a('pptx-to-pdf', 'PowerPoint to PDF', 'PowerPoint ke PDF'),
         a('document-convert', 'Change format (DOCX, ODT, RTF…)', 'Ubah format (DOCX, ODT, RTF…)'),
         a('pdf-to-docx', 'PDF to Word', 'PDF ke Word', false),
+        a('epub-to-pdf', 'E-book (EPUB) to PDF', 'E-book (EPUB) ke PDF', false),
       ]),
       g('create', 'Create', 'Buat', [
         a('invoice-generator', 'Make an invoice', 'Buat invoice', false),
