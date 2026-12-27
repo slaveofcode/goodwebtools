@@ -1,4 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
+import { Slice, BarChart3, Divide, Brackets, Variable, LineChart, Cuboid, Sprout } from 'lucide-react';
 import { Baby, CalendarHeart, PersonStanding, GlassWater, BedDouble, Medal, Dumbbell } from 'lucide-react';
 import { Briefcase, Clock9, Car, Zap, Fuel, UtensilsCrossed } from 'lucide-react'; // work, tax and home costs
 import type { ToolDef } from '@/types/tool';
@@ -1221,6 +1222,94 @@ export const tools: ToolDef[] = [
     icon: Calculator,
     summary: 'Scientific calculator with functions, powers & constants',
     load: () => import('@/islands/calculators/ScientificCalc'),
+    status: 'beta'
+  },
+  {
+    id: 'fraction-calculator',
+    name: "Fraction Calculator",
+    category: 'Calculators',
+    route: '/tools/fraction-calculator',
+    keywords: ["fraction calculator", "mixed number calculator", "simplify fractions", "adding fractions", "dividing fractions", "compare fractions", "decimal to fraction", "fraction to decimal", "repeating decimal", "kalkulator pecahan", "hitung pecahan", "pecahan campuran", "penjumlahan pecahan", "perkalian pecahan", "pembagian pecahan", "sederhanakan pecahan", "desimal ke pecahan", "pecahan ke desimal"],
+    icon: Slice,
+    summary: "Add, subtract, multiply, divide, simplify and compare fractions with steps",
+    load: () => import('@/islands/calculators/FractionCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'statistics-calculator',
+    name: "Average & Standard Deviation Calculator",
+    category: 'Calculators',
+    route: '/tools/statistics-calculator',
+    keywords: ["average calculator", "mean median mode", "standard deviation calculator", "variance calculator", "quartile calculator", "statistics calculator", "grouped data", "histogram maker", "frequency table", "kalkulator rata-rata", "hitung rata-rata", "mean median modus", "simpangan baku", "standar deviasi", "varians", "kuartil", "data kelompok", "statistika", "histogram"],
+    icon: BarChart3,
+    summary: "Mean, median, mode, quartiles and standard deviation, also for grouped data",
+    load: () => import('@/islands/calculators/StatisticsCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'gcd-lcm-calculator',
+    name: "GCD, LCM & Prime Factor Calculator",
+    category: 'Calculators',
+    route: '/tools/gcd-lcm-calculator',
+    keywords: ["gcd calculator", "lcm calculator", "gcf", "hcf", "greatest common divisor", "greatest common factor", "least common multiple", "prime factorization", "prime number checker", "factor tree", "divisors", "kalkulator fpb", "kalkulator kpk", "fpb dan kpk", "faktor persekutuan terbesar", "kelipatan persekutuan terkecil", "faktor prima", "pohon faktor", "cek bilangan prima", "faktorisasi prima"],
+    icon: Divide,
+    summary: "Greatest common divisor, least common multiple, prime factors and prime check with steps",
+    load: () => import('@/islands/calculators/GcdLcmCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'matrix-calculator',
+    name: "Matrix Calculator",
+    category: 'Calculators',
+    route: '/tools/matrix-calculator',
+    keywords: ["matrix calculator", "matrix multiplication", "determinant calculator", "inverse matrix", "rref calculator", "row reduction", "gauss jordan", "matrix rank", "transpose", "linear algebra", "kalkulator matriks", "perkalian matriks", "determinan matriks", "invers matriks", "transpos matriks", "rank matriks", "eliminasi gauss jordan", "operasi baris elementer", "aljabar linear"],
+    icon: Brackets,
+    summary: "Multiply, add, invert and row-reduce matrices, with determinant, rank and steps",
+    load: () => import('@/islands/calculators/MatrixCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'equation-solver',
+    name: "Equation Solver (Linear, Quadratic, Systems)",
+    category: 'Calculators',
+    route: '/tools/equation-solver',
+    keywords: ["equation solver", "quadratic equation solver", "quadratic formula calculator", "solve for x", "linear equation", "cubic equation", "system of equations", "simultaneous equations", "discriminant", "complex roots", "kalkulator persamaan", "persamaan kuadrat", "rumus abc", "akar persamaan", "diskriminan", "persamaan linear", "spldv", "spltv", "sistem persamaan linear", "persamaan kubik"],
+    icon: Variable,
+    summary: "Solve linear, quadratic and cubic equations and systems with exact steps",
+    load: () => import('@/islands/calculators/EquationSolver'),
+    status: 'beta'
+  },
+  {
+    id: 'graphing-calculator',
+    name: "Graphing Calculator",
+    category: 'Calculators',
+    route: '/tools/graphing-calculator',
+    keywords: ["graphing calculator", "function plotter", "plot a function", "graph maker math", "y = f(x)", "parabola graph", "trigonometric graph", "find roots", "intersection of graphs", "kalkulator grafik", "grafik fungsi", "menggambar grafik fungsi", "grafik fungsi kuadrat", "grafik trigonometri", "parabola", "titik potong", "grafik persamaan", "plot fungsi"],
+    icon: LineChart,
+    summary: "Plot functions, trace values, find roots and crossings, export PNG or SVG",
+    load: () => import('@/islands/calculators/GraphingCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'area-volume-calculator',
+    name: "Area & Volume Calculator",
+    category: 'Calculators',
+    route: '/tools/area-volume-calculator',
+    keywords: ["area calculator", "volume calculator", "surface area", "perimeter", "circle area", "triangle area", "cylinder volume", "square metres", "land area", "hectare", "paint calculator", "tile calculator", "concrete calculator", "kalkulator luas", "kalkulator volume", "luas lingkaran", "luas segitiga", "volume tabung", "luas permukaan", "keliling", "luas tanah", "ubin", "bata", "tumbak", "are", "hektare", "hitung keramik", "hitung cat", "hitung beton cor"],
+    icon: Cuboid,
+    summary: "Area, perimeter, volume and surface of shapes, land units, plus paint, tile and concrete estimates",
+    load: () => import('@/islands/calculators/AreaVolumeCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'compound-interest-calculator',
+    name: "Compound Interest & Investment Calculator",
+    category: 'Calculators',
+    route: '/tools/compound-interest-calculator',
+    keywords: ["compound interest", "investment calculator", "savings calculator", "interest calculator", "future value", "monthly deposit", "savings goal", "return on investment", "time deposit", "inflation", "retirement", "doubling time", "bunga majemuk", "kalkulator investasi", "kalkulator deposito", "bunga deposito", "pajak deposito", "simulasi investasi", "target tabungan", "nabung rutin", "reksa dana", "dana pensiun", "bunga berbunga", "imbal hasil"],
+    icon: Sprout,
+    summary: "Investment growth with monthly deposits, savings goals and time deposits after tax",
+    load: () => import('@/islands/calculators/CompoundInterestCalculator'),
     status: 'beta'
   },
   {
