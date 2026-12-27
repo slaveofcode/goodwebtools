@@ -3431,6 +3431,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How big is the result?", a: "The same size as your photo, up to 4000 pixels on the longest side, which is enough for an A4 print at about 340 DPI." },
     ],
   },
+  'gif-maker': {
+    title: "GIF Maker — Turn Photos & Images Into an Animated GIF Free",
+    description: "Make an animated GIF from JPG, PNG or HEIC pictures. Set the order, seconds per picture, size and loops, and see the real file size. No upload, no watermark.",
+    intro: "GIF Maker joins your pictures into one animated GIF. Add photos, screenshots or drawings, move them into order, and decide how long each stays on screen; one picture can have a longer time of its own, which is useful for an ending or a title. Choose the shape and size, let pictures with another shape fit or fill the frame, and play the GIF forever, once or there and back. The preview is the finished file itself, so the size shown is the real one and not a guess. The work is done by your device: no watermark, no account and no upload.",
+    howTo: [
+      "Drop two or more pictures onto the box, or pick them from your phone.",
+      "Tap a picture to move it earlier or later, or sort them all by file name.",
+      "Set the seconds per picture. Tick Its own time to keep one longer.",
+      "Choose the shape, size, background and how often it plays.",
+      "Check the file size under the preview and download the GIF.",
+    ],
+    faqs: [
+      { q: "Are my pictures uploaded?", a: "No. The GIF is built inside your browser and there is no watermark." },
+      { q: "How do I make the file smaller?", a: "Lower the longest side first, because it has the biggest effect. Then choose Smaller or Smallest, which uses fewer colours, or use fewer pictures." },
+      { q: "Why do my photos look grainy?", a: "A GIF can show at most 256 colours in a frame, so photos lose some smoothness. For photos in good quality, a short video is a better choice." },
+      { q: "How fast can it play?", a: "The shortest time is 0.02 seconds per picture, or 50 pictures a second. Many browsers slow down anything faster than that." },
+      { q: "Can I turn a video into a GIF?", a: "Yes, with the Video to GIF tool on this site. To shorten, crop or shrink a GIF you already have, use GIF Editor." },
+    ],
+  },
   'image-annotate': {
     title: 'Free Image Annotator Tool — Arrows, Text & Blur',
     description: 'A free image annotator tool to mark up screenshots with arrows, shapes, text, highlighter and blur — in your browser. Nothing is uploaded, so your images stay private.',
@@ -8028,6 +8047,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah ini memakai AI?", a: "Tidak. Tool ini membandingkan terang gelap bagian yang bersebelahan dan menarik garis di tempat yang berubah. Jadi wajah tidak pernah dikarang atau diubah, tetapi hasilnya juga tidak seperti goresan seniman." },
       { q: "Bagaimana membuat halaman mewarnai?", a: "Pilih Tinta, atur banyaknya garis sesuai selera, lalu cetak hasilnya. Supaya detail kecilnya berkurang, tebalkan sedikit garisnya." },
       { q: "Seberapa besar hasilnya?", a: "Sama dengan foto Anda, paling besar 4000 piksel di sisi terpanjang. Itu cukup untuk cetak A4 sekitar 340 DPI." },
+    ],
+  },
+  'gif-maker': {
+    title: "Buat GIF dari Foto — Gabung Gambar Jadi GIF Bergerak Gratis",
+    description: "Buat GIF bergerak dari foto JPG, PNG, atau HEIC. Atur urutan, detik per gambar, ukuran, dan putaran, lalu lihat ukuran berkas aslinya. Tanpa watermark.",
+    intro: "Buat GIF dari Foto menggabungkan gambar-gambar Anda menjadi satu GIF bergerak. Tambahkan foto, tangkapan layar, atau gambar, atur urutannya, dan tentukan lama tiap gambar tampil. Satu gambar bisa diberi waktu lebih lama, misalnya untuk judul atau penutup. Pilih bentuk dan ukurannya, tentukan cara gambar yang bentuknya lain mengisi bingkai, lalu putar GIF terus-menerus, sekali, atau maju mundur. Pratinjaunya adalah berkas jadi itu sendiri, jadi ukuran yang tertera adalah ukuran asli, bukan perkiraan. Semuanya dikerjakan perangkat Anda: tanpa watermark, tanpa akun, tanpa unggahan.",
+    howTo: [
+      "Letakkan dua gambar atau lebih di kotak, atau pilih dari HP.",
+      "Ketuk sebuah gambar untuk memajukan atau memundurkannya, atau urutkan semua menurut nama.",
+      "Atur detik per gambar. Centang Waktu sendiri agar satu gambar tampil lebih lama.",
+      "Pilih bentuk, ukuran, latar, dan banyaknya putaran.",
+      "Periksa ukuran berkas di bawah pratinjau, lalu unduh GIF-nya.",
+    ],
+    faqs: [
+      { q: "Apakah gambar saya diunggah?", a: "Tidak. GIF dibuat di dalam browser Anda dan tidak diberi watermark." },
+      { q: "Bagaimana supaya berkasnya lebih kecil?", a: "Kecilkan dulu sisi terpanjangnya karena pengaruhnya paling besar. Setelah itu pilih Lebih kecil atau Paling kecil yang memakai lebih sedikit warna, atau kurangi jumlah gambar." },
+      { q: "Mengapa foto saya tampak berbintik?", a: "GIF hanya bisa menampilkan paling banyak 256 warna per frame, jadi foto kehilangan sebagian kehalusannya. Untuk foto berkualitas bagus, video pendek lebih cocok." },
+      { q: "Seberapa cepat bisa diputar?", a: "Waktu terpendeknya 0,02 detik per gambar, atau 50 gambar per detik. Banyak browser memperlambat GIF yang lebih cepat dari itu." },
+      { q: "Bisakah video dijadikan GIF?", a: "Bisa, dengan tool Video ke GIF di situs ini. Untuk memendekkan, memotong, atau mengecilkan GIF yang sudah ada, pakai GIF Editor." },
     ],
   },
   'image-annotate': {

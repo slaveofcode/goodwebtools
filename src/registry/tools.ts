@@ -2166,6 +2166,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'gif-maker',
+    name: "GIF Maker (Images to GIF)",
+    category: 'Image',
+    route: '/tools/gif-maker',
+    keywords: ["gif maker", "images to gif", "photos to gif", "jpg to gif", "png to gif", "create gif", "animated gif maker", "make a gif from pictures", "slideshow gif", "frames to gif", "stop motion gif", "boomerang gif", "gif creator", "buat gif", "foto ke gif", "gambar ke gif", "foto jadi gif", "jpg ke gif", "png ke gif", "gif bergerak", "pembuat gif", "slideshow foto gif"],
+    icon: Clapperboard,
+    summary: "Make an animated GIF from pictures: order, time per picture, size, loops and the real file size",
+    load: () => import('@/islands/image/GifMaker'),
+    status: 'beta'
+  },
+  {
     id: 'social-image-resize',
     name: 'Social Media Image Resizer',
     category: 'Image',

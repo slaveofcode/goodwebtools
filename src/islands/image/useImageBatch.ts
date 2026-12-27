@@ -80,6 +80,9 @@ export function useImageBatch<S>({ initial, lang, open = openImage, accepts = f 
   const update = (change: (s: S) => S, which: 'all' | number) =>
     setItems(old => old.map(x => (which === 'all' || x.id === which ? { ...x, settings: change(x.settings) } : x)));
 
+  /** Put the pictures in another order. */
+  const arrange = (change: (list: BatchItem<S>[]) => BatchItem<S>[]) => setItems(old => change([...old]));
+
   /** Render and save the given pictures: one file as it is, more as a ZIP. */
   const save = async (list: BatchItem<S>[], suffix: string, render: (item: BatchItem<S>) => Promise<{ blob: Blob; ext: string }>) => {
     const mine = era.current, used = new Set<string>(), out: { name: string; blob: Blob }[] = [], failed: Failure[] = [];
@@ -103,6 +106,6 @@ export function useImageBatch<S>({ initial, lang, open = openImage, accepts = f 
   };
 
   const current = items.find(x => x.id === currentId) ?? items[0] ?? null;
-  return { items, current, setCurrentId, failures, opening, progress, add, clear, remove, update, save };
+  return { items, current, setCurrentId, failures, opening, progress, add, clear, remove, update, arrange, save };
 }
 export type ImageBatch<S> = ReturnType<typeof useImageBatch<S>>;
