@@ -658,6 +658,7 @@ export const tasks: ObjectDef[] = [
         a('tic-tac-toe', "Tic-tac-toe", "Tic-tac-toe (XOX)", false),
         a('chess', "Chess vs computer", "Catur lawan komputer", false),
         a('mine-finder', "Mine finder", "Cari ranjau", false),
+        a('solitaire', "Solitaire", "Solitaire", false),
       ]),
     ],
   },

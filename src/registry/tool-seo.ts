@@ -1730,6 +1730,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is there a trick for beginners?", a: "Look at the edges of an open area. If a 1 touches only one closed cell, that cell is the mine, and every other number touching it can use that." },
     ],
   },
+  'solitaire': {
+    title: "Solitaire Online Free — Klondike, Draw 1 or Draw 3",
+    description: "Play Klondike solitaire online for free. Draw one or three cards, tap or drag, undo as often as you like and ask for hints. No sign-up, works on phones.",
+    intro: "The card game most people mean by solitaire, also called Klondike or patience. Seven columns, a stock to draw from, and four piles to build from ace to king. Tap a card and it goes where it fits best, or drag it to a place of your choice. Draw one card at a time for a relaxed game, or three for a harder one. You can undo every step back to the first, and when all cards are open the rest can finish by itself.",
+    howTo: [
+      "Build columns downwards in alternating colours: a red 7 goes on a black 8.",
+      "Tap a card to move it, or drag it. A run of open cards moves together.",
+      "Tap the stock to turn over new cards. When it is empty, tap it again to go through it once more.",
+      "Put aces on the piles at the top and build each suit up to the king.",
+      "Only a king can be placed on an empty column.",
+    ],
+    faqs: [
+      { q: "Can every game be won?", a: "No. The cards are shuffled at random and some deals cannot be won by anyone. If you get stuck, undo a few moves and try another way, or deal again." },
+      { q: "What is the difference between draw 1 and draw 3?", a: "With draw 1 you see every card in the stock. With draw 3 you turn over three and can only play the one on top, so you have to plan more." },
+      { q: "How often may I go through the stock?", a: "As often as you like, with both ways of drawing." },
+      { q: "Can I take a card back from the piles at the top?", a: "Yes. Tap or drag the top card of a pile back to a column, which sometimes frees another card." },
+    ],
+  },
   'fruit-merge': {
     title: 'Fruit Merge — Free Suika-Style Watermelon Game',
     description: 'Drop and merge fruits in this Suika-style physics puzzle: equal fruits fuse on contact, from cherry to watermelon. Free, no account, runs in your browser offline.',
@@ -6429,6 +6447,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah semua ladang bisa diselesaikan tanpa menebak?", a: "Tidak selalu. Ranjau ditaruh secara acak, jadi kadang di akhir ada dua kotak yang peluangnya sama. Itu bagian dari permainannya." },
       { q: "Berapa ukuran ladangnya?", a: "Di komputer 9×9 dengan 10 ranjau, 16×16 dengan 40, dan 30×16 dengan 99. Di ponsel 8×10 dengan 10, 10×16 dengan 25, dan 12×20 dengan 48." },
       { q: "Adakah trik untuk pemula?", a: "Perhatikan tepi area yang terbuka. Jika angka 1 hanya menempel pada satu kotak tertutup, kotak itu pasti ranjau, dan angka lain di sekitarnya bisa memakai petunjuk itu." },
+    ],
+  },
+  'solitaire': {
+    title: "Main Solitaire Online Gratis — Klondike 1 atau 3 Kartu",
+    description: "Main solitaire Klondike online gratis. Ambil satu atau tiga kartu, ketuk atau seret, urungkan sesuka Anda, dan minta petunjuk. Tanpa daftar, pas di ponsel.",
+    intro: "Permainan kartu yang biasa disebut solitaire, dikenal juga sebagai Klondike. Ada tujuh kolom, satu tumpukan untuk mengambil kartu, dan empat tumpukan yang disusun dari as sampai king. Ketuk sebuah kartu dan kartu itu pergi ke tempat yang paling cocok, atau seret ke tempat pilihan Anda. Ambil satu kartu untuk permainan santai, atau tiga kartu untuk yang lebih sulit. Setiap langkah bisa diurungkan sampai awal, dan jika semua kartu sudah terbuka sisanya bisa selesai sendiri.",
+    howTo: [
+      "Susun kolom menurun dengan warna bergantian: 7 merah di atas 8 hitam.",
+      "Ketuk kartu untuk memindahkannya, atau seret. Beberapa kartu terbuka yang berurutan pindah bersama.",
+      "Ketuk tumpukan ambil untuk membuka kartu baru. Jika habis, ketuk lagi untuk mengulanginya.",
+      "Taruh as di tumpukan atas lalu susun tiap lambang sampai king.",
+      "Hanya king yang boleh ditaruh di kolom kosong.",
+    ],
+    faqs: [
+      { q: "Apakah semua permainan bisa dimenangkan?", a: "Tidak. Kartu dikocok secara acak dan sebagian pembagian memang tidak bisa dimenangkan siapa pun. Jika buntu, urungkan beberapa langkah dan coba jalan lain, atau bagikan kartu baru." },
+      { q: "Apa beda ambil 1 dan ambil 3?", a: "Dengan ambil 1 Anda bisa memakai setiap kartu di tumpukan. Dengan ambil 3, tiga kartu dibuka sekaligus dan hanya yang teratas yang bisa dimainkan, jadi perlu lebih banyak rencana." },
+      { q: "Berapa kali boleh mengulang tumpukan ambil?", a: "Sebanyak yang Anda mau, untuk kedua cara." },
+      { q: "Bisakah kartu di tumpukan atas dikembalikan?", a: "Bisa. Ketuk atau seret kartu teratasnya kembali ke kolom. Kadang ini membuka jalan untuk kartu lain." },
     ],
   },
   'fruit-merge': {
