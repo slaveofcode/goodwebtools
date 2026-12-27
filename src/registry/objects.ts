@@ -475,6 +475,9 @@ export const tasks: ObjectDef[] = [
         a('wheel-spinner', 'Pick at random (wheel)', 'Pilih acak (roda)', false),
         a('random-generator', "Random number, dice & coin", "Angka acak, dadu & koin", false),
       ]),
+      g('maths', 'Maths', 'Matematika', [
+        a('fraction-calculator', "Fractions with steps", "Pecahan & caranya", false),
+      ]),
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),
         a('bmi-calculator', 'BMI', 'BMI', false),

@@ -1958,6 +1958,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is it safe? Does it use eval?', a: 'It uses a small custom parser (no JavaScript eval), so it only ever does arithmetic — it cannot run arbitrary code.' },
     ],
   },
+  'fraction-calculator': {
+    title: "Fraction Calculator with Steps — Mixed Numbers & Simplify",
+    description: "Free fraction calculator: add, subtract, multiply and divide fractions and mixed numbers, simplify, compare, and convert decimals. Exact answers with steps.",
+    intro: "Type two or more fractions or mixed numbers, pick the operation, and see the exact answer in lowest terms with the working written out. The same page simplifies a fraction with the GCD, puts fractions in order, and turns decimals such as 0.75 or 0.1(6) into fractions.",
+    howTo: [
+      "Choose Calculate, Simplify, Compare or Decimal to fraction.",
+      "Fill in the whole number (if there is one), the numerator and the denominator.",
+      "Pick +, −, × or ÷ between the fractions, and add more fractions if you need them.",
+      "Read the result as a fraction, mixed number, decimal and percent, then follow the steps below it.",
+    ],
+    faqs: [
+      { q: "How do I add fractions with different denominators?", a: "Rewrite both with the least common multiple of the denominators, then add the numerators. For 1/2 + 1/3 the common denominator is 6, so 3/6 + 2/6 = 5/6." },
+      { q: "How do I divide by a fraction?", a: "Multiply by its reciprocal, which is the fraction flipped over. 3/4 ÷ 1/2 becomes 3/4 × 2/1 = 6/4 = 3/2." },
+      { q: "How do I type a mixed number or a negative fraction?", a: "Put the whole number in the first box, for example 1 with 1/2 next to it. For a negative mixed number put the minus sign in the first box: −2 with 1/3 means −(2 + 1/3) = −7/3." },
+      { q: "What do the brackets in 0.1(6) mean?", a: "The digits in brackets repeat forever, so 0.1(6) is 0.1666… and equals exactly 1/6. You can type decimals this way too." },
+      { q: "Which operation is done first in a longer sum?", a: "Multiplication and division come before addition and subtraction, and operations of the same rank run from left to right." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6460,6 +6478,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Fungsi apa yang didukung?', a: 'sin, cos, tan, asin, acos, atan, ln, log (basis 10), sqrt, abs, dan exp, plus konstanta π dan e, pangkat dengan ^, dan tanda kurung.' },
       { q: 'Derajat atau radian?', a: 'Keduanya. Pakai sakelar DEG/RAD sebelum menghitung fungsi trigonometri — misalnya sin(90) dalam derajat menghasilkan 1.' },
       { q: 'Apakah aman? Apakah pakai eval?', a: 'Tool memakai parser khusus kecil (tanpa eval JavaScript), jadi hanya melakukan aritmetika — tidak bisa menjalankan kode sembarangan.' },
+    ],
+  },
+  'fraction-calculator': {
+    title: "Kalkulator Pecahan Online — Lengkap dengan Caranya",
+    description: "Kalkulator pecahan gratis: tambah, kurang, kali, bagi pecahan biasa dan campuran, sederhanakan, bandingkan, serta ubah desimal ke pecahan beserta langkahnya.",
+    intro: "Ketik dua pecahan atau lebih, biasa maupun campuran, pilih operasinya, lalu lihat hasil paling sederhana beserta cara pengerjaannya. Halaman yang sama juga menyederhanakan pecahan dengan FPB, mengurutkan pecahan, dan mengubah desimal seperti 0,75 atau 0,1(6) menjadi pecahan.",
+    howTo: [
+      "Pilih Hitung, Sederhanakan, Bandingkan, atau Desimal ke pecahan.",
+      "Isi bilangan bulat (jika ada), pembilang, dan penyebut.",
+      "Pilih +, −, ×, atau ÷ di antara pecahan, dan tambah pecahan lain jika perlu.",
+      "Baca hasilnya sebagai pecahan, pecahan campuran, desimal, dan persen, lalu ikuti langkah di bawahnya.",
+    ],
+    faqs: [
+      { q: "Bagaimana menjumlahkan pecahan yang penyebutnya berbeda?", a: "Samakan penyebutnya dengan KPK kedua penyebut, lalu jumlahkan pembilangnya. Untuk 1/2 + 1/3 penyebut bersamanya 6, jadi 3/6 + 2/6 = 5/6." },
+      { q: "Bagaimana cara membagi pecahan?", a: "Kalikan dengan kebalikan pecahan kedua. 3/4 ÷ 1/2 menjadi 3/4 × 2/1 = 6/4 = 3/2." },
+      { q: "Bagaimana mengetik pecahan campuran atau negatif?", a: "Tulis bilangan bulatnya di kotak pertama, misalnya 1 dengan 1/2 di sebelahnya. Untuk pecahan campuran negatif, beri tanda minus di kotak pertama: −2 dengan 1/3 berarti −(2 + 1/3) = −7/3." },
+      { q: "Apa arti tanda kurung pada 0,1(6)?", a: "Angka dalam kurung berulang tanpa akhir, jadi 0,1(6) adalah 0,1666… dan tepat sama dengan 1/6. Anda juga bisa mengetik desimal dengan cara ini." },
+      { q: "Operasi mana yang dihitung lebih dulu?", a: "Perkalian dan pembagian dihitung sebelum penjumlahan dan pengurangan. Operasi yang setingkat dikerjakan dari kiri ke kanan." },
     ],
   },
   'typing-test': {
