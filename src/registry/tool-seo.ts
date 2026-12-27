@@ -2084,6 +2084,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Where do the concrete amounts come from?", a: "From the Indonesian standard SNI 7394:2008, which lists cement, sand, gravel and water for one cubic metre of each grade. Use them for shopping, not as a structural design." },
     ],
   },
+  'compound-interest-calculator': {
+    title: "Compound Interest Calculator with Monthly Deposits",
+    description: "See savings or investments grow with monthly deposits, find what a goal needs each month, adjust for inflation, and work out an Indonesian time deposit after tax.",
+    intro: "Enter a starting amount, a monthly deposit, a yearly return and a time, and see the final balance split into the money you put in and the interest it earned. Turn the question around to find the deposit, starting amount, time or return a goal needs. A separate tab works out an Indonesian deposito, with the 20% final tax and the tax-free limit.",
+    howTo: [
+      "Choose Growth, Reach a goal or Time deposit.",
+      "Fill in the amounts, the yearly return and the number of years. Open More options for the compounding period and rising deposits.",
+      "Read the result, the interest earned and what it is worth in today's money.",
+      "Move over the chart for one year, or open the yearly table and save it as CSV.",
+    ],
+    faqs: [
+      { q: "How is compound interest calculated?", a: "The balance is multiplied by (1 + rate ÷ n) for each period, where n is the number of periods in a year. For example, 10,000 at 5% compounded monthly for 10 years becomes 10,000 × (1 + 0.05 ÷ 12)^120, about 16,470." },
+      { q: "How are monthly deposits handled when interest is added once a year?", a: "The yearly growth is spread evenly over the months, so each deposit earns for the time it is in the account. A bank or fund may use its own method, which gives a slightly different result." },
+      { q: "What does worth in today's money mean?", a: "Prices rise, so a future amount buys less. The calculator divides the final balance by the price rise over the same years, using the inflation you fill in." },
+      { q: "What tax is taken from a deposito in Indonesia?", a: "The bank withholds a final tax of 20% of the interest for residents. Nothing is withheld when all your deposits and savings at that bank together are Rp7.5 million or less. You can change both numbers in the calculator." },
+      { q: "Is the result guaranteed?", a: "No. It assumes the same return every year. Shares and funds rise and fall and can lose money, and fees or taxes lower the result." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6712,6 +6730,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana menghitung isi tangki dalam liter?", a: "Hitung volume bagian dalamnya. Satu meter kubik sama dengan 1.000 liter, dan 1.000 cm³ sama dengan satu liter. Tabel di bawah hasil menampilkan liter untuk setiap bangun ruang." },
       { q: "Berapa cadangan keramik dan cat yang perlu dibeli?", a: "Biasanya sekitar 10% untuk keramik yang dipasang lurus dan cat di dinding biasa. Pola diagonal, banyak sudut, dan dinding kasar perlu lebih. Persentasenya bisa Anda atur sendiri." },
       { q: "Dari mana angka kebutuhan beton?", a: "Dari SNI 7394:2008, yang mencantumkan semen, pasir, kerikil, dan air untuk satu meter kubik setiap mutu beton. Pakai untuk belanja bahan, bukan sebagai rancangan struktur." },
+    ],
+  },
+  'compound-interest-calculator': {
+    title: "Kalkulator Bunga Majemuk, Investasi & Deposito",
+    description: "Simulasi tabungan atau investasi dengan setoran bulanan, hitung setoran untuk mencapai target, sesuaikan dengan inflasi, dan hitung bunga deposito setelah pajak.",
+    intro: "Isi modal awal, setoran bulanan, imbal hasil per tahun, dan lamanya, lalu lihat saldo akhir yang terbagi menjadi uang yang Anda setor dan bunga yang didapat. Pertanyaannya juga bisa dibalik untuk mencari setoran, modal awal, waktu, atau imbal hasil agar target tercapai. Tab khusus menghitung bunga deposito dengan PPh final 20% dan batas bebas pajaknya.",
+    howTo: [
+      "Pilih Pertumbuhan, Capai target, atau Deposito.",
+      "Isi jumlah uang, imbal hasil per tahun, dan lamanya. Buka Pilihan lain untuk periode bunga dan setoran yang naik tiap tahun.",
+      "Baca hasilnya, bunga yang didapat, dan nilainya dengan harga hari ini.",
+      "Sentuh grafik untuk melihat satu tahun, atau buka rincian per tahun dan simpan sebagai CSV.",
+    ],
+    faqs: [
+      { q: "Bagaimana rumus bunga majemuk?", a: "Saldo dikalikan (1 + bunga ÷ n) untuk setiap periode, dengan n sebagai banyak periode dalam setahun. Contohnya, Rp10.000.000 dengan bunga 5% yang dihitung tiap bulan selama 10 tahun menjadi 10.000.000 × (1 + 0,05 ÷ 12)^120, sekitar Rp16.470.000." },
+      { q: "Berapa pajak bunga deposito?", a: "Bank memotong PPh final 20% dari bunga. Pajak tidak dipotong jika jumlah semua deposito dan tabungan Anda di bank itu Rp7,5 juta atau kurang. Kedua angka ini bisa diubah di kalkulator." },
+      { q: "Apa bedanya ARO pokok saja dan ARO pokok ditambah bunga?", a: "Dengan ARO pokok saja, bunga tiap tenor masuk ke rekening dan pokoknya tetap. Dengan ARO pokok ditambah bunga, bunga bersih ikut didepositokan lagi sehingga bunga berikutnya lebih besar." },
+      { q: "Apa arti nilai dengan harga hari ini?", a: "Harga barang naik, jadi uang di masa depan daya belinya lebih kecil. Kalkulator membagi saldo akhir dengan kenaikan harga selama waktu yang sama memakai inflasi yang Anda isi." },
+      { q: "Apakah hasilnya pasti?", a: "Tidak. Perhitungan memakai imbal hasil yang sama setiap tahun. Saham dan reksa dana bisa naik, turun, bahkan rugi, dan biaya atau pajak mengurangi hasilnya." },
     ],
   },
   'typing-test': {

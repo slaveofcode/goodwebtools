@@ -119,6 +119,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "equation-solver": { name: "Kalkulator Persamaan (Linear, Kuadrat, SPLDV)", summary: "Selesaikan persamaan linear, kuadrat, kubik, SPLDV, dan SPLTV beserta langkahnya" },
   "graphing-calculator": { name: "Kalkulator Grafik Fungsi", summary: "Gambar grafik fungsi, baca nilainya, cari akar dan titik potong, simpan PNG atau SVG" },
   "area-volume-calculator": { name: "Kalkulator Luas & Volume", summary: "Hitung luas, keliling, volume bangun, luas tanah, serta kebutuhan cat, keramik, dan beton" },
+  "compound-interest-calculator": { name: "Kalkulator Bunga Majemuk & Investasi", summary: "Hitung pertumbuhan investasi dengan setoran bulanan, target tabungan, dan deposito setelah pajak" },
   "kpr-calculator": { name: "Kalkulator KPR / Cicilan Rumah", summary: "Hitung cicilan bulanan KPR dan amortisasi" },
   "zakat-calculator": { name: "Kalkulator Zakat", summary: "Hitung zakat maal dan zakat penghasilan (2,5%)" },
   "waris-calculator": { name: "Kalkulator Waris Islam (Faraid)", summary: "Bagi harta warisan menurut hukum faraid: bagian ahli waris, ‘aul, radd, dan ahli waris yang terhalang" },
