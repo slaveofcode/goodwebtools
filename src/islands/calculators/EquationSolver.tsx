@@ -4,7 +4,7 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { solvePoly, solveSystem, solveText, type EqError, type PolyResult, type SystemResult } from '@/tools/calculators/equation.lib';
 import { formatMath } from '@/tools/calculators/mathnum.lib';
 import { parseRat, ratText, sub, toNumber, ZERO, type Rat } from '@/tools/calculators/rational.lib';
-import type { Lang } from '@/i18n/config';
+import { localizePath, type Lang } from '@/i18n/config';
 import { MathText, ResultBox, StepList, TabBar } from './MathParts';
 import { MatrixView } from './MatrixView';
 
@@ -16,7 +16,7 @@ const TR = {
     coef: (n: string) => `Number ${n}`, coefSys: (e: number, n: string) => `Equation ${e}: ${n}`, right: 'right side', numbers: 'Fractions such as 3/4 and decimals work. An empty box counts as 0.',
     solution: 'Solution', root: (n: number) => `Solution ${n}`, none: 'No solution', all: 'Every number is a solution', noReal: 'There are no real solutions. The two complex ones are shown.', repeated: (n: number) => `repeated ${n} times`,
     many: 'Endless solutions', manyNote: (v: string) => `You can choose ${v} freely; the other values follow.`, steps: 'Step by step', start: 'Write the equations as a table of coefficients.', rows: 'R1 is the first equation, R2 the second, and so on.', copy: 'Copy solution',
-    disc: 'Discriminant', vertex: 'Turning point', factored: 'Factored form', lower: { linear: 'The first number is 0, so this is a simpler equation.' }, badNum: (s: string) => `Not a number: ${s}`,
+    disc: 'Discriminant', vertex: 'Turning point', factored: 'Factored form', lower: { linear: 'The first number is 0, so this is a simpler equation.' }, graph: 'See the curve in the', graphLink: 'Graphing Calculator', badNum: (s: string) => `Not a number: ${s}`,
     err: {
       empty: 'Type an equation.', syntax: 'This cannot be read. Check the brackets and signs, for example 2x + 3 = 7.', divide: 'Dividing by an unknown or by 0 is not supported. Multiply both sides by the denominator first.', power: 'Use whole-number powers up to 9.', equals: 'Each equation needs exactly one = sign.',
       degree: 'Equations above the third power are not supported.', nonlinear: 'A system can only contain linear equations, so no x², x·y and the like.', unknowns: 'There is more than one unknown. Add another equation on a new line.', vars: 'A system can have up to 3 unknowns and 6 equations.', long: 'This is too long. Use at most 200 characters per equation.',
@@ -29,7 +29,7 @@ const TR = {
     coef: (n: string) => `Angka ${n}`, coefSys: (e: number, n: string) => `Persamaan ${e}: ${n}`, right: 'ruas kanan', numbers: 'Bisa diisi pecahan seperti 3/4 dan desimal. Kotak kosong dihitung 0.',
     solution: 'Penyelesaian', root: (n: number) => `Penyelesaian ${n}`, none: 'Tidak ada penyelesaian', all: 'Semua bilangan adalah penyelesaian', noReal: 'Tidak ada penyelesaian real. Dua akar kompleksnya ditampilkan.', repeated: (n: number) => `akar kembar ${n} kali`,
     many: 'Penyelesaian tak terhingga', manyNote: (v: string) => `Nilai ${v} boleh dipilih bebas; nilai lainnya mengikuti.`, steps: 'Langkah pengerjaan', start: 'Tulis persamaannya sebagai tabel koefisien.', rows: 'B1 adalah persamaan pertama, B2 persamaan kedua, dan seterusnya.', copy: 'Salin penyelesaian',
-    disc: 'Diskriminan', vertex: 'Titik puncak', factored: 'Bentuk faktor', lower: { linear: 'Angka pertamanya 0, jadi persamaannya lebih sederhana.' }, badNum: (s: string) => `Bukan angka: ${s}`,
+    disc: 'Diskriminan', vertex: 'Titik puncak', factored: 'Bentuk faktor', lower: { linear: 'Angka pertamanya 0, jadi persamaannya lebih sederhana.' }, graph: 'Lihat kurvanya di', graphLink: 'Kalkulator Grafik Fungsi', badNum: (s: string) => `Bukan angka: ${s}`,
     err: {
       empty: 'Ketik sebuah persamaan.', syntax: 'Persamaan ini tidak terbaca. Periksa tanda kurung dan tanda hitungnya, contoh: 2x + 3 = 7.', divide: 'Pembagian dengan variabel atau dengan 0 belum bisa. Kalikan dulu kedua ruas dengan penyebutnya.', power: 'Gunakan pangkat bilangan bulat sampai 9.', equals: 'Setiap persamaan perlu tepat satu tanda =.',
       degree: 'Persamaan di atas pangkat tiga belum bisa.', nonlinear: 'Sistem hanya boleh berisi persamaan linear, jadi tanpa x², x·y, dan sejenisnya.', unknowns: 'Ada lebih dari satu variabel. Tambahkan persamaan lain di baris baru.', vars: 'Sistem bisa memuat paling banyak 3 variabel dan 6 persamaan.', long: 'Terlalu panjang. Maksimal 200 karakter per persamaan.',
@@ -137,6 +137,7 @@ export default function EquationSolver({ lang = 'en' }: { lang?: Lang }) {
           {system && <><StepList title={t.steps} steps={[{ note: t.start, math: <MatrixView matrix={system.start} lang={L} bar={system.vars.length} /> }, ...system.steps.map(s => ({ note: s.note, math: <MatrixView matrix={s.matrix} lang={L} bar={system.vars.length} /> }))]} /><p className="text-xs text-muted-foreground">{t.rows}</p></>}
         </>
       )}
+      <p className="text-sm">{t.graph} <a href={localizePath('/tools/graphing-calculator', lang)} className="font-bold underline">{t.graphLink}</a>.</p>
     </div>
   );
 }

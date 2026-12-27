@@ -8,14 +8,14 @@
 
 export type AngleMode = 'deg' | 'rad';
 
-const CONSTANTS: Record<string, number> = { pi: Math.PI, e: Math.E };
-const FUNCTIONS: Record<string, (x: number) => number> = {
+export const CONSTANTS: Record<string, number> = { pi: Math.PI, e: Math.E };
+export const FUNCTIONS: Record<string, (x: number) => number> = {
   sin: Math.sin, cos: Math.cos, tan: Math.tan,
   asin: Math.asin, acos: Math.acos, atan: Math.atan,
   ln: Math.log, log: Math.log10, sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp,
 };
-const TRIG = new Set(['sin', 'cos', 'tan']);
-const INV_TRIG = new Set(['asin', 'acos', 'atan']);
+export const TRIG = new Set(['sin', 'cos', 'tan']);
+export const INV_TRIG = new Set(['asin', 'acos', 'atan']);
 
 type TokType = 'num' | 'op' | 'func' | 'const' | 'lparen' | 'rparen';
 interface Tok { type: TokType; value: string }

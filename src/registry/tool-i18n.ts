@@ -117,6 +117,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "gcd-lcm-calculator": { name: "Kalkulator FPB, KPK & Faktor Prima", summary: "Cari FPB, KPK, faktor prima, dan cek bilangan prima lengkap dengan caranya" },
   "matrix-calculator": { name: "Kalkulator Matriks", summary: "Perkalian, penjumlahan, invers, determinan, dan eliminasi baris matriks beserta langkahnya" },
   "equation-solver": { name: "Kalkulator Persamaan (Linear, Kuadrat, SPLDV)", summary: "Selesaikan persamaan linear, kuadrat, kubik, SPLDV, dan SPLTV beserta langkahnya" },
+  "graphing-calculator": { name: "Kalkulator Grafik Fungsi", summary: "Gambar grafik fungsi, baca nilainya, cari akar dan titik potong, simpan PNG atau SVG" },
   "kpr-calculator": { name: "Kalkulator KPR / Cicilan Rumah", summary: "Hitung cicilan bulanan KPR dan amortisasi" },
   "zakat-calculator": { name: "Kalkulator Zakat", summary: "Hitung zakat maal dan zakat penghasilan (2,5%)" },
   "waris-calculator": { name: "Kalkulator Waris Islam (Faraid)", summary: "Bagi harta warisan menurut hukum faraid: bagian ahli waris, ‘aul, radd, dan ahli waris yang terhalang" },

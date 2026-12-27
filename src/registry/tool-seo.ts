@@ -2048,6 +2048,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How are systems solved?", a: "By elimination: the coefficients go into a table and rows are combined until each unknown stands alone. The page also recognises systems with no solution or with endless solutions." },
     ],
   },
+  'graphing-calculator': {
+    title: "Graphing Calculator — Plot Functions, Roots & Intersections",
+    description: "Free online graphing calculator: plot up to six functions, drag and zoom by mouse or touch, trace values, find roots and intersections, export PNG, SVG or CSV.",
+    intro: "Type a function such as x^2 − 4, sin(2x) or 1/(x−1) and see its graph at once. You can plot up to six functions together, move and zoom with a mouse or your fingers, and read off roots, turning points and intersections without hunting for them by eye.",
+    howTo: [
+      "Type a function after y =. Use ^ for powers, sqrt( ) or √ for roots and | | for absolute values.",
+      "Add more functions to compare them, and hide any line with its eye button.",
+      "Drag to move and scroll or pinch to zoom. Tap the graph or type an x to read values.",
+      "Check the list of points under the graph, then save the picture as PNG or SVG or the values as CSV.",
+    ],
+    faqs: [
+      { q: "Which functions can I use?", a: "sin, cos, tan, sec, csc, cot and their inverses asin, acos, atan; sinh, cosh, tanh; ln, log (base 10), log2, exp; sqrt, cbrt, abs, floor, ceil and sign; plus π and e. You may leave out the × sign, as in 2x or x sin(x)." },
+      { q: "How do I draw a vertical line?", a: "Type x = 3 as a function. Curves such as circles, where y is not a function of x, need two parts: √(25 − x²) and −√(25 − x²)." },
+      { q: "Why does my sine wave look almost flat?", a: "The angle unit is probably set to degrees. In degrees one full wave is 360 units wide, so switch to radians or set a wider range for x." },
+      { q: "How accurate are the roots and turning points?", a: "They are found numerically in the visible part of the graph and shown with up to seven digits. Points that lie very close together may be missed until you zoom in. For exact answers use the Equation Solver." },
+      { q: "Are my functions sent anywhere?", a: "No. Everything is worked out and drawn in your browser. Your functions are kept only on your device, so they are still there when you come back." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6640,6 +6658,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa arti huruf i pada jawaban?", a: "i adalah satuan imajiner, yaitu √−1. Penyelesaian seperti −1 + 2i adalah bilangan kompleks. Jika pelajaran Anda hanya memakai bilangan real, jawabannya adalah tidak ada akar real." },
       { q: "Kenapa jawaban persamaan kubik kadang diawali ≈?", a: "Jika persamaan kubik tidak punya akar berupa pecahan, bentuk tepatnya berisi akar pangkat tiga bertingkat yang sulit dibaca. Karena itu ditampilkan nilai desimal yang teliti." },
       { q: "Bagaimana SPLDV dan SPLTV diselesaikan?", a: "Dengan eliminasi: koefisiennya disusun dalam tabel, lalu baris-barisnya digabung sampai setiap variabel berdiri sendiri. Sistem tanpa penyelesaian atau dengan penyelesaian tak terhingga juga dikenali." },
+    ],
+  },
+  'graphing-calculator': {
+    title: "Kalkulator Grafik Fungsi Online — Akar & Titik Potong",
+    description: "Kalkulator grafik fungsi gratis: gambar sampai enam fungsi, geser dan perbesar dengan mouse atau jari, baca nilai, cari akar dan titik potong, simpan PNG atau SVG.",
+    intro: "Ketik fungsi seperti x^2 − 4, sin(2x), atau 1/(x−1) dan grafiknya langsung muncul. Sampai enam fungsi bisa digambar bersama, digeser dan diperbesar dengan mouse atau jari, dan akar, titik puncak, serta titik potongnya langsung tercantum tanpa perlu dikira-kira.",
+    howTo: [
+      "Ketik fungsi setelah y =. Gunakan ^ untuk pangkat, sqrt( ) atau √ untuk akar, dan | | untuk nilai mutlak.",
+      "Tambah fungsi lain untuk membandingkan, dan sembunyikan garis dengan tombol mata.",
+      "Geser untuk berpindah, gulir atau cubit untuk memperbesar. Ketuk grafik atau ketik nilai x untuk membaca nilainya.",
+      "Lihat daftar titik di bawah grafik, lalu simpan gambarnya sebagai PNG atau SVG, atau nilainya sebagai CSV.",
+    ],
+    faqs: [
+      { q: "Fungsi apa saja yang bisa dipakai?", a: "sin, cos, tan, sec, csc, cot dan inversnya asin, acos, atan; sinh, cosh, tanh; ln, log (basis 10), log2, exp; sqrt, cbrt, abs, floor, ceil, dan sign; serta π dan e. Tanda × boleh tidak ditulis, seperti 2x atau x sin(x)." },
+      { q: "Bagaimana menggambar garis tegak?", a: "Ketik x = 3 sebagai fungsi. Kurva seperti lingkaran, yang y-nya bukan fungsi dari x, perlu dua bagian: √(25 − x²) dan −√(25 − x²)." },
+      { q: "Kenapa grafik sinus saya hampir datar?", a: "Mungkin satuan sudutnya derajat. Dalam derajat, satu gelombang penuh selebar 360 satuan, jadi pilih radian atau perlebar rentang x." },
+      { q: "Seberapa teliti akar dan titik puncaknya?", a: "Titik dicari secara numerik di bagian grafik yang terlihat dan ditampilkan sampai tujuh digit. Titik yang sangat berdekatan bisa terlewat sebelum diperbesar. Untuk jawaban tepat, pakai Kalkulator Persamaan." },
+      { q: "Apakah fungsi saya dikirim ke mana pun?", a: "Tidak. Semuanya dihitung dan digambar di browser. Fungsi Anda hanya disimpan di perangkat, jadi masih ada saat Anda kembali." },
     ],
   },
   'typing-test': {

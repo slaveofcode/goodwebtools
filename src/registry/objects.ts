@@ -479,6 +479,7 @@ export const tasks: ObjectDef[] = [
         a('fraction-calculator', "Fractions with steps", "Pecahan & caranya", false),
         a('gcd-lcm-calculator', "GCD, LCM & prime factors", "FPB, KPK & faktor prima", false),
         a('equation-solver', "Solve an equation", "Selesaikan persamaan", false),
+        a('graphing-calculator', "Draw the graph of a function", "Gambar grafik fungsi", false),
         a('matrix-calculator', "Matrices", "Matriks", false),
         a('statistics-calculator', "Average, median & standard deviation", "Rata-rata, median & simpangan baku", false),
       ]),
