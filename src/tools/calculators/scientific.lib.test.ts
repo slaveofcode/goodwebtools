@@ -39,3 +39,10 @@ describe('evaluate', () => {
     expect(() => evaluate(expr)).toThrow();
   });
 });
+
+describe('order of a leading minus and functions without brackets', () => {
+  it.each<[string, number]>([
+    ['-2^2', -4], ['(-2)^2', 4], ['2^-2', 0.25], ['3-2^2', -1], ['2*-3^2', -18], ['-2*3', -6], ['2^3^2', 512],
+    ['sin 30 + 1', 1.5], ['2*sin 30 * 4', 4], ['sqrt 16 / 2', 2], ['sqrt 3^2', 3], ['sqrt(16)^2', 16], ['sin -30 + 1', 0.5], ['-sqrt 4 + 1', -1],
+  ])('%s = %d', (expr, value) => expect(evaluate(expr, 'deg')).toBeCloseTo(value, 10));
+});

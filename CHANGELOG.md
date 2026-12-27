@@ -37,7 +37,7 @@ All notable changes to GoodWebTools are documented here.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ### Fixed
-- **Scientific Calculator:** `-2^2` is now -4 and `sin 30 + 1` is sin(30) + 1; both gave a wrong answer before.
+- **Scientific Calculator:** `-2^2` is now -4 (it gave 4), and functions work without brackets, as in `sin 30 + 1`.
 - **Prayer times** now match the published Kemenag timetable to within a minute; Dzuhur and Maghrib ran slightly early and sunrise slightly late.
 
 ## Website & extension — October–November 2026
