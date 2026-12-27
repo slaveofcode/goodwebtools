@@ -197,6 +197,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "gif-editor": { name: "Edit GIF", summary: "Kompres, ubah ukuran, potong, percepat, atau putar mundur GIF animasi dengan pratinjau langsung" },
   "image-resize": { name: "Pengubah Ukuran Gambar", summary: "Ubah ukuran gambar ke dimensi piksel yang tepat" },
   "image-rotate": { name: "Putar & Balik Foto", summary: "Putar foto 90° atau sudut bebas, luruskan, cerminkan, atau balik, satu atau banyak sekaligus" },
+  "image-round": { name: "Potong Foto Bulat", summary: "Potong foto menjadi lingkaran, oval, atau bersudut bulat dengan latar transparan dan bingkai" },
   "image-annotate": { name: "Anotator Gambar", summary: "Anotasi tangkapan layar: panah, teks, bentuk, stabilo, blur" },
   "image-crop": { name: "Pemotong Gambar", summary: "Potong gambar dengan menyeret seleksi" },
   "image-watermark": { name: "Watermark Gambar", summary: "Tambahkan watermark teks ke gambar" },

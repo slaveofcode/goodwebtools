@@ -3355,6 +3355,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "What is the difference between mirror and flip?", a: "Mirror swaps left and right, as in a mirror; use it for selfies with text that reads backwards. Flip upside down swaps top and bottom." },
     ],
   },
+  'image-round': {
+    title: "Circle Crop Image Online — Round Corners, Transparent PNG",
+    description: "Crop a photo to a circle or oval, or round its corners, with a transparent background and optional border. Many pictures at once, free, nothing is uploaded.",
+    intro: "Circle Crop & Rounded Corners turns an ordinary photo into a round profile picture, a badge for a slide or a card with soft corners. Drag the photo and zoom in until the right part sits inside the shape, choose how round the corners are, and add a border in any colour. The outside is see-through, so the picture sits neatly on any background; you can also fill it with a colour. Work on a whole team’s photos at once and save them all with the same shape and size.",
+    howTo: [
+      "Drop one or more pictures onto the box, or paste one.",
+      "Choose Circle, Rounded square, Rounded corners or Oval.",
+      "Drag the picture and use Zoom to choose what is inside.",
+      "Add a border, pick a background and set the size if you need an exact one.",
+      "Download the PNG, or all pictures in one ZIP.",
+    ],
+    faqs: [
+      { q: "Are my photos uploaded?", a: "No. Cropping happens in your browser and the photos never leave your device." },
+      { q: "Why do I see white corners after I send or post it?", a: "The file was turned into a JPG on the way, and JPG can’t be see-through. Save as PNG or WebP here, and send it as a file instead of as a photo in chat apps." },
+      { q: "What size should a round profile picture be?", a: "Most apps cut the circle themselves and want a square picture of at least 400×400 pixels. 512 or 800 px is a safe choice for avatars, 1080 px for posts." },
+      { q: "What does the grey and white pattern mean?", a: "It marks the see-through parts. It is only shown on screen and is not in the file." },
+      { q: "Can I round the corners without cropping the photo?", a: "Yes. Choose Rounded corners: the photo keeps its full width and height and only the four corners are removed." },
+    ],
+  },
   'image-annotate': {
     title: 'Free Image Annotator Tool — Arrows, Text & Blur',
     description: 'A free image annotator tool to mark up screenshots with arrows, shapes, text, highlighter and blur — in your browser. Nothing is uploaded, so your images stay private.',
@@ -7876,6 +7895,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah kualitasnya turun setelah diputar?", a: "PNG tetap persis sama. JPG dan WebP disimpan ulang dengan kualitas 95%, yang tidak terlihat bedanya oleh mata. Bila perlu salinan yang tidak tersentuh, simpan juga berkas aslinya." },
       { q: "Bagaimana meluruskan foto tanpa sudut putih?", a: "Miringkan dengan penggeser sudut, lalu pilih Potong sudutnya. Persegi panjang terbesar yang muat di dalam foto miring itulah yang disimpan." },
       { q: "Apa bedanya cermin dan balik?", a: "Cermin menukar kiri dan kanan, cocok untuk selfie yang tulisannya terbaca terbalik. Balik atas–bawah menukar bagian atas dan bawah." },
+    ],
+  },
+  'image-round': {
+    title: "Potong Foto Bulat Online — Crop Lingkaran, PNG Transparan",
+    description: "Potong foto jadi bulat atau oval, atau bulatkan sudutnya, dengan latar transparan dan bingkai. Bisa banyak gambar sekaligus, gratis, tanpa unggahan.",
+    intro: "Potong Foto Bulat mengubah foto biasa menjadi foto profil bulat, lencana untuk presentasi, atau kartu bersudut lembut. Geser foto dan atur zoom sampai bagian yang tepat masuk ke dalam bentuknya, tentukan seberapa bulat sudutnya, lalu tambahkan bingkai dengan warna apa pun. Bagian luarnya transparan sehingga pas di latar mana saja; bisa juga diisi warna. Foto satu tim bisa dikerjakan sekaligus dan disimpan dengan bentuk serta ukuran yang sama.",
+    howTo: [
+      "Letakkan satu atau beberapa gambar di kotak, atau tempel gambarnya.",
+      "Pilih Lingkaran, Kotak membulat, Sudut membulat, atau Oval.",
+      "Geser gambarnya dan pakai Zoom untuk memilih bagian yang masuk.",
+      "Tambahkan bingkai, pilih latar, dan atur ukurannya bila perlu ukuran tertentu.",
+      "Unduh PNG-nya, atau semua gambar dalam satu ZIP.",
+    ],
+    faqs: [
+      { q: "Apakah foto saya diunggah?", a: "Tidak. Pemotongan terjadi di browser Anda dan foto tidak pernah keluar dari perangkat." },
+      { q: "Mengapa sudutnya jadi putih setelah dikirim atau diunggah ke medsos?", a: "Berkasnya diubah menjadi JPG di perjalanan, dan JPG tidak bisa transparan. Simpan sebagai PNG atau WebP di sini, dan di aplikasi chat kirim sebagai dokumen, bukan sebagai foto." },
+      { q: "Berapa ukuran foto profil bulat yang pas?", a: "Kebanyakan aplikasi memotong lingkarannya sendiri dan meminta foto persegi minimal 400×400 piksel. 512 atau 800 px aman untuk avatar, 1080 px untuk postingan." },
+      { q: "Apa arti pola kotak abu-abu putih?", a: "Itu penanda bagian yang transparan. Pola itu hanya tampil di layar dan tidak ikut tersimpan." },
+      { q: "Bisakah membulatkan sudut tanpa memotong fotonya?", a: "Bisa. Pilih Sudut membulat: lebar dan tinggi foto tetap utuh, hanya keempat sudutnya yang dihilangkan." },
     ],
   },
   'image-annotate': {
