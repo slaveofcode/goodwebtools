@@ -1,4 +1,4 @@
-import { pdfjsAssets } from '@/tools/pdf/render.lib';
+import { openPdfjs } from '@/tools/pdf/pdfjs.lib';
 import { useState } from 'react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
@@ -42,11 +42,11 @@ export default function PdfToExcel({ lang = 'en' }: { lang?: Lang }) {
   const extract = async () => {
     if (!file) return;
     setBusy(true); setError(''); setEmpty(false);
+    let close: (() => void) | undefined;
     try {
-      const pdfjs = await import('pdfjs-dist');
-      const PdfjsWorker = (await import('pdfjs-dist/build/pdf.worker.min.mjs?worker')).default;
-      pdfjs.GlobalWorkerOptions.workerPort = new PdfjsWorker();
-      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), ...pdfjsAssets() }).promise;
+      const doc = await openPdfjs(await file.arrayBuffer());
+      close = doc.close;
+      const pdf = await doc.loadingTask.promise;
       const allRows: TextItem[][] = [];
       for (let p = 1; p <= pdf.numPages; p++) {
         const page = await pdf.getPage(p);
@@ -57,13 +57,13 @@ export default function PdfToExcel({ lang = 'en' }: { lang?: Lang }) {
           .map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5] }));
         allRows.push(...groupRows(items, 3));
       }
-      pdf.destroy();
       if (allRows.length === 0) { setEmpty(true); return; }
       setCsv(toCsv(allRows));
       setPreview(allRows.slice(0, 15).map(r => r.map(c => c.str)));
     } catch (e) {
       setError(e instanceof Error ? e.message : t.failed);
     } finally {
+      close?.();
       setBusy(false);
     }
   };

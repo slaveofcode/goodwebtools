@@ -1,3 +1,4 @@
+import { openPdfjs } from '@/tools/pdf/pdfjs.lib';
 import type { Run } from './pdf-text.lib';
 import type { PageText } from './pdf-slides.lib';
 
@@ -35,22 +36,14 @@ export interface PdfRenderer {
   destroy(): void;
 }
 
-/** Where pdf.js finds its picture decoders and character maps: pass it to every getDocument call. */
-export const pdfjsAssets = () => ({ wasmUrl: `${location.origin}/pdfjs/wasm/`, cMapUrl: `${location.origin}/pdfjs/cmaps/`, cMapPacked: true });
-
 /**
  * Open a PDF (from raw bytes) once and render its pages on demand. The document
  * and worker stay alive until destroy(), so flipping between pages is fast
- * (no re-parse). Without the decoders in /pdfjs/, many scans (JBIG2, JPEG 2000) come out blank.
+ * (no re-parse).
  * pdf.js and its worker load in the browser only.
  */
 export async function openPdfRenderer(data: ArrayBuffer | Uint8Array): Promise<PdfRenderer> {
-  const pdfjs = await import('pdfjs-dist');
-  const PdfjsWorker = (await import('pdfjs-dist/build/pdf.worker.min.mjs?worker')).default;
-  const worker = new PdfjsWorker();
-  pdfjs.GlobalWorkerOptions.workerPort = worker;
-
-  const loadingTask = pdfjs.getDocument({ data, ...pdfjsAssets() });
+  const { pdfjs, loadingTask, close } = await openPdfjs(data);
   const pdf = await loadingTask.promise;
 
   return {
@@ -133,8 +126,7 @@ export async function openPdfRenderer(data: ArrayBuffer | Uint8Array): Promise<P
       return { text, canvas };
     },
     destroy() {
-      loadingTask.destroy();
-      worker.terminate();
+      close();
     },
   };
 }
