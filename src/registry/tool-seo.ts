@@ -2268,6 +2268,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the tool works with no internet connection.' },
     ],
   },
+  'pdf-to-text': {
+    title: "PDF to Text — Extract & Copy Text From a PDF Free (.txt)",
+    description: "Extract the text from a PDF and copy it or save it as .txt. Joins broken lines into paragraphs or keeps table columns. Choose the pages. Nothing is uploaded.",
+    intro: "PDF to Text pulls the words out of a PDF and gives you clean plain text. Copying straight from a PDF viewer usually leaves a line break after every line and words cut in half; this tool joins those lines back into paragraphs and mends the split words. When the position matters, switch to the page layout, which uses spaces to keep the columns of a table or invoice under each other. Pick only the pages you need, see how many words there are, then copy everything or save a .txt file. Pages that are only scans are pointed out, with a link to the tool that can read them.",
+    howTo: [
+      "Drop a PDF onto the box. Every page is read on your device.",
+      "Choose Paragraphs, Line by line, or As on the page for tables.",
+      "Type page numbers such as 1-3, 5 if you don’t need the whole file.",
+      "Copy the text or download it as a .txt file.",
+    ],
+    faqs: [
+      { q: "Is my PDF uploaded?", a: "No. It is opened and read inside your browser, so contracts, reports and payslips stay with you." },
+      { q: "Why is there no text in my PDF?", a: "The PDF is probably a scan, which means each page is a photo of text. Use Searchable PDF (OCR) on this site to read the words from the picture first." },
+      { q: "Why does the text come out as strange symbols?", a: "Some PDFs use fonts that don’t say which letters their symbols stand for. Copying from any PDF viewer gives the same result. Reading the pages with OCR usually solves it." },
+      { q: "Can I keep the formatting?", a: "A .txt file has no bold text, colours or pictures. Use PDF to Word if you need those, or PDF to Excel for tables you want to calculate with." },
+      { q: "Does it work with two columns?", a: "Usually yes. The text is read in the order in which it was stored, and most programs store one column after the other. Check the result, because a PDF doesn’t have to follow that order." },
+    ],
+  },
   'pdf-scrub-metadata': {
     title: 'Free PDF Metadata Scrubber — Remove Author, Dates & XMP',
     description: 'Remove hidden metadata from a PDF — author, original file name, software, timestamps and the XMP block. See what it carries, then scrub it. Private, in your browser.',
@@ -3447,7 +3465,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How do I make the file smaller?", a: "Lower the longest side first, because it has the biggest effect. Then choose Smaller or Smallest, which uses fewer colours, or use fewer pictures." },
       { q: "Why do my photos look grainy?", a: "A GIF can show at most 256 colours in a frame, so photos lose some smoothness. For photos in good quality, a short video is a better choice." },
       { q: "How fast can it play?", a: "The shortest time is 0.02 seconds per picture, or 50 pictures a second. Many browsers slow down anything faster than that." },
-      { q: "Can I turn a video into a GIF?", a: "Yes, with the Video to GIF tool on this site. To shorten, crop or shrink a GIF you already have, use GIF Editor." },
+      { q: "Can I turn a video into a GIF?", a: "Yes, with the Video → GIF tool on this site. To shorten, crop or shrink a GIF you already have, use GIF Editor." },
     ],
   },
   'dpi-changer': {
@@ -6904,6 +6922,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
     ],
   },
+  'pdf-to-text': {
+    title: "PDF ke Teks — Ambil & Salin Teks dari PDF Gratis (.txt)",
+    description: "Ambil teks dari PDF lalu salin atau simpan sebagai .txt. Baris yang terputus digabung jadi paragraf, kolom tabel bisa tetap sejajar. Tanpa unggahan.",
+    intro: "PDF ke Teks mengeluarkan kata-kata dari PDF menjadi teks biasa yang rapi. Menyalin langsung dari penampil PDF biasanya meninggalkan ganti baris di setiap baris dan kata yang terpotong; tool ini menggabungkan kembali baris-baris itu menjadi paragraf dan menyambung kata yang terpotong. Bila posisinya penting, pilih susunan seperti di halaman, yang memakai spasi supaya kolom tabel atau faktur tetap sejajar. Pilih halaman yang diperlukan saja, lihat jumlah katanya, lalu salin semuanya atau simpan sebagai .txt. Halaman yang hanya berupa hasil scan akan diberi tahu, lengkap dengan tautan ke tool yang bisa membacanya.",
+    howTo: [
+      "Letakkan PDF di kotak. Semua halaman dibaca di perangkat Anda.",
+      "Pilih Paragraf, Baris per baris, atau Seperti di halaman untuk tabel.",
+      "Ketik nomor halaman seperti 1-3, 5 bila tidak butuh semuanya.",
+      "Salin teksnya atau unduh sebagai berkas .txt.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. PDF dibuka dan dibaca di dalam browser Anda, jadi kontrak, laporan, dan slip gaji tetap di tangan Anda." },
+      { q: "Mengapa tidak ada teks di PDF saya?", a: "Kemungkinan PDF itu hasil scan, yang tiap halamannya berupa foto tulisan. Pakai dulu PDF Bisa Dicari (OCR) di situs ini untuk membaca kata-kata dari gambarnya." },
+      { q: "Mengapa teksnya menjadi simbol aneh?", a: "Sebagian PDF memakai font yang tidak menyebutkan huruf apa yang diwakili simbolnya. Menyalin dari penampil PDF mana pun hasilnya sama. Membaca halamannya dengan OCR biasanya menyelesaikan masalah ini." },
+      { q: "Bisakah formatnya dipertahankan?", a: "Berkas .txt tidak punya huruf tebal, warna, atau gambar. Pakai PDF ke Word bila membutuhkannya, atau PDF ke Excel untuk tabel yang mau dihitung." },
+      { q: "Apakah bisa untuk PDF dua kolom?", a: "Umumnya bisa. Teks dibaca menurut urutan penyimpanannya, dan kebanyakan program menyimpan satu kolom lalu kolom berikutnya. Tetap periksa hasilnya karena PDF tidak wajib mengikuti urutan itu." },
+    ],
+  },
   'pdf-scrub-metadata': {
     title: 'Pembersih Metadata PDF Gratis — Hapus Penulis, Tanggal & XMP',
     description: 'Hapus metadata tersembunyi dari PDF — penulis, nama berkas asli, software, timestamp, dan blok XMP. Lihat isinya, lalu bersihkan. Privat, di browser Anda.',
@@ -8083,7 +8119,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana supaya berkasnya lebih kecil?", a: "Kecilkan dulu sisi terpanjangnya karena pengaruhnya paling besar. Setelah itu pilih Lebih kecil atau Paling kecil yang memakai lebih sedikit warna, atau kurangi jumlah gambar." },
       { q: "Mengapa foto saya tampak berbintik?", a: "GIF hanya bisa menampilkan paling banyak 256 warna per frame, jadi foto kehilangan sebagian kehalusannya. Untuk foto berkualitas bagus, video pendek lebih cocok." },
       { q: "Seberapa cepat bisa diputar?", a: "Waktu terpendeknya 0,02 detik per gambar, atau 50 gambar per detik. Banyak browser memperlambat GIF yang lebih cepat dari itu." },
-      { q: "Bisakah video dijadikan GIF?", a: "Bisa, dengan tool Video ke GIF di situs ini. Untuk memendekkan, memotong, atau mengecilkan GIF yang sudah ada, pakai GIF Editor." },
+      { q: "Bisakah video dijadikan GIF?", a: "Bisa, dengan tool Video → GIF di situs ini. Untuk memendekkan, memotong, atau mengecilkan GIF yang sudah ada, pakai Edit GIF." },
     ],
   },
   'dpi-changer': {
@@ -8101,7 +8137,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah kualitas atau ukuran berkasnya berubah?", a: "Kualitasnya tetap karena gambar tidak dikompres ulang. Ukuran berkas hanya bertambah paling banyak beberapa byte." },
       { q: "Di mana DPI disimpan?", a: "Di JPG ada pada header JFIF dan sering juga pada data Exif; keduanya diperbarui. Di PNG ada pada bagian kecil bernama pHYs." },
       { q: "Apa bedanya DPI dan PPI?", a: "PPI adalah piksel per inci pada gambar, DPI adalah titik per inci dari printer. Untuk berkas gambar, kedua istilah itu dipakai untuk angka yang sama." },
-      { q: "Mengapa HEIC atau WebP tidak bisa dibuka?", a: "Tool ini mengubah nilainya langsung di dalam berkas, dan itu berlaku untuk JPG dan PNG. Ubah dulu gambarnya dengan Konversi Gambar, lalu atur DPI-nya di sini." },
+      { q: "Mengapa HEIC atau WebP tidak bisa dibuka?", a: "Tool ini mengubah nilainya langsung di dalam berkas, dan itu berlaku untuk JPG dan PNG. Ubah dulu gambarnya dengan Konverter Gambar, lalu atur DPI-nya di sini." },
     ],
   },
   'image-annotate': {

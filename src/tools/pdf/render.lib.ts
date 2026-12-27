@@ -1,3 +1,5 @@
+import type { Run } from './pdf-text.lib';
+
 export interface RenderedPage {
   blob: Blob;
   width: number;
@@ -21,6 +23,8 @@ export interface PdfRenderer {
   pageText(pageNumber: number): Promise<string[]>;
   /** The text of a 1-indexed page with its line breaks. */
   pageLines(pageNumber: number): Promise<string>;
+  /** The pieces of text of a 1-indexed page and where they are on the page as shown. */
+  pageRuns(pageNumber: number): Promise<Run[]>;
   /** Tear down the pdf.js document and its worker. */
   destroy(): void;
 }
@@ -86,6 +90,15 @@ export async function openPdfRenderer(data: ArrayBuffer | Uint8Array): Promise<P
     async pageLines(pageNumber) {
       const content = await (await pdf.getPage(pageNumber)).getTextContent();
       return content.items.map(item => ('str' in item ? item.str + (item.hasEOL ? '\n' : '') : '')).join('').trim();
+    },
+    async pageRuns(pageNumber) {
+      const page = await pdf.getPage(pageNumber), { transform: v } = page.getViewport({ scale: 1 });
+      return (await page.getTextContent()).items.flatMap(item => {
+        if (!('str' in item) || !item.str) return [];
+        const [a, b, , , e, f] = item.transform as number[];
+        const dx = v[0] * a + v[2] * b, dy = v[1] * a + v[3] * b;
+        return [{ text: item.str, x: v[0] * e + v[2] * f + v[4], y: v[1] * e + v[3] * f + v[5], width: item.width, height: item.height || Math.hypot(dx, dy), angle: (Math.atan2(dy, dx) * 180) / Math.PI }];
+      });
     },
     destroy() {
       loadingTask.destroy();

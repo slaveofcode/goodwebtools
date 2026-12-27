@@ -144,6 +144,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "excel-to-pdf": { name: "Excel ke PDF", summary: "Ubah spreadsheet XLSX, XLS, ODS, atau CSV menjadi PDF dengan teks asli" },
   "html-to-pdf": { name: "HTML ke PDF", summary: "Tempel HTML atau buka berkas .html, atur halamannya, lalu simpan sebagai PDF dengan teks yang bisa dipilih" },
   "pdf-to-excel": { name: "PDF ke Excel (CSV)", summary: "Ekstrak tabel dan teks PDF ke CSV untuk Excel (sebisa mungkin)" },
+  "pdf-to-text": { name: "PDF ke Teks", summary: "Ambil teks dari PDF sebagai paragraf, baris, atau sesuai tata letak, lalu salin atau simpan sebagai .txt" },
   "pdf-booklet": { name: "Imposisi Buklet PDF", summary: "Susun ulang halaman PDF untuk dicetak dan dilipat menjadi buklet" },
   "cron-expression": { name: "Ekspresi Cron", summary: "Uraikan dan jelaskan ekspresi cron beserta waktu jalan berikutnya" },
   "clipboard-inspector": { name: "Inspektur Clipboard", summary: "Periksa dan simpan isi clipboard — teks, gambar, video, audio, dan file" },

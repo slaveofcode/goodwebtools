@@ -1525,6 +1525,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'pdf-to-text',
+    name: "PDF to Text",
+    category: 'PDF',
+    route: '/tools/pdf-to-text',
+    keywords: ["pdf to text", "pdf to txt", "extract text from pdf", "copy text from pdf", "pdf text extractor", "convert pdf to text", "pdf to plain text", "get text out of pdf", "pdf to notepad", "pdf ke teks", "pdf ke txt", "ambil teks dari pdf", "salin teks pdf", "ekstrak teks pdf", "ubah pdf ke teks", "copy teks dari pdf", "pdf ke notepad"],
+    icon: FileType2,
+    summary: "Extract the text of a PDF as paragraphs, lines or in its page layout, then copy it or save a .txt file",
+    load: () => import('@/islands/pdf/PdfToText'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-booklet',
     name: 'PDF Booklet Imposition',
     category: 'PDF',
