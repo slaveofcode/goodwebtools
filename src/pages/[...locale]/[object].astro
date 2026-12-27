@@ -5,6 +5,8 @@ import ObjectActions from '@/islands/home/ObjectActions';
 import { tools } from '@/registry/tools';
 import { localizedTool } from '@/registry/tool-i18n';
 import { objects, tasks, l10n, type ObjectDef } from '@/registry/objects';
+import { DROP_FLAG, DROP_MAX_AGE } from '@/services/handoff';
+import { DROP_HASH } from '@/services/drop-handoff';
 import { SITE_URL } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 import { t } from '@/i18n/ui';
@@ -86,6 +88,24 @@ const itemListJsonLd = {
       <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{question}</h1>
     </header>
 
-    <ObjectActions client:load slug={obj.slug} lang={lang} groups={groups} allToolsHref={localizePath('/tools/', lang)} />
+    <div data-object={obj.slug}>
+      <ObjectActions client:load slug={obj.slug} lang={lang} groups={groups} allToolsHref={localizePath('/tools/', lang)} />
+    </div>
+    {/* A tool tapped before the island is ready: send the file dropped on the homepage along
+        anyway (what ObjectActions does with the link once it has loaded). */}
+    <script is:inline define:vars={{ flag: DROP_FLAG, hash: DROP_HASH, maxAge: DROP_MAX_AGE }}>
+      if (!window.__gwtDropTap) {
+        window.__gwtDropTap = true;
+        document.addEventListener('click', e => {
+          const a = e.target instanceof Element && e.target.closest('a[data-takes-file]');
+          if (!a || a.hash) return;
+          let saved = [];
+          try { saved = (sessionStorage.getItem(flag) || '').split('|'); } catch { /* storage off */ }
+          if (saved[0] !== a.closest('[data-object]')?.getAttribute('data-object') || Date.now() - Number(saved[1]) > maxAge) return;
+          a.href += hash;
+          a.setAttribute('data-astro-reload', '');
+        }, true);
+      }
+    </script>
   </main>
 </Base>

@@ -1,4 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
+import { FlipHorizontal, CircleDashed, Spline, FileSymlink, BookDown } from 'lucide-react';
 import { Slice, BarChart3, Divide, Brackets, Variable, LineChart, Cuboid, Sprout } from 'lucide-react';
 import { Baby, CalendarHeart, PersonStanding, GlassWater, BedDouble, Medal, Dumbbell } from 'lucide-react';
 import { Briefcase, Clock9, Car, Zap, Fuel, UtensilsCrossed } from 'lucide-react'; // work, tax and home costs
@@ -1791,6 +1792,39 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'pdf-to-text',
+    name: "PDF to Text",
+    category: 'PDF',
+    route: '/tools/pdf-to-text',
+    keywords: ["pdf to text", "pdf to txt", "extract text from pdf", "copy text from pdf", "pdf text extractor", "convert pdf to text", "pdf to plain text", "get text out of pdf", "pdf to notepad", "pdf ke teks", "pdf ke txt", "ambil teks dari pdf", "salin teks pdf", "ekstrak teks pdf", "ubah pdf ke teks", "copy teks dari pdf", "pdf ke notepad"],
+    icon: FileType2,
+    summary: "Extract the text of a PDF as paragraphs, lines or in its page layout, then copy it or save a .txt file",
+    load: () => import('@/islands/pdf/PdfToText'),
+    status: 'beta'
+  },
+  {
+    id: 'pdf-to-pptx',
+    name: "PDF to PowerPoint",
+    category: 'PDF',
+    route: '/tools/pdf-to-pptx',
+    keywords: ["pdf to powerpoint", "pdf to ppt", "pdf to pptx", "convert pdf to powerpoint", "pdf to slides", "pdf to google slides", "pdf to presentation", "edit pdf in powerpoint", "pdf slides to ppt", "pdf ke powerpoint", "pdf ke ppt", "pdf ke pptx", "ubah pdf ke ppt", "ubah pdf ke powerpoint", "pdf jadi slide", "pdf ke presentasi", "konversi pdf ke ppt"],
+    icon: MonitorUp,
+    summary: "Turn PDF pages into PowerPoint slides with editable text boxes, or as exact pictures",
+    load: () => import('@/islands/pdf/PdfToPptx'),
+    status: 'beta'
+  },
+  {
+    id: 'epub-to-pdf',
+    name: "EPUB to PDF",
+    category: 'PDF',
+    route: '/tools/epub-to-pdf',
+    keywords: ["epub to pdf", "convert epub", "ebook to pdf", "epub converter", "epub pdf", "print epub", "kindle epub to pdf", "novel to pdf", "epub ke pdf", "ubah epub ke pdf", "konversi epub", "ebook ke pdf", "cetak epub", "novel epub ke pdf", "buku digital ke pdf"],
+    icon: BookDown,
+    summary: "Convert an EPUB e-book to a PDF with selectable text, bookmarks and your choice of page and letter size",
+    load: () => import('@/islands/documents/EpubToPdf'),
+    status: 'beta'
+  },
+  {
     id: 'pdf-booklet',
     name: 'PDF Booklet Imposition',
     category: 'PDF',
@@ -2375,6 +2409,83 @@ export const tools: ToolDef[] = [
     summary: 'Resize an image to exact pixel dimensions',
     load: () => import('@/islands/image/ImageResize'),
     status: 'stable'
+  },
+  {
+    id: 'image-rotate',
+    name: "Rotate & Flip Image",
+    category: 'Image',
+    route: '/tools/image-rotate',
+    keywords: ["rotate image", "rotate photo", "flip image", "mirror image", "rotate picture 90 degrees", "straighten photo", "turn photo upright", "sideways photo", "upside down photo", "rotate jpg", "flip photo horizontal", "batch rotate images", "tilt image", "putar foto", "putar gambar", "balik foto", "cermin foto", "mirror foto", "foto miring", "luruskan foto", "rotasi gambar", "foto terbalik"],
+    icon: FlipHorizontal,
+    summary: "Rotate photos by 90° or any angle, straighten, mirror or flip them, one or many at once",
+    load: () => import('@/islands/image/ImageRotate'),
+    status: 'beta'
+  },
+  {
+    id: 'image-round',
+    name: "Circle Cropper & Rounded Corners",
+    category: 'Image',
+    route: '/tools/image-round',
+    keywords: ["circle crop", "crop image to circle", "round image", "rounded corners image", "round profile picture", "circle photo", "oval crop", "transparent circle png", "round corners online", "avatar maker", "logo circle", "image border", "potong foto bulat", "crop bulat", "foto bulat", "foto profil bulat", "foto lingkaran", "sudut membulat", "gambar bulat transparan", "crop lingkaran", "bingkai foto bulat"],
+    icon: CircleDashed,
+    summary: "Crop photos to a circle, oval or rounded corners with a transparent background and border",
+    load: () => import('@/islands/image/ImageRound'),
+    status: 'beta'
+  },
+  {
+    id: 'image-to-svg',
+    name: "Image to SVG Converter (Vectorize)",
+    category: 'Image',
+    route: '/tools/image-to-svg',
+    keywords: ["image to svg", "png to svg", "jpg to svg", "vectorize image", "vectorizer", "image tracer", "convert logo to svg", "raster to vector", "image to vector", "trace image", "signature to svg", "svg for cricut", "cut file", "logo vector", "gambar ke svg", "png ke svg", "jpg ke svg", "ubah gambar jadi vektor", "vektor logo", "konversi logo ke vektor", "tracing gambar", "tanda tangan svg"],
+    icon: Spline,
+    summary: "Trace logos, icons and line art into real SVG vector shapes with colour, smoothing and speck controls",
+    load: () => import('@/islands/image/ImageToSvg'),
+    status: 'beta'
+  },
+  {
+    id: 'svg-to-png',
+    name: "SVG to PNG Converter",
+    category: 'Image',
+    route: '/tools/svg-to-png',
+    keywords: ["svg to png", "svg to jpg", "svg to webp", "convert svg", "svg converter", "export svg", "rasterize svg", "svg to image", "svg to transparent png", "svgz", "high resolution png from svg", "batch svg to png", "icon to png", "svg ke png", "svg ke jpg", "ubah svg ke png", "konversi svg", "svg jadi gambar", "svg transparan ke png"],
+    icon: FileSymlink,
+    summary: "Convert SVG files to PNG, JPG or WebP at any size, with a transparent or coloured background",
+    load: () => import('@/islands/image/SvgToPng'),
+    status: 'beta'
+  },
+  {
+    id: 'photo-to-sketch',
+    name: "Photo to Sketch",
+    category: 'Image',
+    route: '/tools/photo-to-sketch',
+    keywords: ["photo to sketch", "picture to sketch", "pencil sketch", "photo to drawing", "photo to cartoon", "cartoon filter", "line drawing from photo", "ink drawing", "posterize", "coloring page from photo", "sketch effect", "image to line art", "foto jadi sketsa", "foto ke sketsa", "sketsa wajah", "foto jadi kartun", "efek pensil", "foto jadi lukisan", "gambar garis dari foto", "halaman mewarnai dari foto"],
+    icon: Brush,
+    summary: "Turn a photo into a pencil sketch, ink drawing, cartoon or poster with sliders and a live preview",
+    load: () => import('@/islands/image/PhotoToSketch'),
+    status: 'beta'
+  },
+  {
+    id: 'gif-maker',
+    name: "GIF Maker (Images to GIF)",
+    category: 'Image',
+    route: '/tools/gif-maker',
+    keywords: ["gif maker", "images to gif", "photos to gif", "jpg to gif", "png to gif", "create gif", "animated gif maker", "make a gif from pictures", "slideshow gif", "frames to gif", "stop motion gif", "boomerang gif", "gif creator", "buat gif", "foto ke gif", "gambar ke gif", "foto jadi gif", "jpg ke gif", "png ke gif", "gif bergerak", "pembuat gif", "slideshow foto gif"],
+    icon: Clapperboard,
+    summary: "Make an animated GIF from pictures: order, time per picture, size, loops and the real file size",
+    load: () => import('@/islands/image/GifMaker'),
+    status: 'beta'
+  },
+  {
+    id: 'dpi-changer',
+    name: "Change Image DPI",
+    category: 'Image',
+    route: '/tools/dpi-changer',
+    keywords: ["change dpi", "dpi converter", "image dpi", "300 dpi", "convert to 300 dpi", "dpi changer", "ppi", "photo dpi", "dpi for print", "check image dpi", "print size calculator", "pixels to cm", "resolution for printing", "ubah dpi", "dpi foto", "foto 300 dpi", "cek dpi foto", "mengubah dpi", "resolusi cetak", "ukuran cetak foto", "piksel ke cm"],
+    icon: Ruler,
+    summary: "Set the DPI of JPG and PNG files to 72, 150, 300 or any number without losing quality, and work out print sizes",
+    load: () => import('@/islands/image/DpiChanger'),
+    status: 'beta'
   },
   {
     id: 'social-image-resize',
