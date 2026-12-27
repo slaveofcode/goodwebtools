@@ -1764,6 +1764,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
+  'pesangon-calculator': {
+    title: "Severance Pay Calculator Indonesia — Pesangon, UPMK & PKWT",
+    description: "Free Indonesian severance calculator under UU 27/2026 and PP 35/2021. Pick the reason, see pesangon, UPMK, unused leave, tax and the articles behind each figure.",
+    intro: "This severance calculator works out what an Indonesian employer owes when a job ends. It follows the new Labour Protection Law, UU 27/2026, which has applied since 28 October 2026 and removed the old 0.5× severance, and switches to PP 35/2021 when the job ended before that date. Choose the reason and it multiplies the severance and long-service tables, adds unused leave and separation money, and estimates the final PPh 21. A second mode covers the compensation at the end of a fixed-term contract (PKWT).",
+    howTo: [
+      "Enter the monthly wage: base pay plus fixed allowances.",
+      "Enter the first and last day of work, or type the number of years.",
+      "Choose the reason the job ended. The page picks the law by date, and you can change it.",
+      "Add unused leave and other rights, then read each part of the total with its article.",
+    ],
+    faqs: [
+      { q: "What changed in October 2026?", a: "UU 27/2026 replaced UU 13/2003 and the labour part of UU 6/2023 on 28 October 2026. The lowest severance multiplier is now 1×. Retirement went from 1.75× to 2×, and long illness now also doubles the long-service pay." },
+      { q: "How much severance do I get for 10 years of service?", a: "The table gives 9 months of wage as severance and 4 months as long-service pay. If the company closed after two years of losses, both count once: 13 months of wage. With a wage of Rp10 million that is Rp130 million before tax." },
+      { q: "Do I get severance when I resign?", a: "No severance or long-service pay. You get your remaining rights, such as unused leave, and separation money (uang pisah). If the company has no rule for it, UU 27/2026 sets at least one month of wage." },
+      { q: "What about termination for efficiency?", a: "The new law does not list efficiency as a reason, and we have not found official guidance. The calculator shows a reference amount and says so. Ask the local labour office or a union." },
+      { q: "Is severance taxed?", a: "Severance paid within two calendar years has a final PPh 21: 0% up to Rp50 million, 5% up to Rp100 million, 15% up to Rp500 million and 25% above that." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6265,6 +6283,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah masa kerja di bawah sebulan berhak?', a: 'Tidak. Hak THR mulai berlaku pada masa kerja satu bulan terus-menerus.' },
       { q: 'Apakah data gaji saya diunggah?', a: 'Tidak. Perhitungan berjalan sepenuhnya di browser Anda; tidak ada yang dikirim ke server.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'pesangon-calculator': {
+    title: "Kalkulator Pesangon PHK 2026/2027 — UU 27/2026, UPMK & PKWT",
+    description: "Hitung pesangon PHK gratis sesuai UU 27/2026 dan PP 35/2021: pilih alasan PHK, lihat pesangon, UPMK, sisa cuti, pajak, kompensasi PKWT, dan pasalnya.",
+    intro: "Kalkulator pesangon ini menghitung hak karyawan saat hubungan kerja berakhir. Aturannya mengikuti UU 27/2026 tentang Pelindungan Ketenagakerjaan yang berlaku sejak 28 Oktober 2026 dan menghapus pengali 0,5 kali. Untuk PHK sebelum tanggal itu dipakai PP 35/2021. Pilih alasan PHK, lalu tabel pesangon dan penghargaan masa kerja dikalikan, ditambah sisa cuti dan uang pisah, dan PPh 21 finalnya diperkirakan. Ada juga mode untuk uang kompensasi karyawan kontrak (PKWT).",
+    howTo: [
+      "Isi upah sebulan: gaji pokok plus tunjangan tetap.",
+      "Isi hari pertama dan terakhir kerja, atau ketik jumlah tahunnya.",
+      "Pilih alasan PHK. Aturan dipilih otomatis menurut tanggal dan bisa Anda ubah.",
+      "Tambahkan sisa cuti dan hak lain, lalu baca setiap bagian beserta pasalnya.",
+    ],
+    faqs: [
+      { q: "Apa yang berubah sejak Oktober 2026?", a: "UU 27/2026 menggantikan UU 13/2003 dan bagian ketenagakerjaan UU 6/2023 pada 28 Oktober 2026. Pengali pesangon terendah kini 1 kali. Pensiun naik dari 1,75 kali menjadi 2 kali, dan untuk sakit berkepanjangan UPMK juga menjadi 2 kali." },
+      { q: "Berapa pesangon untuk masa kerja 10 tahun?", a: "Tabelnya 9 bulan upah untuk pesangon dan 4 bulan untuk UPMK. Jika perusahaan tutup karena rugi dua tahun, keduanya dihitung 1 kali: 13 bulan upah. Dengan upah Rp10 juta hasilnya Rp130 juta sebelum pajak." },
+      { q: "Apakah resign dapat pesangon?", a: "Tidak ada pesangon atau UPMK. Anda mendapat sisa hak, misalnya cuti yang belum diambil, dan uang pisah. Jika perusahaan tidak mengaturnya, UU 27/2026 menetapkan paling sedikit satu bulan upah." },
+      { q: "Bagaimana kalau PHK karena efisiensi?", a: "Undang-undang baru tidak mencantumkan efisiensi sebagai alasan PHK dan kami belum menemukan panduan resminya. Kalkulator menampilkan angka rujukan dengan penjelasan itu. Tanyakan ke Disnaker setempat atau serikat pekerja." },
+      { q: "Apakah pesangon kena pajak?", a: "Pesangon yang dibayar dalam dua tahun kalender kena PPh 21 final: 0% sampai Rp50 juta, 5% sampai Rp100 juta, 15% sampai Rp500 juta, dan 25% di atasnya." },
     ],
   },
   'salary-calculator': {

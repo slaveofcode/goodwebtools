@@ -497,6 +497,9 @@ export const tasks: ObjectDef[] = [
         a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
+      g('work', "Work & tax (Indonesia)", "Kerja & pajak", [
+        a('pesangon-calculator', "Severance pay (pesangon)", "Pesangon PHK", false),
+      ]),
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
         a('hpp-calculator', 'Production cost (HPP) & selling price', 'HPP & harga jual', false),
