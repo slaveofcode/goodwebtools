@@ -946,6 +946,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Are the names uploaded anywhere?", a: "No. The certificates are drawn and saved in your browser. Your draft is kept only in this browser." },
     ],
   },
+  'attendance-sheet': {
+    title: "Attendance Sheet Generator — Monthly & Sign-In, PDF, Excel",
+    description: "Make a printable attendance sheet: a monthly grid for a class or staff with weekends and Indonesian holidays shaded, or an event sign-in list. PDF and Excel, free.",
+    intro: "This generator makes the two attendance sheets people print most. The monthly grid has a column for every day, shades weekends and Indonesian public holidays, repeats its header on every page and has total columns for each code. In the Excel file those totals are formulas, so they count as you fill the sheet in. The event sign-in sheet has the details of the event at the top, the columns you choose and wide signature boxes. Paste your names or leave the rows blank; the list stays on your device.",
+    howTo: [
+      "Choose a monthly grid or an event sign-in sheet.",
+      "Pick the month, or fill in the event’s date, time and place.",
+      "Paste the names, one per line, or leave them empty for blank rows.",
+      "Set the days off and the codes, or choose the columns for the event.",
+      "Download the PDF to print, or the Excel file to fill in on a computer.",
+    ],
+    faqs: [
+      { q: "Which days are shaded?", a: "The weekly days off you choose, Indonesian public holidays and collective leave from the government decree, and any other dates you type in, such as a school break. The official list is included for the years shown on the page." },
+      { q: "Does the Excel file count attendance by itself?", a: "Yes. Type a code such as P, S, L or A in a day cell and the total columns count it for each person." },
+      { q: "Can I change the codes?", a: "Yes. Write them as “code = meaning”, separated by commas. Up to six codes are used, and each gets a total column." },
+      { q: "How long can the list be?", a: "Up to 500 names. The table continues on new pages with the header repeated and the numbering kept." },
+    ],
+  },
   'twibbon-maker': {
     title: 'Twibbon Maker — Put Your Photo in a Frame (PNG, JPG)',
     description: 'Free twibbon maker: load a transparent PNG frame or a sample, add your photo, drag, zoom, rotate and flip it, then download a 1080×1080 PNG or JPG. Nothing is uploaded.',
@@ -5465,6 +5483,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana cara kerja nomor sertifikat?", a: "Tulis polanya. {n:3} menghitung 001, 002, 003, {roman} adalah bulan dalam angka Romawi, dan {year} adalah tahun, jadi “{n:3}/SERT/{roman}/{year}” menjadi 001/SERT/VIII/2027." },
       { q: "Bisakah tiap sertifikat memuat data berbeda, misalnya nilai?", a: "Bisa. Tempel tabel dengan baris judul, lalu tulis judul kolomnya di dalam kurung kurawal pada teks, misalnya “dengan nilai {nilai}”." },
       { q: "Apakah daftar nama diunggah?", a: "Tidak. Sertifikat digambar dan disimpan di browser Anda. Drafnya hanya tersimpan di browser ini." },
+    ],
+  },
+  'attendance-sheet': {
+    title: "Buat Daftar Hadir & Absensi Bulanan — PDF dan Excel",
+    description: "Buat format absensi siswa atau karyawan per bulan dengan libur nasional yang sudah ditandai, atau daftar hadir rapat dan acara. Unduh PDF atau Excel, gratis.",
+    intro: "Pembuat daftar hadir ini membuat dua lembar yang paling sering dicetak. Absensi bulanan punya kolom untuk setiap tanggal, menandai akhir pekan dan libur nasional, mengulang judul tabel di setiap halaman, dan punya kolom jumlah untuk tiap kode. Di berkas Excel, jumlah itu berupa rumus sehingga terhitung saat Anda mengisinya. Daftar hadir acara memuat data acara di bagian atas, kolom yang Anda pilih, dan kotak tanda tangan yang lebar. Tempel nama atau biarkan barisnya kosong; daftarnya tetap di perangkat Anda.",
+    howTo: [
+      "Pilih absensi bulanan atau daftar hadir acara.",
+      "Pilih bulannya, atau isi tanggal, waktu, dan tempat acara.",
+      "Tempel nama, satu per baris, atau kosongkan untuk baris kosong.",
+      "Atur hari libur dan kodenya, atau pilih kolom untuk acara.",
+      "Unduh PDF untuk dicetak, atau Excel untuk diisi di komputer.",
+    ],
+    faqs: [
+      { q: "Hari apa saja yang ditandai?", a: "Libur mingguan yang Anda pilih, libur nasional dan cuti bersama menurut SKB 3 Menteri, serta tanggal lain yang Anda isi, misalnya libur sekolah. Daftar resminya tersedia untuk tahun yang tertulis di halaman." },
+      { q: "Apakah berkas Excel menghitung kehadiran otomatis?", a: "Ya. Ketik kode seperti H, S, I, atau A di kolom tanggal, dan kolom jumlah menghitungnya untuk setiap orang." },
+      { q: "Bisakah kodenya diganti?", a: "Bisa. Tulis dalam bentuk “kode = arti”, dipisahkan koma. Maksimal enam kode, dan masing-masing mendapat kolom jumlah." },
+      { q: "Berapa panjang daftarnya?", a: "Sampai 500 nama. Tabel berlanjut ke halaman baru dengan judul yang diulang dan nomor yang berlanjut." },
     ],
   },
   'twibbon-maker': {
