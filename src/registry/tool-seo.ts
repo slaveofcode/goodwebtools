@@ -1836,6 +1836,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does an amnesty remove the fine?", a: "A pemutihan programme often removes the fine on the PKB for a limited time. Check your province’s announcement, then set the fine rule to 0% here." },
     ],
   },
+  'token-listrik-calculator': {
+    title: "PLN Electricity Token Calculator — Rp to kWh & Monthly Cost",
+    description: "How many kWh is a Rp100,000 PLN token? Convert tokens to kWh and back for 900, 1300, 2200 VA and more, with PPJ, admin fee and the cost of each appliance.",
+    intro: "This calculator shows how much electricity a PLN prepaid token really holds after the local tax, the admin fee and, for large homes, PPN. It also works the other way, from kWh to rupiah, for a postpaid bill. A third mode lists your appliances by watt and hours a day so you can see which one drives the bill and how many days a token lasts. The tariffs for October to December 2026 are filled in for each power group, and you can change every number when PLN announces new ones.",
+    howTo: [
+      "Choose your power connection. The tariff fills itself in.",
+      "Check the local electricity tax: Jakarta’s rate is filled in, other regions differ.",
+      "Enter a token amount or a number of kWh, and the admin fee.",
+      "Open appliance use to add watts and hours and see the cost a month.",
+    ],
+    faqs: [
+      { q: "How many kWh do I get for Rp100,000?", a: "At 1,300 VA with a tariff of Rp1,444.70 and Jakarta’s 2.4% tax, about 67.6 kWh. At 900 VA without subsidy it is about 72.2 kWh. A region with a higher tax gives less." },
+      { q: "What is PPJ or PBJT?", a: "A local tax on electricity that goes to your city or regency. Each region sets its own rate, at most 10%. It is printed on your token receipt." },
+      { q: "Who pays PPN on electricity?", a: "Only homes with a connection above 6,600 VA. All other household electricity is exempt under PP 49/2022." },
+      { q: "How do I calculate the cost of an appliance?", a: "Multiply watts by hours and divide by 1,000 for the kWh, then multiply by the tariff. A 100-watt lamp that burns 10 hours uses 1 kWh." },
+      { q: "Is this connected to PLN?", a: "No. It is an estimate with published tariffs. It cannot see your meter, your debt or an instalment that is taken from the token." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6409,6 +6427,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa itu opsen PKB?", a: "Pungutan tambahan untuk kota atau kabupaten sebesar 66% dari PKB, berlaku sejak Januari 2025. Jakarta tidak memungutnya." },
       { q: "Bisa cek pelat nomor di sini?", a: "Tidak. Halaman ini hanya menghitung dari angka yang Anda isi. Untuk angka sebenarnya pakai aplikasi resmi Samsat atau pajak provinsi Anda." },
       { q: "Apakah pemutihan menghapus denda?", a: "Program pemutihan sering menghapus denda PKB untuk waktu terbatas. Cek pengumuman provinsi Anda, lalu ubah aturan denda di sini menjadi 0%." },
+    ],
+  },
+  'token-listrik-calculator': {
+    title: "Kalkulator Token Listrik — Rp100 Ribu Dapat Berapa kWh?",
+    description: "Hitung token listrik PLN ke kWh dan sebaliknya untuk 900, 1300, 2200 VA, dan lainnya, lengkap dengan PPJ, biaya admin, dan biaya tiap peralatan rumah.",
+    intro: "Kalkulator ini menunjukkan berapa kWh yang benar-benar didapat dari token PLN setelah pajak daerah, biaya admin, dan PPN untuk rumah berdaya besar. Bisa juga dibalik, dari kWh ke rupiah, untuk tagihan pascabayar. Mode ketiga mendaftar peralatan rumah menurut watt dan jam pakai, sehingga terlihat mana yang paling boros dan berapa hari token bertahan. Tarif Oktober–Desember 2026 sudah terisi untuk setiap golongan daya, dan semua angka bisa diubah saat PLN mengumumkan tarif baru.",
+    howTo: [
+      "Pilih daya listrik Anda. Tarifnya terisi sendiri.",
+      "Periksa pajak listrik daerah: yang terisi tarif Jakarta, daerah lain berbeda.",
+      "Isi nominal token atau jumlah kWh, dan biaya admin.",
+      "Buka pemakaian peralatan untuk mengisi watt dan jam, lalu lihat biaya sebulan.",
+    ],
+    faqs: [
+      { q: "Token Rp100.000 dapat berapa kWh?", a: "Untuk daya 1.300 VA dengan tarif Rp1.444,70 dan pajak Jakarta 2,4%, sekitar 67,6 kWh. Untuk 900 VA nonsubsidi sekitar 72,2 kWh. Daerah dengan pajak lebih tinggi mendapat lebih sedikit." },
+      { q: "Apa itu PPJ atau PBJT?", a: "Pajak daerah atas listrik yang masuk ke kota atau kabupaten Anda. Tarifnya ditetapkan tiap daerah, paling tinggi 10%, dan tercetak di struk token." },
+      { q: "Siapa yang kena PPN listrik?", a: "Hanya rumah dengan daya di atas 6.600 VA. Listrik rumah tangga lainnya dibebaskan menurut PP 49/2022." },
+      { q: "Bagaimana menghitung biaya satu peralatan?", a: "Kalikan watt dengan jam lalu bagi 1.000 untuk mendapat kWh, kemudian kalikan tarif. Lampu 100 watt yang menyala 10 jam memakai 1 kWh." },
+      { q: "Apakah ini terhubung ke PLN?", a: "Tidak. Ini perkiraan dengan tarif yang diumumkan. Halaman ini tidak bisa melihat meteran, tunggakan, atau angsuran yang dipotong dari token." },
     ],
   },
   'salary-calculator': {
