@@ -1818,6 +1818,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my data uploaded?", a: "No. The calculation runs in your browser and nothing is sent to a server." },
     ],
   },
+  'pajak-kendaraan-calculator': {
+    title: "Indonesian Vehicle Tax Calculator — Motorcycle & Car Late Fines",
+    description: "Estimate PKB, opsen, SWDKLLJ and the late fine for a motorcycle or car in Indonesia, also for several unpaid years. Choose or edit the fine rule of your province.",
+    intro: "This calculator adds up what a late motorcycle or car tax costs in Indonesia. Enter the PKB and opsen from your STNK, or work them out from the vehicle value and your province’s rate, then fill in the due date and the day you want to pay. Every unpaid year gets its own line with the tax, the SWDKLLJ insurance contribution and both fines. Because provinces and published examples use different fine rules, you can pick 1%, 2% or 25%, or type your own.",
+    howTo: [
+      "Enter the PKB and opsen from your STNK, or choose to work them out from the vehicle value.",
+      "Choose the kind of vehicle for the SWDKLLJ amount.",
+      "Fill in the first due date you missed and the payment date.",
+      "Check the fine rule for your province and read the total per year.",
+    ],
+    faqs: [
+      { q: "How big is the fine for late vehicle tax?", a: "The national rule in PP 35/2023 is 1% a month of the unpaid tax, at most 24 months. Many Samsat pages and news examples still use 2% a month or 25% a year. Choose the one your province uses." },
+      { q: "What is the SWDKLLJ fine?", a: "25% when you are up to 90 days late, 50% up to 180 days, 75% up to 270 days and 100% after that, at most Rp100,000. For a motorcycle of 50 to 250 cc the contribution is Rp32,000 plus Rp3,000 for the card." },
+      { q: "What is opsen PKB?", a: "An extra levy for the city or regency, 66% of the PKB, collected since January 2025. Jakarta does not charge it." },
+      { q: "Can I look up my number plate here?", a: "No. This page only calculates with the numbers you type. Use your province’s official Samsat or tax app for the real amount." },
+      { q: "Does an amnesty remove the fine?", a: "A pemutihan programme often removes the fine on the PKB for a limited time. Check your province’s announcement, then set the fine rule to 0% here." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6373,6 +6391,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa itu biaya jabatan?", a: "Pengurang standar sebesar 5% dari penghasilan bruto, paling banyak Rp500.000 per bulan kerja atau Rp6 juta setahun." },
       { q: "Siapa yang boleh memakai PPh final 0,5%?", a: "Orang pribadi, perseroan perorangan, dan koperasi dengan omzet sampai Rp4,8 miliar setahun. PP 20/2026 menghapus batas waktu untuk orang pribadi dan mengecualikan pekerjaan bebas seperti dokter, konsultan, dan pembuat konten." },
       { q: "Apakah data saya diunggah?", a: "Tidak. Perhitungan berjalan di browser Anda dan tidak ada yang dikirim ke server." },
+    ],
+  },
+  'pajak-kendaraan-calculator': {
+    title: "Kalkulator Pajak Kendaraan — Hitung Denda Pajak Motor & Mobil",
+    description: "Hitung pajak motor dan mobil: PKB, opsen, SWDKLLJ, dan denda telat bayar, termasuk tunggakan beberapa tahun. Aturan denda provinsi bisa dipilih atau diubah.",
+    intro: "Kalkulator ini menjumlahkan biaya pajak motor atau mobil yang telat dibayar. Isi PKB dan opsen dari STNK, atau hitung dari nilai kendaraan dan tarif provinsi, lalu isi tanggal jatuh tempo dan tanggal bayar. Setiap tahun tunggakan punya baris sendiri berisi pajak, SWDKLLJ, dan kedua dendanya. Karena provinsi dan contoh yang beredar memakai aturan denda berbeda, Anda bisa memilih 1%, 2%, 25%, atau mengisi aturan sendiri.",
+    howTo: [
+      "Isi PKB dan opsen dari STNK, atau pilih hitung dari nilai kendaraan.",
+      "Pilih jenis kendaraan untuk besaran SWDKLLJ.",
+      "Isi jatuh tempo pertama yang terlewat dan tanggal bayar.",
+      "Periksa aturan denda provinsi Anda, lalu lihat total per tahun.",
+    ],
+    faqs: [
+      { q: "Berapa denda telat bayar pajak kendaraan?", a: "Aturan nasional di PP 35/2023 adalah 1% per bulan dari pajak yang belum dibayar, paling lama 24 bulan. Banyak halaman Samsat dan contoh di berita masih memakai 2% per bulan atau 25% per tahun. Pilih yang dipakai provinsi Anda." },
+      { q: "Berapa denda SWDKLLJ?", a: "25% jika telat sampai 90 hari, 50% sampai 180 hari, 75% sampai 270 hari, dan 100% setelah itu, paling banyak Rp100.000. Untuk motor 50–250 cc SWDKLLJ-nya Rp32.000 ditambah Rp3.000 untuk kartu." },
+      { q: "Apa itu opsen PKB?", a: "Pungutan tambahan untuk kota atau kabupaten sebesar 66% dari PKB, berlaku sejak Januari 2025. Jakarta tidak memungutnya." },
+      { q: "Bisa cek pelat nomor di sini?", a: "Tidak. Halaman ini hanya menghitung dari angka yang Anda isi. Untuk angka sebenarnya pakai aplikasi resmi Samsat atau pajak provinsi Anda." },
+      { q: "Apakah pemutihan menghapus denda?", a: "Program pemutihan sering menghapus denda PKB untuk waktu terbatas. Cek pengumuman provinsi Anda, lalu ubah aturan denda di sini menjadi 0%." },
     ],
   },
   'salary-calculator': {

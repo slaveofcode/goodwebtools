@@ -126,6 +126,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "pesangon-calculator": { name: "Kalkulator Pesangon PHK", summary: "Hitung pesangon, UPMK, hak cuti, dan kompensasi PKWT sesuai UU 27/2026, lengkap dengan pasalnya" },
   "lembur-calculator": { name: "Kalkulator Upah Lembur", summary: "Hitung upah lembur per hari atau sebulan: 1/173, hari kerja, hari istirahat, dan libur resmi" },
   "spt-tahunan-calculator": { name: "Kalkulator SPT Tahunan & PPh Final UMKM", summary: "Cek SPT Tahunan kurang bayar, nihil, atau lebih bayar, plus PPh final UMKM 0,5%" },
+  "pajak-kendaraan-calculator": { name: "Kalkulator Pajak Kendaraan & Denda", summary: "Hitung PKB, opsen, SWDKLLJ, dan denda telat bayar, termasuk tunggakan beberapa tahun" },
   "salary-calculator": { name: "Kalkulator Gaji Bersih (PPh 21 & BPJS)", summary: "Hitung gaji bersih setelah potongan BPJS dan PPh 21 (TER bulanan dan penghitungan Desember)" },
   "currency-converter": { name: "Konversi Mata Uang (Kurs Rupiah)", summary: "Konversi rupiah ke mata uang lain dan sebaliknya dengan kurs referensi harian ECB" },
   "discount-calculator": { name: "Kalkulator Diskon", summary: "Harga setelah diskon: diskon bertingkat, beli X gratis Y, voucher, dan PPN" },

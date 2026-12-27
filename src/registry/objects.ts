@@ -502,6 +502,9 @@ export const tasks: ObjectDef[] = [
         a('lembur-calculator', "Overtime pay", "Upah lembur", false),
         a('spt-tahunan-calculator', "Annual tax return (SPT) & 0.5% UMKM", "SPT Tahunan & pajak UMKM 0,5%", false),
       ]),
+      g('home', "Home & vehicle costs", "Biaya rumah & kendaraan", [
+        a('pajak-kendaraan-calculator', "Vehicle tax & late fine", "Pajak kendaraan & denda", false),
+      ]),
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
         a('hpp-calculator', 'Production cost (HPP) & selling price', 'HPP & harga jual', false),
