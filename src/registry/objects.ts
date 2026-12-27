@@ -194,7 +194,7 @@ export const objects: ObjectDef[] = [
         a('video-rotate', 'Rotate', 'Putar'),
         a('video-merge', 'Join videos', 'Gabung video'),
         a('photo-slideshow', 'Make a video from photos', 'Buat video dari foto', false),
-        a('video-audio-replace', 'Replace the sound', 'Ganti suara'),
+        a('video-audio-replace', 'Remove or replace the sound', 'Hapus atau ganti suara'),
         a('video-subtitle', 'Add subtitles', 'Tambah subtitle'),
         a('video-text', 'Add text or a logo', 'Tambah teks atau logo'),
       ]),

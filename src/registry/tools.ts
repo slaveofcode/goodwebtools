@@ -2666,7 +2666,7 @@ export const tools: ToolDef[] = [
     name: "Remove or Replace Audio",
     category: 'Media',
     route: '/tools/video-audio-replace',
-    keywords: ["remove audio from video", "mute video", "replace audio", "add music to video", "change video sound", "silent video", "swap audio", "background music", "dub"],
+    keywords: ["remove audio from video", "mute video", "replace audio", "add music to video", "change video sound", "silent video", "swap audio", "background music", "dub", "remove sound from video", "mute video online", "strip audio", "delete audio from video", "video without sound", "hapus suara video", "hilangkan suara video", "video tanpa suara", "bisukan video", "ganti suara video", "tambah musik ke video"],
     icon: AudioLines,
     summary: "Mute a video or replace its audio with another file",
     load: () => import('@/islands/media/AudioReplace'),
