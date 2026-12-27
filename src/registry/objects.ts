@@ -199,10 +199,15 @@ export const objects: ObjectDef[] = [
       g('edit', 'Cut & edit', 'Potong & edit', [
         a('media-trim', 'Trim', 'Potong durasi'),
         a('video-crop', 'Crop', 'Crop'),
+        a('video-speed', 'Speed up / slow down', 'Percepat / perlambat'),
+        a('video-reverse', 'Reverse / boomerang', 'Balik / boomerang'),
         a('video-rotate', 'Rotate', 'Putar'),
         a('video-merge', 'Join videos', 'Gabung video'),
         a('photo-slideshow', 'Make a video from photos', 'Buat video dari foto', false),
-        a('video-audio-replace', 'Replace the sound', 'Ganti suara'),
+        a('video-audio-replace', 'Remove or replace the sound', 'Hapus atau ganti suara'),
+        a('audio-volume', 'Make the sound louder', 'Keraskan suaranya', false),
+        a('video-subtitle', 'Add subtitles', 'Tambah subtitle'),
+        a('video-text', 'Add text or a logo', 'Tambah teks atau logo'),
       ]),
       g('extract', 'Get audio or frames', 'Ambil audio atau frame', [
         a('video-to-audio', 'Extract the audio', 'Ambil audionya'),
@@ -230,6 +235,8 @@ export const objects: ObjectDef[] = [
         a('audio-convert', 'Change format (MP3, WAV…)', 'Ubah format (MP3, WAV…)'),
         a('media-trim', 'Trim', 'Potong durasi'),
         a('audio-merge', 'Join several files into one', 'Gabung beberapa berkas jadi satu'),
+        a('audio-volume', 'Make it louder / normalize', 'Perbesar volume / normalisasi'),
+        a('audio-speed-pitch', 'Change speed or pitch', 'Ubah kecepatan atau nada'),
         a('media-info', 'See its details', 'Lihat detailnya'),
       ]),
       g('speech', 'Record & transcribe', 'Rekam & transkripsi', [
@@ -240,7 +247,9 @@ export const objects: ObjectDef[] = [
       ]),
       g('listen', 'Listen & tune', 'Dengar & setel', [
         a('music-player', 'Play music', 'Putar musik'),
+        a('bpm-finder', 'Find the BPM of a song', 'Cari BPM lagu'),
         a('tuner', 'Tune an instrument', 'Setel instrumen', false),
+        a('online-piano', 'Play the piano', 'Main piano', false),
       ]),
     ],
   },

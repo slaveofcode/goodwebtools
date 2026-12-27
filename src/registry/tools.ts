@@ -1,4 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
+import { FastForward, Rewind, AudioWaveform, Drum, Piano } from 'lucide-react';
 import { FlipHorizontal, CircleDashed, Spline, FileSymlink, BookDown } from 'lucide-react';
 import { Slice, BarChart3, Divide, Brackets, Variable, LineChart, Cuboid, Sprout } from 'lucide-react';
 import { Baby, CalendarHeart, PersonStanding, GlassWater, BedDouble, Medal, Dumbbell } from 'lucide-react';
@@ -3043,7 +3044,7 @@ export const tools: ToolDef[] = [
     name: "Remove or Replace Audio",
     category: 'Media',
     route: '/tools/video-audio-replace',
-    keywords: ["remove audio from video", "mute video", "replace audio", "add music to video", "change video sound", "silent video", "swap audio", "background music", "dub"],
+    keywords: ["remove audio from video", "mute video", "replace audio", "add music to video", "change video sound", "silent video", "swap audio", "background music", "dub", "remove sound from video", "mute video online", "strip audio", "delete audio from video", "video without sound", "hapus suara video", "hilangkan suara video", "video tanpa suara", "bisukan video", "ganti suara video", "tambah musik ke video"],
     icon: AudioLines,
     summary: "Mute a video or replace its audio with another file",
     load: () => import('@/islands/media/AudioReplace'),
@@ -3102,6 +3103,94 @@ export const tools: ToolDef[] = [
     icon: Crop,
     summary: "Crop a video to any area, or to 9:16, 1:1 or 4:5 for social media",
     load: () => import('@/islands/media/VideoCrop'),
+    status: 'beta'
+  },
+  {
+    id: 'video-speed',
+    name: "Change Video Speed",
+    category: 'Media',
+    route: '/tools/video-speed',
+    keywords: ["change video speed", "speed up video", "slow down video", "slow motion", "slow mo", "fast forward video", "video speed changer", "timelapse", "2x video", "percepat video", "perlambat video", "ubah kecepatan video", "video slow motion", "video lambat", "video cepat"],
+    icon: FastForward,
+    summary: "Speed up or slow down a video from 0.25× to 4× and keep the sound natural",
+    load: () => import('@/islands/media/VideoSpeed'),
+    status: 'beta'
+  },
+  {
+    id: 'video-subtitle',
+    name: "Add Subtitles to Video",
+    category: 'Media',
+    route: '/tools/video-subtitle',
+    keywords: ["add subtitles to video", "burn subtitles", "hardcode subtitles", "hardsub", "srt to video", "vtt to video", "embed subtitles", "captions on video", "subtitle video", "add captions", "tambah subtitle ke video", "subtitle permanen", "gabung srt ke video", "teks video", "hardsub online"],
+    icon: Subtitles,
+    summary: "Burn SRT, VTT or typed subtitles into a video with your own size, colour and position",
+    load: () => import('@/islands/media/VideoSubtitle'),
+    status: 'beta'
+  },
+  {
+    id: 'video-text',
+    name: "Add Text or Logo to Video",
+    category: 'Media',
+    route: '/tools/video-text',
+    keywords: ["add text to video", "watermark video", "add logo to video", "video watermark", "put text on video", "title on video", "image on video", "overlay", "brand video", "tambah teks ke video", "tambah logo ke video", "watermark video", "tulisan di video", "teks di video", "kasih watermark video"],
+    icon: Stamp,
+    summary: "Put a title, watermark or logo on a video, with position, opacity and time range",
+    load: () => import('@/islands/media/VideoText'),
+    status: 'beta'
+  },
+  {
+    id: 'video-reverse',
+    name: "Reverse & Loop Video (Boomerang)",
+    category: 'Media',
+    route: '/tools/video-reverse',
+    keywords: ["reverse video", "play video backwards", "boomerang", "boomerang video", "loop video", "repeat video", "video loop maker", "backwards video", "rewind video", "balik video", "video mundur", "putar mundur video", "video boomerang", "ulang video", "reverse video online"],
+    icon: Rewind,
+    summary: "Play a clip backwards, back and forth like a Boomerang, or on repeat",
+    load: () => import('@/islands/media/VideoReverse'),
+    status: 'beta'
+  },
+  {
+    id: 'audio-volume',
+    name: "Volume Booster & Normalizer",
+    category: 'Media',
+    route: '/tools/audio-volume',
+    keywords: ["volume booster", "increase volume", "make audio louder", "mp3 louder", "mp3 volume increaser", "normalize audio", "audio normalizer", "loudness", "lufs", "gain", "boost video volume", "perbesar volume", "keraskan suara", "perbesar volume mp3", "keraskan audio video", "normalisasi audio", "suara terlalu pelan"],
+    icon: Volume2,
+    summary: "Make audio or a video's sound louder without crackling, or normalize it to a standard loudness",
+    load: () => import('@/islands/media/AudioVolume'),
+    status: 'beta'
+  },
+  {
+    id: 'audio-speed-pitch',
+    name: "Change Audio Speed & Pitch",
+    category: 'Media',
+    route: '/tools/audio-speed-pitch',
+    keywords: ["change audio speed", "pitch shifter", "change pitch", "transpose song", "slow down music", "speed up audio", "key changer", "semitones", "tempo changer", "karaoke key", "nightcore", "ubah nada lagu", "ubah kecepatan audio", "turunkan nada", "naikkan nada", "perlambat lagu", "ganti nada dasar"],
+    icon: AudioWaveform,
+    summary: "Change the speed and the pitch of a song separately, hear it live and save MP3, M4A or WAV",
+    load: () => import('@/islands/media/AudioSpeedPitch'),
+    status: 'beta'
+  },
+  {
+    id: 'bpm-finder',
+    name: "BPM Finder & Tap Tempo",
+    category: 'Media',
+    route: '/tools/bpm-finder',
+    keywords: ["bpm finder", "bpm counter", "tap tempo", "tap bpm", "song tempo", "beats per minute", "bpm detector", "find bpm of song", "dj", "cari bpm", "bpm lagu", "hitung bpm", "deteksi bpm", "tempo lagu", "ketukan per menit"],
+    icon: Drum,
+    summary: "Find the tempo of a song from its file, or tap along to get the BPM",
+    load: () => import('@/islands/media/BpmFinder'),
+    status: 'beta'
+  },
+  {
+    id: 'online-piano',
+    name: "Online Piano",
+    category: 'Media',
+    route: '/tools/online-piano',
+    keywords: ["online piano", "virtual piano", "piano keyboard", "play piano", "piano", "keyboard", "musical keyboard", "organ", "learn notes", "do re mi", "record piano", "piano online", "main piano", "piano virtual", "tuts piano", "keyboard musik", "belajar not"],
+    icon: Piano,
+    summary: "Play piano with touch, mouse or your computer keyboard, then record, replay and save it",
+    load: () => import('@/islands/media/OnlinePiano'),
     status: 'beta'
   },
   {
