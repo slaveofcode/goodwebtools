@@ -4221,6 +4221,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is the sound kept?", a: "Yes. The audio is kept as it is whenever possible." },
     ],
   },
+  'video-speed': {
+    title: "Change Video Speed Online — Speed Up or Slow Down (0.25× to 4×)",
+    description: "Speed up a video to 4× or slow it down to 0.25× slow motion, free and in your browser. Keep the voice pitch or mute the sound. No upload, no watermark.",
+    intro: "Change Video Speed makes a clip play faster or slower and saves it as a new MP4. Pick 0.25×, 0.5×, 1.5×, 2×, 4× or anything in between, and preview it right in the player. By default the sound is stretched so people still sound like themselves instead of chipmunks; you can let the pitch follow the speed, or take the sound out. Fast versions are kept at 60 frames per second so the file doesn't grow for nothing.",
+    howTo: [
+      "Drop a video onto the box, or click to choose one.",
+      "Pick a speed or move the slider, and press play to preview it.",
+      "Choose whether to keep the pitch of the sound or remove the sound.",
+      "Press Change speed, then Download the MP4.",
+    ],
+    faqs: [
+      { q: "Is my video uploaded?", a: "No. The video is processed in your browser and never leaves your device." },
+      { q: "How do I keep voices from sounding like chipmunks?", a: "Leave “Keep the pitch of the sound” on. The sound is stretched in time while its pitch stays the same." },
+      { q: "Will slow motion look smooth?", a: "It shows the frames your camera recorded for longer; no new frames are invented. A clip filmed at 60 or 120 fps looks smooth at 0.5× or 0.25×, a 24–30 fps clip looks choppier." },
+      { q: "Does the file get smaller when I speed it up?", a: "Usually, because the video is shorter. The picture is encoded again at high quality at its original size." },
+      { q: "How long will the new video be?", a: "The old length divided by the speed: a 60-second clip takes 30 seconds at 2× and 2 minutes at 0.5×. The page shows it before you start." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8723,6 +8741,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana membuat video landscape jadi vertikal untuk TikTok atau Reels?", a: "Pilih 9:16, geser kotak ke objek utama, lalu potong. Hasilnya MP4 vertikal yang siap diunggah." },
       { q: "Apakah kualitasnya turun?", a: "Gambar hasil potongan di-encode ulang dengan kualitas tinggi dan tetap memakai resolusi asli area yang Anda pilih." },
       { q: "Apakah suaranya tetap ada?", a: "Ya. Audio dipertahankan apa adanya bila memungkinkan." },
+    ],
+  },
+  'video-speed': {
+    title: "Ubah Kecepatan Video Online — Percepat atau Slow Motion (0,25×–4×)",
+    description: "Percepat video sampai 4× atau perlambat jadi slow motion 0,25×, gratis di browser. Nada suara bisa dipertahankan atau suaranya dihapus. Tanpa unggah, tanpa watermark.",
+    intro: "Ubah Kecepatan Video membuat klip diputar lebih cepat atau lebih lambat, lalu menyimpannya sebagai MP4 baru. Pilih 0,25×, 0,5×, 1,5×, 2×, 4×, atau angka di antaranya, dan lihat pratinjaunya langsung di pemutar. Secara bawaan suara diregangkan sehingga orang tetap terdengar seperti dirinya, bukan seperti tupai; nada juga bisa dibiarkan mengikuti kecepatan, atau suaranya dihapus. Versi cepat dijaga di 60 frame per detik agar ukuran file tidak membengkak percuma.",
+    howTo: [
+      "Letakkan video di kotak, atau klik untuk memilihnya.",
+      "Pilih kecepatan atau geser slider, lalu tekan putar untuk melihat pratinjaunya.",
+      "Tentukan apakah nada suara dipertahankan atau suaranya dihapus.",
+      "Tekan Ubah kecepatan, lalu Unduh MP4-nya.",
+    ],
+    faqs: [
+      { q: "Apakah video saya diunggah?", a: "Tidak. Video diproses di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Bagaimana agar suara tidak seperti tupai saat dipercepat?", a: "Biarkan “Pertahankan nada suara” aktif. Durasi suara diubah, tetapi nadanya tetap sama." },
+      { q: "Apakah slow motion-nya akan mulus?", a: "Frame yang direkam kamera ditampilkan lebih lama; tidak ada frame baru yang dibuat. Klip 60 atau 120 fps terlihat mulus di 0,5× atau 0,25×, sedangkan klip 24–30 fps akan lebih patah-patah." },
+      { q: "Apakah file jadi lebih kecil bila dipercepat?", a: "Biasanya iya, karena videonya lebih pendek. Gambar di-encode ulang dengan kualitas tinggi pada ukuran aslinya." },
+      { q: "Berapa durasi video barunya?", a: "Durasi lama dibagi kecepatan: klip 60 detik menjadi 30 detik di 2× dan 2 menit di 0,5×. Angkanya ditampilkan sebelum Anda mulai." },
     ],
   },
   'video-compress': {
