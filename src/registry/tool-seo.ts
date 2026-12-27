@@ -1997,6 +1997,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it work for babies and toddlers?", a: "Not by cycles, because theirs are shorter and they nap. For children under 6 the calculator shows the recommended total hours in a day instead." },
     ],
   },
+  'pace-calculator': {
+    title: "Running Pace Calculator — Splits, Finish Time & Predictor",
+    description: "Work out running pace, finish time or distance in km or miles. Get splits, treadmill speed and predicted 5K, 10K, half marathon and marathon times.",
+    intro: "This running pace calculator solves for whichever number you are missing: finish time, pace or distance. Pick a race from 1 mile to 50K or type your own distance. You get a split table for even or negative splits, the matching treadmill speed in km/h and mph, and predicted times for the other race distances.",
+    howTo: [
+      "Choose what you want to find: finish time, pace or distance.",
+      "Pick kilometres or miles, then fill in the other two values.",
+      "Read your result with the pace per km and per mile and the treadmill speed.",
+      "Set how often you want a split, and check the predicted times for other races.",
+    ],
+    faqs: [
+      { q: "What pace do I need for a 4-hour marathon?", a: "You need 5:41 per kilometre, or 9:09 per mile, all the way. Aim a few seconds faster, because most runners cover slightly more than the official distance." },
+      { q: "How do I turn pace into treadmill speed?", a: "Divide 60 by your pace in minutes per kilometre. A 6:00 pace is 10 km/h and a 5:00 pace is 12 km/h. The treadmill chart on this page lists the common speeds." },
+      { q: "How are race times predicted?", a: "With Riegel’s formula: your time multiplied by the ratio of the distances to the power 1.06. A 20:00 5K predicts a 10K of about 41:42." },
+      { q: "Why is my marathon slower than the prediction?", a: "A study of recreational runners found the formula fits well up to the half marathon, but gave marathon times at least 10 minutes too fast for half of them. Add a margin unless you train with high mileage." },
+      { q: "What is a negative split?", a: "Running the second half faster than the first. Choose “Finish faster” and the split table slows the first half slightly while keeping the same finish time." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6589,6 +6607,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Berapa jam tidur yang dibutuhkan?", a: "Orang dewasa perlu minimal 7 jam, umumnya 7 sampai 9 jam. Remaja perlu 8 sampai 10 jam, anak usia 6 sampai 12 tahun perlu 9 sampai 12 jam, dan usia di atas 65 tahun cukup 7 sampai 8 jam." },
       { q: "Lebih baik tidur singkat asal siklusnya selesai?", a: "Tidak. Total tidur yang cukup lebih penting. Jika harus memilih antara enam jam yang pas siklus dan tujuh jam yang tidak pas, pilih tujuh jam." },
       { q: "Apakah bisa untuk bayi dan balita?", a: "Tidak dengan hitungan siklus, karena siklus mereka lebih pendek dan mereka masih tidur siang. Untuk anak di bawah 6 tahun, kalkulator menampilkan total jam tidur yang dianjurkan dalam sehari." },
+    ],
+  },
+  'pace-calculator': {
+    title: "Kalkulator Pace Lari — Split, Waktu Finis & Prediksi",
+    description: "Hitung pace lari, waktu finis, atau jarak dalam km atau mil. Lengkap dengan split, kecepatan treadmill, dan prediksi waktu 5K, 10K, half marathon, marathon.",
+    intro: "Kalkulator pace lari ini mencari angka yang belum Anda ketahui: waktu finis, pace, atau jarak. Pilih lomba dari 1 mil sampai 50K atau ketik jarak sendiri. Anda mendapat tabel split untuk pace rata atau makin cepat, kecepatan treadmill dalam km/jam dan mph, serta prediksi waktu untuk jarak lomba lain.",
+    howTo: [
+      "Pilih yang ingin dicari: waktu finis, pace, atau jarak.",
+      "Pilih kilometer atau mil, lalu isi dua angka lainnya.",
+      "Baca hasilnya beserta pace per km, per mil, dan kecepatan treadmill.",
+      "Atur jarak antar split, lalu lihat prediksi waktu untuk lomba lain.",
+    ],
+    faqs: [
+      { q: "Apa itu pace lari?", a: "Pace adalah waktu yang Anda perlukan untuk menempuh satu kilometer. Pace 6:00 berarti satu kilometer ditempuh dalam 6 menit, setara dengan kecepatan 10 km/jam." },
+      { q: "Berapa pace untuk marathon 4 jam?", a: "Anda perlu pace 5:41 per km dari awal sampai akhir. Bidik beberapa detik lebih cepat karena jarak yang benar-benar Anda lari biasanya sedikit lebih panjang." },
+      { q: "Bagaimana mengubah pace menjadi kecepatan treadmill?", a: "Bagi 60 dengan pace dalam menit per km. Pace 6:00 sama dengan 10 km/jam dan pace 5:00 sama dengan 12 km/jam. Tabel treadmill di halaman ini memuat kecepatan yang umum." },
+      { q: "Bagaimana cara memprediksi waktu lomba?", a: "Dengan rumus Riegel: waktu Anda dikali perbandingan jarak pangkat 1,06. Lari 5K dalam 20:00 memprediksi 10K sekitar 41:42." },
+      { q: "Mengapa waktu marathon saya lebih lambat dari prediksi?", a: "Penelitian pada pelari rekreasi menunjukkan rumus ini cocok sampai half marathon, tetapi prediksi marathon terlalu cepat minimal 10 menit untuk separuh pelari. Beri tambahan waktu kecuali jarak latihan mingguan Anda tinggi." },
     ],
   },
   'gpa-calculator': {
