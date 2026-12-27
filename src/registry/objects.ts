@@ -416,6 +416,7 @@ export const objects: ObjectDef[] = [
         a('username-generator', "Username or random name", "Username atau nama acak", false),
         a('meta-tag-generator', "Meta tags, robots.txt & sitemap", "Meta tag, robots.txt & sitemap", false),
         a('utm-builder', "UTM campaign links", "Link kampanye UTM", false),
+        a('fake-data-generator', "Fake test data (CSV, JSON, SQL)", "Data dummy (CSV, JSON, SQL)", false),
       ]),
       g('system', 'Network & system', 'Jaringan & sistem', [
         a('api-client', 'Send API requests', 'Kirim request API'),

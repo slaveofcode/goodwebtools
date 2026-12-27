@@ -1298,6 +1298,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my JSON uploaded?", a: "No. The code is generated in your browser, so you can use real API responses." },
     ],
   },
+  'fake-data-generator': {
+    title: "Fake Data Generator — CSV, JSON & SQL Test Data",
+    description: "Generate up to 10,000 rows of fake names, addresses, orders and numbers, Indonesian or English, as CSV, JSON or SQL. Repeatable with a seed. Free, no sign-up.",
+    intro: "Fill a table, a demo or a test database without touching real customer data. Choose your columns from thirty kinds of content, take Indonesian or English names and places, and download up to 10,000 rows as CSV, JSON or SQL inserts. Values in one row belong together, so the email matches the name and the postcode matches the city, and a seed gives you the same data again next time.",
+    howTo: [
+      "Pick Indonesian or English and start from users, orders or employees.",
+      "Add, rename or remove columns, and set ranges or your own list of values.",
+      "Set the number of rows. Keep the seed if you want the same data later.",
+      "Choose CSV, JSON or SQL, then copy or download.",
+    ],
+    faqs: [
+      { q: "Can the data belong to a real person?", a: "Names are combined at random, so a match is a coincidence. Emails use example.com, which is reserved for examples, phone numbers cannot be dialled, and IP addresses come from ranges set aside for documentation." },
+      { q: "Are the NIK and card numbers valid?", a: "No, on purpose. The NIK starts with a province code that does not exist and the card number has a wrong check digit, so any validation rejects them. They only fill space in a table or design." },
+      { q: "What is the seed for?", a: "It makes the random data repeatable. With the same seed and columns you get the same rows, which keeps automated tests stable. Dates also depend on the current day unless you set a year range." },
+      { q: "Which databases does the SQL work with?", a: "PostgreSQL, SQLite and MySQL or MariaDB. Pick your database so names and backslashes are written the right way. Long lists are split into inserts of 500 rows." },
+      { q: "Is anything sent to a server?", a: "No. The rows are made in your browser and your column setup is remembered on your device only." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5943,6 +5961,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Pakai dataclass atau Pydantic di Python?", a: "Dataclass hanya menggambarkan datanya. Pydantic juga memeriksanya dan mengubah dictionary bersarang menjadi objek, yang biasanya Anda butuhkan untuk respons API." },
       { q: "Mengapa harga saya menjadi bilangan bulat?", a: "Contohnya tertulis 100, bukan 100.0. Masukkan nilai dengan titik desimal di contoh, maka tipenya menjadi bilangan desimal." },
       { q: "Apakah JSON saya diunggah?", a: "Tidak. Kodenya dibuat di browser Anda, jadi Anda bisa memakai respons API sungguhan." },
+    ],
+  },
+  'fake-data-generator': {
+    title: "Pembuat Data Dummy — CSV, JSON & SQL (Nama Indonesia)",
+    description: "Buat sampai 10.000 baris data dummy: nama, alamat, pesanan, dan angka, versi Indonesia atau Inggris, sebagai CSV, JSON, atau SQL. Bisa diulang dengan seed.",
+    intro: "Isi tabel, demo, atau database percobaan tanpa menyentuh data pelanggan asli. Pilih kolom dari tiga puluh jenis isi, gunakan nama dan tempat Indonesia atau Inggris, lalu unduh sampai 10.000 baris sebagai CSV, JSON, atau perintah SQL. Nilai dalam satu baris saling cocok, jadi email sesuai dengan nama dan kode pos sesuai dengan kota, dan seed memberi Anda data yang sama lagi di lain waktu.",
+    howTo: [
+      "Pilih Indonesia atau Inggris, lalu mulai dari pengguna, pesanan, atau karyawan.",
+      "Tambah, ganti nama, atau hapus kolom, serta atur rentang atau daftar nilai sendiri.",
+      "Atur jumlah baris. Simpan seed jika ingin data yang sama nanti.",
+      "Pilih CSV, JSON, atau SQL, lalu salin atau unduh.",
+    ],
+    faqs: [
+      { q: "Mungkinkah datanya milik orang sungguhan?", a: "Nama digabungkan secara acak, jadi kesamaan hanyalah kebetulan. Email memakai example.com yang memang khusus untuk contoh, nomor telepon tidak bisa dihubungi, dan alamat IP berasal dari rentang khusus dokumentasi." },
+      { q: "Apakah NIK dan nomor kartunya valid?", a: "Tidak, dan itu disengaja. NIK diawali kode provinsi yang tidak ada dan nomor kartu memakai angka pemeriksa yang salah, sehingga ditolak oleh validasi apa pun. Gunanya hanya mengisi tabel atau desain." },
+      { q: "Apa gunanya seed?", a: "Seed membuat data acak bisa diulang. Dengan seed dan kolom yang sama Anda mendapat baris yang sama, sehingga pengujian otomatis tetap stabil. Tanggal juga bergantung pada hari ini kecuali Anda mengatur rentang tahunnya." },
+      { q: "SQL-nya cocok untuk database apa?", a: "PostgreSQL, SQLite, dan MySQL atau MariaDB. Pilih database Anda agar nama dan garis miring terbalik ditulis dengan benar. Daftar panjang dipecah menjadi insert per 500 baris." },
+      { q: "Apakah ada yang dikirim ke server?", a: "Tidak. Semua baris dibuat di browser Anda dan susunan kolom hanya diingat di perangkat Anda." },
     ],
   },
   'http-status': {
