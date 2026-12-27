@@ -5,6 +5,7 @@ import AstroPWA from '@vite-pwa/astro';
 import sitemap from '@astrojs/sitemap';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { loadLastmod } from './scripts/sitemap-lastmod.mjs';
 
 // --- Build SHA ----------------------------------------------------------------
 // Short commit SHA identifying the deployed build, surfaced in tool error
@@ -48,6 +49,8 @@ if (process.env.WORKERS_CI === '1') {
   // Non-production Workers (e.g. goodwebtools-staging) set PUBLIC_NOINDEX=1 as a
   // build var so preview deploys stay out of the index.
 }
+
+const lastmodOf = loadLastmod();
 
 export default defineConfig({
   output: 'static',
@@ -211,7 +214,9 @@ export default defineConfig({
       // Emit hreflang alternates linking each page to its /id/ counterpart.
       i18n: { defaultLocale: 'en', locales: { en: 'en', id: 'id' } },
       // Desktop-app screens (noindex) aren't web pages; keep them out of the sitemap.
-      filter: (page) => !/^\/(first-run|overlay|countdown|screen-selector)\/$/.test(new URL(page).pathname),
+      filter: (page) => !/^\/(first-run|overlay|countdown|screen-selector|settings)\/$/.test(new URL(page).pathname),
+      // When each tool or guide last really changed (never just the build time).
+      serialize: (item) => { const lastmod = lastmodOf(item.url); return lastmod ? { ...item, lastmod } : item; },
     }),
     AstroPWA({
       mode: 'production',
