@@ -92,6 +92,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "json-to-code": { name: "JSON ke TypeScript/Go/Python", summary: "Tipe dari contoh JSON: TypeScript, Go, Python, Rust, Kotlin, dan C#" },
   "fake-data-generator": { name: "Pembuat Data Dummy", summary: "Nama, alamat, pesanan, dan angka karangan sebagai CSV, JSON, atau SQL" },
   "html-viewer": { name: "HTML Viewer Online", summary: "Tulis HTML, CSS, dan JavaScript lalu lihat hasilnya langsung, lengkap dengan konsol" },
+  "chmod-calculator": { name: "Kalkulator Chmod", summary: "Izin berkas Linux dalam oktal, rwx, dan perintah, dengan penjelasan biasa" },
   "http-status": { name: "Kode Status HTTP", summary: "Cari kode status HTTP apa pun — angka, kelas, atau nama" },
   "mime-lookup": { name: "Pencarian Tipe MIME", summary: "Temukan tipe MIME untuk ekstensi berkas (dan sebaliknya)" },
   "lorem-ipsum": { name: "Generator Lorem Ipsum", summary: "Buat teks placeholder Lorem Ipsum per paragraf, kalimat, atau kata" },

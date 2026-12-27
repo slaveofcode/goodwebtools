@@ -431,6 +431,7 @@ export const objects: ObjectDef[] = [
         a('ssl-checker', 'Check an SSL certificate', 'Cek sertifikat SSL', false),
         a('browser-info', 'My browser info', 'Info browser saya', false),
         a('clipboard-inspector', 'Inspect the clipboard', 'Periksa clipboard', false),
+        a('chmod-calculator', "Linux file permissions (chmod)", "Izin berkas Linux (chmod)", false),
       ]),
     ],
   },

@@ -1334,6 +1334,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my code uploaded?", a: "No. It stays in your browser and is remembered on this device until you clear it." },
     ],
   },
+  'chmod-calculator': {
+    title: "Chmod Calculator — Linux File Permissions 755, 644",
+    description: "Turn chmod numbers into rwx and back: 755, 644, 600, setuid and sticky bits. Tick boxes, copy the command and read what each permission means in plain words.",
+    intro: "Tick who may read, write and run a file and get the chmod number, or paste any notation and see what it means. The calculator reads octal numbers, the rwx text from ls -l and changes such as g+w, explains each mode in plain words for files and folders, and warns about risky choices like 777. It also covers setuid, setgid, the sticky bit and umask.",
+    howTo: [
+      "Type a mode such as 755 or rwxr-xr-x, or tick the boxes.",
+      "Choose file or folder, because x means something different for a folder.",
+      "Read what the owner, group and others may do.",
+      "Enter the name and copy the finished command.",
+    ],
+    faqs: [
+      { q: "What does chmod 755 mean?", a: "The owner can read, write and execute (7), the group and everyone else can read and execute (5). It is the usual mode for folders and programs." },
+      { q: "What is the difference between 644 and 755?", a: "644 has no execute right. Use it for normal files such as text, images and web pages, and 755 for folders and scripts that must run." },
+      { q: "Why is chmod 777 a bad idea?", a: "It lets every user and every program on the machine change the file. If a website asks for 777, the real problem is usually the owner: give the folder to the user of the web server and use 755 or 775." },
+      { q: "What does x do on a folder?", a: "It allows you to enter the folder and open files inside it. Without x, a folder with r only shows a list of names." },
+      { q: "How do I change a folder and everything in it?", a: "Avoid chmod -R 755, because it makes every file executable. Use the two find commands shown for a folder: one for folders and one for files." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -6015,6 +6033,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa localStorage menghasilkan error?", a: "Sandbox tidak punya penyimpanan, jadi localStorage dan cookie menghasilkan error. Itulah konsekuensi agar kode terpisah dari bagian situs lainnya. Uji bagian itu di server Anda sendiri." },
       { q: "Bagaimana jika kode saya berulang tanpa akhir?", a: "Halaman bisa macet. Muat ulang saja: kode Anda masih ada, tidak ada yang berjalan sendiri, dan Anda bisa memperbaikinya sebelum menekan Jalankan." },
       { q: "Apakah kode saya diunggah?", a: "Tidak. Kode tetap di browser Anda dan diingat di perangkat ini sampai Anda mengosongkannya." },
+    ],
+  },
+  'chmod-calculator': {
+    title: "Kalkulator Chmod — Izin File Linux 755, 644, 777",
+    description: "Ubah angka chmod menjadi rwx dan sebaliknya: 755, 644, 600, setuid, dan sticky bit. Centang kotaknya, salin perintahnya, dan baca arti setiap izin.",
+    intro: "Centang siapa yang boleh membaca, menulis, dan menjalankan berkas untuk mendapat angka chmod, atau tempel notasi apa pun dan lihat artinya. Kalkulator ini membaca angka oktal, teks rwx dari ls -l, dan perubahan seperti g+w, menjelaskan setiap mode dengan bahasa biasa untuk berkas dan folder, serta memperingatkan pilihan berisiko seperti 777. Setuid, setgid, sticky bit, dan umask juga tersedia.",
+    howTo: [
+      "Ketik mode seperti 755 atau rwxr-xr-x, atau centang kotaknya.",
+      "Pilih berkas atau folder, karena arti x pada folder berbeda.",
+      "Baca apa yang boleh dilakukan pemilik, grup, dan pengguna lain.",
+      "Isi namanya lalu salin perintah yang sudah jadi.",
+    ],
+    faqs: [
+      { q: "Apa arti chmod 755?", a: "Pemilik bisa membaca, menulis, dan menjalankan (7), sedangkan grup dan pengguna lain bisa membaca dan menjalankan (5). Ini mode yang lazim untuk folder dan program." },
+      { q: "Apa bedanya 644 dan 755?", a: "644 tidak punya hak jalankan. Pakai untuk berkas biasa seperti teks, gambar, dan halaman web, sedangkan 755 untuk folder dan skrip yang harus dijalankan." },
+      { q: "Mengapa chmod 777 berbahaya?", a: "Setiap pengguna dan program di mesin itu bisa mengubah berkasnya. Jika sebuah situs web meminta 777, masalah sebenarnya biasanya pada pemiliknya: berikan folder ke pengguna server web dan pakai 755 atau 775." },
+      { q: "Apa fungsi x pada folder?", a: "Mengizinkan Anda masuk ke folder dan membuka berkas di dalamnya. Tanpa x, folder yang punya r hanya menampilkan daftar nama." },
+      { q: "Bagaimana mengubah folder beserta isinya?", a: "Hindari chmod -R 755 karena semua berkas menjadi bisa dijalankan. Pakai dua perintah find yang ditampilkan untuk folder: satu untuk folder dan satu untuk berkas." },
     ],
   },
   'http-status': {
