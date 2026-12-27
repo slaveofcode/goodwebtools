@@ -1,5 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
-import { RadioTower, FileDigit, Repeat, ShieldQuestion, AtSign, Megaphone, Route, FileJson2, DatabaseZap, FileLock2, Ratio, MousePointer2, Zap } from 'lucide-react';
+import { RadioTower, FileDigit, Repeat, ShieldQuestion, AtSign, Megaphone, Route, FileJson2, DatabaseZap, FileLock2, Ratio, MousePointer2, Zap, PencilRuler } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -519,6 +519,17 @@ export const tools: ToolDef[] = [
     icon: Zap,
     summary: "How fast you react to a colour or a sound, median of five rounds",
     load: () => import('@/islands/testers/ReactionTest'),
+    status: 'beta'
+  },
+  {
+    id: 'online-ruler',
+    name: "Online Ruler (cm & inch)",
+    category: 'Testers',
+    route: '/tools/online-ruler',
+    keywords: ["online ruler", "screen ruler", "ruler cm", "ruler inch", "actual size ruler", "protractor", "angle measure", "measure on screen", "mm ruler", "penggaris online", "penggaris", "mistar online", "penggaris cm", "busur derajat", "ukur sudut", "ukuran asli"],
+    icon: PencilRuler,
+    summary: "Real-size ruler and protractor on your screen, calibrated with a card or coin",
+    load: () => import('@/islands/testers/OnlineRuler'),
     status: 'beta'
   },
   {

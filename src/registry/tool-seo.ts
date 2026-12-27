@@ -758,6 +758,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Why does a very fast click count as too soon?", a: "Nobody can notice a signal and react within 100 ms, so such a click was a guess. Sprint races use the same limit for false starts." },
     ],
   },
+  'online-ruler': {
+    title: "Online Ruler in cm & inch — Real Size, Protractor",
+    description: "Measure small things on your screen with a ruler in cm, mm and inches. Calibrate once with a bank card or coin for the real size. Includes a protractor.",
+    intro: "No ruler nearby? Hold the object against your screen. Screens differ in size and a browser cannot know yours, so calibrate once with a bank card or a coin and the ruler shows real centimetres and inches from then on. The calibration is saved on your device and follows the browser zoom. A protractor for angles is included.",
+    howTo: [
+      "Choose a bank card or a coin and hold it flat against the screen.",
+      "Move the slider until the shape is just as large, then save.",
+      "Put your object at zero and drag the marker to its end.",
+      "Read the length in centimetres and inches, or switch to the protractor for angles.",
+    ],
+    faqs: [
+      { q: "Why does the ruler need calibration?", a: "A browser assumes 96 pixels per inch, but real screens range from about 90 to over 500. Without calibration a centimetre on the screen can be far too long or too short." },
+      { q: "Which card can I use?", a: "Any card in the standard size of 85.60 × 53.98 mm: bank cards, Indonesian ID cards (KTP), driving licences and most member cards." },
+      { q: "How exact is it?", a: "After careful calibration, expect an error of half a millimetre to one millimetre. Look straight at the screen, because the glass has some thickness. It is not meant for technical work." },
+      { q: "Do I have to calibrate again?", a: "Only for another device or monitor, or after changing the screen resolution. The zoom level of the browser is taken into account." },
+      { q: "Can I measure something longer than my screen?", a: "Turn the ruler to Down and scroll, or measure in parts. For long objects a tape measure is the better choice." },
+    ],
+  },
   'screen-test': {
     title: 'Free Dead Pixel Test — Fullscreen Screen Test Online',
     description: 'Test your screen for dead or stuck pixels, backlight bleed and uniformity. Cycle fullscreen solid colours in your browser. Nothing is uploaded.',
@@ -5511,6 +5529,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa memakai median, bukan rata-rata?", a: "Satu putaran yang terganggu, misalnya 600 ms, sangat menaikkan rata-rata. Median adalah nilai tengah dari lima waktu Anda dan hampir tidak berubah." },
       { q: "Apakah layar memengaruhi hasilnya?", a: "Ya. Layar 60 Hz menampilkan gambar baru setiap 17 ms, dan layar, mouse, serta browser menambah jeda lagi. Bandingkan hanya nilai dari perangkat yang sama." },
       { q: "Mengapa klik yang sangat cepat dianggap terlalu cepat?", a: "Tidak ada orang yang bisa menyadari tanda dan bereaksi dalam 100 ms, jadi klik seperti itu hanyalah tebakan. Lomba lari cepat memakai batas yang sama untuk start yang salah." },
+    ],
+  },
+  'online-ruler': {
+    title: "Penggaris Online cm & inci — Ukuran Asli + Busur",
+    description: "Ukur benda kecil di layar dengan penggaris cm, mm, dan inci. Kalibrasi sekali dengan kartu ATM, KTP, atau koin agar ukurannya asli. Ada busur derajat.",
+    intro: "Tidak ada penggaris? Tempelkan bendanya ke layar. Ukuran layar berbeda-beda dan browser tidak bisa mengetahuinya, jadi kalibrasi sekali dengan kartu ATM, KTP, atau koin, dan setelah itu penggaris menampilkan sentimeter dan inci yang sebenarnya. Kalibrasi disimpan di perangkat Anda dan mengikuti zoom browser. Tersedia juga busur derajat untuk mengukur sudut.",
+    howTo: [
+      "Pilih kartu atau koin, lalu tempelkan rata ke layar.",
+      "Geser slider sampai bentuknya sama besar, lalu simpan.",
+      "Letakkan benda di titik nol dan geser penanda ke ujungnya.",
+      "Baca panjangnya dalam sentimeter dan inci, atau pindah ke busur derajat untuk sudut.",
+    ],
+    faqs: [
+      { q: "Mengapa penggaris perlu dikalibrasi?", a: "Browser menganggap ada 96 piksel per inci, padahal layar asli berkisar dari sekitar 90 sampai lebih dari 500. Tanpa kalibrasi, satu sentimeter di layar bisa terlalu panjang atau terlalu pendek." },
+      { q: "Kartu apa yang bisa dipakai?", a: "Semua kartu berukuran standar 85,60 × 53,98 mm: kartu ATM, KTP elektronik, SIM, dan kebanyakan kartu anggota." },
+      { q: "Seberapa tepat hasilnya?", a: "Setelah kalibrasi yang teliti, selisihnya sekitar setengah sampai satu milimeter. Lihatlah layar tegak lurus karena kacanya punya ketebalan. Tool ini tidak ditujukan untuk pekerjaan teknik." },
+      { q: "Apakah harus kalibrasi lagi?", a: "Hanya untuk perangkat atau monitor lain, atau setelah mengubah resolusi layar. Tingkat zoom browser sudah diperhitungkan." },
+      { q: "Bisakah mengukur benda yang lebih panjang dari layar?", a: "Ubah arah penggaris menjadi Tegak lalu gulir, atau ukur per bagian. Untuk benda panjang, meteran lebih tepat." },
     ],
   },
   'screen-test': {
