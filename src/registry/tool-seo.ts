@@ -1871,6 +1871,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Why does it not fill in the fuel price?", a: "Prices change often and differ per region and brand. Rp10,000 is only an example, so type the price you see at the pump." },
     ],
   },
+  'split-bill': {
+    title: "Split Bill Calculator — Divide a Restaurant Bill by Item",
+    description: "Split a bill fairly: assign dishes to people, share some, add discount, service charge and tax, and see who pays whom. Exact totals, copy to WhatsApp, no app.",
+    intro: "This split bill calculator is for the moment the receipt lands on the table. List the people and the dishes, tick who shared what, and add the discount, service charge and restaurant tax. Everyone pays those extras in proportion to what they ordered, while delivery or parking is divided equally. The shares always add up to the bill, even when the cashier rounded it, and the page works out the fewest payments when one or more people paid.",
+    howTo: [
+      "Add everyone at the table by name.",
+      "Add each item with its price and tap the names of those who shared it.",
+      "Fill in the discount, service charge, tax and the total on the receipt.",
+      "Choose who paid, then copy the result for your group chat.",
+    ],
+    faqs: [
+      { q: "How are tax and service divided?", a: "In proportion to what each person ordered. Someone who ordered half of the food pays half of the tax and service." },
+      { q: "Why is one share a rupiah higher?", a: "Some amounts cannot be divided evenly. Rp100,000 for three people becomes Rp33,334, Rp33,333 and Rp33,333, so the total is still exact." },
+      { q: "What if the receipt shows a slightly different total?", a: "Type the total from the receipt. The rounding is spread over everyone so the shares match what was really paid." },
+      { q: "Can several people have paid?", a: "Yes. Choose that several people paid and fill in the amounts. The page then lists who pays whom, with few transfers." },
+      { q: "Is the bill saved online?", a: "No. It stays in your browser on this device. It is only shared when you copy the message and send it yourself." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6479,6 +6497,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana mengetahui konsumsi BBM yang sebenarnya?", a: "Isi tangki penuh, catat odometer, pakai seperti biasa, lalu isi penuh lagi. Bagi kilometer yang ditempuh dengan liter yang ditambahkan." },
       { q: "Apa hubungan km per liter dan liter per 100 km?", a: "Bagi 100 dengan salah satunya: 12,5 km per liter sama dengan 8 liter per 100 km." },
       { q: "Kenapa harga BBM tidak terisi otomatis?", a: "Harga sering berubah dan berbeda menurut daerah dan merek. Rp10.000 hanya contoh, jadi isi harga yang Anda lihat di SPBU." },
+    ],
+  },
+  'split-bill': {
+    title: "Split Bill Online — Kalkulator Patungan & Bagi Tagihan Makan",
+    description: "Bagi tagihan makan dengan adil: pilih siapa memesan apa, menu yang dibagi, diskon, service, dan pajak, lalu lihat siapa bayar ke siapa. Salin ke WhatsApp.",
+    intro: "Kalkulator split bill ini dipakai saat struk sampai di meja. Tulis nama orang dan pesanannya, pilih siapa berbagi menu apa, lalu isi diskon, biaya service, dan pajak restoran. Tambahan itu dibagi sebanding dengan pesanan masing-masing, sedangkan ongkir atau parkir dibagi rata. Jumlah semua bagian selalu sama dengan tagihan, termasuk saat kasir membulatkan, dan transfernya dibuat sesedikit mungkin jika satu atau beberapa orang yang membayar.",
+    howTo: [
+      "Tambahkan nama semua orang yang ikut.",
+      "Tambahkan setiap pesanan dengan harganya, lalu ketuk nama yang ikut berbagi.",
+      "Isi diskon, biaya service, pajak, dan total di struk.",
+      "Pilih siapa yang membayar, lalu salin hasilnya ke grup chat.",
+    ],
+    faqs: [
+      { q: "Bagaimana pajak dan service dibagi?", a: "Sebanding dengan pesanan masing-masing. Orang yang memesan setengah dari makanan membayar setengah pajak dan service." },
+      { q: "Kenapa ada bagian yang lebih satu rupiah?", a: "Sebagian angka tidak bisa dibagi rata. Rp100.000 untuk tiga orang menjadi Rp33.334, Rp33.333, dan Rp33.333, jadi totalnya tetap pas." },
+      { q: "Bagaimana kalau total di struk sedikit berbeda?", a: "Isi total yang tertulis di struk. Pembulatannya disebar ke semua orang sehingga jumlahnya sama dengan yang benar-benar dibayar." },
+      { q: "Bisa kalau yang membayar beberapa orang?", a: "Bisa. Pilih beberapa orang membayar dan isi jumlahnya. Halaman ini lalu menuliskan siapa bayar ke siapa dengan transfer sesedikit mungkin." },
+      { q: "Apakah tagihan disimpan online?", a: "Tidak. Data tetap di browser perangkat ini. Hasilnya baru dibagikan saat Anda menyalin dan mengirim pesannya sendiri." },
     ],
   },
   'salary-calculator': {
