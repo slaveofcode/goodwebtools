@@ -928,6 +928,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my letter uploaded?', a: 'No. The letter, PDF and DOCX are made in your browser. The draft is kept only in this browser’s storage so a reload doesn’t lose it.' },
     ],
   },
+  'certificate-maker': {
+    title: "Certificate Maker — Bulk Certificates from a List of Names",
+    description: "Free certificate maker: choose a design, paste names from Excel or CSV, add a number series, logo and signatures, then download one PDF or a ZIP. No sign-up.",
+    intro: "Certificate Maker turns one design and a list of names into finished certificates. Pick one of six original designs, change the colours and wording, add your logo and up to three signatures, then paste the names or a table from your spreadsheet. Each certificate gets its own number, long names shrink to fit, and columns such as class or score can be placed in the text. The PDF is A4 with real, selectable text, and it is made on your device, so the participant list is never uploaded.",
+    howTo: [
+      "Paste the names, one per line, or a table with a “Name” column.",
+      "Choose a design, the page direction and the colours, and add a logo if you have one.",
+      "Edit the title and text, the number format, the place and the date.",
+      "Fill in who signs, and draw or upload the signature.",
+      "Look through the previews, then download one PDF or a ZIP with a PDF for each person.",
+    ],
+    faqs: [
+      { q: "How do I make many certificates at once?", a: "Paste the names from Excel or Google Sheets into the names box. Every line becomes one certificate, up to 500 people at a time." },
+      { q: "How does the certificate number work?", a: "Write a pattern. {n:3} counts 001, 002, 003, {roman} is the month in Roman numerals and {year} is the year, so “{n:3}/SERT/{roman}/{year}” gives 001/SERT/VIII/2027." },
+      { q: "Can each certificate show different details, such as a score?", a: "Yes. Paste a table with a title row, then write the column title in braces in the text, for example “with a score of {score}”." },
+      { q: "Are the names uploaded anywhere?", a: "No. The certificates are drawn and saved in your browser. Your draft is kept only in this browser." },
+    ],
+  },
   'twibbon-maker': {
     title: 'Twibbon Maker — Put Your Photo in a Frame (PNG, JPG)',
     description: 'Free twibbon maker: load a transparent PNG frame or a sample, add your photo, drag, zoom, rotate and flip it, then download a 1080×1080 PNG or JPG. Nothing is uploaded.',
@@ -5429,6 +5447,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah surat kuasa atau surat pernyataan perlu meterai?', a: 'Sering kali ya, bila akan dipakai sebagai alat bukti. Kotak di surat hanya penanda tempat: meterai tempel atau e-meterai tetap harus dibubuhkan.' },
       { q: 'Bisakah saya mengubah kalimatnya?', a: 'Bisa. Isi surat berupa teks biasa yang bisa diedit. Baris dengan format “Nama : isi” ditata sebagai baris data yang rata.' },
       { q: 'Apakah surat saya diunggah?', a: 'Tidak. Surat, PDF, dan DOCX dibuat di browser Anda. Draf hanya disimpan di penyimpanan browser ini agar tidak hilang saat halaman dimuat ulang.' },
+    ],
+  },
+  'certificate-maker': {
+    title: "Buat Sertifikat Online — Massal dari Daftar Nama, PDF",
+    description: "Buat sertifikat online gratis: pilih desain, tempel nama dari Excel atau CSV, atur nomor urut, logo, dan tanda tangan, lalu unduh satu PDF atau ZIP. Tanpa daftar.",
+    intro: "Pembuat Sertifikat mengubah satu desain dan daftar nama menjadi sertifikat yang siap dibagikan. Pilih salah satu dari enam desain orisinal, ganti warna dan kalimatnya, tambahkan logo dan hingga tiga tanda tangan, lalu tempel nama atau tabel dari spreadsheet. Setiap sertifikat mendapat nomornya sendiri, nama panjang otomatis mengecil, dan kolom seperti kelas atau nilai bisa dimasukkan ke dalam teks. PDF berukuran A4 dengan teks asli yang bisa diseleksi, dan dibuat di perangkat Anda sehingga daftar peserta tidak pernah diunggah.",
+    howTo: [
+      "Tempel nama, satu per baris, atau tabel yang punya kolom “Nama”.",
+      "Pilih desain, arah halaman, dan warna, lalu tambahkan logo jika ada.",
+      "Ubah judul dan teks, format nomor, tempat, dan tanggal.",
+      "Isi siapa yang menandatangani, lalu gambar atau unggah tanda tangannya.",
+      "Periksa pratinjau, lalu unduh satu PDF atau ZIP berisi satu PDF per orang.",
+    ],
+    faqs: [
+      { q: "Bagaimana membuat sertifikat massal?", a: "Tempel daftar nama dari Excel atau Google Sheets ke kotak nama. Setiap baris menjadi satu sertifikat, maksimal 500 orang sekali jalan." },
+      { q: "Bagaimana cara kerja nomor sertifikat?", a: "Tulis polanya. {n:3} menghitung 001, 002, 003, {roman} adalah bulan dalam angka Romawi, dan {year} adalah tahun, jadi “{n:3}/SERT/{roman}/{year}” menjadi 001/SERT/VIII/2027." },
+      { q: "Bisakah tiap sertifikat memuat data berbeda, misalnya nilai?", a: "Bisa. Tempel tabel dengan baris judul, lalu tulis judul kolomnya di dalam kurung kurawal pada teks, misalnya “dengan nilai {nilai}”." },
+      { q: "Apakah daftar nama diunggah?", a: "Tidak. Sertifikat digambar dan disimpan di browser Anda. Drafnya hanya tersimpan di browser ini." },
     ],
   },
   'twibbon-maker': {

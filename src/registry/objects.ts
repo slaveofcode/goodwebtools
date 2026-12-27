@@ -267,6 +267,7 @@ export const objects: ObjectDef[] = [
         a('kuitansi-generator', 'Make a receipt (kuitansi)', 'Buat kuitansi', false),
         a('label-maker', 'Make shipping, price or name labels', 'Buat label pengiriman, harga, atau nama', false),
         a('surat-generator', 'Write a formal letter (izin, kuasa, resign…)', 'Buat surat (izin, kuasa, resign…)', false),
+        a('certificate-maker', "Make certificates for a list of names", "Buat sertifikat untuk banyak nama", false),
       ]),
     ],
   },
