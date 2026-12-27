@@ -483,6 +483,7 @@ export const tasks: ObjectDef[] = [
         a('body-fat-calculator', "Body fat & ideal weight", "Lemak tubuh & berat badan ideal", false),
         a('tdee-calculator', 'Daily calories (TDEE)', 'Kalori harian (TDEE)', false),
         a('water-intake-calculator', "Water to drink a day", "Kebutuhan air minum", false),
+        a('sleep-calculator', "Bedtime & sleep cycles", "Jam tidur & siklus tidur", false),
         a('gpa-calculator', 'GPA / IPK', 'IPK', false),
       ]),
       g('study', 'School & exams', 'Sekolah & ujian', [
@@ -671,6 +672,7 @@ export const tasks: ObjectDef[] = [
       ]),
       g('focus', 'Focus & calm', 'Fokus & tenang', [
         a('white-noise', 'White noise', 'White noise', false),
+        a('sleep-calculator', "Bedtime & sleep cycles", "Jam tidur & siklus tidur", false),
         a('ambient-generator', 'Ambient sound', 'Suara ambient', false),
         a('meditation-session', 'Meditation', 'Meditasi', false),
         a('metronome', 'Metronome', 'Metronom', false),

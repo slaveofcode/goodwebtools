@@ -110,6 +110,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "ovulation-calculator": { name: "Kalkulator Masa Subur", summary: "Lihat masa subur, ovulasi, dan jadwal haid untuk enam siklus" },
   "body-fat-calculator": { name: "Kalkulator Lemak Tubuh & Berat Badan Ideal", summary: "Ukur lemak tubuh dengan pita ukur, plus berat badan ideal untuk tinggi Anda" },
   "water-intake-calculator": { name: "Kalkulator Kebutuhan Air Minum", summary: "Hitung kebutuhan minum per hari dalam liter dan gelas" },
+  "sleep-calculator": { name: "Kalkulator Jam Tidur", summary: "Cari jam tidur atau jam bangun terbaik dengan siklus tidur 90 menit" },
   "cpns-skd-simulator": { name: "Simulasi SKD CPNS (CAT)", summary: "110 soal latihan dalam 100 menit, dinilai dengan ambang batas 2026" },
   "snbp-rapor-calculator": { name: "Kalkulator Nilai Rapor SNBP 2027", summary: "Rata-rata nilai rapor per semester dan mata pelajaran, plus kuota sekolah SNBP 2027" },
   "grade-calculator": { name: "Kalkulator Nilai Akhir", summary: "Hitung nilai akhir berbobot dan nilai UAS yang Anda perlukan" },

@@ -1979,6 +1979,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I drink too much water?", a: "Yes. Several litres in a short time can lower the salt in your blood to a dangerous level. Spread your drinks out, and follow your doctor’s limit if you have heart, kidney or liver disease." },
     ],
   },
+  'sleep-calculator': {
+    title: "Sleep Calculator — Best Bedtime & Wake-Up Time by Cycle",
+    description: "What time should you go to bed or wake up? Plan your night in 90-minute sleep cycles and see the recommended hours of sleep for every age. Free, no sign-up.",
+    intro: "This sleep calculator counts back from your alarm, or forward from your bedtime, in whole sleep cycles of about 90 minutes. It adds the time you need to fall asleep and marks which options give the recommended hours for your age. Going to bed right now? One tap shows when to set your alarm.",
+    howTo: [
+      "Choose whether you know your wake-up time, your bedtime, or are going to bed now.",
+      "Set the time and your age group.",
+      "Pick one of the times marked “Recommended”.",
+      "Open Advanced if you fall asleep faster or slower than 15 minutes.",
+    ],
+    faqs: [
+      { q: "What time should I go to bed to wake up at 6 AM?", a: "For an adult who falls asleep in 15 minutes, 10:15 PM gives five full cycles, or 7.5 hours of sleep. 8:45 PM gives six cycles, or 9 hours." },
+      { q: "Is a sleep cycle exactly 90 minutes?", a: "No. Ninety minutes is an average. Cycles run from roughly 70 to 120 minutes, differ between people and change during the night, so treat the times as a guide." },
+      { q: "How many hours of sleep do I need?", a: "Adults need at least 7 hours, usually 7 to 9. Teenagers need 8 to 10 hours, children aged 6 to 12 need 9 to 12, and people over 65 do well with 7 to 8." },
+      { q: "Is it better to sleep less but finish a cycle?", a: "No. Enough total sleep matters more. If you must choose between six hours that end on a cycle and seven hours that do not, take the seven hours." },
+      { q: "Does it work for babies and toddlers?", a: "Not by cycles, because theirs are shorter and they nap. For children under 6 the calculator shows the recommended total hours in a day instead." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6553,6 +6571,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah teh dan kopi dihitung?", a: "Ya. Teh, kopi, susu, dan minuman lain tanpa alkohol tetap menambah cairan. Air putih tetap pilihan terbaik karena tidak mengandung gula." },
       { q: "Berapa banyak minum saat olahraga?", a: "Ahli kedokteran olahraga menyarankan mulai dari sekitar 0,4 sampai 0,8 liter per jam, lebih sedikit saat sejuk dan lebih banyak saat panas. Ikuti rasa haus dan jangan minum melebihi keringat yang keluar." },
       { q: "Apakah terlalu banyak minum berbahaya?", a: "Ya. Beberapa liter dalam waktu singkat bisa menurunkan kadar garam darah sampai berbahaya. Bagi minum sepanjang hari, dan ikuti batas dari dokter jika Anda punya penyakit jantung, ginjal, atau hati." },
+    ],
+  },
+  'sleep-calculator': {
+    title: "Kalkulator Jam Tidur — Waktu Tidur & Bangun Terbaik",
+    description: "Jam berapa harus tidur supaya bangun segar? Hitung dengan siklus tidur 90 menit dan lihat lama tidur yang dianjurkan untuk tiap usia. Gratis, tanpa daftar.",
+    intro: "Kalkulator jam tidur ini menghitung mundur dari jam alarm, atau maju dari jam tidur Anda, dengan siklus tidur penuh sekitar 90 menit. Waktu untuk tertidur ikut dihitung, dan pilihan yang sesuai anjuran untuk usia Anda diberi tanda. Mau tidur sekarang? Satu ketukan langsung menunjukkan jam alarm yang pas.",
+    howTo: [
+      "Pilih apakah Anda tahu jam bangun, jam tidur, atau mau tidur sekarang.",
+      "Atur jam dan kelompok usia Anda.",
+      "Pilih salah satu jam yang bertanda “Dianjurkan”.",
+      "Buka Lanjutan jika Anda tertidur lebih cepat atau lebih lama dari 15 menit.",
+    ],
+    faqs: [
+      { q: "Jam berapa harus tidur jika ingin bangun jam 6 pagi?", a: "Untuk orang dewasa yang tertidur dalam 15 menit, tidur pukul 22.15 memberi lima siklus penuh atau 7,5 jam. Tidur pukul 20.45 memberi enam siklus atau 9 jam." },
+      { q: "Apakah satu siklus tidur selalu 90 menit?", a: "Tidak. Sembilan puluh menit hanya rata-rata. Siklus berkisar 70 sampai 120 menit, berbeda pada tiap orang, dan berubah sepanjang malam. Jadi, pakai hasilnya sebagai panduan." },
+      { q: "Berapa jam tidur yang dibutuhkan?", a: "Orang dewasa perlu minimal 7 jam, umumnya 7 sampai 9 jam. Remaja perlu 8 sampai 10 jam, anak usia 6 sampai 12 tahun perlu 9 sampai 12 jam, dan usia di atas 65 tahun cukup 7 sampai 8 jam." },
+      { q: "Lebih baik tidur singkat asal siklusnya selesai?", a: "Tidak. Total tidur yang cukup lebih penting. Jika harus memilih antara enam jam yang pas siklus dan tujuh jam yang tidak pas, pilih tujuh jam." },
+      { q: "Apakah bisa untuk bayi dan balita?", a: "Tidak dengan hitungan siklus, karena siklus mereka lebih pendek dan mereka masih tidur siang. Untuk anak di bawah 6 tahun, kalkulator menampilkan total jam tidur yang dianjurkan dalam sehari." },
     ],
   },
   'gpa-calculator': {
