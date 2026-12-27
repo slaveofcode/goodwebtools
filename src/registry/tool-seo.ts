@@ -1907,6 +1907,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How much should I eat to lose weight?', a: 'A deficit of about 250–500 kcal/day below your TDEE tends to lose roughly 0.25–0.5 kg per week. The tool shows those targets, but treat them as starting points.' },
     ],
   },
+  'due-date-calculator': {
+    title: "Pregnancy Due Date Calculator — Weeks Pregnant & Trimester",
+    description: "Work out your due date from your last period, conception, IVF transfer or ultrasound. See weeks pregnant today, trimester and key dates. Private and free.",
+    intro: "This due date calculator gives your estimated date of delivery and your exact gestational age today, in weeks and days. Start from the first day of your last period (adjusted for your cycle length), a known conception date, an IVF embryo transfer, or the age measured in an ultrasound. It then lists the scan windows, trimesters and term dates for your pregnancy.",
+    howTo: [
+      "Choose what you know: last period, conception, IVF transfer or ultrasound.",
+      "Enter the date, plus your cycle length, embryo age or the weeks and days from the scan.",
+      "Read your due date, how far along you are today and how many days are left.",
+      "Scroll through the timeline for your scan windows, trimesters and full-term date.",
+    ],
+    faqs: [
+      { q: "How is the due date calculated from my last period?", a: "The calculator adds 280 days (40 weeks) to the first day of your last period. This is Naegele’s rule, which assumes a 28-day cycle. If your cycle is longer or shorter, the date moves by the difference, so a 35-day cycle gives a due date one week later." },
+      { q: "Why am I already some weeks pregnant on the day I conceived?", a: "Pregnancy is counted from the last period because that date is easier to know. Conception usually happens about two weeks later, so at conception you count as two weeks pregnant." },
+      { q: "How is an IVF due date worked out?", a: "The age of the embryo and the transfer date are known exactly. After a day-5 transfer the due date is 261 days later, and after a day-3 transfer it is 263 days later." },
+      { q: "My scan and my period date disagree. Which one counts?", a: "An early ultrasound wins when the gap is large. ACOG switches to the scan date when the difference is more than 5 days before 9 weeks, or more than 7 days from 9 to just under 16 weeks. The limit grows later in pregnancy. Choose Ultrasound and add your last period to compare both." },
+      { q: "How likely is birth on the due date?", a: "Only about 1 in 20 babies is born on the exact day. Most arrive between 37 and 42 weeks, so treat the date as the middle of a window." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6409,6 +6427,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa beda BMR dan TDEE?', a: 'BMR adalah kalori yang dibakar tubuh saat istirahat total. TDEE adalah BMR dikali faktor aktivitas — kalori yang Anda bakar pada hari biasa, yaitu kalori pemeliharaan.' },
       { q: 'Rumus apa yang dipakai?', a: 'Persamaan Mifflin-St Jeor, yang dianggap salah satu paling akurat untuk memperkirakan BMR dari tinggi, berat, usia, dan jenis kelamin.' },
       { q: 'Berapa yang harus dimakan untuk turun berat?', a: 'Defisit sekitar 250–500 kkal/hari di bawah TDEE cenderung menurunkan sekitar 0,25–0,5 kg per minggu. Tool menampilkan target itu, tetapi anggap sebagai titik awal.' },
+    ],
+  },
+  'due-date-calculator': {
+    title: "Kalkulator HPL Kehamilan — Hitung Usia Kandungan & Trimester",
+    description: "Hitung hari perkiraan lahir (HPL) dari HPHT, pembuahan, bayi tabung, atau USG. Lihat usia kehamilan hari ini, trimester, dan jadwal penting. Gratis dan privat.",
+    intro: "Kalkulator HPL ini menghitung hari perkiraan lahir dan usia kehamilan Anda hari ini dalam minggu dan hari. Mulai dari hari pertama haid terakhir (HPHT) yang disesuaikan dengan panjang siklus, tanggal pembuahan, transfer embrio bayi tabung, atau usia kehamilan dari USG. Setelah itu Anda mendapat daftar jadwal USG, pergantian trimester, dan tanggal cukup bulan.",
+    howTo: [
+      "Pilih data yang Anda ketahui: haid terakhir, pembuahan, bayi tabung, atau USG.",
+      "Isi tanggalnya, lalu panjang siklus, usia embrio, atau minggu dan hari dari hasil USG.",
+      "Baca HPL, usia kehamilan hari ini, dan sisa harinya.",
+      "Lihat daftar tanggal penting untuk jadwal USG, trimester, dan cukup bulan.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung HPL dari HPHT?", a: "HPL adalah hari pertama haid terakhir ditambah 280 hari (40 minggu). Ini rumus Naegele untuk siklus 28 hari. Jika siklus Anda lebih panjang atau lebih pendek, HPL bergeser sesuai selisihnya. Siklus 35 hari membuat HPL mundur satu minggu." },
+      { q: "Mengapa usia kehamilan sudah dua minggu saat pembuahan?", a: "Usia kehamilan dihitung dari haid terakhir karena tanggalnya lebih mudah diketahui. Pembuahan biasanya terjadi sekitar dua minggu setelahnya, jadi pada hari itu usia kehamilan sudah dihitung dua minggu." },
+      { q: "Bagaimana menghitung HPL program bayi tabung?", a: "Usia embrio dan tanggal transfer diketahui dengan pasti. Untuk transfer embrio hari ke-5, HPL jatuh 261 hari kemudian. Untuk embrio hari ke-3, 263 hari kemudian." },
+      { q: "HPL dari USG dan HPHT berbeda, mana yang dipakai?", a: "USG awal dipakai jika selisihnya besar. Menurut ACOG, HPL diganti jika selisih lebih dari 5 hari sebelum minggu ke-9, atau lebih dari 7 hari pada minggu ke-9 sampai sebelum minggu ke-16. Batasnya makin longgar di usia kehamilan lanjut. Pilih USG lalu isi HPHT untuk membandingkan keduanya." },
+      { q: "Apakah bayi pasti lahir tepat pada HPL?", a: "Tidak. Hanya sekitar 1 dari 20 bayi lahir tepat pada tanggal itu. Sebagian besar lahir antara minggu ke-37 dan ke-42, jadi anggap HPL sebagai titik tengah." },
     ],
   },
   'gpa-calculator': {
