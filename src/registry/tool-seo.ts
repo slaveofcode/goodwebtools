@@ -1280,6 +1280,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can other people see the tags?", a: "Yes, they are part of the address. Do not put names, email addresses or other private details in them." },
     ],
   },
+  'json-to-code': {
+    title: "JSON to TypeScript, Go, Python, Rust & C# Types",
+    description: "Paste JSON and get TypeScript interfaces, Go structs, Python dataclasses or Pydantic models, Rust, Kotlin and C# types, with optional keys and unions.",
+    intro: "Paste an API response and get ready-to-use types. The generator compares every item of a list, so a key that is sometimes missing becomes optional, a value that is sometimes null becomes nullable, and mixed values become a union. Nested objects get their own named types, keys that are not valid names are mapped for you, and 1.0 stays a decimal number.",
+    howTo: [
+      "Paste a JSON sample or load a .json file.",
+      "Choose the language and name the main type.",
+      "Check the result. Add more items to the sample if a key should be optional.",
+      "Copy the code or download it.",
+    ],
+    faqs: [
+      { q: "How does it know that a key is optional?", a: "It compares all objects in the same list. A key that is missing from at least one of them is marked optional. A single object cannot show that, so paste a list with several items when you can." },
+      { q: "What happens to null?", a: "A key that is null in one item and text in another becomes string | null, a pointer in Go or Option in Rust. If it is null everywhere, the real type is unknown and you should fill it in." },
+      { q: "Should I use a dataclass or Pydantic in Python?", a: "A dataclass only describes the data. Pydantic also checks it and turns nested dictionaries into objects, which is usually what you want for API responses." },
+      { q: "Why is my price a whole number?", a: "The sample says 100, not 100.0. Put a value with a decimal point in the sample and the type becomes a decimal number." },
+      { q: "Is my JSON uploaded?", a: "No. The code is generated in your browser, so you can use real API responses." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5907,6 +5925,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bolehkah link UTM dipakai di dalam situs sendiri?", a: "Jangan. Link bertanda di antara halaman Anda sendiri memulai sumber baru dan menghapus asal pengunjung yang sebenarnya. Pakai hanya untuk link dari luar yang menuju situs Anda." },
       { q: "Bagaimana kalau link saya sudah punya tag UTM?", a: "Tag lama diganti dan bagian alamat lainnya tetap sama, termasuk bagian setelah #. Anda juga bisa memakai tag lama itu dengan sekali tekan." },
       { q: "Apakah orang lain bisa melihat tag-nya?", a: "Ya, tag adalah bagian dari alamat. Jangan masukkan nama, email, atau data pribadi lainnya." },
+    ],
+  },
+  'json-to-code': {
+    title: "JSON ke TypeScript, Go, Python, Rust & C# Online",
+    description: "Tempel JSON dan dapatkan interface TypeScript, struct Go, dataclass atau Pydantic Python, serta tipe Rust, Kotlin, dan C#, lengkap dengan key opsional dan union.",
+    intro: "Tempel respons API dan dapatkan tipe yang siap pakai. Generator ini membandingkan semua item dalam daftar, sehingga key yang kadang tidak ada menjadi opsional, nilai yang kadang null menjadi nullable, dan nilai campuran menjadi union. Objek bersarang mendapat nama tipe sendiri, key yang bukan nama valid dipetakan untuk Anda, dan 1.0 tetap dianggap bilangan desimal.",
+    howTo: [
+      "Tempel contoh JSON atau muat berkas .json.",
+      "Pilih bahasa pemrograman dan beri nama tipe utamanya.",
+      "Periksa hasilnya. Tambahkan item di contoh jika ada key yang seharusnya opsional.",
+      "Salin kodenya atau unduh.",
+    ],
+    faqs: [
+      { q: "Bagaimana tool ini tahu sebuah key opsional?", a: "Semua objek dalam daftar yang sama dibandingkan. Key yang tidak ada di salah satunya ditandai opsional. Satu objek saja tidak bisa menunjukkan hal itu, jadi tempel daftar berisi beberapa item bila bisa." },
+      { q: "Bagaimana dengan null?", a: "Key yang null di satu item dan teks di item lain menjadi string | null, pointer di Go, atau Option di Rust. Jika selalu null, tipe aslinya tidak diketahui dan perlu Anda isi sendiri." },
+      { q: "Pakai dataclass atau Pydantic di Python?", a: "Dataclass hanya menggambarkan datanya. Pydantic juga memeriksanya dan mengubah dictionary bersarang menjadi objek, yang biasanya Anda butuhkan untuk respons API." },
+      { q: "Mengapa harga saya menjadi bilangan bulat?", a: "Contohnya tertulis 100, bukan 100.0. Masukkan nilai dengan titik desimal di contoh, maka tipenya menjadi bilangan desimal." },
+      { q: "Apakah JSON saya diunggah?", a: "Tidak. Kodenya dibuat di browser Anda, jadi Anda bisa memakai respons API sungguhan." },
     ],
   },
   'http-status': {

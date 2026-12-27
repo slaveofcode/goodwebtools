@@ -390,6 +390,7 @@ export const objects: ObjectDef[] = [
         a('timestamp', 'Unix timestamp ↔ date', 'Timestamp Unix ↔ tanggal'),
         a('base-convert', 'Number bases (hex, binary…)', 'Basis bilangan (hex, biner…)'),
         a('color-convert', 'Colour formats', 'Format warna'),
+        a('json-to-code', "JSON → TypeScript, Go, Python types", "JSON → tipe TypeScript, Go, Python"),
       ]),
       g('encode', 'Encode, hash & keys', 'Encode, hash & kunci', [
         a('base64', 'Base64', 'Base64'),

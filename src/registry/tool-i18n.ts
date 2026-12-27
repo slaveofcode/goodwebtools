@@ -89,6 +89,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "username-generator": { name: "Pembuat Username & Nama Acak", summary: "Ide username dari kata acak atau nama Anda, serta nama orang Indonesia dan Inggris acak" },
   "meta-tag-generator": { name: "Pembuat Meta Tag & Open Graph", summary: "Meta tag dan Open Graph dengan pratinjau Google, WhatsApp, dan X, plus robots.txt dan sitemap.xml" },
   "utm-builder": { name: "Pembuat Link UTM", summary: "Link kampanye dengan tag UTM untuk banyak halaman dan kanal sekaligus, plus kode QR dan pengaturan tersimpan" },
+  "json-to-code": { name: "JSON ke TypeScript/Go/Python", summary: "Tipe dari contoh JSON: TypeScript, Go, Python, Rust, Kotlin, dan C#" },
   "http-status": { name: "Kode Status HTTP", summary: "Cari kode status HTTP apa pun — angka, kelas, atau nama" },
   "mime-lookup": { name: "Pencarian Tipe MIME", summary: "Temukan tipe MIME untuk ekstensi berkas (dan sebaliknya)" },
   "lorem-ipsum": { name: "Generator Lorem Ipsum", summary: "Buat teks placeholder Lorem Ipsum per paragraf, kalimat, atau kata" },
