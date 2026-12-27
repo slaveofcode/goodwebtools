@@ -544,6 +544,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'compass-level',
+    name: "Compass & Spirit Level",
+    category: 'Testers',
+    route: '/tools/compass-level',
+    keywords: ["compass", "online compass", "spirit level", "bubble level", "level tool", "inclinometer", "north", "direction", "tilt", "qibla compass", "kompas", "kompas online", "waterpas", "waterpas online", "arah utara", "kemiringan", "arah kiblat", "kompas kiblat"],
+    icon: Compass,
+    summary: "Find north and check whether something is level with your phone",
+    load: () => import('@/islands/testers/CompassLevel'),
+    status: 'beta'
+  },
+  {
     id: 'screen-test',
     name: 'Dead Pixel Test',
     category: 'Testers',

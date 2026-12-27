@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Compass, Download, LocateFixed, Printer } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -7,6 +7,7 @@ import {
   CITIES, PRAYER_ORDER, FARDU, prayerTimes, monthTimetable, timetableCsv, fmtTime, nextPrayer, qiblaBearing,
   type PrayerName,
 } from '@/tools/calculators/prayer.lib';
+import { askOrientation, headingOf, watchOrientation } from '@/tools/testers/orientation.lib';
 import { cityNameOf, DEFAULT_PLACE, loadPlace, locatePlace, savePlace, zoneName, type Place } from '@/tools/calculators/prayer-place';
 import { localizePath, type Lang } from '@/i18n/config';
 
@@ -87,17 +88,12 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
     locatePlace(t.myPlace, p => { setPlace(p); setLocMsg(''); }, () => setLocMsg(t.locDenied));
   };
 
+  const stopCompass = useRef<() => void>();
+  useEffect(() => () => stopCompass.current?.(), []);
   const startCompass = async () => {
-    type DOE = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<string> };
-    const D = (typeof DeviceOrientationEvent !== 'undefined' ? DeviceOrientationEvent : null) as DOE | null;
-    if (!D) { setCompassMsg(t.compassNone); return; }
-    try { if (D.requestPermission && (await D.requestPermission()) !== 'granted') { setCompassMsg(t.compassNone); return; } } catch { setCompassMsg(t.compassNone); return; }
-    const onOrient = (e: DeviceOrientationEvent & { webkitCompassHeading?: number }) => {
-      const h = typeof e.webkitCompassHeading === 'number' ? e.webkitCompassHeading : e.absolute && e.alpha !== null ? 360 - e.alpha : null;
-      if (h !== null) setHeading(h);
-    };
-    window.addEventListener('deviceorientationabsolute', onOrient as EventListener);
-    window.addEventListener('deviceorientation', onOrient as EventListener);
+    if ((await askOrientation()) !== 'ok') { setCompassMsg(t.compassNone); return; }
+    stopCompass.current?.();
+    stopCompass.current = watchOrientation(e => { const h = headingOf(e); if (h !== null) setHeading(h); });
     setCompassMsg(t.compassOn);
     window.setTimeout(() => setHeading(h => { if (h === null) setCompassMsg(t.compassNone); return h; }), 3000);
   };

@@ -550,6 +550,7 @@ export const tasks: ObjectDef[] = [
         a('reaction-test', "Your reaction time", "Kecepatan reaksi Anda", false),
         a('online-ruler', "Ruler & protractor on screen", "Penggaris & busur di layar", false),
         a('decibel-meter', "Noise level (decibel meter)", "Tingkat kebisingan (desibel)", false),
+        a('compass-level', "Compass & spirit level", "Kompas & waterpas", false),
       ]),
       g('flash', 'Flash a board or phone', 'Flash board atau ponsel', [
         a('esp-flasher', 'ESP32 / ESP8266', 'ESP32 / ESP8266', false),

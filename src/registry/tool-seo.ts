@@ -794,6 +794,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my microphone recorded?", a: "No. The level is computed in your browser and the sound itself is thrown away at once." },
     ],
   },
+  'compass-level': {
+    title: "Online Compass & Spirit Level for Your Phone",
+    description: "Use your phone as a compass and a bubble level in the browser. See the heading in degrees, show the Qibla and check tables, shelves and frames. No app.",
+    intro: "Find north or hang a shelf straight without installing an app. The compass shows the direction of the top edge of your phone in degrees and by name, and can point to the Qibla from your location. The spirit level works lying on a table and standing on an edge against a frame, and you can set your own zero to make up for a camera bump. It needs the motion sensors of a phone.",
+    howTo: [
+      "Open the page on a phone and press Start the sensors. On an iPhone, choose Allow.",
+      "For the compass, hold the phone flat and turn until you face the direction you need.",
+      "For the level, lay the phone on the surface or stand it on its edge.",
+      "If the level is off on a surface you know is flat, set that as level.",
+    ],
+    faqs: [
+      { q: "Why is the compass wrong?", a: "Metal, magnets, speakers and magnetic phone cases disturb it. Move away from them and swing the phone in a figure eight a few times, so that the sensor calibrates itself." },
+      { q: "Does it work on a laptop or computer?", a: "No. Almost no computer has a compass or tilt sensor. Open the page on a phone instead." },
+      { q: "Is this true north or magnetic north?", a: "Magnetic north. The difference from true north depends on where you are. In Indonesia it is only a few degrees, in some countries it is more than ten." },
+      { q: "How accurate is the spirit level?", a: "About one degree, which is fine for a picture frame or a washing machine. For building work, use a real spirit level." },
+      { q: "Is my location sent anywhere?", a: "No. Your location is only asked for when you want the Qibla, and the direction is worked out on your phone." },
+    ],
+  },
   'screen-test': {
     title: 'Free Dead Pixel Test — Fullscreen Screen Test Online',
     description: 'Test your screen for dead or stuck pixels, backlight bleed and uniformity. Cycle fullscreen solid colours in your browser. Nothing is uploaded.',
@@ -5583,6 +5601,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa arti dBA?", a: "Telinga kurang peka terhadap nada rendah dibanding nada tinggi. Kurva A menurunkan nada rendah dengan cara yang sama, sehingga dBA sesuai dengan yang kita dengar. Aturan kebisingan umumnya memakai dBA." },
       { q: "Mengapa rata-ratanya dekat dengan maksimum?", a: "Ini rata-rata energi, seperti pada sound level meter. Suara keras yang singkat membawa energi jauh lebih besar daripada suara pelan yang lama, sehingga menaikkan rata-ratanya." },
       { q: "Apakah mikrofon saya direkam?", a: "Tidak. Levelnya dihitung di browser Anda dan suaranya langsung dibuang." },
+    ],
+  },
+  'compass-level': {
+    title: "Kompas Online & Waterpas di HP — Tanpa Aplikasi",
+    description: "Jadikan HP sebagai kompas dan waterpas di browser. Lihat arah dalam derajat, tampilkan kiblat, dan periksa meja, rak, atau bingkai. Tanpa aplikasi.",
+    intro: "Cari arah utara atau pasang rak dengan lurus tanpa memasang aplikasi. Kompas menunjukkan arah sisi atas HP dalam derajat dan nama arahnya, dan bisa menunjuk kiblat dari lokasi Anda. Waterpas bisa dipakai mendatar di atas meja maupun berdiri pada sisinya di bingkai, dan Anda bisa menetapkan titik nol sendiri untuk mengatasi tonjolan kamera. Halaman ini membutuhkan sensor gerak di HP.",
+    howTo: [
+      "Buka halaman ini di HP lalu tekan Nyalakan sensor. Di iPhone, pilih Izinkan.",
+      "Untuk kompas, pegang HP mendatar dan berputarlah sampai menghadap arah yang dicari.",
+      "Untuk waterpas, letakkan HP di permukaannya atau berdirikan pada sisinya.",
+      "Jika waterpas miring di permukaan yang pasti rata, jadikan itu titik rata.",
+    ],
+    faqs: [
+      { q: "Mengapa kompasnya salah arah?", a: "Logam, magnet, speaker, dan casing bermagnet mengganggunya. Menjauhlah dari benda itu dan gerakkan HP membentuk angka delapan beberapa kali agar sensornya mengalibrasi diri." },
+      { q: "Apakah bisa di laptop atau komputer?", a: "Tidak. Hampir tidak ada komputer yang punya sensor kompas atau kemiringan. Buka halaman ini di HP." },
+      { q: "Ini utara sejati atau utara magnetik?", a: "Utara magnetik. Bedanya dengan utara sejati bergantung pada lokasi Anda. Di Indonesia hanya beberapa derajat, di sebagian negara lebih dari sepuluh." },
+      { q: "Seberapa akurat waterpasnya?", a: "Sekitar satu derajat, cukup untuk bingkai foto atau mesin cuci. Untuk pekerjaan bangunan, pakai waterpas asli." },
+      { q: "Apakah lokasi saya dikirim?", a: "Tidak. Lokasi hanya diminta saat Anda ingin melihat kiblat, dan arahnya dihitung di HP Anda." },
     ],
   },
   'screen-test': {
