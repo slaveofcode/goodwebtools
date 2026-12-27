@@ -1659,6 +1659,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection.' },
     ],
   },
+  'sudoku': {
+    title: "Sudoku Online Free — Easy to Expert, Notes & Hints",
+    description: "Play free sudoku online in four levels, from easy to expert. Notes, undo, a timer and hints that explain why. Every puzzle has one solution, no guessing.",
+    intro: "These sudoku puzzles are made fresh on your device, and each one is checked twice before you see it: it has exactly one solution, and it can be solved by logic alone. Easy and medium only need you to find the single place for a number. Hard asks for pairs and lines, expert for triples and patterns such as the X-wing. Write small notes in a cell, undo as far as you like, and ask for a hint that tells you why the number goes there. Your puzzle is still here when you come back.",
+    howTo: [
+      "Choose a level. A new puzzle appears at once.",
+      "Tap a cell and then a number. A number may appear only once in each row, column and 3×3 box.",
+      "Turn on Notes to write the numbers that are still possible in a cell.",
+      "Stuck? “Hint” fills in one number and explains the reason.",
+      "Fill all cells to finish. Your best time without hints is kept per level.",
+    ],
+    faqs: [
+      { q: "Does every puzzle have only one solution?", a: "Yes. The generator removes numbers only as long as a full search still finds exactly one answer." },
+      { q: "What makes a puzzle hard?", a: "Not the number of empty cells but the steps you need. Hard puzzles need pairs or numbers locked in a line, and expert puzzles need triples, X-wing, swordfish or XY-wing." },
+      { q: "Do I ever have to guess?", a: "No. A puzzle that cannot be solved with those techniques is thrown away." },
+      { q: "Can I play on my phone or without internet?", a: "Yes. The board fits a phone screen, and once the page has loaded no connection is needed for new puzzles." },
+    ],
+  },
   'fruit-merge': {
     title: 'Fruit Merge — Free Suika-Style Watermelon Game',
     description: 'Drop and merge fruits in this Suika-style physics puzzle: equal fruits fuse on contact, from cherry to watermelon. Free, no account, runs in your browser offline.',
@@ -6287,6 +6305,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bisakah dinding dimatikan?', a: 'Ya. Centang "Tembus dinding" dan ular akan melewati satu tepi lalu muncul di sisi seberang — cara main yang lebih longgar.' },
       { q: 'Kenapa belokan cepat saya terdaftar?', a: 'Game mengantre hingga dua belokan, jadi geser ganda cepat (mis. atas lalu kiri) diterapkan pada dua langkah berikutnya, bukan dibuang.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
+    ],
+  },
+  'sudoku': {
+    title: "Main Sudoku Online Gratis — Mudah sampai Ahli",
+    description: "Main sudoku online gratis dalam empat tingkat, dari mudah sampai ahli. Ada catatan, waktu, dan petunjuk beserta alasannya. Tiap soal punya satu jawaban.",
+    intro: "Soal sudoku di sini dibuat langsung di perangkat Anda, dan setiap soal diperiksa dua kali sebelum tampil: jawabannya hanya satu, dan bisa diselesaikan dengan logika saja. Tingkat mudah dan sedang cukup mencari satu-satunya tempat untuk sebuah angka. Tingkat sulit membutuhkan pasangan angka dan garis, tingkat ahli membutuhkan kelompok tiga angka dan pola seperti X-wing. Tulis catatan kecil di dalam sel, urungkan langkah sebanyak apa pun, dan minta petunjuk yang menjelaskan alasannya. Soal Anda tetap ada saat Anda kembali.",
+    howTo: [
+      "Pilih tingkat kesulitan. Soal baru langsung muncul.",
+      "Ketuk sebuah sel lalu angkanya. Satu angka hanya boleh muncul sekali di tiap baris, kolom, dan kotak 3×3.",
+      "Nyalakan Catatan untuk menulis angka yang masih mungkin di sebuah sel.",
+      "Buntu? “Petunjuk” mengisi satu angka dan menjelaskan alasannya.",
+      "Isi semua sel untuk selesai. Waktu terbaik tanpa petunjuk disimpan untuk tiap tingkat.",
+    ],
+    faqs: [
+      { q: "Apakah setiap soal hanya punya satu jawaban?", a: "Ya. Angka hanya dihapus dari soal selama pencarian lengkap masih menemukan tepat satu jawaban." },
+      { q: "Apa yang membuat sudoku sulit?", a: "Bukan banyaknya sel kosong, melainkan langkah yang dibutuhkan. Tingkat sulit memerlukan pasangan angka atau angka yang terkunci di satu garis, tingkat ahli memerlukan kelompok tiga, X-wing, swordfish, atau XY-wing." },
+      { q: "Apakah pernah harus menebak?", a: "Tidak. Soal yang tidak bisa diselesaikan dengan teknik itu langsung dibuang." },
+      { q: "Bisakah dimainkan di ponsel atau tanpa internet?", a: "Bisa. Papannya pas di layar ponsel, dan setelah halaman terbuka, soal baru tidak membutuhkan koneksi." },
     ],
   },
   'fruit-merge': {

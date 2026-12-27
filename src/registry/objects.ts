@@ -653,6 +653,9 @@ export const tasks: ObjectDef[] = [
         a('dino-run', 'Dino run', 'Dino run', false),
         a('flappy-bird', 'Flappy bird', 'Flappy bird', false),
       ]),
+      g('classics', 'Board & card games', 'Game papan & kartu', [
+        a('sudoku', "Sudoku", "Sudoku", false),
+      ]),
     ],
   },
   {

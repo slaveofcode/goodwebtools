@@ -134,6 +134,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "block-puzzle": { name: "Block Puzzle", summary: "Seret balok ke papan 8×8 — bersihkan baris & kolom penuh" },
   "dino-run": { name: "Dino Run", summary: "Endless runner dengan lompatan ganda, menunduk, & siklus siang/malam" },
   "snake": { name: "Game Ular", summary: "Ular klasik dengan makanan bonus, tembus dinding, & antrean belok" },
+  "sudoku": { name: "Sudoku", summary: "Sudoku empat tingkat dengan catatan, petunjuk yang menjelaskan alasannya, dan satu jawaban pasti" },
   "onet": { name: "Onet Connect", summary: "Cocokkan pasangan ubin yang terhubung garis dengan maksimal dua belokan" },
   "pdf-organize": { name: "Atur PDF", summary: "Seret untuk menata ulang atau hapus halaman PDF dan tambah nomor halaman" },
   "pdf-sign": { name: "Tanda Tangani PDF", summary: "Gambar atau unggah tanda tangan dan tempatkan pada PDF" },

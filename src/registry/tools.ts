@@ -1404,6 +1404,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'sudoku',
+    name: "Sudoku",
+    category: 'Games',
+    route: '/tools/sudoku',
+    keywords: ["sudoku", "sudoku online", "free sudoku", "easy sudoku", "hard sudoku", "expert sudoku", "sudoku puzzle", "sudoku generator", "number puzzle", "sudoku gratis", "main sudoku", "game sudoku", "teka-teki angka", "sudoku mudah", "sudoku sulit"],
+    icon: Grid3x3,
+    summary: "Sudoku in four levels with notes, hints that explain themselves and exactly one solution",
+    load: () => import('@/islands/games/SudokuGame'),
+    status: 'beta'
+  },
+  {
     id: 'onet',
     name: 'Onet Connect',
     category: 'Games',
