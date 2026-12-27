@@ -55,6 +55,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "keyboard-test": { name: "Tes Keyboard", summary: "Temukan tombol mati atau macet pada tata letak keyboard visual" },
   "mouse-test": { name: "Tes Mouse", summary: "Tes tombol mouse, scroll & drift double-click" },
   "cps-test": { name: "Tes Kecepatan Klik (CPS)", summary: "Berapa klik atau tekanan spasi per detik, selama 1, 5, 10, atau 60 dtk" },
+  "reaction-test": { name: "Tes Kecepatan Reaksi", summary: "Seberapa cepat Anda bereaksi terhadap warna atau suara, median lima putaran" },
   "esp-flasher": { name: "Flasher ESP32 / ESP8266", summary: "Flash firmware ke board ESP32 atau ESP8266 lewat USB dengan esptool" },
   "arduino-uploader": { name: "Pengunggah Arduino", summary: "Unggah sketch Arduino .hex hasil kompilasi ke Uno, Nano, Mega, atau Leonardo dengan avrdude" },
   "adb-fastboot": { name: "ADB & Fastboot Android", summary: "Jalankan adb dan fastboot di ponsel Android lewat USB: lihat perangkat, pasang APK, reboot" },

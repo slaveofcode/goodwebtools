@@ -547,6 +547,7 @@ export const tasks: ObjectDef[] = [
         a('speed-test', 'Internet speed', 'Kecepatan internet', false),
         a('typing-test', 'Typing speed', 'Kecepatan mengetik', false),
         a('cps-test', "Click speed (CPS)", "Kecepatan klik (CPS)", false),
+        a('reaction-test', "Your reaction time", "Kecepatan reaksi Anda", false),
       ]),
       g('flash', 'Flash a board or phone', 'Flash board atau ponsel', [
         a('esp-flasher', 'ESP32 / ESP8266', 'ESP32 / ESP8266', false),

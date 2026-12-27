@@ -740,6 +740,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can this damage my mouse or my hand?", a: "A mouse button is made for millions of clicks. Your hand is not: take breaks, and stop if it hurts." },
     ],
   },
+  'reaction-test': {
+    title: "Reaction Time Test — Colour & Sound, Median of 5",
+    description: "Test your reflexes in milliseconds. React to a colour or a beep over five rounds and get the median, so that one slow click does not spoil the result.",
+    intro: "Measure how long you need to react to a signal. Wait for the box to turn green, or for a beep in the sound test, and click, tap or press the spacebar. You play five rounds and get the median, which one lucky or sleepy round cannot change. Clicks before the signal do not count, and your best result stays on your device.",
+    howTo: [
+      "Choose colour or sound, then click Start.",
+      "Wait. The signal comes after 1.5 to 5 seconds, each time different.",
+      "Click, tap or press the spacebar as soon as you notice it.",
+      "After five rounds, read your median and compare it with your best.",
+    ],
+    faqs: [
+      { q: "What is a good reaction time?", a: "In this kind of online test, 200 to 300 milliseconds is common. Laboratory studies report about 180 to 200 ms for a light. A score near 200 ms here is fast." },
+      { q: "Why do people react faster to a sound?", a: "A sound reaches the brain sooner than a picture. Studies often find a difference of about 40 ms. Bluetooth headphones can hide this, because they delay the sound." },
+      { q: "Why is there a median and not an average?", a: "One distracted round of 600 ms would pull an average up a lot. The median is the middle of your five times and hardly changes." },
+      { q: "Does my screen affect the result?", a: "Yes. A 60 Hz screen shows a new picture every 17 ms, and the screen, mouse and browser add more. Compare scores from the same device only." },
+      { q: "Why does a very fast click count as too soon?", a: "Nobody can notice a signal and react within 100 ms, so such a click was a guess. Sprint races use the same limit for false starts." },
+    ],
+  },
   'screen-test': {
     title: 'Free Dead Pixel Test — Fullscreen Screen Test Online',
     description: 'Test your screen for dead or stuck pixels, backlight bleed and uniformity. Cycle fullscreen solid colours in your browser. Nothing is uploaded.',
@@ -5475,6 +5493,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa itu jitter, butterfly, dan drag clicking?", a: "Itu cara mengklik lebih cepat: menegangkan lengan sampai tangan bergetar, memakai dua jari bergantian, atau menggeser jari sehingga tombol memantul. Cara ini membebani tangan dan dilarang di sebagian game." },
       { q: "Apakah mengetuk dengan dua jari dihitung?", a: "Ya. Setiap sentuhan dan setiap tekanan tombol kiri mouse dihitung. Menahan tombol spasi tidak dihitung, hanya tekanan baru." },
       { q: "Apakah ini bisa merusak mouse atau tangan?", a: "Tombol mouse dibuat untuk jutaan klik. Tangan Anda tidak: beristirahatlah, dan berhenti jika sakit." },
+    ],
+  },
+  'reaction-test': {
+    title: "Tes Kecepatan Reaksi — Warna & Suara (Refleks)",
+    description: "Tes refleks Anda dalam milidetik. Bereaksi terhadap warna atau bunyi bip selama lima putaran dan dapatkan mediannya agar satu klik lambat tidak merusak hasil.",
+    intro: "Ukur berapa lama Anda butuh untuk bereaksi terhadap sebuah tanda. Tunggu kotaknya menjadi hijau, atau bunyi bip pada tes suara, lalu klik, ketuk, atau tekan spasi. Anda bermain lima putaran dan mendapat median, yang tidak berubah oleh satu putaran yang kebetulan cepat atau lambat. Klik sebelum ada tanda tidak dihitung, dan hasil terbaik tersimpan di perangkat Anda.",
+    howTo: [
+      "Pilih warna atau suara, lalu klik Mulai.",
+      "Tunggu. Tanda muncul setelah 1,5 sampai 5 detik, setiap kali berbeda.",
+      "Klik, ketuk, atau tekan spasi begitu Anda menyadarinya.",
+      "Setelah lima putaran, baca median Anda dan bandingkan dengan yang terbaik.",
+    ],
+    faqs: [
+      { q: "Berapa waktu reaksi yang bagus?", a: "Pada tes online seperti ini, 200 sampai 300 milidetik itu lazim. Penelitian laboratorium melaporkan sekitar 180 sampai 200 ms untuk cahaya. Nilai mendekati 200 ms di sini sudah cepat." },
+      { q: "Mengapa orang lebih cepat bereaksi terhadap suara?", a: "Suara lebih cepat sampai ke otak daripada gambar. Penelitian sering menemukan selisih sekitar 40 ms. Headphone Bluetooth bisa menutupi hal ini karena menunda suaranya." },
+      { q: "Mengapa memakai median, bukan rata-rata?", a: "Satu putaran yang terganggu, misalnya 600 ms, sangat menaikkan rata-rata. Median adalah nilai tengah dari lima waktu Anda dan hampir tidak berubah." },
+      { q: "Apakah layar memengaruhi hasilnya?", a: "Ya. Layar 60 Hz menampilkan gambar baru setiap 17 ms, dan layar, mouse, serta browser menambah jeda lagi. Bandingkan hanya nilai dari perangkat yang sama." },
+      { q: "Mengapa klik yang sangat cepat dianggap terlalu cepat?", a: "Tidak ada orang yang bisa menyadari tanda dan bereaksi dalam 100 ms, jadi klik seperti itu hanyalah tebakan. Lomba lari cepat memakai batas yang sama untuk start yang salah." },
     ],
   },
   'screen-test': {
