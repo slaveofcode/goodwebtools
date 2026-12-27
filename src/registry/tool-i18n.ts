@@ -113,6 +113,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "sleep-calculator": { name: "Kalkulator Jam Tidur", summary: "Cari jam tidur atau jam bangun terbaik dengan siklus tidur 90 menit" },
   "pace-calculator": { name: "Kalkulator Pace Lari", summary: "Hitung pace, waktu finis, atau jarak lari, lengkap dengan split" },
   "time-calculator": { name: "Kalkulator Waktu & Jam Kerja", summary: "Tambah atau kurangi waktu, hitung selisih jam, dan total jam kerja seminggu" },
+  "calories-burned-calculator": { name: "Kalkulator Kalori Terbakar", summary: "Hitung kalori yang terbakar dari 70 olahraga, latihan, dan pekerjaan rumah" },
   "cpns-skd-simulator": { name: "Simulasi SKD CPNS (CAT)", summary: "110 soal latihan dalam 100 menit, dinilai dengan ambang batas 2026" },
   "snbp-rapor-calculator": { name: "Kalkulator Nilai Rapor SNBP 2027", summary: "Rata-rata nilai rapor per semester dan mata pelajaran, plus kuota sekolah SNBP 2027" },
   "grade-calculator": { name: "Kalkulator Nilai Akhir", summary: "Hitung nilai akhir berbobot dan nilai UAS yang Anda perlukan" },

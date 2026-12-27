@@ -2033,6 +2033,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my timesheet stored?", a: "Only in your own browser, so it is still there next time. Nothing is uploaded, and “Clear the week” removes the entries." },
     ],
   },
+  'calories-burned-calculator': {
+    title: "Calories Burned Calculator — Walking, Running & Sports (MET)",
+    description: "How many calories do walking, running, cycling, badminton, swimming or housework burn at your weight? Uses 2024 Compendium MET values. Free, no sign-up.",
+    intro: "This calories burned calculator covers about 70 activities, from brisk walking and futsal to mopping the floor. Enter your weight and the minutes, add several activities to total a workout, and see what a week of it burns. Every value comes from the 2024 Adult Compendium of Physical Activities, the reference researchers use.",
+    howTo: [
+      "Enter your weight in kilograms or pounds.",
+      "Choose an activity and type how many minutes you did it.",
+      "Add more activities to total a whole session, and set how often you do it each week.",
+      "Search the table to compare activities, or type a calorie goal to see how long each one takes.",
+    ],
+    faqs: [
+      { q: "How are calories burned calculated?", a: "Calories = MET × body weight in kg × hours. Brisk walking has a MET of 4.8, so a 65 kg person burns about 156 kcal in 30 minutes." },
+      { q: "What is a MET?", a: "MET stands for metabolic equivalent. One MET is the energy you use while sitting still, about 1 kcal per kg per hour. An activity of 8 MET takes eight times as much." },
+      { q: "How long must I walk to burn 300 calories?", a: "At 65 kg and a brisk pace, about 58 minutes. Heavier people need less time and lighter people more. Type your own goal in the table to see the time for every activity." },
+      { q: "Why does my watch show another number?", a: "Watches use heart rate and their own formulas, and some count only the calories above rest. This calculator shows both: the total, and how much more you burned than by sitting." },
+      { q: "Which exercise burns the most calories?", a: "In this list, fast running at 16 km/h, followed by running at 12.9 km/h and jumping rope. The best choice is one you can keep doing, because total minutes matter most." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6661,6 +6679,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Berapa 7 jam 45 menit dalam desimal?", a: "7,75. Bagi menitnya dengan 60 lalu tambahkan ke jam: 45 ÷ 60 sama dengan 0,75. Bentuk ini biasa dipakai untuk penggajian dan invoice." },
       { q: "Bagaimana lembur dihitung?", a: "Pilih batas jam per hari atau per minggu. Jam di atas batas itu dikalikan tarif lembur yang Anda isi, misalnya 1,5. Untuk karyawan di Indonesia, PP 35/2021 memakai 1,5 kali pada jam lembur pertama dan 2 kali pada jam berikutnya di hari kerja biasa." },
       { q: "Apakah data jam kerja saya disimpan?", a: "Hanya di browser Anda sendiri, supaya masih ada saat Anda kembali. Tidak ada yang diunggah, dan “Kosongkan minggu ini” menghapus isinya." },
+    ],
+  },
+  'calories-burned-calculator': {
+    title: "Kalkulator Kalori Terbakar — Jalan, Lari & Olahraga",
+    description: "Berapa kalori terbakar saat jalan kaki, lari, bersepeda, badminton, renang, atau mengepel? Hitung sesuai berat badan dengan nilai MET Compendium 2024.",
+    intro: "Kalkulator kalori terbakar ini mencakup sekitar 70 kegiatan, dari jalan cepat dan futsal sampai mengepel lantai. Isi berat badan dan menitnya, gabungkan beberapa kegiatan dalam satu sesi, lalu lihat jumlahnya dalam seminggu. Semua nilai diambil dari 2024 Adult Compendium of Physical Activities, acuan yang dipakai para peneliti.",
+    howTo: [
+      "Isi berat badan dalam kilogram atau pon.",
+      "Pilih kegiatan dan ketik berapa menit Anda melakukannya.",
+      "Tambahkan kegiatan lain untuk menghitung satu sesi penuh, lalu atur berapa kali seminggu.",
+      "Cari di tabel untuk membandingkan kegiatan, atau isi target kalori untuk melihat berapa lama waktunya.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung kalori yang terbakar?", a: "Kalori = MET × berat badan (kg) × jam. Jalan cepat punya nilai MET 4,8, jadi orang dengan berat 65 kg membakar sekitar 156 kkal dalam 30 menit." },
+      { q: "Apa itu MET?", a: "MET adalah metabolic equivalent. Satu MET sama dengan energi saat duduk diam, sekitar 1 kkal per kg per jam. Kegiatan dengan 8 MET memakai energi delapan kali lipatnya." },
+      { q: "Berapa lama jalan kaki untuk membakar 300 kalori?", a: "Dengan berat 65 kg dan langkah cepat, sekitar 58 menit. Orang yang lebih berat perlu waktu lebih singkat, dan yang lebih ringan perlu lebih lama. Isi target Anda di tabel untuk melihat waktu setiap kegiatan." },
+      { q: "Mengapa angka di smartwatch saya berbeda?", a: "Smartwatch memakai detak jantung dan rumusnya sendiri, dan sebagian hanya menghitung kalori di atas kondisi istirahat. Kalkulator ini menampilkan keduanya: total kalori dan selisihnya dari duduk diam." },
+      { q: "Olahraga apa yang paling banyak membakar kalori?", a: "Di daftar ini, lari cepat 16 km/jam, disusul lari 12,9 km/jam dan lompat tali. Pilihan terbaik adalah olahraga yang bisa Anda lakukan terus, karena total menit paling menentukan." },
     ],
   },
   'gpa-calculator': {

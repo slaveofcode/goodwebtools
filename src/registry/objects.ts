@@ -482,6 +482,7 @@ export const tasks: ObjectDef[] = [
         a('bmi-calculator', 'BMI', 'BMI', false),
         a('body-fat-calculator', "Body fat & ideal weight", "Lemak tubuh & berat badan ideal", false),
         a('tdee-calculator', 'Daily calories (TDEE)', 'Kalori harian (TDEE)', false),
+        a('calories-burned-calculator', "Calories burned by exercise", "Kalori terbakar saat olahraga", false),
         a('water-intake-calculator', "Water to drink a day", "Kebutuhan air minum", false),
         a('sleep-calculator', "Bedtime & sleep cycles", "Jam tidur & siklus tidur", false),
         a('pace-calculator', "Running pace & splits", "Pace & split lari", false),
