@@ -1262,6 +1262,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Do I need a sitemap?", a: "A small site that links to all its pages can do without. It helps for new sites, large sites and pages with few links, and Google Search Console shows which addresses were read." },
     ],
   },
+  'utm-builder': {
+    title: "UTM Link Builder — Bulk Campaign URLs & QR Codes",
+    description: "Build UTM links for Google Analytics: many pages and channels at once, tidy names, saved settings, CSV export and a QR code for each link. Free, no sign-up.",
+    intro: "See which post, ad or poster brings visitors to your site. Paste one or many page addresses, pick the channels where you will share them, name the campaign, and get one tagged link for every combination. Names are kept in lower case without spaces so your reports do not split one source in two, and settings you use often can be saved on your device.",
+    howTo: [
+      "Paste your page addresses, one per line.",
+      "Add the channels, for example Instagram, WhatsApp and Google Ads.",
+      "Type the campaign name, plus a keyword or ad name if you need them.",
+      "Copy the links, download them as CSV, or open a QR code to print.",
+    ],
+    faqs: [
+      { q: "What are source, medium and campaign?", a: "Source is where the visitor comes from, such as instagram. Medium is the kind of channel, such as social, email or cpc. Campaign is the name you give the promotion. Together they show up in Google Analytics under Traffic acquisition." },
+      { q: "Should I use capital letters?", a: "Better not. Google Analytics treats Instagram and instagram as two different sources. This tool writes everything in lower case unless you turn that off." },
+      { q: "Can I use UTM links inside my own site?", a: "No. A tagged link between your own pages starts a new source and hides where the visitor really came from. Use them only for links that point to your site from elsewhere." },
+      { q: "What happens if my link already has UTM tags?", a: "The old tags are replaced and the rest of the address stays the same, including the part after #. You can also take over the old tags with one press." },
+      { q: "Can other people see the tags?", a: "Yes, they are part of the address. Do not put names, email addresses or other private details in them." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5871,6 +5889,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Berapa panjang judul dan deskripsi yang ideal?", a: "Sekitar 60 karakter untuk judul dan 155 sampai 160 untuk deskripsi. Google memotong berdasarkan lebar, bukan jumlah karakter, dan kadang menulis teksnya sendiri, jadi letakkan kata penting di depan." },
       { q: "Apakah robots.txt menyembunyikan halaman dari Google?", a: "Tidak sepenuhnya. Berkas ini hanya meminta crawler tidak membuka halaman, dan alamatnya masih bisa muncul jika situs lain menautkannya. Untuk menyembunyikan halaman, pakai tag noindex dan biarkan Google membukanya agar tag itu terbaca." },
       { q: "Apakah saya perlu sitemap?", a: "Situs kecil yang semua halamannya saling bertaut bisa tanpa sitemap. Sitemap membantu situs baru, situs besar, dan halaman yang jarang ditautkan, dan Google Search Console menunjukkan alamat mana yang sudah dibaca." },
+    ],
+  },
+  'utm-builder': {
+    title: "Pembuat Link UTM — Massal, Kode QR & Tersimpan",
+    description: "Buat link UTM untuk Google Analytics: banyak halaman dan kanal sekaligus, penamaan rapi, pengaturan tersimpan, ekspor CSV, dan kode QR per link. Gratis.",
+    intro: "Ketahui postingan, iklan, atau poster mana yang mendatangkan pengunjung. Tempel satu atau banyak alamat halaman, pilih kanal tempat Anda membagikannya, beri nama kampanye, lalu dapatkan satu link bertanda untuk setiap kombinasi. Nama ditulis dengan huruf kecil tanpa spasi agar satu sumber tidak terpecah dua di laporan, dan pengaturan yang sering dipakai bisa disimpan di perangkat Anda.",
+    howTo: [
+      "Tempel alamat halaman, satu per baris.",
+      "Tambahkan kanal, misalnya Instagram, WhatsApp, dan Google Ads.",
+      "Ketik nama kampanye, serta kata kunci atau nama iklan bila perlu.",
+      "Salin link, unduh sebagai CSV, atau buka kode QR untuk dicetak.",
+    ],
+    faqs: [
+      { q: "Apa itu source, medium, dan campaign?", a: "Source adalah asal pengunjung, misalnya instagram. Medium adalah jenis kanalnya, misalnya social, email, atau cpc. Campaign adalah nama promosi Anda. Ketiganya muncul di Google Analytics pada laporan Akuisisi traffic." },
+      { q: "Bolehkah memakai huruf besar?", a: "Sebaiknya tidak. Google Analytics menganggap Instagram dan instagram sebagai dua sumber berbeda. Tool ini menulis semuanya dengan huruf kecil kecuali Anda mematikannya." },
+      { q: "Bolehkah link UTM dipakai di dalam situs sendiri?", a: "Jangan. Link bertanda di antara halaman Anda sendiri memulai sumber baru dan menghapus asal pengunjung yang sebenarnya. Pakai hanya untuk link dari luar yang menuju situs Anda." },
+      { q: "Bagaimana kalau link saya sudah punya tag UTM?", a: "Tag lama diganti dan bagian alamat lainnya tetap sama, termasuk bagian setelah #. Anda juga bisa memakai tag lama itu dengan sekali tekan." },
+      { q: "Apakah orang lain bisa melihat tag-nya?", a: "Ya, tag adalah bagian dari alamat. Jangan masukkan nama, email, atau data pribadi lainnya." },
     ],
   },
   'http-status': {

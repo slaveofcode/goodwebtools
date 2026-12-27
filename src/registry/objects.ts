@@ -414,6 +414,7 @@ export const objects: ObjectDef[] = [
         a('contrast-checker', 'Check colour contrast', 'Cek kontras warna', false),
         a('username-generator', "Username or random name", "Username atau nama acak", false),
         a('meta-tag-generator', "Meta tags, robots.txt & sitemap", "Meta tag, robots.txt & sitemap", false),
+        a('utm-builder', "UTM campaign links", "Link kampanye UTM", false),
       ]),
       g('system', 'Network & system', 'Jaringan & sistem', [
         a('api-client', 'Send API requests', 'Kirim request API'),
