@@ -4484,6 +4484,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. As a PWA it works with no connection once loaded.' },
     ],
   },
+  'flashcards': {
+    title: "Flashcard Maker with Spaced Repetition — Free, No Login",
+    description: "Make flashcards online for free and study them with spaced repetition. Paste from a spreadsheet or CSV, review what is due each day, export and back up.",
+    intro: "This flashcard maker is for learning things that have to stick: vocabulary, formulas, dates, definitions. Type cards one by one or paste two columns from a spreadsheet, then study. After each answer you say how well you knew it, and the card is scheduled: easy cards return after longer and longer gaps, forgotten ones come back in the same session. Decks and progress are saved in this browser without an account, and you can export a deck as CSV or back up everything to a file.",
+    howTo: [
+      "Create a deck, or open the sample to try it.",
+      "Add cards by typing a front and a back, or paste a list.",
+      "Press “Study now” and think of the answer before you turn the card.",
+      "Choose Forgot, Hard, Good or Easy. The button shows when the card returns.",
+      "Come back each day for the cards that are due, and back up your decks now and then.",
+    ],
+    faqs: [
+      { q: "What is spaced repetition?", a: "You review a card just before you would forget it. Each time you remember it, the gap grows: about 1 day, 3 days, a week, three weeks and so on. This tool uses intervals in the style of the public SM-2 method." },
+      { q: "Can I import cards from Excel or another app?", a: "Yes. Copy two columns and paste them, or load a CSV file with the front in the first column and the back in the second." },
+      { q: "Where are my decks saved?", a: "Only in this browser on this device. If you clear the browser data they are gone, so use “Back up all decks” to keep a file you can load on another device." },
+      { q: "How many new cards do I get a day?", a: "A session shows every card that is due plus up to 20 new ones. Start another session if you want more." },
+    ],
+  },
   'whiteboard': {
     title: 'Free Whiteboard Tool — Sketch & Diagram Online',
     description: 'A free online whiteboard tool to sketch, diagram, flowchart, and mind-map on an infinite canvas. Runs in your browser and saves locally — nothing uploaded.',
@@ -9059,6 +9077,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah tugas saya bertahan?', a: 'Ya, di perangkat dan browser yang sama, sampai Anda menghapus data browser.' },
       { q: 'Bisakah mengatur ulang tugas?', a: 'Ya. Gunakan panah atas dan bawah pada tiap tugas untuk memindahkannya, dan kotak centang untuk menandai selesai.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. Sebagai PWA tetap berjalan tanpa koneksi setelah dimuat.' },
+    ],
+  },
+  'flashcards': {
+    title: "Buat Flashcard Online Gratis — Kartu Belajar & Hafalan",
+    description: "Buat flashcard online gratis dan hafalkan dengan jadwal pengulangan otomatis. Tempel dari spreadsheet atau CSV, ulangi yang jatuh tempo tiap hari. Tanpa akun.",
+    intro: "Kartu belajar ini cocok untuk hal yang harus dihafal: kosakata, rumus, tanggal, atau definisi. Ketik kartu satu per satu atau tempel dua kolom dari spreadsheet, lalu mulai belajar. Setelah melihat jawaban, Anda memilih seberapa ingat Anda, dan kartunya dijadwalkan: yang mudah muncul lagi dengan jarak makin lama, yang lupa muncul lagi di sesi yang sama. Dek dan kemajuan belajar tersimpan di browser ini tanpa akun, dan bisa diekspor ke CSV atau dicadangkan ke berkas.",
+    howTo: [
+      "Buat dek baru, atau buka dek contoh untuk mencoba.",
+      "Tambahkan kartu dengan mengisi sisi depan dan belakang, atau tempel daftar.",
+      "Tekan “Belajar sekarang” dan pikirkan jawabannya sebelum membalik kartu.",
+      "Pilih Lupa, Sulit, Ingat, atau Mudah. Tombolnya menunjukkan kapan kartu muncul lagi.",
+      "Kembali setiap hari untuk kartu yang perlu diulang, dan cadangkan dek Anda sesekali.",
+    ],
+    faqs: [
+      { q: "Apa itu pengulangan berjarak (spaced repetition)?", a: "Anda mengulang kartu tepat sebelum lupa. Setiap kali ingat, jaraknya bertambah: sekitar 1 hari, 3 hari, seminggu, tiga minggu, dan seterusnya. Jadwalnya mengikuti gaya metode SM-2 yang terbuka untuk umum." },
+      { q: "Bisakah mengimpor kartu dari Excel?", a: "Bisa. Salin dua kolom lalu tempel, atau muat berkas CSV dengan sisi depan di kolom pertama dan sisi belakang di kolom kedua." },
+      { q: "Di mana dek saya disimpan?", a: "Hanya di browser ini, di perangkat ini. Jika data browser dihapus, dek ikut hilang. Pakai “Cadangkan semua dek” untuk menyimpan berkas yang bisa dimuat di perangkat lain." },
+      { q: "Berapa kartu baru per hari?", a: "Satu sesi menampilkan semua kartu yang jatuh tempo ditambah maksimal 20 kartu baru. Mulai sesi lagi jika ingin lebih banyak." },
     ],
   },
   'whiteboard': {
