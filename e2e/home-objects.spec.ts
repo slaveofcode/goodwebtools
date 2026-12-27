@@ -20,7 +20,7 @@ test.describe('object pages', () => {
   test('filter narrows actions', async ({ page }) => {
     await page.goto('/pdf/');
     const filter = page.getByRole('searchbox');
-    await expect(filter).toBeEnabled();
+    await waitForHydration(filter);
     await filter.fill('sign');
     await expect(page.locator('[data-tool="pdf-sign"]')).toBeVisible();
     await expect(page.locator('[data-tool="pdf-split"]')).toBeHidden();
