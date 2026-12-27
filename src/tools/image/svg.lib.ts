@@ -7,11 +7,16 @@ export interface RasterizeOpts {
   background?: string;
 }
 
-const num = (s: string | null): number | null => {
-  if (!s) return null;
-  const m = s.match(/-?[\d.]+/);
-  return m ? parseFloat(m[0]) : null;
+const UNITS: Record<string, number> = { '': 1, px: 1, pt: 4 / 3, pc: 16, mm: 96 / 25.4, cm: 96 / 2.54, in: 96, em: 16, rem: 16 };
+/** A length in pixels; null for "100%", "auto" and other sizes that depend on the page. */
+const length = (s: string | undefined): number | null => {
+  const m = s?.trim().match(/^\+?(\d*\.?\d+(?:e[+-]?\d+)?)\s*([a-z%]*)$/i);
+  const n = m ? parseFloat(m[1]) * (UNITS[m[2].toLowerCase()] ?? NaN) : NaN;
+  return n > 0 && Number.isFinite(n) ? n : null;
 };
+/** The opening <svg …> tag; the shapes inside have widths of their own. */
+const rootTag = (markup: string) => markup.match(/<svg\b(?:"[^"]*"|'[^']*'|[^>"'])*>/i)?.[0] ?? '';
+const attr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'))?.slice(1).find(v => v !== undefined);
 
 /** Read an SVG's intrinsic size from width/height, else viewBox, else 300x150. */
 export function parseSvgSize(markup: string): {
@@ -19,19 +24,15 @@ export function parseSvgSize(markup: string): {
   height: number;
   viewBox?: [number, number, number, number];
 } {
-  const w = num(markup.match(/\bwidth\s*=\s*["']([^"']+)["']/)?.[1] ?? null);
-  const h = num(markup.match(/\bheight\s*=\s*["']([^"']+)["']/)?.[1] ?? null);
-  const vbRaw = markup.match(/\bviewBox\s*=\s*["']([^"']+)["']/)?.[1];
-  let viewBox: [number, number, number, number] | undefined;
-  if (vbRaw) {
-    const parts = vbRaw.trim().split(/[\s,]+/).map(Number);
-    if (parts.length === 4 && parts.every((n) => !Number.isNaN(n))) {
-      viewBox = [parts[0], parts[1], parts[2], parts[3]];
-    }
-  }
-  const width = w ?? viewBox?.[2] ?? 300;
-  const height = h ?? viewBox?.[3] ?? 150;
-  return { width, height, viewBox };
+  const tag = rootTag(markup);
+  const w = length(attr(tag, 'width')), h = length(attr(tag, 'height'));
+  const parts = attr(tag, 'viewBox')?.trim().split(/[\s,]+/).map(Number);
+  const viewBox = parts?.length === 4 && parts.every(n => !Number.isNaN(n)) ? parts as [number, number, number, number] : undefined;
+  const ratio = viewBox && viewBox[2] > 0 && viewBox[3] > 0 ? viewBox[2] / viewBox[3] : null;
+  if (w && h) return { width: w, height: h, viewBox };
+  if (w) return { width: w, height: ratio ? w / ratio : 150, viewBox };
+  if (h) return { width: ratio ? h * ratio : 300, height: h, viewBox };
+  return { width: ratio ? viewBox![2] : 300, height: ratio ? viewBox![3] : 150, viewBox };
 }
 
 /**
@@ -40,28 +41,33 @@ export function parseSvgSize(markup: string): {
  * viewBox-only or percentage-sized SVG loads as an <img> at 0×0, so drawImage
  * paints nothing and the export comes out blank.
  */
-function prepareForRaster(markup: string, w: number, h: number): string {
-  const withNs = /<svg\b[^>]*\sxmlns\s*=/.test(markup)
-    ? markup
-    : markup.replace(/<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
-  return withNs.replace(/<svg\b([^>]*)>/, (_m, attrs: string) => {
-    const stripped = attrs.replace(/\s(width|height)\s*=\s*["'][^"']*["']/gi, '');
-    return `<svg${stripped} width="${w}" height="${h}">`;
-  });
+export function prepareForRaster(markup: string, w: number, h: number): string {
+  const tag = rootTag(markup), size = parseSvgSize(markup);
+  let out = tag.replace(/\s(width|height)\s*=\s*("[^"]*"|'[^']*')/gi, '');
+  if (!/\sxmlns\s*=/i.test(out)) out = out.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+  // Without a viewBox the drawing would keep its size in a bigger or smaller frame.
+  if (!size.viewBox) out = out.replace(/^<svg/i, `<svg viewBox="0 0 ${size.width} ${size.height}"`);
+  out = out.replace(/\s*(\/?)>$/, ` width="${w}" height="${h}"$1>`);
+  return markup.replace(tag, () => out);
 }
 
 // Keep the canvas within browser limits so toBlob() doesn't silently return null
 // on an oversized canvas. 8192px per side stays under every browser's cap.
 const MAX_SIDE = 8192;
 
+/** The picture's size in pixels for these options, and whether it had to be made smaller to fit the limit. */
+export function rasterSize(size: { width: number; height: number }, opts: Pick<RasterizeOpts, 'scale' | 'width' | 'height'>): { width: number; height: number; capped: boolean } {
+  const k = opts.scale ?? 1;
+  let width = opts.width ?? (opts.height ? (size.width * opts.height) / size.height : size.width * k);
+  let height = opts.height ?? (opts.width ? (size.height * opts.width) / size.width : size.height * k);
+  const over = Math.max(width, height) / MAX_SIDE;
+  if (over > 1) { width /= over; height /= over; }
+  return { width: Math.max(1, Math.round(width)), height: Math.max(1, Math.round(height)), capped: over > 1 };
+}
+
 /** Rasterize SVG markup to a PNG/JPEG/WebP blob at a scale or explicit size. */
 export function rasterizeSvg(markup: string, opts: RasterizeOpts): Promise<Blob> {
-  const { width: iw, height: ih } = parseSvgSize(markup);
-  let targetW = Math.max(1, Math.round(opts.width ?? iw * (opts.scale ?? 1)));
-  let targetH = Math.max(1, Math.round(opts.height ?? ih * (opts.scale ?? 1)));
-  // Clamp to the max canvas side while preserving aspect ratio.
-  const over = Math.max(targetW, targetH) / MAX_SIDE;
-  if (over > 1) { targetW = Math.max(1, Math.round(targetW / over)); targetH = Math.max(1, Math.round(targetH / over)); }
+  const { width: targetW, height: targetH } = rasterSize(parseSvgSize(markup), opts);
 
   // Load via a blob: URL — data: URLs silently fail to load once the encoded
   // string gets large (multi-MB SVGs), so the promise would hang forever. Force

@@ -5,6 +5,7 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Images and PDF:** **Rotate & Flip**, **Circle Cropper & Rounded Corners**, **Image to SVG**, **SVG to PNG**, **Photo to Sketch**, **GIF Maker**, **DPI Changer**, **PDF to Text**, **EPUB to PDF** and **PDF to PowerPoint**.
 - **Maths and investing:** **Fraction**, **Statistics**, **GCD & LCM**, **Matrix**, **Equation Solver**, **Graphing**, **Area & Volume** and **Compound Interest & Investment** (with Indonesian deposito and tax) calculators.
 - **Health and time:** **Pregnancy Due Date (HPL)**, **Ovulation & Fertile Window**, **Body Fat & Ideal Weight**, **Water Intake**, **Sleep**, **Running Pace**, **Calories Burned** and a **Time Calculator** with a weekly timesheet. General information, not medical advice.
 - **Work, tax and home costs in Indonesia:** **Severance Pay (Pesangon)** and **Overtime Pay (Lembur)** under the new UU 27/2026, **Annual Income Tax (SPT)** with a small-business mode, **Vehicle Tax & Late Fine**, **Electricity Token & Bill (PLN)** with appliance costs, **Fuel Cost (BBM)**, **Split Bill** and **Javanese Weton & Neptu**. Rates can be edited and show their source.
@@ -37,6 +38,11 @@ All notable changes to GoodWebTools are documented here.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ### Fixed
+- **PDF to Excel** works again: every file ended in "destroy is not a function".
+- **PDF tools in older browsers:** viewing, converting and reading PDFs no longer needs a browser from the last few months.
+- **Homepage file drop:** tapping a tool before the page has finished loading no longer loses the file.
+- **PDF tools:** scans stored as JBIG2 or JPEG 2000 no longer come out blank.
+- **SVG Viewer:** sizes in mm, cm, pt and inches are read correctly.
 - **Scientific Calculator:** `-2^2` is now -4 (it gave 4), and functions work without brackets, as in `sin 30 + 1`.
 - **Prayer times** now match the published Kemenag timetable to within a minute; Dzuhur and Maghrib ran slightly early and sunrise slightly late.
 

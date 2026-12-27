@@ -88,6 +88,8 @@ export const objects: ObjectDef[] = [
       g('into', 'Turn it into…', 'Ubah menjadi…', [
         a('pdf-ocr', 'Searchable PDF (read a scan)', 'PDF bisa dicari (baca hasil scan)'),
         a('pdf-to-docx', 'Word (.docx)', 'Word (.docx)'),
+        a('pdf-to-pptx', 'PowerPoint (.pptx)', 'PowerPoint (.pptx)'),
+        a('pdf-to-text', 'Plain text (.txt)', 'Teks biasa (.txt)'),
         a('pdf-to-image', 'Images', 'Gambar'),
         a('pdf-to-excel', 'Excel', 'Excel'),
         a('pdf-extract-images', 'Pull out the images inside', 'Ambil gambar di dalamnya'),
@@ -98,6 +100,7 @@ export const objects: ObjectDef[] = [
         a('excel-to-pdf', 'Excel', 'Excel', false),
         a('html-to-pdf', 'HTML', 'HTML', false),
         a('pptx-to-pdf', 'PowerPoint', 'PowerPoint', false),
+        a('epub-to-pdf', 'E-book (EPUB)', 'E-book (EPUB)', false),
       ]),
       g('privacy', 'Privacy & lock', 'Privasi & kunci', [
         a('pdf-protect', 'Add a password', 'Tambah kata sandi'),
@@ -121,8 +124,13 @@ export const objects: ObjectDef[] = [
         a('image-compress', 'Compress', 'Kompres'),
         a('compress-to-size', 'Shrink to an exact size (e.g. under 200 KB)', 'Perkecil ke ukuran tertentu (mis. di bawah 200 KB)'),
         a('image-resize', 'Resize', 'Ubah ukuran'),
+        a('dpi-changer', 'Change the DPI for printing', 'Ubah DPI untuk cetak'),
         a('gif-editor', 'Compress or edit a GIF', 'Kompres atau edit GIF'),
         a('image-crop', 'Crop', 'Potong'),
+        a('image-rotate', 'Rotate, mirror or straighten', 'Putar, cermin, atau luruskan'),
+        a('image-round', 'Cut into a circle or round the corners', 'Potong bulat atau bulatkan sudutnya'),
+        a('photo-to-sketch', 'Turn into a sketch or cartoon', 'Jadikan sketsa atau kartun'),
+        a('gif-maker', 'Make a GIF from pictures', 'Gabung gambar jadi GIF'),
         a('social-image-resize', 'Fit for social media', 'Sesuaikan untuk media sosial'),
         a('favicon-generator', 'Make a website icon (favicon)', 'Buat ikon situs (favicon)'),
       ]),
@@ -144,6 +152,8 @@ export const objects: ObjectDef[] = [
       ]),
       g('convert', 'Convert', 'Konversi', [
         a('image-convert', 'Change format (JPG, PNG, WebP…)', 'Ubah format (JPG, PNG, WebP…)'),
+        a('image-to-svg', 'Logo or drawing to SVG (vector)', 'Logo atau gambar garis ke SVG (vektor)'),
+        a('svg-to-png', 'SVG to PNG or JPG', 'SVG ke PNG atau JPG'),
         a('image-heic-to-jpg', 'iPhone HEIC to JPG', 'HEIC iPhone ke JPG'),
         a('raw-to-image', 'Camera RAW to JPG', 'RAW kamera ke JPG'),
         a('images-to-pdf', 'Make a PDF', 'Jadikan PDF'),
@@ -259,6 +269,7 @@ export const objects: ObjectDef[] = [
         a('pptx-to-pdf', 'PowerPoint to PDF', 'PowerPoint ke PDF'),
         a('document-convert', 'Change format (DOCX, ODT, RTF…)', 'Ubah format (DOCX, ODT, RTF…)'),
         a('pdf-to-docx', 'PDF to Word', 'PDF ke Word', false),
+        a('epub-to-pdf', 'E-book (EPUB) to PDF', 'E-book (EPUB) ke PDF', false),
       ]),
       g('create', 'Create', 'Buat', [
         a('invoice-generator', 'Make an invoice', 'Buat invoice', false),

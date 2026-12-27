@@ -25,6 +25,9 @@ public/libarchive/
 public/models/
 models-r2/
 
+# pdf.js decoders and character maps (copied by copy:wasm)
+public/pdfjs/
+
 # Excalidraw fonts (copied by copy:wasm)
 public/excalidraw/
 public/og/
