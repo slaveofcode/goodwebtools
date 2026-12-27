@@ -171,6 +171,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "certificate-maker": { name: "Pembuat Sertifikat", summary: "Buat sertifikat untuk banyak nama sekaligus, lengkap dengan nomor dan tanda tangan, jadi PDF" },
   "attendance-sheet": { name: "Daftar Hadir / Absensi", summary: "Absensi bulanan kelas atau karyawan dan daftar hadir acara, jadi PDF atau Excel" },
   "invitation-maker": { name: "Pembuat Undangan", summary: "Undangan ulang tahun, pernikahan, aqiqah, tahlilan, dan rapat jadi gambar atau PDF, lengkap dengan nama tamu" },
+  "citation-generator": { name: "Pembuat Daftar Pustaka", summary: "Daftar pustaka dan sitasi gaya APA 7, MLA 9, dan Harvard, ekspor ke Word, RIS, dan BibTeX" },
   "invoice-generator": { name: "Pembuat Invoice", summary: "Buat invoice siap cetak dengan pajak (PPN) dan simpan sebagai PDF" },
   "cv-maker": { name: "Buat CV ATS", summary: "Buat CV ramah ATS dengan pratinjau langsung, unduh sebagai PDF atau Word" },
   "surat-lamaran": { name: "Surat Lamaran Kerja", summary: "Buat surat lamaran kerja (Indonesia atau Inggris), unduh sebagai PDF atau Word" },

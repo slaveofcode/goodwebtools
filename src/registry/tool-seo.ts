@@ -982,6 +982,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is the guest list uploaded?", a: "No. The invitations are drawn in your browser and nothing is sent anywhere. The draft is saved only in this browser." },
     ],
   },
+  'citation-generator': {
+    title: "Citation Generator — APA 7, MLA 9, Harvard, BibTeX",
+    description: "Free citation generator for books, journals, websites and theses in APA 7, MLA 9 and Harvard. In-text citations, hanging indent copy, Word, RIS and BibTeX.",
+    intro: "This citation generator turns the details of a source into a finished reference and the matching in-text citation. It handles books, journal articles, websites and theses in APA 7, MLA 9 and Harvard, in English or with the Indonesian words used in Indonesian papers (dan, dkk., hlm.). Add sources to a list and it sorts them, adds a and b to works from the same author and year, and copies everything with italics and a hanging indent. You type the details yourself: links are never looked up, so nothing about your research is sent anywhere.",
+    howTo: [
+      "Choose the style and the language of the references.",
+      "Choose the kind of source and fill in the authors, title, year and the other details.",
+      "Copy the reference and the in-text citation, with a page number if you quote.",
+      "Press “Add to list” to collect all your sources in alphabetical order.",
+      "Copy the list, or download it for Word, Zotero or Mendeley (RIS), or LaTeX (BibTeX).",
+    ],
+    faqs: [
+      { q: "How do I enter an author with only one name?", a: "Fill in only the last name. Do the same for an organisation such as a ministry or a company, and it is written out in full." },
+      { q: "When does it use et al.?", a: "In the text, APA and MLA shorten to et al. from three authors and Harvard (Cite Them Right) from four. The reference list follows each style’s own limit." },
+      { q: "Why can’t I paste a link and have it filled in?", a: "That would mean sending your link to a server. This tool works entirely in your browser, so you copy the details from the page yourself." },
+      { q: "Will the hanging indent survive in Word or Google Docs?", a: "Yes. The copy button puts formatted text on the clipboard, with italics and a 1.27 cm hanging indent. The Word download has the same layout." },
+      { q: "Is the result always what my university wants?", a: "Not always. Many universities have their own version of a style, Harvard above all. Compare one or two references with your guide first." },
+    ],
+  },
   'twibbon-maker': {
     title: 'Twibbon Maker — Put Your Photo in a Frame (PNG, JPG)',
     description: 'Free twibbon maker: load a transparent PNG frame or a sample, add your photo, drag, zoom, rotate and flip it, then download a 1080×1080 PNG or JPG. Nothing is uploaded.',
@@ -5537,6 +5556,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana menulis nama tamu di undangan?", a: "Tempel namanya, satu per baris. Anda bisa melihat pratinjau satu per satu, lalu mengunduh satu PDF dengan satu halaman per tamu atau ZIP berisi satu gambar per tamu, maksimal 200 tamu." },
       { q: "Apakah kalimatnya bisa diubah?", a: "Bisa, setiap baris dapat diubah atau dikosongkan. Baris yang kosong otomatis hilang dari desain." },
       { q: "Apakah daftar tamu diunggah?", a: "Tidak. Undangan digambar di browser Anda dan tidak ada yang dikirim ke mana pun. Drafnya hanya tersimpan di browser ini." },
+    ],
+  },
+  'citation-generator': {
+    title: "Pembuat Daftar Pustaka Online — APA, MLA, Harvard",
+    description: "Buat daftar pustaka otomatis dari buku, jurnal, situs web, dan skripsi dengan gaya APA 7, MLA 9, atau Harvard. Lengkap dengan sitasi, Word, RIS, dan BibTeX.",
+    intro: "Pembuat daftar pustaka ini mengubah data sebuah sumber menjadi daftar pustaka yang rapi beserta sitasinya di dalam teks. Tersedia untuk buku, artikel jurnal, situs web, dan skripsi atau tesis dalam gaya APA 7, MLA 9, dan Harvard, dengan kata penghubung bahasa Indonesia (dan, dkk., hlm.) atau bahasa Inggris. Kumpulkan sumber ke dalam daftar, lalu daftar itu diurutkan menurut abjad, diberi huruf a dan b untuk karya dengan penulis dan tahun yang sama, dan disalin lengkap dengan huruf miring serta inden gantung. Anda mengetik datanya sendiri dan tidak ada yang dikirim ke mana pun.",
+    howTo: [
+      "Pilih gaya dan bahasa daftar pustakanya.",
+      "Pilih jenis sumber, lalu isi penulis, judul, tahun, dan data lainnya.",
+      "Salin daftar pustaka dan sitasinya, tambahkan nomor halaman jika mengutip langsung.",
+      "Tekan “Tambahkan ke daftar” untuk mengumpulkan semua sumber urut abjad.",
+      "Salin daftarnya, atau unduh untuk Word, Zotero atau Mendeley (RIS), dan LaTeX (BibTeX).",
+    ],
+    faqs: [
+      { q: "Bagaimana menulis nama penulis Indonesia?", a: "Umumnya kata terakhir dari nama ditulis sebagai nama belakang, misalnya Siti Nur Santoso menjadi Santoso, S. N. Jika namanya hanya satu kata, isi nama belakang saja." },
+      { q: "Kapan dipakai dkk. atau et al.?", a: "Di dalam teks, APA dan MLA memakainya mulai tiga penulis, sedangkan Harvard (Cite Them Right) mulai empat penulis. Daftar pustakanya mengikuti batas tiap gaya." },
+      { q: "Mengapa tidak bisa mengisi otomatis dari tautan?", a: "Karena tautan Anda harus dikirim ke server. Semua proses di sini berjalan di browser Anda, jadi datanya Anda salin sendiri dari halaman sumber." },
+      { q: "Apakah inden gantung tetap ada di Word atau Google Docs?", a: "Ya. Tombol salin menyimpan teks berformat dengan huruf miring dan inden gantung 1,27 cm. Unduhan Word memakai susunan yang sama." },
+      { q: "Apakah hasilnya pasti sesuai dengan kampus saya?", a: "Belum tentu. Banyak kampus punya pedoman sendiri. Cocokkan dulu satu atau dua sumber dengan pedoman penulisan kampus Anda." },
     ],
   },
   'twibbon-maker': {
