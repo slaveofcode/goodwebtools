@@ -1226,6 +1226,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it check whether my password has leaked?", a: "No. That would mean sending something about it to another service. A leaked password can look strong here, so change any password from a site that was breached." },
     ],
   },
+  'username-generator': {
+    title: "Username Generator — Ideas for Instagram, TikTok & Games",
+    description: "Get username ideas from random words or your own name, checked against the rules of Instagram, TikTok, X, YouTube and Discord. Also makes random person names.",
+    intro: "Need a handle that is not just your name and birth year? Mix friendly English or Indonesian words, add your own word, or turn your name into the shapes people use, such as first.last or itsfirst. Every idea shows which platforms accept its length and characters. A third tab makes random Indonesian and English person names for stories, games and test accounts.",
+    howTo: [
+      "Choose a random username, one from your name, or a random person name.",
+      "Set the language, separator, digits and longest length.",
+      "Press Make new ones until something fits.",
+      "Copy one name, or the whole list.",
+    ],
+    faqs: [
+      { q: "Can this tell me if a username is taken?", a: "No. Platforms do not offer an open way to check that, so try the name in the app. The labels only show that the length and characters are allowed." },
+      { q: "How long can a username be?", a: "Instagram allows 30 characters, TikTok 24, X 15, YouTube 30 and Discord 32. Letters, numbers and underscores are accepted everywhere; X does not accept dots." },
+      { q: "Should I put my birth year in my username?", a: "Better not. It tells strangers your age and helps people who try to guess your passwords. A random number or an extra word is safer." },
+      { q: "Are the person names real?", a: "They combine common first and family names at random, so a match with a real person is a coincidence." },
+      { q: "Is my name sent anywhere?", a: "No. All names are made in your browser." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5799,6 +5817,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Password seperti apa yang kuat?", a: "Yang panjang dan acak. Pakai 14 karakter acak atau lebih, atau minimal empat kata tidak berhubungan yang dipilih acak, dan jangan pakai password yang sama dua kali. Pengelola password bisa membantu mengingatnya." },
       { q: "Mengapa waktu pembobolannya berupa rentang?", a: "Keduanya menganggap kata dan pola yang dikenal dicoba lebih dulu. Angka rendah menganggap karakter sisanya ditebak dengan cerdik, angka tinggi menganggap semua kombinasi sisanya harus dicoba. Kenyataannya tergantung cara situs menyimpan password dan perangkat penyerang." },
       { q: "Apakah tool ini mengecek apakah password saya pernah bocor?", a: "Tidak. Untuk itu sebagian informasi password harus dikirim ke layanan lain. Password yang pernah bocor bisa tampak kuat di sini, jadi ganti password dari situs yang pernah dibobol." },
+    ],
+  },
+  'username-generator': {
+    title: "Pembuat Username — Ide Nama Instagram, TikTok & Game",
+    description: "Dapatkan ide username dari kata acak atau nama Anda, dicocokkan dengan aturan Instagram, TikTok, X, YouTube, dan Discord. Bisa juga membuat nama orang acak.",
+    intro: "Ingin username yang bukan sekadar nama dan tahun lahir? Gabungkan kata Indonesia atau Inggris yang ramah, tambahkan kata sendiri, atau ubah nama Anda ke bentuk yang lazim seperti depan.belakang. Setiap ide menampilkan platform yang menerima panjang dan karakternya. Tab ketiga membuat nama orang Indonesia dan Inggris secara acak untuk cerita, game, dan akun percobaan.",
+    howTo: [
+      "Pilih username acak, dari nama Anda, atau nama orang acak.",
+      "Atur bahasa, pemisah, angka, dan panjang maksimal.",
+      "Tekan Buat yang baru sampai ada yang cocok.",
+      "Salin satu nama, atau seluruh daftarnya.",
+    ],
+    faqs: [
+      { q: "Apakah tool ini bisa mengecek username yang sudah dipakai?", a: "Tidak. Platform tidak menyediakan cara terbuka untuk mengeceknya, jadi coba namanya di aplikasi. Label hanya menunjukkan bahwa panjang dan karakternya diperbolehkan." },
+      { q: "Berapa panjang maksimal username?", a: "Instagram 30 karakter, TikTok 24, X 15, YouTube 30, dan Discord 32. Huruf, angka, dan garis bawah diterima di semuanya; X tidak menerima titik." },
+      { q: "Perlukah memakai tahun lahir di username?", a: "Sebaiknya tidak. Itu memberi tahu orang asing usia Anda dan membantu orang yang mencoba menebak password. Angka acak atau kata tambahan lebih aman." },
+      { q: "Apakah nama orangnya sungguhan?", a: "Nama disusun acak dari nama depan dan nama belakang yang umum, jadi kesamaan dengan orang sungguhan hanyalah kebetulan." },
+      { q: "Apakah nama saya dikirim ke suatu tempat?", a: "Tidak. Semua nama dibuat di browser Anda." },
     ],
   },
   'http-status': {

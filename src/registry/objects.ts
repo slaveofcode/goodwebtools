@@ -412,6 +412,7 @@ export const objects: ObjectDef[] = [
         a('barcode-generator', 'Barcode', 'Barcode', false),
         a('css-generator', 'CSS (shadows, gradients…)', 'CSS (bayangan, gradien…)', false),
         a('contrast-checker', 'Check colour contrast', 'Cek kontras warna', false),
+        a('username-generator', "Username or random name", "Username atau nama acak", false),
       ]),
       g('system', 'Network & system', 'Jaringan & sistem', [
         a('api-client', 'Send API requests', 'Kirim request API'),
