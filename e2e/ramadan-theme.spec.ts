@@ -43,6 +43,8 @@ test('the banner does not cut off or cover the share menu', async ({ page }) => 
   const more = banner.getByRole('button', { name: 'More share options' });
   const share = banner.getByRole('button', { name: 'Share', exact: true });
   await expect(share).toBeVisible();
+  // The button is there before it is active: wait for its island.
+  await expect(page.locator('astro-island[ssr]').filter({ has: page.getByRole('button', { name: 'Share', exact: true }) })).toHaveCount(0);
   if (await more.count()) await more.click(); else await share.click();
   const link = banner.getByRole('button', { name: 'Copy link' });
   await expect(link).toBeVisible();
