@@ -1172,6 +1172,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my message uploaded?", a: "No. The translation, the sound and the WAV file are all made in your browser." },
     ],
   },
+  'text-to-binary': {
+    title: "Text to Binary Translator — Hex, ASCII, Caesar & ROT13",
+    description: "Turn text into binary, hex, octal or decimal and read it back. Also encrypts and solves Caesar, ROT13, Vigenère and Atbash ciphers. Free, in your browser.",
+    intro: "See any text as binary, hexadecimal, octal and decimal at the same time, or paste a row of zeros and ones to read what it says. Emoji and accented letters work too, because the text is encoded as UTF-8. A second tab writes and solves the classic letter ciphers, and can list all 25 readings of a Caesar text when you do not know the shift.",
+    howTo: [
+      "Choose text to code, code to text, or ciphers.",
+      "Type or paste your text. When decoding, pick the base it is written in.",
+      "For a cipher, choose the type and set the shift or key word.",
+      "Copy the result.",
+    ],
+    faqs: [
+      { q: "How is text turned into binary?", a: "Each character is stored as one or more bytes, and each byte is written as eight binary digits. H is number 72, which is 01001000 in binary. English letters take one byte, while emoji usually take four or more." },
+      { q: "Do I need spaces between the bytes?", a: "Not for binary, hex and octal: joined digits are cut into groups of 8, 2 or 3. Decimal needs a space or comma, because the numbers have different lengths." },
+      { q: "How do I solve a Caesar cipher without the shift?", a: "Choose Caesar, then Decrypt, and open the list of all 25 possibilities. Only one of them will normally read as real words." },
+      { q: "Is ROT13 or Vigenère safe for secrets?", a: "No. All the ciphers here can be broken quickly and are meant for puzzles, geocaching and lessons. Use real encryption such as AES for anything private." },
+      { q: "Is my text uploaded?", a: "No. Everything is converted in your browser." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5691,6 +5709,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa arti kata per menit dalam Morse?", a: "Artinya berapa kali kata PARIS bisa dikirim dalam satu menit. PARIS beserta jeda setelahnya sama dengan 50 panjang titik, jadi pada 20 kata per menit satu titik berlangsung 60 milidetik." },
       { q: "Apa itu metode Farnsworth?", a: "Setiap huruf dikirim dengan kecepatan penuh, tetapi jeda antar huruf dan kata dibuat lebih panjang. Pemula memakainya agar terbiasa dengan bunyi asli huruf dan tetap punya waktu berpikir." },
       { q: "Apakah pesan saya diunggah?", a: "Tidak. Terjemahan, bunyi, dan berkas WAV semuanya dibuat di browser Anda." },
+    ],
+  },
+  'text-to-binary': {
+    title: "Teks ke Biner, Hex & Sandi Caesar — Dua Arah",
+    description: "Ubah teks menjadi biner, heksadesimal, oktal, atau desimal dan baca kembali. Bisa juga sandi Caesar, ROT13, Vigenère, dan Atbash. Gratis, di browser Anda.",
+    intro: "Lihat teks apa pun sebagai biner, heksadesimal, oktal, dan desimal sekaligus, atau tempel deretan nol dan satu untuk membaca isinya. Emoji dan huruf beraksen juga bisa karena teks dikodekan sebagai UTF-8. Tab kedua membuat dan memecahkan sandi huruf klasik, termasuk menampilkan 25 kemungkinan bacaan sandi Caesar saat Anda tidak tahu geserannya.",
+    howTo: [
+      "Pilih teks ke kode, kode ke teks, atau sandi.",
+      "Ketik atau tempel teks. Saat membaca kode, pilih basis penulisannya.",
+      "Untuk sandi, pilih jenisnya lalu atur geseran atau kata kunci.",
+      "Salin hasilnya.",
+    ],
+    faqs: [
+      { q: "Bagaimana teks diubah menjadi biner?", a: "Setiap karakter disimpan sebagai satu byte atau lebih, dan setiap byte ditulis dengan delapan digit biner. H bernomor 72, yaitu 01001000 dalam biner. Huruf Latin biasa memakai satu byte, sedangkan emoji umumnya empat byte atau lebih." },
+      { q: "Apakah harus ada spasi di antara byte?", a: "Tidak untuk biner, hex, dan oktal: digit yang menyambung dipotong per 8, 2, atau 3. Desimal perlu spasi atau koma karena panjang angkanya berbeda-beda." },
+      { q: "Bagaimana memecahkan sandi Caesar tanpa tahu geserannya?", a: "Pilih Caesar, lalu Dekripsi, dan buka daftar 25 kemungkinan. Biasanya hanya satu yang terbaca sebagai kata sungguhan." },
+      { q: "Apakah ROT13 atau Vigenère aman untuk rahasia?", a: "Tidak. Semua sandi di sini cepat dipecahkan dan ditujukan untuk teka-teki, Pramuka, dan pelajaran. Pakai enkripsi sungguhan seperti AES untuk hal yang privat." },
+      { q: "Apakah teks saya diunggah?", a: "Tidak. Semuanya diubah di browser Anda." },
     ],
   },
   'http-status': {

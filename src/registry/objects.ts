@@ -354,6 +354,7 @@ export const objects: ObjectDef[] = [
         a('lorem-ipsum', 'Placeholder text', 'Teks contoh (lorem ipsum)', false),
         a('emoji-picker', 'Find an emoji', 'Cari emoji', false),
         a('morse-code', "Morse code", "Kode Morse"),
+        a('text-to-binary', "Binary code & ciphers", "Kode biner & sandi"),
       ]),
     ],
   },
@@ -399,6 +400,7 @@ export const objects: ObjectDef[] = [
         a('gpg-tool', 'GPG', 'GPG'),
         a('openssl-tool', 'OpenSSL', 'OpenSSL'),
         a('ssh-keygen', 'Make an SSH key', 'Buat kunci SSH', false),
+        a('text-to-binary', "Text ↔ binary & hex, ciphers", "Teks ↔ biner & hex, sandi"),
       ]),
       g('generate', 'Generate', 'Buat', [
         a('uuid-gen', 'UUID', 'UUID', false),
