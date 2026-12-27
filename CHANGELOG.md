@@ -5,6 +5,7 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Health and time:** **Pregnancy Due Date (HPL)**, **Ovulation & Fertile Window**, **Body Fat & Ideal Weight**, **Water Intake**, **Sleep**, **Running Pace**, **Calories Burned** and a **Time Calculator** with a weekly timesheet. General information, not medical advice.
 - **Work, tax and home costs in Indonesia:** **Severance Pay (Pesangon)** and **Overtime Pay (Lembur)** under the new UU 27/2026, **Annual Income Tax (SPT)** with a small-business mode, **Vehicle Tax & Late Fine**, **Electricity Token & Bill (PLN)** with appliance costs, **Fuel Cost (BBM)**, **Split Bill** and **Javanese Weton & Neptu**. Rates can be edited and show their source.
 - **Exams and school:** **CPNS SKD Practice Test** (110 original questions in 100 minutes with the 2026/2027 passing grades, or short practice per section with explanations), **SNBP Report Card Calculator** (averages, trend and school quota) and **Grade Calculator** (weighted scores and the score you need on the final).
 - **Ramadan Imsak & Iftar Times:** a live countdown to imsak and iftar for any Indonesian city, with the full Ramadan timetable to print or save as PDF or CSV. It moves on to the next Ramadan by itself, with dates calculated by the moon criterion Kemenag uses.
