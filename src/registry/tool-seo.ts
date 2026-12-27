@@ -776,6 +776,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I measure something longer than my screen?", a: "Turn the ruler to Down and scroll, or measure in parts. For long objects a tape measure is the better choice." },
     ],
   },
+  'decibel-meter': {
+    title: "Decibel Meter Online — Measure Noise with Your Mic",
+    description: "Estimate the noise around you in dBA with your microphone. Live level, minimum, average and maximum, a one-minute chart and calibration. Nothing is recorded.",
+    intro: "See how loud a room, a street or a machine is. The meter reads your microphone, weighs the sound the way the human ear hears it (dBA) and keeps the minimum, the average and the maximum. A phone or laptop is not a calibrated instrument, so treat the number as an estimate, or adjust it once against a real sound level meter.",
+    howTo: [
+      "Press Start measuring and allow the microphone.",
+      "Hold the device still, with the microphone free and pointing to the sound.",
+      "Read the live level, and the average after half a minute or more.",
+      "If you have a real meter, use the calibration slider to match it.",
+    ],
+    faqs: [
+      { q: "How accurate is a phone as a decibel meter?", a: "Without calibration it can be wrong by 10 dB or more, because every microphone has another sensitivity. Comparing two sounds with the same device works much better than the number itself." },
+      { q: "How many decibels are harmful?", a: "The US institute NIOSH recommends at most 8 hours a day at 85 dBA, and half that time for every 3 dB more. Sounds up to about 70 dBA are generally considered safe. If your ears ring, it was too loud." },
+      { q: "What does dBA mean?", a: "The ear hears low tones less well than high ones. The A curve lowers the deep tones in the same way, so dBA fits what we hear. Noise rules mostly use dBA." },
+      { q: "Why is the average so close to the maximum?", a: "It is an average of energy, as sound level meters use. A short loud sound carries far more energy than a long quiet one, so it lifts the average." },
+      { q: "Is my microphone recorded?", a: "No. The level is computed in your browser and the sound itself is thrown away at once." },
+    ],
+  },
   'screen-test': {
     title: 'Free Dead Pixel Test — Fullscreen Screen Test Online',
     description: 'Test your screen for dead or stuck pixels, backlight bleed and uniformity. Cycle fullscreen solid colours in your browser. Nothing is uploaded.',
@@ -5547,6 +5565,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Seberapa tepat hasilnya?", a: "Setelah kalibrasi yang teliti, selisihnya sekitar setengah sampai satu milimeter. Lihatlah layar tegak lurus karena kacanya punya ketebalan. Tool ini tidak ditujukan untuk pekerjaan teknik." },
       { q: "Apakah harus kalibrasi lagi?", a: "Hanya untuk perangkat atau monitor lain, atau setelah mengubah resolusi layar. Tingkat zoom browser sudah diperhitungkan." },
       { q: "Bisakah mengukur benda yang lebih panjang dari layar?", a: "Ubah arah penggaris menjadi Tegak lalu gulir, atau ukur per bagian. Untuk benda panjang, meteran lebih tepat." },
+    ],
+  },
+  'decibel-meter': {
+    title: "Pengukur Desibel Online — Ukur Kebisingan (dB Meter)",
+    description: "Perkirakan kebisingan di sekitar Anda dalam dBA dengan mikrofon. Level langsung, minimum, rata-rata, maksimum, grafik satu menit, dan kalibrasi. Tanpa rekaman.",
+    intro: "Lihat seberapa bising sebuah ruangan, jalan, atau mesin. Pengukur ini membaca mikrofon, menimbang suara seperti telinga manusia mendengarnya (dBA), dan mencatat minimum, rata-rata, serta maksimumnya. HP atau laptop bukan instrumen yang terkalibrasi, jadi anggap angkanya sebagai perkiraan, atau sesuaikan sekali dengan sound level meter asli.",
+    howTo: [
+      "Tekan Mulai mengukur dan izinkan mikrofon.",
+      "Pegang perangkat tetap diam, dengan mikrofon tidak tertutup dan mengarah ke sumber suara.",
+      "Baca level langsungnya, dan rata-ratanya setelah setengah menit atau lebih.",
+      "Jika punya sound level meter, cocokkan dengan slider kalibrasi.",
+    ],
+    faqs: [
+      { q: "Seberapa akurat HP sebagai pengukur desibel?", a: "Tanpa kalibrasi bisa meleset 10 dB atau lebih karena kepekaan setiap mikrofon berbeda. Membandingkan dua suara dengan perangkat yang sama jauh lebih bisa dipercaya daripada angkanya sendiri." },
+      { q: "Berapa desibel yang berbahaya?", a: "Lembaga NIOSH di AS menyarankan paling lama 8 jam per hari pada 85 dBA, dan separuhnya untuk setiap kenaikan 3 dB. Suara sampai sekitar 70 dBA umumnya dianggap aman. Jika telinga berdenging, suaranya terlalu keras." },
+      { q: "Apa arti dBA?", a: "Telinga kurang peka terhadap nada rendah dibanding nada tinggi. Kurva A menurunkan nada rendah dengan cara yang sama, sehingga dBA sesuai dengan yang kita dengar. Aturan kebisingan umumnya memakai dBA." },
+      { q: "Mengapa rata-ratanya dekat dengan maksimum?", a: "Ini rata-rata energi, seperti pada sound level meter. Suara keras yang singkat membawa energi jauh lebih besar daripada suara pelan yang lama, sehingga menaikkan rata-ratanya." },
+      { q: "Apakah mikrofon saya direkam?", a: "Tidak. Levelnya dihitung di browser Anda dan suaranya langsung dibuang." },
     ],
   },
   'screen-test': {
