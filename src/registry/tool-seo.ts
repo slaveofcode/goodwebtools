@@ -1677,6 +1677,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I play on my phone or without internet?", a: "Yes. The board fits a phone screen, and once the page has loaded no connection is needed for new puzzles." },
     ],
   },
+  'tic-tac-toe': {
+    title: "Tic-Tac-Toe Online — Play vs Computer or 2 Players",
+    description: "Play tic-tac-toe online for free against the computer on easy, medium or an unbeatable hard level, or with two players on one screen. No sign-up, works offline.",
+    intro: "The pencil-and-paper game of noughts and crosses, on your screen. Take turns placing X and O on a 3×3 board; three in a row, column or diagonal wins. Choose a computer that plays at random, one that wins and blocks when it can, or one that looks at every possible ending and never loses. Or hand the phone back and forth with a friend. The score is kept until you reset it.",
+    howTo: [
+      "Choose an opponent: one of three computer levels, or two players.",
+      "Against the computer, choose X to go first or O to go second.",
+      "Tap a square to place your mark.",
+      "Three in a row wins. If the board fills up first, it is a draw.",
+      "Press “New round” to play again. The score carries on.",
+    ],
+    faqs: [
+      { q: "Can you beat the hard level?", a: "No. It works out every way the game can continue, and with perfect play tic-tac-toe always ends in a draw. If you play without mistakes you will draw too." },
+      { q: "What is the best first move?", a: "A corner. The other side then has only one good answer, the centre, so there are the most ways for them to go wrong." },
+      { q: "How many different games are there?", a: "There are 255,168 ways a game can run from the first move to the end. X wins 131,184 of them, O wins 77,904 and 46,080 are draws." },
+    ],
+  },
   'fruit-merge': {
     title: 'Fruit Merge — Free Suika-Style Watermelon Game',
     description: 'Drop and merge fruits in this Suika-style physics puzzle: equal fruits fuse on contact, from cherry to watermelon. Free, no account, runs in your browser offline.',
@@ -6323,6 +6340,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa yang membuat sudoku sulit?", a: "Bukan banyaknya sel kosong, melainkan langkah yang dibutuhkan. Tingkat sulit memerlukan pasangan angka atau angka yang terkunci di satu garis, tingkat ahli memerlukan kelompok tiga, X-wing, swordfish, atau XY-wing." },
       { q: "Apakah pernah harus menebak?", a: "Tidak. Soal yang tidak bisa diselesaikan dengan teknik itu langsung dibuang." },
       { q: "Bisakah dimainkan di ponsel atau tanpa internet?", a: "Bisa. Papannya pas di layar ponsel, dan setelah halaman terbuka, soal baru tidak membutuhkan koneksi." },
+    ],
+  },
+  'tic-tac-toe': {
+    title: "Main Tic-Tac-Toe (XOX) Online — vs Komputer / Berdua",
+    description: "Main tic-tac-toe atau XOX online gratis melawan komputer: mudah, sedang, atau sulit yang tidak bisa dikalahkan. Bisa juga berdua di satu layar. Tanpa daftar.",
+    intro: "Permainan XOX yang biasa dimainkan di kertas, kini di layar Anda. Bergantian taruh X dan O di papan 3×3; tiga tanda berjajar mendatar, menurun, atau miring menang. Pilih komputer yang bermain acak, yang menang dan menghalangi jika bisa, atau yang menghitung semua kemungkinan dan tidak pernah kalah. Bisa juga bergantian memegang ponsel dengan teman. Skor tetap dihitung sampai Anda menghapusnya.",
+    howTo: [
+      "Pilih lawan: satu dari tiga tingkat komputer, atau dua pemain.",
+      "Saat melawan komputer, pilih X untuk mulai duluan atau O untuk giliran kedua.",
+      "Ketuk kotak untuk menaruh tanda Anda.",
+      "Tiga berjajar menang. Jika papan penuh lebih dulu, hasilnya seri.",
+      "Tekan “Ronde baru” untuk main lagi. Skornya berlanjut.",
+    ],
+    faqs: [
+      { q: "Bisakah mengalahkan tingkat sulit?", a: "Tidak. Komputer menghitung semua kelanjutan permainan, dan jika kedua pihak bermain sempurna hasilnya selalu seri. Tanpa kesalahan, Anda juga akan seri." },
+      { q: "Apa langkah pertama terbaik?", a: "Sudut. Lawan hanya punya satu jawaban yang baik, yaitu tengah, jadi peluang mereka salah langkah paling besar." },
+      { q: "Berapa banyak kemungkinan permainannya?", a: "Ada 255.168 urutan permainan dari langkah pertama sampai selesai. X menang di 131.184 urutan, O di 77.904, dan 46.080 berakhir seri." },
     ],
   },
   'fruit-merge': {

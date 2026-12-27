@@ -1415,6 +1415,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'tic-tac-toe',
+    name: "Tic-Tac-Toe",
+    category: 'Games',
+    route: '/tools/tic-tac-toe',
+    keywords: ["tic tac toe", "tic-tac-toe", "tictactoe", "noughts and crosses", "xo game", "three in a row", "two player game", "xox", "catur jawa", "game xo", "game berdua", "game 2 pemain", "tiga berjajar"],
+    icon: Hash,
+    summary: "Three in a row against the computer in three levels, or for two players on one screen",
+    load: () => import('@/islands/games/TicTacToe'),
+    status: 'beta'
+  },
+  {
     id: 'onet',
     name: 'Onet Connect',
     category: 'Games',
