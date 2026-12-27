@@ -2030,6 +2030,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I type fractions and decimals?", a: "Yes. Use 3/4, 0.75 or a mix. Decimals are turned into exact fractions, so nothing is rounded along the way." },
     ],
   },
+  'equation-solver': {
+    title: "Equation Solver with Steps — Linear, Quadratic & Systems",
+    description: "Solve linear, quadratic and cubic equations and systems with 2 or 3 unknowns. Exact roots, complex roots, discriminant and every step. Just type the equation.",
+    intro: "Type an equation such as 2x² + 5x − 3 = 0, or two or three equations on separate lines, and get the solution with the working. Answers stay exact, as fractions and square roots, with a decimal next to them, and complex roots are shown when there are no real ones.",
+    howTo: [
+      "Type the equation, or choose a tab and fill in only the numbers.",
+      "For a system, write each equation on its own line.",
+      "Read the exact solution and its decimal value. For quadratics you also get the discriminant, turning point and factored form.",
+      "Follow the steps underneath to see how the answer was reached.",
+    ],
+    faqs: [
+      { q: "Which equations can it solve?", a: "Linear, quadratic and cubic equations with one unknown, and systems of linear equations with up to three unknowns. Brackets are expanded for you. Equations with the unknown in a denominator, under a root or in an exponent are not supported." },
+      { q: "What does the discriminant tell me?", a: "For ax² + bx + c = 0 it is D = b² − 4ac. Above 0 there are two real solutions, at 0 there is one repeated solution, and below 0 there are no real solutions, only two complex ones." },
+      { q: "What does i mean in the answer?", a: "i is the imaginary unit, √−1. A solution such as −1 + 2i is a complex number. If your course only uses real numbers, the answer is that there is no real solution." },
+      { q: "Why do some cubic answers start with ≈?", a: "If a cubic has no solution that is a fraction, its exact roots need nested cube roots that are hard to read, so the page gives accurate decimals instead." },
+      { q: "How are systems solved?", a: "By elimination: the coefficients go into a table and rows are combined until each unknown stands alone. The page also recognises systems with no solution or with endless solutions." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6604,6 +6622,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa gunanya RREF?", a: "Bentuk eselon baris tereduksi langsung menunjukkan rank matriks dan bisa dipakai menyelesaikan sistem persamaan linear: tulis konstantanya di kolom terakhir, lalu baca penyelesaiannya dari matriks hasil." },
       { q: "Bagaimana determinan 3 × 3 dihitung di sini?", a: "Dengan aturan Sarrus, yaitu menjumlahkan tiga hasil kali diagonal lalu mengurangi tiga hasil kali diagonal lainnya. Untuk ordo 4 × 4 ke atas, matriks dibuat segitiga lalu diagonalnya dikalikan." },
       { q: "Bisakah mengisi pecahan dan desimal?", a: "Bisa. Tulis 3/4, 0,75, atau campuran keduanya. Desimal diubah menjadi pecahan tepat, jadi tidak ada pembulatan di tengah jalan." },
+    ],
+  },
+  'equation-solver': {
+    title: "Kalkulator Persamaan Linear, Kuadrat, SPLDV & SPLTV",
+    description: "Selesaikan persamaan linear, kuadrat, kubik, SPLDV, dan SPLTV. Akar tepat, akar kompleks, diskriminan, dan semua langkahnya. Cukup ketik persamaannya.",
+    intro: "Ketik persamaan seperti 2x² + 5x − 3 = 0, atau dua sampai tiga persamaan di baris terpisah, lalu lihat penyelesaian beserta caranya. Jawabannya tetap tepat dalam bentuk pecahan dan akar, didampingi nilai desimal, dan akar kompleks ditampilkan jika tidak ada akar real.",
+    howTo: [
+      "Ketik persamaannya, atau pilih tab dan isi angkanya saja.",
+      "Untuk SPLDV dan SPLTV, tulis setiap persamaan di baris sendiri.",
+      "Baca penyelesaian tepat dan nilai desimalnya. Untuk persamaan kuadrat tersedia juga diskriminan, titik puncak, dan bentuk faktor.",
+      "Ikuti langkah di bawahnya untuk melihat cara mendapatkan jawabannya.",
+    ],
+    faqs: [
+      { q: "Persamaan apa saja yang bisa diselesaikan?", a: "Persamaan linear, kuadrat, dan kubik dengan satu variabel, serta sistem persamaan linear sampai tiga variabel. Tanda kurung dijabarkan otomatis. Persamaan dengan variabel di penyebut, di dalam akar, atau di pangkat belum bisa." },
+      { q: "Apa arti diskriminan?", a: "Untuk ax² + bx + c = 0, diskriminannya D = b² − 4ac. Jika lebih dari 0 ada dua akar real, jika sama dengan 0 ada satu akar kembar, dan jika kurang dari 0 tidak ada akar real, hanya dua akar kompleks." },
+      { q: "Apa arti huruf i pada jawaban?", a: "i adalah satuan imajiner, yaitu √−1. Penyelesaian seperti −1 + 2i adalah bilangan kompleks. Jika pelajaran Anda hanya memakai bilangan real, jawabannya adalah tidak ada akar real." },
+      { q: "Kenapa jawaban persamaan kubik kadang diawali ≈?", a: "Jika persamaan kubik tidak punya akar berupa pecahan, bentuk tepatnya berisi akar pangkat tiga bertingkat yang sulit dibaca. Karena itu ditampilkan nilai desimal yang teliti." },
+      { q: "Bagaimana SPLDV dan SPLTV diselesaikan?", a: "Dengan eliminasi: koefisiennya disusun dalam tabel, lalu baris-barisnya digabung sampai setiap variabel berdiri sendiri. Sistem tanpa penyelesaian atau dengan penyelesaian tak terhingga juga dikenali." },
     ],
   },
   'typing-test': {
