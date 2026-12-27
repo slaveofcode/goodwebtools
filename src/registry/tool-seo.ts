@@ -3336,6 +3336,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What format is the resized image saved in?', a: 'It keeps your source format — JPG stays JPG, WebP stays WebP, and anything else is saved as PNG.' },
     ],
   },
+  'image-rotate': {
+    title: "Rotate Image Online — Flip, Mirror & Straighten Photos Free",
+    description: "Rotate a photo by 90°, 180° or any angle, straighten a crooked horizon, mirror or flip it. Do many pictures at once and save them as a ZIP. Nothing is uploaded.",
+    intro: "Rotate & Flip Image fixes photos that lie on their side, hang crooked or are mirrored, like many selfies. Turn them in steps of 90°, straighten them with a slider that moves half a degree at a time, or type any angle. You decide what happens to the corners of a tilted photo: keep the whole picture with see-through or coloured corners, or cut the corners off so a clean rectangle remains. Add as many pictures as you like, change them together or one by one, and download them as one ZIP. The rotation your phone wrote into the photo is taken into account, so what you see is what you save.",
+    howTo: [
+      "Drop one or more pictures onto the box, or paste one.",
+      "Press Turn left, Turn right, Mirror or Flip. With several pictures, choose whether that applies to all of them or only the one you see.",
+      "For a crooked photo, move the angle slider and switch on the guide lines to check the horizon.",
+      "If the picture is tilted, choose between keeping the whole picture and cutting the corners off.",
+      "Download the picture, or all of them in one ZIP.",
+    ],
+    faqs: [
+      { q: "Are my photos uploaded?", a: "No. They are opened, turned and saved in your browser and never leave your device." },
+      { q: "Why does my photo look upright on my phone but sideways elsewhere?", a: "Phones often save the photo as the sensor saw it and only add a note saying “turn me”. Some programs ignore that note. This tool applies it and saves the picture really turned, so it looks the same everywhere." },
+      { q: "Does rotating lower the quality?", a: "PNG stays exact. JPG and WebP are saved again at 95% quality, which you won’t notice by eye. If you need an untouched copy, keep the original file too." },
+      { q: "How do I straighten a photo without white corners?", a: "Tilt it with the angle slider, then choose Cut the corners off. The largest rectangle that fits inside the tilted photo is kept." },
+      { q: "What is the difference between mirror and flip?", a: "Mirror swaps left and right, as in a mirror; use it for selfies with text that reads backwards. Flip upside down swaps top and bottom." },
+    ],
+  },
   'image-annotate': {
     title: 'Free Image Annotator Tool — Arrows, Text & Blur',
     description: 'A free image annotator tool to mark up screenshots with arrows, shapes, text, highlighter and blur — in your browser. Nothing is uploaded, so your images stay private.',
@@ -7838,6 +7857,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bisakah saya menentukan ukuran piksel yang presisi?', a: 'Ya. Ketik Width dan Height presisi yang Anda butuhkan, atau seret pegangan sudut; sebuah badge langsung menampilkan ukuran piksel dan persentase skala saat ini.' },
       { q: 'Apakah pengubahan ukuran mempertahankan proporsi?', a: 'Dengan Lock aspect ratio aktif, mengubah satu dimensi akan memperbarui dimensi lainnya secara otomatis. Matikan jika Anda ingin mengatur lebar dan tinggi secara terpisah.' },
       { q: 'Dalam format apa gambar hasil ubahan ukuran disimpan?', a: 'Format sumber dipertahankan — JPG tetap JPG, WebP tetap WebP, dan format lainnya disimpan sebagai PNG.' },
+    ],
+  },
+  'image-rotate': {
+    title: "Putar Foto Online — Balik, Cermin & Luruskan Gambar Gratis",
+    description: "Putar foto 90°, 180°, atau sudut bebas, luruskan foto yang miring, cerminkan atau balik. Bisa banyak gambar sekaligus dan disimpan sebagai ZIP. Tanpa unggahan.",
+    intro: "Putar & Balik Foto membetulkan foto yang tidur, miring, atau terbalik seperti cermin, misalnya hasil selfie. Putar per 90°, luruskan dengan penggeser setengah derajat, atau ketik sudut berapa pun. Anda yang menentukan nasib sudut foto yang miring: tampilkan seluruh gambar dengan sudut transparan atau berwarna, atau potong sudutnya sehingga tersisa persegi panjang yang rapi. Tambahkan gambar sebanyak yang Anda mau, ubah bersamaan atau satu per satu, lalu unduh dalam satu ZIP. Catatan rotasi dari kamera HP ikut diperhitungkan, jadi hasilnya sama dengan yang Anda lihat.",
+    howTo: [
+      "Letakkan satu atau beberapa gambar di kotak, atau tempel gambarnya.",
+      "Tekan Putar kiri, Putar kanan, Cermin, atau Balik. Bila ada beberapa gambar, pilih apakah berlaku untuk semuanya atau hanya yang tampil.",
+      "Untuk foto yang miring, geser sudutnya dan nyalakan garis bantu untuk memeriksa cakrawala.",
+      "Bila gambarnya miring, pilih antara menampilkan seluruh gambar atau memotong sudutnya.",
+      "Unduh gambarnya, atau semuanya dalam satu ZIP.",
+    ],
+    faqs: [
+      { q: "Apakah foto saya diunggah?", a: "Tidak. Foto dibuka, diputar, dan disimpan di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Mengapa foto saya tegak di HP tetapi tidur di tempat lain?", a: "HP sering menyimpan foto apa adanya dari sensor dan hanya menambahkan catatan “putar saya”. Sebagian program mengabaikan catatan itu. Tool ini menerapkannya dan menyimpan gambar yang benar-benar sudah diputar, sehingga tampak sama di mana pun." },
+      { q: "Apakah kualitasnya turun setelah diputar?", a: "PNG tetap persis sama. JPG dan WebP disimpan ulang dengan kualitas 95%, yang tidak terlihat bedanya oleh mata. Bila perlu salinan yang tidak tersentuh, simpan juga berkas aslinya." },
+      { q: "Bagaimana meluruskan foto tanpa sudut putih?", a: "Miringkan dengan penggeser sudut, lalu pilih Potong sudutnya. Persegi panjang terbesar yang muat di dalam foto miring itulah yang disimpan." },
+      { q: "Apa bedanya cermin dan balik?", a: "Cermin menukar kiri dan kanan, cocok untuk selfie yang tulisannya terbaca terbalik. Balik atas–bawah menukar bagian atas dan bawah." },
     ],
   },
   'image-annotate': {

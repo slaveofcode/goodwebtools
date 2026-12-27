@@ -123,6 +123,7 @@ export const objects: ObjectDef[] = [
         a('image-resize', 'Resize', 'Ubah ukuran'),
         a('gif-editor', 'Compress or edit a GIF', 'Kompres atau edit GIF'),
         a('image-crop', 'Crop', 'Potong'),
+        a('image-rotate', 'Rotate, mirror or straighten', 'Putar, cermin, atau luruskan'),
         a('social-image-resize', 'Fit for social media', 'Sesuaikan untuk media sosial'),
         a('favicon-generator', 'Make a website icon (favicon)', 'Buat ikon situs (favicon)'),
       ]),
