@@ -2156,7 +2156,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'image-round',
-    name: "Circle Crop & Rounded Corners",
+    name: "Circle Cropper & Rounded Corners",
     category: 'Image',
     route: '/tools/image-round',
     keywords: ["circle crop", "crop image to circle", "round image", "rounded corners image", "round profile picture", "circle photo", "oval crop", "transparent circle png", "round corners online", "avatar maker", "logo circle", "image border", "potong foto bulat", "crop bulat", "foto bulat", "foto profil bulat", "foto lingkaran", "sudut membulat", "gambar bulat transparan", "crop lingkaran", "bingkai foto bulat"],
