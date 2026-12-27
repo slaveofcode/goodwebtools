@@ -2066,6 +2066,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Are my functions sent anywhere?", a: "No. Everything is worked out and drawn in your browser. Your functions are kept only on your device, so they are still there when you come back." },
     ],
   },
+  'area-volume-calculator': {
+    title: "Area & Volume Calculator — Shapes, Land, Paint & Tiles",
+    description: "Find the area, perimeter, volume and surface of 24 shapes with drawings and formulas, convert to m², hectares or ubin, and estimate paint, tiles and concrete.",
+    intro: "Choose from 14 flat shapes and 10 solids, type the measurements in any unit from millimetres to yards, and read the result with its formula and a labelled sketch. The same page converts land areas to are, hectare and traditional ubin, handles a plot with four unequal sides, and turns a room or slab size into cans of paint, boxes of tiles or sacks of cement.",
+    howTo: [
+      "Pick flat shapes or solids, then choose the shape and the unit you measured in.",
+      "Fill in the measurements shown on the sketch. Tick the diameter box if you measured across a circle.",
+      "Read the area or volume, the perimeter or surface, and the values in other units.",
+      "For a job at home, open Paint, tiles, concrete, or send the result there with one button.",
+    ],
+    faqs: [
+      { q: "How do I measure a plot of land with uneven sides?", a: "Measure all four sides and one diagonal. The diagonal splits the plot into two triangles, and Heron's formula gives the area of each. Without the diagonal, four side lengths do not fix the area." },
+      { q: "How many square metres is one ubin, bata or tumbak?", a: "Usually 14.0625 m², a square of 3.75 m by 3.75 m, and often rounded to 14 m². These are customary units that differ by area, so you can change the size on the page. Official land documents in Indonesia use m²." },
+      { q: "How many litres fit in a tank?", a: "Work out the inside volume. One cubic metre is 1,000 litres, and 1,000 cm³ is one litre. The table under the result shows litres for every solid." },
+      { q: "How much extra should I buy for tiles and paint?", a: "About 10% is common for tiles laid straight and paint on normal walls. Diagonal patterns, many corners and rough walls need more. The estimate lets you set your own percentage." },
+      { q: "Where do the concrete amounts come from?", a: "From the Indonesian standard SNI 7394:2008, which lists cement, sand, gravel and water for one cubic metre of each grade. Use them for shopping, not as a structural design." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6676,6 +6694,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kenapa grafik sinus saya hampir datar?", a: "Mungkin satuan sudutnya derajat. Dalam derajat, satu gelombang penuh selebar 360 satuan, jadi pilih radian atau perlebar rentang x." },
       { q: "Seberapa teliti akar dan titik puncaknya?", a: "Titik dicari secara numerik di bagian grafik yang terlihat dan ditampilkan sampai tujuh digit. Titik yang sangat berdekatan bisa terlewat sebelum diperbesar. Untuk jawaban tepat, pakai Kalkulator Persamaan." },
       { q: "Apakah fungsi saya dikirim ke mana pun?", a: "Tidak. Semuanya dihitung dan digambar di browser. Fungsi Anda hanya disimpan di perangkat, jadi masih ada saat Anda kembali." },
+    ],
+  },
+  'area-volume-calculator': {
+    title: "Kalkulator Luas & Volume — Bangun, Tanah, Cat, Keramik",
+    description: "Hitung luas, keliling, volume, dan luas permukaan 24 bangun dengan gambar dan rumus, ubah ke are, hektare, atau ubin, serta perkirakan cat, keramik, dan beton.",
+    intro: "Pilih dari 14 bangun datar dan 10 bangun ruang, ketik ukurannya dalam satuan apa pun dari milimeter sampai yard, lalu baca hasilnya beserta rumus dan gambar berlabel. Halaman ini juga mengubah luas tanah ke are, hektare, dan ubin, menghitung tanah dengan empat sisi yang tidak sama, serta mengubah ukuran ruangan atau cor menjadi kaleng cat, dus keramik, atau sak semen.",
+    howTo: [
+      "Pilih bangun datar atau bangun ruang, lalu tentukan bangun dan satuan ukurannya.",
+      "Isi ukuran sesuai gambar. Centang kotak diameter jika yang Anda ukur adalah garis tengah lingkaran.",
+      "Baca luas atau volume, keliling atau luas permukaan, dan nilainya dalam satuan lain.",
+      "Untuk pekerjaan rumah, buka Cat, keramik, beton, atau kirim hasilnya ke sana dengan satu tombol.",
+    ],
+    faqs: [
+      { q: "Bagaimana menghitung luas tanah yang sisinya tidak sama?", a: "Ukur keempat sisinya dan satu diagonalnya. Diagonal membagi tanah menjadi dua segitiga, lalu rumus Heron menghitung luas masing-masing. Tanpa diagonal, panjang empat sisi saja tidak cukup untuk menentukan luas." },
+      { q: "1 ubin, bata, atau tumbak berapa meter persegi?", a: "Umumnya 14,0625 m², yaitu persegi 3,75 m × 3,75 m, dan sering dibulatkan menjadi 14 m². Ini satuan kebiasaan yang bisa berbeda antardaerah, jadi ukurannya bisa diubah di halaman ini. Sertifikat tanah memakai m²." },
+      { q: "Bagaimana menghitung isi tangki dalam liter?", a: "Hitung volume bagian dalamnya. Satu meter kubik sama dengan 1.000 liter, dan 1.000 cm³ sama dengan satu liter. Tabel di bawah hasil menampilkan liter untuk setiap bangun ruang." },
+      { q: "Berapa cadangan keramik dan cat yang perlu dibeli?", a: "Biasanya sekitar 10% untuk keramik yang dipasang lurus dan cat di dinding biasa. Pola diagonal, banyak sudut, dan dinding kasar perlu lebih. Persentasenya bisa Anda atur sendiri." },
+      { q: "Dari mana angka kebutuhan beton?", a: "Dari SNI 7394:2008, yang mencantumkan semen, pasir, kerikil, dan air untuk satu meter kubik setiap mutu beton. Pakai untuk belanja bahan, bukan sebagai rancangan struktur." },
     ],
   },
   'typing-test': {
