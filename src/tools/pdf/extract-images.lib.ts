@@ -1,3 +1,5 @@
+import { pdfjsAssets } from './render.lib';
+
 /**
  * Extract embedded raster images from a PDF using pdf.js — pulls the image
  * XObjects referenced by each page (not page renders). Browser-only; the pure
@@ -94,7 +96,7 @@ export async function extractPdfImages(data: ArrayBuffer | Uint8Array): Promise<
   const worker = new PdfjsWorker();
   pdfjs.GlobalWorkerOptions.workerPort = worker;
 
-  const loadingTask = pdfjs.getDocument({ data });
+  const loadingTask = pdfjs.getDocument({ data, ...pdfjsAssets() });
   const pdf = await loadingTask.promise;
   const imageOps = new Set<number>([
     pdfjs.OPS.paintImageXObject,
