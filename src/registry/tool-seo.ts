@@ -4502,6 +4502,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How many new cards do I get a day?", a: "A session shows every card that is due plus up to 20 new ones. Start another session if you want more." },
     ],
   },
+  'mind-map': {
+    title: "Mind Map Maker Online — Free, No Sign-Up, PNG & SVG",
+    description: "Make a mind map online for free. Type and the branches arrange themselves, by keyboard or touch. Save as PNG, SVG or a Markdown outline. No account needed.",
+    intro: "This mind map maker lets you think at typing speed. Press Tab for a branch under the current box and Enter for one beside it, and the layout, colours and lines take care of themselves. On a phone you tap, drag and pinch instead. Turn a list or Markdown outline into a map, turn a map back into an outline for your essay, and save it as a sharp PNG or SVG. The map stays in this browser and is never uploaded.",
+    howTo: [
+      "Click the box in the middle and type your main idea.",
+      "Press Tab or “Add branch” to add topics, and Enter for more beside them.",
+      "Drag a box onto another, or use “Move to…”, to reorganise.",
+      "Fold branches you don’t need to see right now.",
+      "Download the map as PNG or SVG, or as an outline in Markdown.",
+    ],
+    faqs: [
+      { q: "Can I make a mind map from a list of text?", a: "Yes. Save your notes as a .txt or .md file with indented bullets or headings and open it here. Each level becomes a level of branches." },
+      { q: "Is there a limit on the size?", a: "A map can hold 2,000 boxes. There is no watermark and no limit on the number of downloads." },
+      { q: "How do I keep more than one map?", a: "The browser remembers the map you are working on. Use “Save map” to keep a file of each one and open it again later." },
+      { q: "Does it work without a mouse?", a: "Yes. Every action has a key: arrows to move around, Tab, Enter, F2, Delete, M to move a branch, and Ctrl+Z to undo." },
+    ],
+  },
   'whiteboard': {
     title: 'Free Whiteboard Tool — Sketch & Diagram Online',
     description: 'A free online whiteboard tool to sketch, diagram, flowchart, and mind-map on an infinite canvas. Runs in your browser and saves locally — nothing uploaded.',
@@ -9095,6 +9113,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bisakah mengimpor kartu dari Excel?", a: "Bisa. Salin dua kolom lalu tempel, atau muat berkas CSV dengan sisi depan di kolom pertama dan sisi belakang di kolom kedua." },
       { q: "Di mana dek saya disimpan?", a: "Hanya di browser ini, di perangkat ini. Jika data browser dihapus, dek ikut hilang. Pakai “Cadangkan semua dek” untuk menyimpan berkas yang bisa dimuat di perangkat lain." },
       { q: "Berapa kartu baru per hari?", a: "Satu sesi menampilkan semua kartu yang jatuh tempo ditambah maksimal 20 kartu baru. Mulai sesi lagi jika ingin lebih banyak." },
+    ],
+  },
+  'mind-map': {
+    title: "Buat Mind Map Online Gratis — Peta Pikiran PNG & SVG",
+    description: "Buat mind map online gratis tanpa daftar. Tinggal ketik, cabangnya tersusun sendiri, lewat keyboard atau sentuhan. Simpan sebagai PNG, SVG, atau kerangka.",
+    intro: "Pembuat mind map ini mengikuti kecepatan mengetik Anda. Tekan Tab untuk cabang di bawah kotak yang dipilih dan Enter untuk kotak di sebelahnya, sementara susunan, warna, dan garisnya diatur otomatis. Di ponsel cukup ketuk, seret, dan cubit. Daftar atau kerangka Markdown bisa diubah menjadi peta, peta bisa diubah kembali menjadi kerangka tulisan, dan hasilnya disimpan sebagai PNG atau SVG yang tajam. Peta tetap berada di browser ini dan tidak pernah diunggah.",
+    howTo: [
+      "Klik kotak di tengah lalu ketik ide utamanya.",
+      "Tekan Tab atau “Tambah cabang” untuk menambah topik, dan Enter untuk kotak di sebelahnya.",
+      "Seret kotak ke kotak lain, atau pakai “Pindahkan ke…”, untuk menata ulang.",
+      "Lipat cabang yang belum perlu dilihat.",
+      "Unduh peta sebagai PNG atau SVG, atau sebagai kerangka Markdown.",
+    ],
+    faqs: [
+      { q: "Bisakah membuat mind map dari daftar teks?", a: "Bisa. Simpan catatan Anda sebagai berkas .txt atau .md dengan poin menjorok atau judul bertingkat, lalu buka di sini. Setiap tingkat menjadi satu tingkat cabang." },
+      { q: "Apakah ada batas ukurannya?", a: "Satu peta bisa memuat 2.000 kotak. Tidak ada watermark dan jumlah unduhan tidak dibatasi." },
+      { q: "Bagaimana menyimpan lebih dari satu peta?", a: "Browser mengingat peta yang sedang dikerjakan. Pakai “Simpan peta” untuk menyimpan tiap peta sebagai berkas dan membukanya lagi nanti." },
+      { q: "Apa bedanya mind map dengan peta konsep?", a: "Mind map berangkat dari satu ide di tengah lalu bercabang keluar. Peta konsep menghubungkan banyak konsep dengan keterangan di garisnya. Untuk peta konsep bebas, pakai Papan Tulis." },
     ],
   },
   'whiteboard': {

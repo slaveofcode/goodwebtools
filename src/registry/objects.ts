@@ -599,6 +599,7 @@ export const tasks: ObjectDef[] = [
     groups: [
       g('draw', 'Draw', 'Gambar', [
         a('whiteboard', 'Whiteboard', 'Papan tulis', false),
+        a('mind-map', "Mind map", "Mind map", false),
         a('db-diagram', 'Database diagram', 'Diagram database', false),
         a('signature', 'Draw a signature', 'Buat tanda tangan', false),
       ]),
