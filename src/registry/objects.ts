@@ -510,6 +510,7 @@ export const tasks: ObjectDef[] = [
       ]),
       g('dates', 'Dates', 'Tanggal', [
         a('date-duration', 'Days between dates', 'Selisih hari', false),
+        a('time-calculator', "Hours & work time", "Selisih jam & jam kerja", false),
         a('timezone-converter', 'Time zones', 'Zona waktu', false),
         a('kalender-indonesia', 'Indonesian calendar & holidays', 'Kalender & libur nasional', false),
         a('hijri-converter', "Hijri ⇄ Gregorian dates", "Tanggal Hijriah ⇄ Masehi", false),
@@ -668,6 +669,7 @@ export const tasks: ObjectDef[] = [
       g('time', 'Time', 'Waktu', [
         a('clock', 'Clock', 'Jam', false),
         a('countdown', 'Countdown', 'Hitung mundur', false),
+        a('time-calculator', "Hours & work time", "Selisih jam & jam kerja", false),
         a('timer-stopwatch', 'Timer & stopwatch', 'Timer & stopwatch', false),
         a('pomodoro-timer', 'Pomodoro', 'Pomodoro', false),
       ]),

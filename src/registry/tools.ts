@@ -1135,6 +1135,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'time-calculator',
+    name: "Time Calculator & Timesheet",
+    category: 'Calculators',
+    route: '/tools/time-calculator',
+    keywords: ["time calculator", "add time", "subtract time", "hours calculator", "work hours calculator", "timesheet calculator", "time card calculator", "hours between two times", "time duration", "decimal hours", "hours and minutes", "overnight shift", "kalkulator waktu", "kalkulator jam", "hitung jam kerja", "jam kerja", "selisih jam", "menghitung durasi", "jam desimal", "lembur", "shift malam", "timesheet", "upah per jam"],
+    icon: Clock,
+    summary: "Add or subtract time, find hours between two times, total a work week",
+    load: () => import('@/islands/calculators/TimeCalculator'),
+    status: 'beta'
+  },
+  {
     id: 'cpns-skd-simulator',
     name: "CPNS SKD Practice Test",
     category: 'Calculators',

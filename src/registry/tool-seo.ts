@@ -2015,6 +2015,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "What is a negative split?", a: "Running the second half faster than the first. Choose “Finish faster” and the split table slows the first half slightly while keeping the same finish time." },
     ],
   },
+  'time-calculator': {
+    title: "Time Calculator — Add, Subtract & Work Hours (Timesheet)",
+    description: "Add or subtract hours, minutes and seconds, find the hours between two times, even overnight, and total weekly work hours with breaks, overtime and pay.",
+    intro: "This time calculator does four jobs. It adds and subtracts a list of hours, minutes and seconds. It finds how long lies between two clock times, including night shifts. It totals a week of work hours with breaks, overtime and pay, and it turns hours and minutes into decimal hours for an invoice or payroll sheet.",
+    howTo: [
+      "Choose Add & subtract, Time between, Work hours or Decimal hours.",
+      "For a list of times, fill in the rows and tap the plus sign to switch a row to minus.",
+      "For a timesheet, enter start, end and break for each day, or fill in Monday and copy it down.",
+      "Add your hourly pay to see the week’s earnings, then download the week as CSV.",
+    ],
+    faqs: [
+      { q: "How do I calculate hours worked with a break?", a: "Take the end time minus the start time, then take off the break. From 08:00 to 17:00 with a 60-minute break is 8 hours of work." },
+      { q: "How do I work out a night shift?", a: "Enter the times as they are. If the end is earlier than the start, the calculator counts the end on the next day, so 22:00 to 06:00 is 8 hours." },
+      { q: "What is 7 hours 45 minutes in decimal?", a: "7.75. Divide the minutes by 60 and add them to the hours: 45 ÷ 60 is 0.75. Most payroll and invoice tools want this form." },
+      { q: "How is overtime worked out?", a: "Choose a limit per day or per week. Hours above it are multiplied by your overtime rate, for example 1.5. Laws and contracts differ, so enter the rate that applies to you." },
+      { q: "Is my timesheet stored?", a: "Only in your own browser, so it is still there next time. Nothing is uploaded, and “Clear the week” removes the entries." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6625,6 +6643,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana mengubah pace menjadi kecepatan treadmill?", a: "Bagi 60 dengan pace dalam menit per km. Pace 6:00 sama dengan 10 km/jam dan pace 5:00 sama dengan 12 km/jam. Tabel treadmill di halaman ini memuat kecepatan yang umum." },
       { q: "Bagaimana cara memprediksi waktu lomba?", a: "Dengan rumus Riegel: waktu Anda dikali perbandingan jarak pangkat 1,06. Lari 5K dalam 20:00 memprediksi 10K sekitar 41:42." },
       { q: "Mengapa waktu marathon saya lebih lambat dari prediksi?", a: "Penelitian pada pelari rekreasi menunjukkan rumus ini cocok sampai half marathon, tetapi prediksi marathon terlalu cepat minimal 10 menit untuk separuh pelari. Beri tambahan waktu kecuali jarak latihan mingguan Anda tinggi." },
+    ],
+  },
+  'time-calculator': {
+    title: "Kalkulator Jam Kerja & Waktu — Tambah, Kurang, Selisih Jam",
+    description: "Tambah atau kurangi jam, menit, dan detik, hitung selisih dua jam termasuk shift malam, dan total jam kerja seminggu dengan istirahat, lembur, dan upah.",
+    intro: "Kalkulator waktu ini punya empat fungsi. Anda bisa menambah dan mengurangi daftar jam, menit, dan detik, atau mencari selisih dua jam termasuk shift malam. Anda juga bisa menghitung total jam kerja seminggu dengan istirahat, lembur, dan upah, serta mengubah jam dan menit menjadi jam desimal untuk invoice atau penggajian.",
+    howTo: [
+      "Pilih Tambah & kurang, Selisih jam, Jam kerja, atau Jam desimal.",
+      "Untuk daftar waktu, isi barisnya lalu ketuk tanda plus untuk mengubah baris menjadi pengurangan.",
+      "Untuk jam kerja, isi jam mulai, selesai, dan istirahat tiap hari, atau isi Senin lalu salin ke hari lain.",
+      "Isi upah per jam untuk melihat upah seminggu, lalu unduh sebagai CSV.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung jam kerja dengan istirahat?", a: "Kurangkan jam mulai dari jam selesai, lalu kurangi waktu istirahat. Dari pukul 08.00 sampai 17.00 dengan istirahat 60 menit berarti 8 jam kerja." },
+      { q: "Bagaimana menghitung jam kerja shift malam?", a: "Isi jamnya apa adanya. Jika jam selesai lebih awal daripada jam mulai, kalkulator menganggapnya hari berikutnya. Jadi 22.00 sampai 06.00 adalah 8 jam." },
+      { q: "Berapa 7 jam 45 menit dalam desimal?", a: "7,75. Bagi menitnya dengan 60 lalu tambahkan ke jam: 45 ÷ 60 sama dengan 0,75. Bentuk ini biasa dipakai untuk penggajian dan invoice." },
+      { q: "Bagaimana lembur dihitung?", a: "Pilih batas jam per hari atau per minggu. Jam di atas batas itu dikalikan tarif lembur yang Anda isi, misalnya 1,5. Untuk karyawan di Indonesia, PP 35/2021 memakai 1,5 kali pada jam lembur pertama dan 2 kali pada jam berikutnya di hari kerja biasa." },
+      { q: "Apakah data jam kerja saya disimpan?", a: "Hanya di browser Anda sendiri, supaya masih ada saat Anda kembali. Tidak ada yang diunggah, dan “Kosongkan minggu ini” menghapus isinya." },
     ],
   },
   'gpa-calculator': {
