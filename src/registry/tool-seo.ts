@@ -4239,6 +4239,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How long will the new video be?", a: "The old length divided by the speed: a 60-second clip takes 30 seconds at 2× and 2 minutes at 0.5×. The page shows it before you start." },
     ],
   },
+  'video-subtitle': {
+    title: "Add Subtitles to Video Online — Burn In SRT or VTT Free",
+    description: "Burn SRT or VTT subtitles into a video, or type the lines yourself. Choose size, font, colours and position with a live preview. Free, no upload, no watermark.",
+    intro: "Add Subtitles to Video paints your subtitles into the picture itself (also called hardcoding or hardsubbing), so they show in WhatsApp, Instagram, a car screen or an old TV that ignores subtitle files. Load an .srt or .vtt file, paste the text, or pause the video and add a line at that moment. Size, font, colour, outline, background and height on the screen all update live on the player, and the saved MP4 looks the same.",
+    howTo: [
+      "Drop a video onto the box, or click to choose one.",
+      "Load an SRT or VTT file, paste the text, or add lines at the moment the video is paused.",
+      "Set the size, position, font and colours while you watch the preview.",
+      "Press Burn in subtitles, then Download the MP4.",
+    ],
+    faqs: [
+      { q: "Is my video uploaded?", a: "No. The video and the subtitles are processed in your browser and never leave your device." },
+      { q: "Can the subtitles be switched off later?", a: "No. They become part of the picture, which is why they show everywhere. Keep your original video if you may need a version without them." },
+      { q: "My subtitles come too early or too late. What can I do?", a: "Change the start and end times in the list, or shift every line at once in the Subtitle Editor and load the new file here." },
+      { q: "How do I get subtitles for my own recording?", a: "Use Voice to Text to turn the speech into an SRT file, check it, then load it here." },
+      { q: "Does it work with vertical videos?", a: "Yes. The size is measured against the shorter side, so text stays readable in 9:16 videos, and long lines wrap on their own." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8759,6 +8777,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah slow motion-nya akan mulus?", a: "Frame yang direkam kamera ditampilkan lebih lama; tidak ada frame baru yang dibuat. Klip 60 atau 120 fps terlihat mulus di 0,5× atau 0,25×, sedangkan klip 24–30 fps akan lebih patah-patah." },
       { q: "Apakah file jadi lebih kecil bila dipercepat?", a: "Biasanya iya, karena videonya lebih pendek. Gambar di-encode ulang dengan kualitas tinggi pada ukuran aslinya." },
       { q: "Berapa durasi video barunya?", a: "Durasi lama dibagi kecepatan: klip 60 detik menjadi 30 detik di 2× dan 2 menit di 0,5×. Angkanya ditampilkan sebelum Anda mulai." },
+    ],
+  },
+  'video-subtitle': {
+    title: "Tambah Subtitle ke Video Online — Tempel SRT/VTT Permanen, Gratis",
+    description: "Tempelkan subtitle SRT atau VTT permanen ke video, atau ketik sendiri. Atur ukuran, font, warna, dan posisi dengan pratinjau langsung. Gratis, tanpa unggah, tanpa watermark.",
+    intro: "Tambah Subtitle ke Video melukis subtitle langsung ke gambarnya (hardsub), sehingga tetap tampil di WhatsApp, Instagram, layar mobil, atau TV lama yang mengabaikan file subtitle. Muat file .srt atau .vtt, tempel teksnya, atau jeda video lalu tambahkan baris di momen itu. Ukuran, font, warna, garis tepi, latar, dan tinggi di layar langsung terlihat di pemutar, dan MP4 yang disimpan tampil sama.",
+    howTo: [
+      "Letakkan video di kotak, atau klik untuk memilihnya.",
+      "Muat file SRT atau VTT, tempel teksnya, atau tambahkan baris di momen video dijeda.",
+      "Atur ukuran, posisi, font, dan warna sambil melihat pratinjau.",
+      "Tekan Tempelkan subtitle, lalu Unduh MP4-nya.",
+    ],
+    faqs: [
+      { q: "Apakah video saya diunggah?", a: "Tidak. Video dan subtitle diproses di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Bisakah subtitle dimatikan nanti?", a: "Tidak. Subtitle menjadi bagian dari gambar, karena itu tampil di mana saja. Simpan video aslinya bila Anda mungkin butuh versi tanpa subtitle." },
+      { q: "Subtitle saya terlalu cepat atau terlambat. Bagaimana?", a: "Ubah waktu mulai dan selesai di daftar, atau geser semua baris sekaligus di Editor Subtitle lalu muat file barunya di sini." },
+      { q: "Bagaimana membuat subtitle dari rekaman sendiri?", a: "Pakai tool Suara ke Teks untuk mengubah ucapan menjadi file SRT, periksa isinya, lalu muat di sini." },
+      { q: "Apakah cocok untuk video vertikal?", a: "Ya. Ukuran dihitung dari sisi terpendek, jadi teks tetap terbaca di video 9:16, dan baris panjang dilipat otomatis." },
     ],
   },
   'video-compress': {

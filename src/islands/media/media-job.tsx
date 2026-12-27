@@ -123,3 +123,15 @@ export function useObjectUrl(file: Blob | null): string {
   }, [file]);
   return url;
 }
+
+/** A button that opens the file picker and hands back the file. */
+export function PickFileButton({ label, accept, onFile, icon }: { label: string; accept: string; onFile: (f: File) => void; icon?: ReactNode }) {
+  const ref = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => ref.current?.click()}>{icon}{label}</Button>
+      <input ref={ref} type="file" accept={accept} aria-label={label} className="hidden"
+        onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f); }} />
+    </>
+  );
+}

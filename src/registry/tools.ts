@@ -2739,6 +2739,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'video-subtitle',
+    name: "Add Subtitles to Video",
+    category: 'Media',
+    route: '/tools/video-subtitle',
+    keywords: ["add subtitles to video", "burn subtitles", "hardcode subtitles", "hardsub", "srt to video", "vtt to video", "embed subtitles", "captions on video", "subtitle video", "add captions", "tambah subtitle ke video", "subtitle permanen", "gabung srt ke video", "teks video", "hardsub online"],
+    icon: Subtitles,
+    summary: "Burn SRT, VTT or typed subtitles into a video with your own size, colour and position",
+    load: () => import('@/islands/media/VideoSubtitle'),
+    status: 'beta'
+  },
+  {
     id: 'video-compress',
     name: 'Video Compressor',
     category: 'Media',
