@@ -1961,6 +1961,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "What is a good waist-to-height ratio?", a: "NICE, the British health institute, advises keeping your waist under half your height. A ratio of 0.5 to 0.59 means a raised risk and 0.6 or more a high risk." },
     ],
   },
+  'water-intake-calculator': {
+    title: "Water Intake Calculator — How Much Water to Drink a Day",
+    description: "How much water should you drink a day? Get litres and glasses from your weight, exercise and climate, plus a drinking schedule. Free and private.",
+    intro: "This water intake calculator turns your weight, exercise and weather into a daily amount in litres and glasses. It separates what you need to drink from the water already in your food, adds the fluid you sweat out, and shows the official Indonesian reference (AKG) for your age. You also get simple times to spread your glasses over the day.",
+    howTo: [
+      "Choose your sex and enter your age and weight.",
+      "Add your daily minutes of exercise and pick the weather that fits your day.",
+      "Choose your glass or bottle size.",
+      "Read how many litres and glasses to drink, and set your wake-up and bedtime for a schedule.",
+    ],
+    faqs: [
+      { q: "Do I really need 8 glasses of water a day?", a: "Eight glasses of 250 ml is 2 litres, which is a fair target for many adults in Indonesia’s dietary guide. Your own need depends on your size, activity and the heat, so it can be lower or higher." },
+      { q: "Do tea and coffee count?", a: "Yes. Tea, coffee, milk and other drinks without alcohol all add water. Plain water is still the best choice because it has no sugar." },
+      { q: "Why is the amount to drink lower than the total?", a: "Around a fifth of the water you need normally comes from food. The calculator takes that part away, then adds what you lose through exercise and heat, because you have to drink that back." },
+      { q: "How much should I drink during exercise?", a: "Sports doctors suggest starting with about 0.4 to 0.8 litres an hour, less when it is cool and more when it is hot. Let thirst guide you and do not force down more than you sweat out." },
+      { q: "Can I drink too much water?", a: "Yes. Several litres in a short time can lower the salt in your blood to a dangerous level. Spread your drinks out, and follow your doctor’s limit if you have heart, kidney or liver disease." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6517,6 +6535,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa ada tiga rentang berat sehat?", a: "Banyak orang Asia terkena diabetes dan penyakit jantung pada IMT yang lebih rendah, jadi sebagian pedoman memakai batas lebih rendah. Permenkes 41/2014 menyebut IMT sampai 25,0 normal. Petunjuk Kementerian Kesehatan tahun 2023 memakai batas Asia-Pasifik, yaitu 22,9." },
       { q: "Bagaimana rumus Broca untuk berat badan ideal?", a: "Tinggi badan dalam cm dikurangi 100, lalu dikurangi lagi 10% untuk pria atau 15% untuk wanita. Pria dengan tinggi 170 cm mendapat 63 kg, dan wanita dengan tinggi 160 cm mendapat 51 kg." },
       { q: "Berapa lingkar perut yang aman?", a: "Kementerian Kesehatan memakai batas 90 cm untuk pria dan 80 cm untuk wanita. Cara lain adalah menjaga lingkar perut di bawah setengah tinggi badan Anda." },
+    ],
+  },
+  'water-intake-calculator': {
+    title: "Kalkulator Kebutuhan Air Minum per Hari (Liter & Gelas)",
+    description: "Berapa liter air yang perlu diminum sehari? Hitung dari berat badan, olahraga, dan cuaca, bandingkan dengan AKG Kemenkes, lengkap dengan jadwal minum.",
+    intro: "Kalkulator kebutuhan air minum ini mengubah berat badan, olahraga, dan cuaca menjadi jumlah minum harian dalam liter dan gelas. Air yang sudah ada di makanan dipisahkan, cairan yang keluar lewat keringat ditambahkan, dan angka kecukupan gizi (AKG) Kemenkes untuk usia Anda ikut ditampilkan. Anda juga mendapat jadwal minum sepanjang hari.",
+    howTo: [
+      "Pilih jenis kelamin, lalu isi usia dan berat badan.",
+      "Isi menit olahraga per hari dan pilih cuaca yang sesuai dengan hari Anda.",
+      "Pilih ukuran gelas atau botol.",
+      "Baca berapa liter dan gelas yang perlu diminum, lalu atur jam bangun dan tidur untuk jadwalnya.",
+    ],
+    faqs: [
+      { q: "Apakah harus minum 8 gelas sehari?", a: "Delapan gelas 250 ml sama dengan 2 liter, target yang wajar untuk banyak orang dewasa menurut pedoman gizi seimbang. Kebutuhan Anda bisa lebih rendah atau lebih tinggi tergantung ukuran tubuh, aktivitas, dan cuaca." },
+      { q: "Berapa kebutuhan air menurut Kemenkes?", a: "AKG 2019 mencantumkan 2.500 ml per hari untuk pria usia 19 sampai 64 tahun dan 2.350 ml untuk wanita pada usia yang sama. Ibu hamil ditambah 300 ml, dan ibu menyusui ditambah 800 ml pada enam bulan pertama." },
+      { q: "Apakah teh dan kopi dihitung?", a: "Ya. Teh, kopi, susu, dan minuman lain tanpa alkohol tetap menambah cairan. Air putih tetap pilihan terbaik karena tidak mengandung gula." },
+      { q: "Berapa banyak minum saat olahraga?", a: "Ahli kedokteran olahraga menyarankan mulai dari sekitar 0,4 sampai 0,8 liter per jam, lebih sedikit saat sejuk dan lebih banyak saat panas. Ikuti rasa haus dan jangan minum melebihi keringat yang keluar." },
+      { q: "Apakah terlalu banyak minum berbahaya?", a: "Ya. Beberapa liter dalam waktu singkat bisa menurunkan kadar garam darah sampai berbahaya. Bagi minum sepanjang hari, dan ikuti batas dari dokter jika Anda punya penyakit jantung, ginjal, atau hati." },
     ],
   },
   'gpa-calculator': {
