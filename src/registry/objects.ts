@@ -477,6 +477,7 @@ export const tasks: ObjectDef[] = [
       ]),
       g('maths', 'Maths', 'Matematika', [
         a('fraction-calculator', "Fractions with steps", "Pecahan & caranya", false),
+        a('statistics-calculator', "Average, median & standard deviation", "Rata-rata, median & simpangan baku", false),
       ]),
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),

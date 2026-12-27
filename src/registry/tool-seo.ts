@@ -1976,6 +1976,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Which operation is done first in a longer sum?", a: "Multiplication and division come before addition and subtraction, and operations of the same rank run from left to right." },
     ],
   },
+  'statistics-calculator': {
+    title: "Average & Standard Deviation Calculator — Mean, Median, Mode",
+    description: "Paste your numbers to get the mean, median, mode, quartiles, variance and standard deviation (sample and population), with a histogram. Handles grouped data.",
+    intro: "Paste a column of numbers, a frequency table or grouped classes and read every common statistic at once. You see both the sample and the population standard deviation, three quartile methods including the two Excel uses, a histogram, and the sums behind the answer.",
+    howTo: [
+      "Choose a list of numbers, values with frequencies, or grouped classes.",
+      "Type or paste your data, for example a column from Excel or Google Sheets.",
+      "Check the yellow note for anything that was skipped, and set the decimal mark if it was read wrongly.",
+      "Read the results and the histogram, or copy them all back into a spreadsheet.",
+    ],
+    faqs: [
+      { q: "Should I use the sample or the population standard deviation?", a: "Use the sample one (divide by n − 1) when your numbers are a sample from a larger group, which is the usual case in surveys and experiments. Use the population one (divide by n) when you measured every member of the group." },
+      { q: "Why are my quartiles different from Excel?", a: "There is more than one accepted way to find quartiles. Schools often take the median of each half, Excel's QUARTILE and QUARTILE.INC include the median, and QUARTILE.EXC leaves it out. Pick the method your teacher or software uses." },
+      { q: "What if there are two modes, or none?", a: "All values that share the highest frequency are listed. If every value occurs equally often, the set has no mode." },
+      { q: "How is the median of grouped data found?", a: "By interpolation inside the class that holds the middle value: L + ((n/2 − F) / f) × width, where L is the lower class edge, F the frequency before that class and f its own frequency. It is an estimate, because the exact values are not known." },
+      { q: "What counts as an outlier here?", a: "A value more than 1.5 times the interquartile range below Q1 or above Q3. It is a signal to check the value, not proof that it is wrong." },
+    ],
+  },
   'typing-test': {
     title: 'Free Typing Speed Test — Words Per Minute (WPM) & Accuracy',
     description: 'Test your typing speed and accuracy online. The timer starts on your first keystroke and shows live words-per-minute and accuracy. Free, private — nothing is uploaded.',
@@ -6496,6 +6514,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana mengetik pecahan campuran atau negatif?", a: "Tulis bilangan bulatnya di kotak pertama, misalnya 1 dengan 1/2 di sebelahnya. Untuk pecahan campuran negatif, beri tanda minus di kotak pertama: −2 dengan 1/3 berarti −(2 + 1/3) = −7/3." },
       { q: "Apa arti tanda kurung pada 0,1(6)?", a: "Angka dalam kurung berulang tanpa akhir, jadi 0,1(6) adalah 0,1666… dan tepat sama dengan 1/6. Anda juga bisa mengetik desimal dengan cara ini." },
       { q: "Operasi mana yang dihitung lebih dulu?", a: "Perkalian dan pembagian dihitung sebelum penjumlahan dan pengurangan. Operasi yang setingkat dikerjakan dari kiri ke kanan." },
+    ],
+  },
+  'statistics-calculator': {
+    title: "Kalkulator Rata-rata, Median, Modus & Simpangan Baku",
+    description: "Tempel data untuk mendapatkan mean, median, modus, kuartil, varians, dan simpangan baku sampel maupun populasi, plus histogram. Bisa untuk data kelompok.",
+    intro: "Tempel satu kolom angka, tabel frekuensi, atau data kelompok, lalu baca semua ukuran statistik sekaligus. Tersedia simpangan baku sampel dan populasi, tiga metode kuartil termasuk dua yang dipakai Excel, histogram, serta perhitungan di balik hasilnya.",
+    howTo: [
+      "Pilih data tunggal, nilai dengan frekuensi, atau data kelompok.",
+      "Ketik atau tempel data, misalnya satu kolom dari Excel atau Google Sheets.",
+      "Periksa catatan kuning jika ada yang dilewati, dan atur tanda desimal jika salah terbaca.",
+      "Baca hasil dan histogramnya, atau salin semuanya kembali ke spreadsheet.",
+    ],
+    faqs: [
+      { q: "Pakai simpangan baku sampel atau populasi?", a: "Pakai yang sampel (dibagi n − 1) jika data Anda hanya sebagian dari kelompok yang lebih besar, seperti pada survei dan percobaan. Pakai yang populasi (dibagi n) jika semua anggota kelompok terdata." },
+      { q: "Kenapa kuartilnya berbeda dari Excel?", a: "Ada beberapa cara menghitung kuartil. Di sekolah biasanya dipakai median tiap paruh data, QUARTILE dan QUARTILE.INC di Excel menyertakan median, sedangkan QUARTILE.EXC tidak. Pilih metode yang dipakai guru atau aplikasi Anda." },
+      { q: "Bagaimana kalau modusnya dua atau tidak ada?", a: "Semua nilai dengan frekuensi tertinggi akan ditampilkan. Jika setiap nilai muncul sama banyak, data itu tidak punya modus." },
+      { q: "Bagaimana mencari median data kelompok?", a: "Dengan interpolasi di kelas yang memuat data tengah: L + ((n/2 − F) / f) × p, dengan L tepi bawah kelas, F frekuensi kumulatif sebelum kelas itu, f frekuensi kelasnya, dan p panjang kelas. Hasilnya perkiraan karena data aslinya tidak diketahui." },
+      { q: "Apa yang dianggap pencilan?", a: "Nilai yang lebih dari 1,5 kali jangkauan antarkuartil di bawah Q1 atau di atas Q3. Ini tanda untuk memeriksa datanya, bukan bukti bahwa datanya salah." },
     ],
   },
   'typing-test': {
