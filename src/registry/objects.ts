@@ -237,6 +237,7 @@ export const objects: ObjectDef[] = [
       ]),
       g('listen', 'Listen & tune', 'Dengar & setel', [
         a('music-player', 'Play music', 'Putar musik'),
+        a('bpm-finder', 'Find the BPM of a song', 'Cari BPM lagu'),
         a('tuner', 'Tune an instrument', 'Setel instrumen', false),
       ]),
     ],

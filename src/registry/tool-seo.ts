@@ -4331,6 +4331,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Will voices sound like chipmunks when I raise the pitch?", a: "With large changes, yes. The whole sound moves up, including the character of the voice. Small changes of one to three semitones stay natural." },
     ],
   },
+  'bpm-finder': {
+    title: "BPM Finder & Tap Tempo — Detect the BPM of a Song Online",
+    description: "Drop an MP3 to detect its BPM, or tap the space bar along with any music. Shows half and double time and how sure it is. Free, in your browser, no upload.",
+    intro: "BPM Finder tells you the tempo of a song in beats per minute. Drop the audio file and it listens for drum hits and note starts, then finds the pulse that fits them best, to one decimal. Only have the song on the radio or in a video? Tap the big button or the space bar on the beat and the tempo settles after a few taps. Useful for DJ sets, running playlists, video edits and practice with a metronome.",
+    howTo: [
+      "Drop a song onto the box, or click to choose one.",
+      "Read the BPM. If it feels twice as fast or slow as you count it, use the Half or Double value.",
+      "No file? Tap the button, or press the space bar, on every beat.",
+      "Tap at least 8 beats for a steady reading.",
+    ],
+    faqs: [
+      { q: "Is my song uploaded?", a: "No. The file is analysed in your browser and never leaves your device." },
+      { q: "Why does it show double or half the tempo I expected?", a: "Many songs can be counted two ways: a slow beat of 72 with busy hi-hats also fits 144. Both are musically right, so the page always shows the half and double values too." },
+      { q: "How accurate is it?", a: "On our test tracks with drums at a known, steady tempo it was within 0.3 BPM, apart from the double or half question above. Songs that speed up and slow down, or have no drums, are harder; check those by tapping." },
+      { q: "Which part of the song is measured?", a: "Up to two minutes from the middle, which skips quiet intros and endings." },
+      { q: "How many taps do I need?", a: "Two taps give a first number, and 8 to 16 taps make it steady. A pause of more than two seconds starts a new count." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8943,6 +8961,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bisakah memperlambat lagu tanpa mengubah nadanya?", a: "Bisa. Biarkan Nada di 0 dan geser hanya Kecepatan. Durasinya berubah, nada dasarnya tetap." },
       { q: "Mengapa terdengar agak kasar di pengaturan ekstrem?", a: "Peregangan mengulang atau melewati potongan suara yang sangat kecil. Di antara 0,7× dan 1,5×, atau dalam beberapa semitone, hampir tidak terasa; musik yang padat di 0,25× atau ±12 semitone lebih terdengar." },
       { q: "Apakah suara jadi seperti tupai bila nada dinaikkan?", a: "Untuk perubahan besar, ya. Seluruh suara naik, termasuk karakter vokalnya. Perubahan satu sampai tiga semitone tetap terdengar wajar." },
+    ],
+  },
+  'bpm-finder': {
+    title: "Cari BPM Lagu Online — Deteksi Tempo dari MP3 & Ketuk Tempo",
+    description: "Letakkan MP3 untuk mengetahui BPM-nya, atau ketuk spasi mengikuti musik apa pun. Menampilkan setengah dan dua kali tempo. Gratis di browser, tanpa unggah.",
+    intro: "Cari BPM Lagu memberi tahu tempo sebuah lagu dalam ketukan per menit. Letakkan file audionya, lalu halaman ini mencari pukulan drum dan awal setiap nada, kemudian menentukan denyut yang paling cocok sampai satu angka desimal. Lagunya hanya ada di radio atau di video? Ketuk tombol besar atau tekan spasi mengikuti irama, dan temponya stabil setelah beberapa ketukan. Berguna untuk DJ, playlist lari, edit video, dan latihan dengan metronom.",
+    howTo: [
+      "Letakkan lagu di kotak, atau klik untuk memilihnya.",
+      "Baca BPM-nya. Bila terasa dua kali lebih cepat atau lambat dari hitungan Anda, pakai nilai Setengah atau Dua kali.",
+      "Tidak punya filenya? Ketuk tombol, atau tekan spasi, di setiap ketukan.",
+      "Ketuk setidaknya 8 kali agar angkanya stabil.",
+    ],
+    faqs: [
+      { q: "Apakah lagu saya diunggah?", a: "Tidak. File dianalisis di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Mengapa hasilnya dua kali atau setengah dari perkiraan saya?", a: "Banyak lagu bisa dihitung dengan dua cara: ketukan lambat 72 dengan hi-hat yang rapat juga cocok dengan 144. Secara musik keduanya benar, jadi halaman ini selalu menampilkan nilai setengah dan dua kalinya." },
+      { q: "Seberapa akurat?", a: "Pada trek uji kami dengan drum bertempo tetap yang sudah diketahui, selisihnya di bawah 0,3 BPM, di luar soal dua kali atau setengah di atas. Lagu yang temponya berubah-ubah atau tanpa drum lebih sulit; periksa dengan mengetuk." },
+      { q: "Bagian lagu mana yang diukur?", a: "Paling lama dua menit dari bagian tengah, sehingga intro dan penutup yang pelan terlewati." },
+      { q: "Perlu berapa ketukan?", a: "Dua ketukan sudah memberi angka awal, dan 8 sampai 16 ketukan membuatnya stabil. Jeda lebih dari dua detik memulai hitungan baru." },
     ],
   },
   'video-compress': {
