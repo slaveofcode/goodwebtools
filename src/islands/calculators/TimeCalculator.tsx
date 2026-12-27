@@ -39,7 +39,7 @@ const ID: typeof EN = {
   start: 'Mulai', end: 'Selesai', rest: 'Istirahat (menit)', overnight: 'Jam selesai jatuh di hari berikutnya.', pick: 'Pilih kedua jamnya.', restLong: 'Istirahat lebih lama daripada waktu kerjanya.', decimalOf: x => `${x} jam dalam desimal`,
   week: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'], brk: 'Rehat, mnt', worked: 'Jam', copyDown: 'Salin Senin ke hari kerja', clear: 'Kosongkan minggu ini',
   weekTotal: 'Minggu ini', daysWorked: n => `${n} hari kerja`, payTitle: 'Upah', rate: 'Upah per jam', overtime: 'Lembur', per: { none: 'Tanpa lembur', week: 'Di atas jam mingguan', day: 'Di atas jam harian' }, limit: 'Jam normal', factor: 'Tarif lembur (kali)',
-  pay: 'Upah minggu ini', paySub: (r, o) => `${r} normal, ${o} lembur`, gross: 'Sebelum pajak. Di sini lembur memakai satu tarif yang Anda isi. Aturan lembur Indonesia (PP 35/2021) memakai 1,5 kali untuk jam pertama dan 2 kali untuk jam berikutnya.',
+  pay: 'Upah minggu ini', paySub: (r, o) => `${r} normal, ${o} lembur`, gross: 'Sebelum pajak. Di sini lembur memakai satu tarif yang Anda isi. Aturan lembur Indonesia (UU 27/2026) memakai 1,5 kali untuk jam pertama dan 2 kali untuk jam berikutnya.',
   saved: 'Jam kerja Anda hanya disimpan di browser ini.', csv: 'Unduh CSV', csvHead: ['Hari', 'Mulai', 'Selesai', 'Istirahat (menit)', 'Jam', 'Jam desimal'],
   decIn: 'Jam yang mau diubah', decHint: 'Ketik 7:45 atau 7,75', decBad: 'Ketik jam seperti 7:45, atau desimal seperti 7,75.', asClock: 'Jam dan menit', asDecimal: 'Jam desimal', asMinutes: 'Menit',
   dates: 'Mau menghitung hari? Pakai kalkulator selisih tanggal',
@@ -182,7 +182,7 @@ export default function TimeCalculator({ lang = 'en' }: { lang?: Lang }) {
             <Stat testId="week-total" strong label={t.weekTotal} value={hm(sheet.minutes)} sub={`${t.decimalOf(n2(decimalHours(sheet.minutes)))} · ${t.daysWorked(sheet.days)}`} />
             {rule.rate > 0 && <Stat testId="pay" label={t.pay} value={money(pay.pay)} sub={t.paySub(hm(pay.regular), hm(pay.overtime))} />}
           </div>
-          <p className="text-xs text-muted-foreground">{rule.rate > 0 && `${t.gross} `}{t.saved}</p>
+          <p className="text-xs text-muted-foreground">{rule.rate > 0 && <>{t.gross} {lang === 'id' && <><a className="underline" href="/id/tools/lembur-calculator/">Kalkulator Upah Lembur</a>. </>}</>}{t.saved}</p>
         </section>
       )}
 
