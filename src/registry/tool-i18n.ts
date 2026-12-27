@@ -139,6 +139,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "chess": { name: "Catur", summary: "Catur lengkap melawan komputer dalam lima tingkat, atau berdua di satu layar" },
   "mine-finder": { name: "Cari Ranjau", summary: "Temukan ranjau tersembunyi dengan logika dalam tiga tingkat, klik pertama selalu aman" },
   "solitaire": { name: "Solitaire", summary: "Solitaire Klondike dengan ambil 1 atau 3 kartu, ketuk atau seret, petunjuk, dan urungkan tanpa batas" },
+  "memory-game": { name: "Game Memori (Cari Pasangan)", summary: "Temukan pasangan kartu, sendiri atau berdua, dari 12 sampai 36 kartu" },
   "onet": { name: "Onet Connect", summary: "Cocokkan pasangan ubin yang terhubung garis dengan maksimal dua belokan" },
   "pdf-organize": { name: "Atur PDF", summary: "Seret untuk menata ulang atau hapus halaman PDF dan tambah nomor halaman" },
   "pdf-sign": { name: "Tanda Tangani PDF", summary: "Gambar atau unggah tanda tangan dan tempatkan pada PDF" },

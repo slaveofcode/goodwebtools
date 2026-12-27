@@ -659,6 +659,7 @@ export const tasks: ObjectDef[] = [
         a('chess', "Chess vs computer", "Catur lawan komputer", false),
         a('mine-finder', "Mine finder", "Cari ranjau", false),
         a('solitaire', "Solitaire", "Solitaire", false),
+        a('memory-game', "Memory game (find pairs)", "Game memori (cari pasangan)", false),
       ]),
     ],
   },

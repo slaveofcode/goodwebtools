@@ -1748,6 +1748,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I take a card back from the piles at the top?", a: "Yes. Tap or drag the top card of a pile back to a column, which sometimes frees another card." },
     ],
   },
+  'memory-game': {
+    title: "Memory Game Online — Match Pairs, 1 or 2 Players",
+    description: "Free memory game with picture cards for children and adults. Find the pairs from 12 to 36 cards, alone against your best score or with two players in turn.",
+    intro: "Turn over a card, then another, and hope they match. This memory game has 24 clear pictures, from an apple to a rocket, each in its own colour. Start with 12 cards for young children and go up to 36 when that gets too easy. Playing alone you try to beat your own lowest number of tries. With two players you take turns on one screen, and whoever finds a pair goes again.",
+    howTo: [
+      "Choose the number of cards and one or two players.",
+      "Tap a card to turn it over, then a second one.",
+      "If the pictures match, they stay open. If not, they turn back after a moment, so remember them.",
+      "With two players, a pair gives a point and another turn.",
+      "Find all pairs. The fewer tries you need, the more stars you get.",
+    ],
+    faqs: [
+      { q: "What age is it for?", a: "Children of about four can play with 12 cards, as nothing has to be read. With 36 cards it is a real challenge for adults too." },
+      { q: "How are the stars given?", a: "Three stars for up to 1.6 tries per pair, two for up to 2.4, otherwise one. With 16 cards that means 12 tries or fewer for three stars." },
+      { q: "Is there a trick to remember more?", a: "Turn over cards in a fixed order, row by row, and name each picture out loud with its place. When you know where one half of a pair is, turn over the unknown card first." },
+    ],
+  },
   'fruit-merge': {
     title: 'Fruit Merge — Free Suika-Style Watermelon Game',
     description: 'Drop and merge fruits in this Suika-style physics puzzle: equal fruits fuse on contact, from cherry to watermelon. Free, no account, runs in your browser offline.',
@@ -6465,6 +6482,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa beda ambil 1 dan ambil 3?", a: "Dengan ambil 1 Anda bisa memakai setiap kartu di tumpukan. Dengan ambil 3, tiga kartu dibuka sekaligus dan hanya yang teratas yang bisa dimainkan, jadi perlu lebih banyak rencana." },
       { q: "Berapa kali boleh mengulang tumpukan ambil?", a: "Sebanyak yang Anda mau, untuk kedua cara." },
       { q: "Bisakah kartu di tumpukan atas dikembalikan?", a: "Bisa. Ketuk atau seret kartu teratasnya kembali ke kolom. Kadang ini membuka jalan untuk kartu lain." },
+    ],
+  },
+  'memory-game': {
+    title: "Game Memori Online — Cari Pasangan Kartu, 1–2 Pemain",
+    description: "Game memori gratis dengan kartu bergambar untuk anak dan dewasa. Temukan pasangan dari 12 sampai 36 kartu, sendiri mengejar rekor atau berdua bergantian.",
+    intro: "Buka satu kartu, lalu satu lagi, dan semoga gambarnya sama. Game memori ini punya 24 gambar yang jelas, dari apel sampai roket, masing-masing dengan warnanya sendiri. Mulai dari 12 kartu untuk anak kecil dan naik sampai 36 kartu jika sudah terlalu mudah. Saat main sendiri, Anda mengejar jumlah percobaan paling sedikit. Saat berdua, Anda bergantian di satu layar, dan yang menemukan pasangan boleh main lagi.",
+    howTo: [
+      "Pilih jumlah kartu dan satu atau dua pemain.",
+      "Ketuk sebuah kartu untuk membukanya, lalu kartu kedua.",
+      "Jika gambarnya sama, keduanya tetap terbuka. Jika tidak, kartu menutup lagi sebentar kemudian, jadi ingatlah tempatnya.",
+      "Saat berdua, satu pasangan memberi satu poin dan giliran tambahan.",
+      "Temukan semua pasangan. Makin sedikit percobaan, makin banyak bintangnya.",
+    ],
+    faqs: [
+      { q: "Untuk umur berapa game ini?", a: "Anak sekitar empat tahun sudah bisa main dengan 12 kartu karena tidak perlu membaca. Dengan 36 kartu, orang dewasa pun akan tertantang." },
+      { q: "Bagaimana bintang dihitung?", a: "Tiga bintang untuk paling banyak 1,6 percobaan per pasangan, dua bintang untuk paling banyak 2,4, selebihnya satu. Dengan 16 kartu, tiga bintang berarti 12 percobaan atau kurang." },
+      { q: "Adakah trik supaya lebih mudah ingat?", a: "Buka kartu dengan urutan tetap, baris demi baris, dan sebutkan gambar beserta tempatnya. Jika Anda sudah tahu letak satu gambar, buka dulu kartu yang belum dikenal." },
     ],
   },
   'fruit-merge': {
