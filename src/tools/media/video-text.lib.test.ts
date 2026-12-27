@@ -6,8 +6,8 @@ const fake = () => {
   const log: { op: string; alpha: number; args: unknown[] }[] = [];
   const ctx = {
     globalAlpha: 1, font: '', measureText: (s: string) => ({ width: s.length * 20 }),
-    fillText(...args: unknown[]) { log.push({ op: 'text', alpha: this.globalAlpha, args }); }, strokeText() {}, fillRect() {},
-    drawImage(...args: unknown[]) { log.push({ op: 'image', alpha: this.globalAlpha, args: args.slice(1) }); },
+    fillText(this: { globalAlpha: number }, ...args: unknown[]) { log.push({ op: 'text', alpha: this.globalAlpha, args }); }, strokeText() {}, fillRect() {},
+    drawImage(this: { globalAlpha: number }, ...args: unknown[]) { log.push({ op: 'image', alpha: this.globalAlpha, args: args.slice(1) }); },
   } as unknown as Ctx2D;
   return { ctx, log };
 };
