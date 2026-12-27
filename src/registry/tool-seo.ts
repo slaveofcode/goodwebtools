@@ -4349,6 +4349,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How many taps do I need?", a: "Two taps give a first number, and 8 to 16 taps make it steady. A pause of more than two seconds starts a new count." },
     ],
   },
+  'online-piano': {
+    title: "Online Piano — Play with Your Keyboard or Touch, Record & Save",
+    description: "A free virtual piano in your browser: play chords by touch, mouse or computer keyboard, see the note names, record and replay your playing, and save it as WAV.",
+    intro: "Online Piano turns any phone, tablet or laptop into a small keyboard. Play chords with several fingers, slide for a glissando, or use the letter keys of your computer. Every key can show its name as C D E or Do Re Mi, which helps when you are learning to read notes. Press Record, play your tune, listen back, and save it as an audio file. Piano, electric piano and organ sounds are all made on your device, so it also works offline once the page has loaded.",
+    howTo: [
+      "Tap the keys, click them, or use Z to M and Q to P on a computer keyboard.",
+      "Use the arrows to move up or down an octave, and Sustain to let notes ring.",
+      "Pick a sound, and choose whether the keys show C D E, Do Re Mi or nothing.",
+      "Press Record, play, then press Stop. Use Play recording to hear it, or Save WAV to keep it.",
+    ],
+    faqs: [
+      { q: "Which computer keys play which notes?", a: "Z X C V B N M are the white keys of the lower octave and S D G H J the black ones. Q W E R T Y U I O P continue in the octave above, with the number row as black keys. The letters are printed on the piano keys." },
+      { q: "Why do some three-key chords not sound on my computer?", a: "Many computer keyboards can’t report certain groups of three or more keys at once. That is a limit of the keyboard, not of the page. Try another octave, or play by touch." },
+      { q: "I hear nothing on my phone. What should I check?", a: "Turn up the media volume. On an iPhone, also check that silent mode is off." },
+      { q: "Is it a recording of a real piano?", a: "No. The sound is synthesised from harmonics on your device, so the page is light and starts at once. It is good for finding notes, practising tunes and ear training, but it does not replace a sampled or acoustic piano." },
+      { q: "Is my recording kept or uploaded?", a: "Neither. It stays in the open page until you leave or delete it. Save the WAV file if you want to keep it." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8979,6 +8997,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Seberapa akurat?", a: "Pada trek uji kami dengan drum bertempo tetap yang sudah diketahui, selisihnya di bawah 0,3 BPM, di luar soal dua kali atau setengah di atas. Lagu yang temponya berubah-ubah atau tanpa drum lebih sulit; periksa dengan mengetuk." },
       { q: "Bagian lagu mana yang diukur?", a: "Paling lama dua menit dari bagian tengah, sehingga intro dan penutup yang pelan terlewati." },
       { q: "Perlu berapa ketukan?", a: "Dua ketukan sudah memberi angka awal, dan 8 sampai 16 ketukan membuatnya stabil. Jeda lebih dari dua detik memulai hitungan baru." },
+    ],
+  },
+  'online-piano': {
+    title: "Piano Online — Main Piano di Keyboard atau HP, Rekam & Simpan",
+    description: "Piano virtual gratis di browser: mainkan akor dengan sentuhan, mouse, atau keyboard komputer, lihat nama nada, rekam dan putar ulang, lalu simpan sebagai WAV.",
+    intro: "Piano Online mengubah HP, tablet, atau laptop menjadi keyboard kecil. Mainkan akor dengan beberapa jari, geser untuk glissando, atau pakai tombol huruf di komputer. Setiap tuts bisa menampilkan namanya sebagai C D E atau Do Re Mi, yang membantu saat belajar membaca not. Tekan Rekam, mainkan lagunya, dengarkan ulang, lalu simpan sebagai file audio. Suara piano, piano elektrik, dan organ semuanya dibuat di perangkat Anda, jadi tetap berfungsi tanpa internet setelah halaman terbuka.",
+    howTo: [
+      "Sentuh atau klik tutsnya, atau pakai Z sampai M dan Q sampai P di keyboard komputer.",
+      "Pakai tanda panah untuk naik atau turun satu oktaf, dan Sustain agar nada terus berbunyi.",
+      "Pilih suaranya, lalu tentukan apakah tuts menampilkan C D E, Do Re Mi, atau kosong.",
+      "Tekan Rekam, mainkan, lalu tekan Berhenti. Pakai Putar rekaman untuk mendengarnya, atau Simpan WAV untuk menyimpannya.",
+    ],
+    faqs: [
+      { q: "Tombol komputer mana untuk nada apa?", a: "Z X C V B N M adalah tuts putih oktaf bawah dan S D G H J tuts hitamnya. Q W E R T Y U I O P melanjutkan ke oktaf di atasnya, dengan baris angka sebagai tuts hitam. Hurufnya tercetak di tuts piano." },
+      { q: "Mengapa sebagian akor tiga nada tidak berbunyi di komputer saya?", a: "Banyak keyboard komputer tidak bisa melaporkan kelompok tertentu dari tiga tombol atau lebih sekaligus. Itu batasan keyboardnya, bukan halaman ini. Coba oktaf lain, atau mainkan dengan sentuhan." },
+      { q: "Tidak ada suara di HP saya. Apa yang harus dicek?", a: "Naikkan volume media. Di iPhone, pastikan juga mode senyap tidak aktif." },
+      { q: "Apakah ini rekaman piano asli?", a: "Bukan. Suaranya disintesis dari harmonik di perangkat Anda, sehingga halamannya ringan dan langsung siap. Cocok untuk mencari nada, melatih lagu, dan melatih pendengaran, tetapi tidak menggantikan piano akustik." },
+      { q: "Apakah rekaman saya disimpan atau diunggah?", a: "Tidak keduanya. Rekaman hanya ada di halaman yang terbuka sampai Anda pergi atau menghapusnya. Simpan file WAV bila ingin menyimpannya." },
     ],
   },
   'video-compress': {

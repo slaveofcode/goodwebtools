@@ -256,6 +256,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "audio-volume": { name: "Perbesar Volume Audio", summary: "Keraskan audio atau suara video tanpa pecah, atau normalisasi ke tingkat volume standar" },
   "audio-speed-pitch": { name: "Ubah Kecepatan & Nada Audio", summary: "Ubah kecepatan dan nada lagu secara terpisah, dengar langsung, lalu simpan MP3, M4A, atau WAV" },
   "bpm-finder": { name: "Cari BPM Lagu", summary: "Cari tempo lagu dari filenya, atau ketuk mengikuti irama untuk mendapatkan BPM" },
+  "online-piano": { name: "Piano Online", summary: "Main piano dengan sentuhan, mouse, atau keyboard komputer, lalu rekam, putar ulang, dan simpan" },
   "video-compress": { name: "Kompres Video", summary: "Kompres video ke ukuran file target (sisi klien)" },
   "media-trim": { name: "Pemotong Audio & Video", summary: "Potong bagian dari audio atau video (sisi klien)" },
   "video-to-audio": { name: "Video → Audio", summary: "Ekstrak trek audio dari video (sisi klien)" },
