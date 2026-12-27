@@ -505,6 +505,7 @@ export const tasks: ObjectDef[] = [
       g('home', "Home & vehicle costs", "Biaya rumah & kendaraan", [
         a('pajak-kendaraan-calculator', "Vehicle tax & late fine", "Pajak kendaraan & denda", false),
         a('token-listrik-calculator', "Electricity token & bill (PLN)", "Token & tagihan listrik", false),
+        a('bbm-calculator', "Fuel cost of a trip", "Biaya bensin perjalanan", false),
       ]),
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),

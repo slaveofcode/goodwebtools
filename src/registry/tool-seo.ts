@@ -1854,6 +1854,23 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is this connected to PLN?", a: "No. It is an estimate with published tariffs. It cannot see your meter, your debt or an instalment that is taken from the token." },
     ],
   },
+  'bbm-calculator': {
+    title: "Fuel Cost Calculator — Trip Cost by Distance and km/l",
+    description: "Free fuel cost calculator: distance, km per litre or l/100 km, price per litre, toll, parking, return trip and the share per passenger. No sign-up.",
+    intro: "The Fuel Cost Calculator tells you what a drive or ride will cost before you leave. Type the distance, your vehicle’s fuel use in kilometres per litre or litres per 100 km, and today’s price at the pump. Add toll and parking, tick there and back, and divide the total by everyone in the car. It is handy for a mudik trip, a shared ride to work or a delivery quote, and it never sends your route anywhere.",
+    howTo: [
+      "Enter the distance one way and tick there and back if you return.",
+      "Type your fuel use, or pick an example for a motorcycle or car.",
+      "Type the fuel price per litre at your station.",
+      "Add toll, parking and the number of people, then read the total and the share.",
+    ],
+    faqs: [
+      { q: "How do I calculate fuel cost?", a: "Divide the distance by the kilometres per litre, then multiply by the price. 150 km at 12 km per litre needs 12.5 litres. At Rp10,000 a litre that costs Rp125,000." },
+      { q: "How do I find my car’s real fuel use?", a: "Fill the tank, note the odometer, drive as usual and fill up again. Divide the kilometres driven by the litres you added." },
+      { q: "How do km per litre and l/100 km relate?", a: "Divide 100 by one to get the other: 12.5 km per litre is 8 litres per 100 km." },
+      { q: "Why does it not fill in the fuel price?", a: "Prices change often and differ per region and brand. Rp10,000 is only an example, so type the price you see at the pump." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6445,6 +6462,23 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Siapa yang kena PPN listrik?", a: "Hanya rumah dengan daya di atas 6.600 VA. Listrik rumah tangga lainnya dibebaskan menurut PP 49/2022." },
       { q: "Bagaimana menghitung biaya satu peralatan?", a: "Kalikan watt dengan jam lalu bagi 1.000 untuk mendapat kWh, kemudian kalikan tarif. Lampu 100 watt yang menyala 10 jam memakai 1 kWh." },
       { q: "Apakah ini terhubung ke PLN?", a: "Tidak. Ini perkiraan dengan tarif yang diumumkan. Halaman ini tidak bisa melihat meteran, tunggakan, atau angsuran yang dipotong dari token." },
+    ],
+  },
+  'bbm-calculator': {
+    title: "Kalkulator BBM — Hitung Biaya Bensin Perjalanan & Mudik",
+    description: "Hitung biaya bensin gratis dari jarak, km per liter, dan harga BBM. Tambah tol, parkir, pulang-pergi, dan bagi patungan per orang.",
+    intro: "Kalkulator BBM memberi tahu biaya perjalanan sebelum Anda berangkat. Isi jarak, konsumsi kendaraan dalam km per liter atau liter per 100 km, dan harga BBM hari ini di SPBU. Tambahkan tol dan parkir, centang pulang-pergi, lalu bagi totalnya dengan semua orang di kendaraan. Berguna untuk mudik, nebeng ke kantor, atau menghitung ongkos antar, dan rute Anda tidak dikirim ke mana pun.",
+    howTo: [
+      "Isi jarak sekali jalan dan centang pulang-pergi jika Anda kembali.",
+      "Isi konsumsi BBM, atau pilih contoh motor atau mobil.",
+      "Isi harga BBM per liter di SPBU Anda.",
+      "Tambahkan tol, parkir, dan jumlah orang, lalu lihat total dan bagian tiap orang.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung biaya bensin?", a: "Bagi jarak dengan km per liter, lalu kalikan harga. Jarak 150 km dengan 12 km per liter butuh 12,5 liter. Dengan harga Rp10.000 per liter biayanya Rp125.000." },
+      { q: "Bagaimana mengetahui konsumsi BBM yang sebenarnya?", a: "Isi tangki penuh, catat odometer, pakai seperti biasa, lalu isi penuh lagi. Bagi kilometer yang ditempuh dengan liter yang ditambahkan." },
+      { q: "Apa hubungan km per liter dan liter per 100 km?", a: "Bagi 100 dengan salah satunya: 12,5 km per liter sama dengan 8 liter per 100 km." },
+      { q: "Kenapa harga BBM tidak terisi otomatis?", a: "Harga sering berubah dan berbeda menurut daerah dan merek. Rp10.000 hanya contoh, jadi isi harga yang Anda lihat di SPBU." },
     ],
   },
   'salary-calculator': {
