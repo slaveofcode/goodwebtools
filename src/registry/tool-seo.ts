@@ -2286,6 +2286,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it work with two columns?", a: "Usually yes. The text is read in the order in which it was stored, and most programs store one column after the other. Check the result, because a PDF doesn’t have to follow that order." },
     ],
   },
+  'pdf-to-pptx': {
+    title: "PDF to PowerPoint Converter — Editable PPTX, Free & Private",
+    description: "Convert PDF pages to PowerPoint (.pptx) slides with text you can edit. Keeps places, fonts and colours. Choose the pages. Free, no sign-up, nothing uploaded.",
+    intro: "PDF to PowerPoint gives you a slide for each page of a PDF. The words are taken out of the page and put back as real text boxes in the same place, size, colour and font, so you can fix a typo, translate a title or change a figure. Whatever is left, such as photos, charts, tables and lines, becomes the background of the slide. That keeps the look of the page, but it means those parts can’t be moved one by one. If you only need to show the pages, choose exact pictures and every slide looks just like the PDF. The file is a normal .pptx that opens in PowerPoint, Google Slides, Keynote and LibreOffice Impress.",
+    howTo: [
+      "Drop a PDF onto the box.",
+      "Choose Editable text, or Exact pictures if you only want to show the pages.",
+      "Type page numbers such as 1-3, 5 if you don’t need them all.",
+      "Press Make the PowerPoint and download the .pptx file.",
+      "Open it, click a text to edit it, and look through the slides once.",
+    ],
+    faqs: [
+      { q: "Is my PDF uploaded?", a: "No. The slides are made inside your browser, so presentations and reports that aren’t public stay on your device." },
+      { q: "Can I edit everything on the slides?", a: "The text, yes. Pictures, tables and charts are kept in the slide background as one image. A PDF doesn’t say which lines belong to a table or chart, so rebuilding them would often go wrong." },
+      { q: "Why is my slide only a picture?", a: "The page is probably a scan, or its letters are stored without saying which characters they are. Right-to-left scripts such as Arabic also stay in the picture, because their order can’t be restored safely." },
+      { q: "Why does the text look a little different?", a: "PowerPoint uses the fonts on your computer. If the PDF’s font isn’t installed, another one takes its place and lines can become longer or shorter. Installing the font or choosing another one fixes it." },
+      { q: "What size are the slides?", a: "The same as the first page of the PDF. Pages of another size are made to fit and centred." },
+    ],
+  },
   'epub-to-pdf': {
     title: "EPUB to PDF Converter — Free, Private, Selectable Text",
     description: "Convert an EPUB e-book to PDF with real, selectable text and chapter bookmarks. Choose page size, letter size, margins and spacing. No upload, no sign-up.",
@@ -6957,6 +6976,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa teksnya menjadi simbol aneh?", a: "Sebagian PDF memakai font yang tidak menyebutkan huruf apa yang diwakili simbolnya. Menyalin dari penampil PDF mana pun hasilnya sama. Membaca halamannya dengan OCR biasanya menyelesaikan masalah ini." },
       { q: "Bisakah formatnya dipertahankan?", a: "Berkas .txt tidak punya huruf tebal, warna, atau gambar. Pakai PDF ke Word bila membutuhkannya, atau PDF ke Excel untuk tabel yang mau dihitung." },
       { q: "Apakah bisa untuk PDF dua kolom?", a: "Umumnya bisa. Teks dibaca menurut urutan penyimpanannya, dan kebanyakan program menyimpan satu kolom lalu kolom berikutnya. Tetap periksa hasilnya karena PDF tidak wajib mengikuti urutan itu." },
+    ],
+  },
+  'pdf-to-pptx': {
+    title: "PDF ke PowerPoint — Ubah PDF ke PPT yang Bisa Diedit, Gratis",
+    description: "Ubah halaman PDF menjadi slide PowerPoint (.pptx) dengan teks yang bisa diedit. Posisi, font, dan warna dipertahankan. Gratis, tanpa daftar, tanpa unggahan.",
+    intro: "PDF ke PowerPoint memberi Anda satu slide untuk setiap halaman PDF. Kata-katanya diambil dari halaman lalu dipasang kembali sebagai kotak teks sungguhan dengan tempat, ukuran, warna, dan font yang sama, jadi Anda bisa membetulkan salah ketik, menerjemahkan judul, atau mengganti angka. Sisanya, seperti foto, grafik, tabel, dan garis, menjadi latar slide. Tampilannya tetap terjaga, tetapi bagian itu tidak bisa dipindahkan satu per satu. Bila hanya perlu menayangkan halamannya, pilih gambar persis sehingga setiap slide sama dengan PDF-nya. Berkasnya berupa .pptx biasa yang bisa dibuka di PowerPoint, Google Slides, Keynote, dan LibreOffice Impress.",
+    howTo: [
+      "Letakkan PDF di kotak.",
+      "Pilih Teks bisa diedit, atau Gambar persis bila hanya ingin menayangkan halamannya.",
+      "Ketik nomor halaman seperti 1-3, 5 bila tidak butuh semuanya.",
+      "Tekan Buat PowerPoint lalu unduh berkas .pptx.",
+      "Buka berkasnya, klik teks untuk mengedit, dan periksa slidenya sekali lagi.",
+    ],
+    faqs: [
+      { q: "Apakah PDF saya diunggah?", a: "Tidak. Slidenya dibuat di dalam browser Anda, jadi presentasi dan laporan yang belum dipublikasikan tetap di perangkat Anda." },
+      { q: "Bisakah semua isi slide diedit?", a: "Teksnya bisa. Gambar, tabel, dan grafik disimpan di latar slide sebagai satu gambar. PDF tidak mencatat garis mana yang termasuk tabel atau grafik, jadi menyusunnya ulang sering keliru." },
+      { q: "Mengapa slide saya hanya berupa gambar?", a: "Halamannya mungkin hasil scan, atau hurufnya disimpan tanpa keterangan karakter apa. Tulisan dari kanan ke kiri seperti Arab juga tetap menjadi gambar karena urutannya tidak bisa dipulihkan dengan aman." },
+      { q: "Mengapa teksnya tampak sedikit berbeda?", a: "PowerPoint memakai font yang ada di komputer Anda. Bila font PDF-nya tidak terpasang, font lain menggantikannya dan baris bisa menjadi lebih panjang atau pendek. Pasang fontnya atau pilih font lain." },
+      { q: "Berapa ukuran slidenya?", a: "Sama dengan halaman pertama PDF. Halaman dengan ukuran lain disesuaikan dan diletakkan di tengah." },
     ],
   },
   'epub-to-pdf': {

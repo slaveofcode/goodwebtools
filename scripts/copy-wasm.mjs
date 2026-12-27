@@ -31,4 +31,15 @@ if (existsSync(dracoSrc)) {
   cpSync(dracoSrc, 'public/draco', { recursive: true });
 }
 
+// pdf.js decoders (JBIG2 and JPEG 2000 pictures, as in many scans) and character maps
+// for Chinese, Japanese and Korean text. Loaded only by the PDFs that need them.
+const pdfjsSrc = 'node_modules/pdfjs-dist';
+if (existsSync(`${pdfjsSrc}/wasm`)) {
+  mkdirSync('public/pdfjs/wasm', { recursive: true });
+  for (const f of ['jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm']) {
+    if (existsSync(`${pdfjsSrc}/wasm/${f}`)) copyFileSync(`${pdfjsSrc}/wasm/${f}`, `public/pdfjs/wasm/${f}`);
+  }
+  cpSync(`${pdfjsSrc}/cmaps`, 'public/pdfjs/cmaps', { recursive: true });
+}
+
 console.log('Copied WASM/worker/font assets into public/.');

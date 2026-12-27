@@ -88,6 +88,7 @@ export const objects: ObjectDef[] = [
       g('into', 'Turn it into…', 'Ubah menjadi…', [
         a('pdf-ocr', 'Searchable PDF (read a scan)', 'PDF bisa dicari (baca hasil scan)'),
         a('pdf-to-docx', 'Word (.docx)', 'Word (.docx)'),
+        a('pdf-to-pptx', 'PowerPoint (.pptx)', 'PowerPoint (.pptx)'),
         a('pdf-to-text', 'Plain text (.txt)', 'Teks biasa (.txt)'),
         a('pdf-to-image', 'Images', 'Gambar'),
         a('pdf-to-excel', 'Excel', 'Excel'),

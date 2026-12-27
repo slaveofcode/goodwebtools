@@ -1536,6 +1536,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'pdf-to-pptx',
+    name: "PDF to PowerPoint",
+    category: 'PDF',
+    route: '/tools/pdf-to-pptx',
+    keywords: ["pdf to powerpoint", "pdf to ppt", "pdf to pptx", "convert pdf to powerpoint", "pdf to slides", "pdf to google slides", "pdf to presentation", "edit pdf in powerpoint", "pdf slides to ppt", "pdf ke powerpoint", "pdf ke ppt", "pdf ke pptx", "ubah pdf ke ppt", "ubah pdf ke powerpoint", "pdf jadi slide", "pdf ke presentasi", "konversi pdf ke ppt"],
+    icon: MonitorUp,
+    summary: "Turn PDF pages into PowerPoint slides with editable text boxes, or as exact pictures",
+    load: () => import('@/islands/pdf/PdfToPptx'),
+    status: 'beta'
+  },
+  {
     id: 'epub-to-pdf',
     name: "EPUB to PDF",
     category: 'PDF',
