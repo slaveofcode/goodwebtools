@@ -146,6 +146,7 @@ export const objects: ObjectDef[] = [
       ]),
       g('convert', 'Convert', 'Konversi', [
         a('image-convert', 'Change format (JPG, PNG, WebP…)', 'Ubah format (JPG, PNG, WebP…)'),
+        a('image-to-svg', 'Logo or drawing to SVG (vector)', 'Logo atau gambar garis ke SVG (vektor)'),
         a('image-heic-to-jpg', 'iPhone HEIC to JPG', 'HEIC iPhone ke JPG'),
         a('raw-to-image', 'Camera RAW to JPG', 'RAW kamera ke JPG'),
         a('images-to-pdf', 'Make a PDF', 'Jadikan PDF'),

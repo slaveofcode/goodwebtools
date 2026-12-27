@@ -3374,6 +3374,26 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I round the corners without cropping the photo?", a: "Yes. Choose Rounded corners: the photo keeps its full width and height and only the four corners are removed." },
     ],
   },
+  'image-to-svg': {
+    title: "Image to SVG Converter — Vectorize PNG & JPG Logos Free",
+    description: "Convert a PNG or JPG logo, icon, signature or drawing to a real vector SVG. Set colours, smoothness and speck removal with a live preview. Nothing is uploaded.",
+    intro: "Image to SVG Converter redraws a picture as vector shapes instead of just hiding the pixels inside an SVG file. It finds the main colours, follows the borders between them and turns those borders into smooth curves, so a small logo can be printed on a banner or cut out by a machine without rough edges. Choose colour or black and white, set how many colours to keep, how round the corners become and which specks to ignore, and watch the result change. It is made for logos, icons, lettering, signatures and line drawings. A photo will come out as a poster of flat patches, so keep photos as JPG or PNG.",
+    howTo: [
+      "Drop a PNG, JPG or WebP onto the box, or paste it. The largest and cleanest version you have gives the best result.",
+      "Choose Colour, or Black & white for signatures, stamps and line drawings.",
+      "Lower the number of colours until only the real ones are left.",
+      "Adjust Smoothness and Remove specks, and zoom in to check the edges.",
+      "Tick Remove the background colour if you need a see-through background, then download the SVG.",
+    ],
+    faqs: [
+      { q: "Is my logo uploaded?", a: "No. The tracing runs on your own device, so unpublished designs stay with you." },
+      { q: "Why does my photo look like a poster?", a: "A vector is made of flat shapes, and a photo has millions of slightly different colours. The tool has to group them, which gives patches. That can be a nice effect, but it doesn’t make a photo sharper." },
+      { q: "Can I edit the SVG afterwards?", a: "Yes. Every colour area is a normal path, so you can open the file in Inkscape, Illustrator, Figma or Affinity Designer and recolour or move the parts. Text becomes shapes, not editable letters." },
+      { q: "Is this different from other PNG to SVG converters?", a: "Some converters only wrap the picture in an SVG file, so it still gets blurry when enlarged. Here the file contains paths only." },
+      { q: "How do I get smoother edges?", a: "Start from a bigger picture without JPG smudges, raise Smoothness a little, and remove more specks. Tiny pictures simply hold too little detail." },
+      { q: "Can I use the SVG for a cutting machine?", a: "Usually yes. Black & white mode gives clean outlines for vinyl and laser cutters. Check the small parts in the machine’s own program before cutting." },
+    ],
+  },
   'image-annotate': {
     title: 'Free Image Annotator Tool — Arrows, Text & Blur',
     description: 'A free image annotator tool to mark up screenshots with arrows, shapes, text, highlighter and blur — in your browser. Nothing is uploaded, so your images stay private.',
@@ -7914,6 +7934,26 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Berapa ukuran foto profil bulat yang pas?", a: "Kebanyakan aplikasi memotong lingkarannya sendiri dan meminta foto persegi minimal 400×400 piksel. 512 atau 800 px aman untuk avatar, 1080 px untuk postingan." },
       { q: "Apa arti pola kotak abu-abu putih?", a: "Itu penanda bagian yang transparan. Pola itu hanya tampil di layar dan tidak ikut tersimpan." },
       { q: "Bisakah membulatkan sudut tanpa memotong fotonya?", a: "Bisa. Pilih Sudut membulat: lebar dan tinggi foto tetap utuh, hanya keempat sudutnya yang dihilangkan." },
+    ],
+  },
+  'image-to-svg': {
+    title: "Ubah Gambar ke SVG — PNG & JPG Jadi Vektor Online Gratis",
+    description: "Ubah logo, ikon, tanda tangan, atau gambar PNG dan JPG menjadi SVG vektor sungguhan. Atur warna, kehalusan, dan bintik dengan pratinjau langsung. Tanpa unggahan.",
+    intro: "Ubah Gambar ke SVG menggambar ulang gambar Anda sebagai bentuk vektor, bukan sekadar menyelipkan piksel ke dalam berkas SVG. Tool ini mencari warna utama, mengikuti batas di antaranya, lalu mengubah batas itu menjadi lengkungan yang halus. Logo kecil pun bisa dicetak di spanduk atau dipotong mesin cutting tanpa tepi bergerigi. Pilih berwarna atau hitam putih, atur jumlah warna, kebulatan sudut, dan bintik yang diabaikan, lalu lihat hasilnya langsung berubah. Cocok untuk logo, ikon, tulisan, tanda tangan, dan gambar garis. Foto akan menjadi seperti poster dengan bidang warna rata, jadi simpan foto sebagai JPG atau PNG saja.",
+    howTo: [
+      "Letakkan PNG, JPG, atau WebP di kotak, atau tempel gambarnya. Versi terbesar dan terbersih memberi hasil terbaik.",
+      "Pilih Berwarna, atau Hitam putih untuk tanda tangan, stempel, dan gambar garis.",
+      "Turunkan jumlah warna sampai tersisa warna yang memang ada.",
+      "Atur Kehalusan dan Hapus bintik, lalu perbesar untuk memeriksa tepinya.",
+      "Centang Hapus warna latar bila perlu latar transparan, lalu unduh SVG-nya.",
+    ],
+    faqs: [
+      { q: "Apakah logo saya diunggah?", a: "Tidak. Prosesnya berjalan di perangkat Anda sendiri, jadi desain yang belum dirilis tetap aman." },
+      { q: "Mengapa foto saya jadi seperti poster?", a: "Vektor tersusun dari bidang warna rata, sedangkan foto punya jutaan warna yang sedikit berbeda. Warna-warna itu harus dikelompokkan sehingga muncul bidang-bidang. Efeknya bisa menarik, tetapi tidak membuat foto lebih tajam." },
+      { q: "Bisakah SVG-nya diedit lagi?", a: "Bisa. Setiap bidang warna adalah path biasa, jadi berkasnya bisa dibuka di Inkscape, Illustrator, CorelDRAW, atau Figma untuk diganti warnanya atau dipindah. Tulisan menjadi bentuk, bukan huruf yang bisa diketik ulang." },
+      { q: "Apa bedanya dengan konverter PNG ke SVG lain?", a: "Sebagian konverter hanya membungkus gambar dalam berkas SVG, sehingga tetap buram saat diperbesar. Di sini isinya hanya path vektor." },
+      { q: "Bagaimana supaya tepinya lebih halus?", a: "Mulai dari gambar yang lebih besar dan bersih, naikkan sedikit Kehalusan, dan hapus lebih banyak bintik. Gambar yang sangat kecil memang kekurangan detail." },
+      { q: "Bisakah dipakai untuk mesin cutting stiker?", a: "Umumnya bisa. Mode hitam putih menghasilkan garis luar yang bersih untuk cutting stiker dan laser. Periksa bagian-bagian kecilnya di program mesin sebelum memotong." },
     ],
   },
   'image-annotate': {
