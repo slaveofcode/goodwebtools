@@ -520,6 +520,7 @@ export const tasks: ObjectDef[] = [
         a('hijri-converter', "Hijri ⇄ Gregorian dates", "Tanggal Hijriah ⇄ Masehi", false),
         a('jadwal-sholat', 'Prayer times', 'Jadwal sholat', false),
         a('imsakiyah-ramadan', "Ramadan imsak & iftar times", "Jadwal imsakiyah & buka puasa", false),
+        a('weton-calculator', "Javanese weton & selamatan days", "Weton, neptu & selamatan", false),
       ]),
     ],
   },

@@ -1889,6 +1889,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is the bill saved online?", a: "No. It stays in your browser on this device. It is only shared when you copy the message and send it yourself." },
     ],
   },
+  'weton-calculator': {
+    title: "Javanese Weton Calculator — Neptu, Compatibility & Selamatan",
+    description: "Find your Javanese weton and neptu by birth date, the combined neptu of two people in primbon tradition, next weton dates and 40, 100 and 1000 day selamatan.",
+    intro: "The Javanese calendar pairs the seven-day week with a five-day market week, the pasaran. The pair for a date is its weton, and each half has a number, the neptu. This tool finds them for any birth date and lists the coming days with the same weton. It also adds the neptu of two people and shows the category in two common primbon tables, which often disagree. For families, it counts the third, seventh, 40th, 100th and 1000th day after a death. It is offered as culture, not as advice.",
+    howTo: [
+      "Choose a mode: my weton, two people or selamatan days.",
+      "Enter the date or dates.",
+      "For a death after sunset, tick the box, because the Javanese day changes at sunset.",
+      "Read the weton, neptu and dates.",
+    ],
+    faqs: [
+      { q: "What is a weton?", a: "The combination of the weekday and the Javanese pasaran on a date. 17 August 1945 was Jumat Legi. The same weton returns every 35 days." },
+      { q: "How is neptu calculated?", a: "Add the value of the day and of the pasaran. Friday is 6 and Legi is 5, so Jumat Legi has a neptu of 11." },
+      { q: "Why are there two compatibility results?", a: "Published primbon tables differ. One uses the remainder after dividing by eight, another repeats every nine. For a total of 18 the first says Ratu and the second says Pegat. That is a good reason not to take either as a fact." },
+      { q: "How do I count the 40th day after a death?", a: "The day of death is day 1, so the 40th day is 39 days later. The 1000th day is 999 days later. Some families start the count on the next day after sunset." },
+      { q: "Is my birth date sent anywhere?", a: "No. Everything is calculated in your browser." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6515,6 +6533,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana kalau total di struk sedikit berbeda?", a: "Isi total yang tertulis di struk. Pembulatannya disebar ke semua orang sehingga jumlahnya sama dengan yang benar-benar dibayar." },
       { q: "Bisa kalau yang membayar beberapa orang?", a: "Bisa. Pilih beberapa orang membayar dan isi jumlahnya. Halaman ini lalu menuliskan siapa bayar ke siapa dengan transfer sesedikit mungkin." },
       { q: "Apakah tagihan disimpan online?", a: "Tidak. Data tetap di browser perangkat ini. Hasilnya baru dibagikan saat Anda menyalin dan mengirim pesannya sendiri." },
+    ],
+  },
+  'weton-calculator': {
+    title: "Cek Weton & Neptu — Weton Jodoh dan Selamatan 40, 100, 1000 Hari",
+    description: "Cek weton dan neptu dari tanggal lahir, hitung jumlah neptu dua orang menurut primbon, weton berikutnya, dan hari selamatan 7, 40, 100, 1000 hari.",
+    intro: "Kalender Jawa memasangkan tujuh hari dengan lima hari pasaran. Pasangan pada satu tanggal disebut weton, dan masing-masing punya angka yang disebut neptu. Halaman ini mencari keduanya untuk tanggal lahir apa pun dan menampilkan hari dengan weton yang sama berikutnya. Neptu dua orang juga bisa dijumlahkan dan dibaca dengan dua tabel primbon yang umum, yang sering berbeda hasilnya. Untuk keluarga, tersedia hitungan hari ke-3, 7, 40, 100, dan 1000 setelah seseorang meninggal. Semuanya disajikan sebagai budaya, bukan nasihat.",
+    howTo: [
+      "Pilih mode: weton saya, dua orang, atau hari selamatan.",
+      "Isi tanggalnya.",
+      "Jika meninggal setelah Magrib, centang kotaknya karena hari Jawa berganti saat matahari terbenam.",
+      "Baca weton, neptu, dan tanggalnya.",
+    ],
+    faqs: [
+      { q: "Apa itu weton?", a: "Gabungan hari dan pasaran Jawa pada suatu tanggal. 17 Agustus 1945 adalah Jumat Legi. Weton yang sama berulang setiap 35 hari." },
+      { q: "Bagaimana cara menghitung neptu?", a: "Jumlahkan nilai hari dan nilai pasaran. Jumat bernilai 6 dan Legi 5, jadi neptu Jumat Legi adalah 11." },
+      { q: "Kenapa hasil weton jodoh ada dua?", a: "Tabel primbon yang beredar berbeda. Satu memakai sisa bagi delapan, yang lain berulang setiap sembilan. Untuk jumlah 18, yang pertama menyebut Ratu dan yang kedua Pegat. Itu alasan bagus untuk tidak menganggapnya kepastian." },
+      { q: "Bagaimana menghitung 40 hari orang meninggal?", a: "Hari meninggal dihitung sebagai hari ke-1, jadi hari ke-40 adalah 39 hari kemudian. Hari ke-1000 adalah 999 hari kemudian. Sebagian keluarga mulai menghitung dari hari berikutnya jika meninggal setelah Magrib." },
+      { q: "Apakah tanggal lahir saya dikirim?", a: "Tidak. Semua dihitung di browser Anda." },
     ],
   },
   'salary-calculator': {
