@@ -125,6 +125,7 @@ export const objects: ObjectDef[] = [
         a('image-crop', 'Crop', 'Potong'),
         a('image-rotate', 'Rotate, mirror or straighten', 'Putar, cermin, atau luruskan'),
         a('image-round', 'Cut into a circle or round the corners', 'Potong bulat atau bulatkan sudutnya'),
+        a('photo-to-sketch', 'Turn into a sketch or cartoon', 'Jadikan sketsa atau kartun'),
         a('social-image-resize', 'Fit for social media', 'Sesuaikan untuk media sosial'),
         a('favicon-generator', 'Make a website icon (favicon)', 'Buat ikon situs (favicon)'),
       ]),

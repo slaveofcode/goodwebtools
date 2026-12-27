@@ -200,6 +200,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "image-round": { name: "Potong Foto Bulat", summary: "Potong foto menjadi lingkaran, oval, atau bersudut bulat dengan latar transparan dan bingkai" },
   "image-to-svg": { name: "Ubah Gambar ke SVG", summary: "Ubah logo, ikon, dan gambar garis menjadi bentuk vektor SVG sungguhan, lengkap dengan pengatur warna dan kehalusan" },
   "svg-to-png": { name: "SVG ke PNG", summary: "Ubah berkas SVG ke PNG, JPG, atau WebP dengan ukuran bebas, latar transparan atau berwarna" },
+  "photo-to-sketch": { name: "Foto Jadi Sketsa", summary: "Ubah foto menjadi sketsa pensil, gambar tinta, kartun, atau poster dengan pengatur dan pratinjau langsung" },
   "image-annotate": { name: "Anotator Gambar", summary: "Anotasi tangkapan layar: panah, teks, bentuk, stabilo, blur" },
   "image-crop": { name: "Pemotong Gambar", summary: "Potong gambar dengan menyeret seleksi" },
   "image-watermark": { name: "Watermark Gambar", summary: "Tambahkan watermark teks ke gambar" },

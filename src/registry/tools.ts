@@ -2155,6 +2155,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'photo-to-sketch',
+    name: "Photo to Sketch",
+    category: 'Image',
+    route: '/tools/photo-to-sketch',
+    keywords: ["photo to sketch", "picture to sketch", "pencil sketch", "photo to drawing", "photo to cartoon", "cartoon filter", "line drawing from photo", "ink drawing", "posterize", "coloring page from photo", "sketch effect", "image to line art", "foto jadi sketsa", "foto ke sketsa", "sketsa wajah", "foto jadi kartun", "efek pensil", "foto jadi lukisan", "gambar garis dari foto", "halaman mewarnai dari foto"],
+    icon: Brush,
+    summary: "Turn a photo into a pencil sketch, ink drawing, cartoon or poster with sliders and a live preview",
+    load: () => import('@/islands/image/PhotoToSketch'),
+    status: 'beta'
+  },
+  {
     id: 'social-image-resize',
     name: 'Social Media Image Resizer',
     category: 'Image',

@@ -3412,6 +3412,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Should I use PNG, JPG or WebP?", a: "PNG for logos and icons that need a see-through background, WebP for websites because it is smaller, and JPG only when a program accepts nothing else." },
     ],
   },
+  'photo-to-sketch': {
+    title: "Photo to Sketch — Pencil, Ink & Cartoon Effects Free Online",
+    description: "Turn a photo into a pencil sketch, coloured pencil, ink drawing, cartoon or poster. Adjust lines and shading with a live preview. Private: nothing is uploaded.",
+    intro: "Photo to Sketch makes a drawing-like version of any picture in one click. Five styles are ready: soft grey pencil, coloured pencil, crisp ink lines, cartoon with outlines and flat colours, and a poster with only a few tones. Sliders decide how dark and how wide the lines are, how much shading stays and how many colour steps are used, and the preview follows. It is handy for profile pictures, greeting cards, classroom material, or as a guide for your own drawing. Everything is calculated on your device, so family photos are never sent anywhere, and there is no watermark.",
+    howTo: [
+      "Drop a photo onto the box, choose one from your phone, or paste it.",
+      "Pick Pencil, Colour pencil, Ink, Cartoon or Poster.",
+      "Move the sliders for darkness, line width, shading or colour steps.",
+      "Hold the button under the picture to compare with the photo.",
+      "Choose JPG or PNG and download it at full size.",
+    ],
+    faqs: [
+      { q: "Is my photo uploaded?", a: "No. The drawing is made by your own browser. The photo never leaves your phone or computer." },
+      { q: "Which photos give the best sketch?", a: "Sharp photos with good light and a calm background. Faces work well when they fill a good part of the picture. Dark or blurry photos have few edges to draw." },
+      { q: "Is it made with AI?", a: "No. It compares the brightness of neighbouring parts and draws a line where it changes. That means it never invents or changes a face, but it doesn’t draw like an artist either." },
+      { q: "How do I make a colouring page?", a: "Choose Ink, set the number of lines to taste and print the result. For fewer small details, make the lines a little wider." },
+      { q: "How big is the result?", a: "The same size as your photo, up to 4000 pixels on the longest side, which is enough for an A4 print at about 340 DPI." },
+    ],
+  },
   'image-annotate': {
     title: 'Free Image Annotator Tool — Arrows, Text & Blur',
     description: 'A free image annotator tool to mark up screenshots with arrows, shapes, text, highlighter and blur — in your browser. Nothing is uploaded, so your images stay private.',
@@ -7990,6 +8009,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa tulisannya tampak berbeda?", a: "SVG menyebut font yang tidak terpasang di perangkat Anda, jadi font lain yang dipakai. Ubah teks menjadi outline di program desain, atau pasang fontnya, lalu ubah lagi." },
       { q: "Mengapa ada gambar yang hilang di hasilnya?", a: "Demi keamanan, browser tidak memuat berkas luar untuk SVG yang ditampilkan sebagai gambar. Gambar harus disematkan di dalam SVG-nya." },
       { q: "Pilih PNG, JPG, atau WebP?", a: "PNG untuk logo dan ikon yang butuh latar transparan, WebP untuk situs web karena lebih kecil, dan JPG hanya bila programnya tidak menerima yang lain." },
+    ],
+  },
+  'photo-to-sketch': {
+    title: "Foto Jadi Sketsa — Efek Pensil, Tinta & Kartun Online Gratis",
+    description: "Ubah foto jadi sketsa pensil, pensil warna, gambar tinta, kartun, atau poster. Atur garis dan arsiran dengan pratinjau langsung. Tanpa watermark, tanpa unggahan.",
+    intro: "Foto Jadi Sketsa membuat versi gambar dari foto apa pun dengan sekali klik. Ada lima gaya: pensil abu-abu yang lembut, pensil warna, garis tinta yang tegas, kartun dengan garis tepi dan warna rata, serta poster dengan sedikit warna. Geser pengaturnya untuk menentukan kepekatan dan tebal garis, banyaknya arsiran, dan jumlah tingkat warna, lalu pratinjaunya langsung mengikuti. Cocok untuk foto profil, kartu ucapan, bahan ajar, atau panduan menggambar sendiri. Semuanya dihitung di perangkat Anda, jadi foto keluarga tidak dikirim ke mana pun, dan hasilnya tanpa watermark.",
+    howTo: [
+      "Letakkan foto di kotak, pilih dari HP, atau tempel gambarnya.",
+      "Pilih Pensil, Pensil warna, Tinta, Kartun, atau Poster.",
+      "Geser pengatur kepekatan, tebal garis, arsiran, atau tingkat warna.",
+      "Tahan tombol di bawah gambar untuk membandingkan dengan foto aslinya.",
+      "Pilih JPG atau PNG, lalu unduh dalam ukuran penuh.",
+    ],
+    faqs: [
+      { q: "Apakah foto saya diunggah?", a: "Tidak. Gambarnya dibuat oleh browser Anda sendiri. Foto tidak pernah keluar dari HP atau komputer Anda." },
+      { q: "Foto seperti apa yang hasilnya paling bagus?", a: "Foto yang tajam, cukup cahaya, dan latarnya tidak ramai. Wajah bagus hasilnya bila mengisi sebagian besar gambar. Foto gelap atau buram punya sedikit tepi untuk digambar." },
+      { q: "Apakah ini memakai AI?", a: "Tidak. Tool ini membandingkan terang gelap bagian yang bersebelahan dan menarik garis di tempat yang berubah. Jadi wajah tidak pernah dikarang atau diubah, tetapi hasilnya juga tidak seperti goresan seniman." },
+      { q: "Bagaimana membuat halaman mewarnai?", a: "Pilih Tinta, atur banyaknya garis sesuai selera, lalu cetak hasilnya. Supaya detail kecilnya berkurang, tebalkan sedikit garisnya." },
+      { q: "Seberapa besar hasilnya?", a: "Sama dengan foto Anda, paling besar 4000 piksel di sisi terpanjang. Itu cukup untuk cetak A4 sekitar 340 DPI." },
     ],
   },
   'image-annotate': {
