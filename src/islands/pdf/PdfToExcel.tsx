@@ -1,3 +1,4 @@
+import { pdfjsAssets } from '@/tools/pdf/render.lib';
 import { useState } from 'react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
@@ -45,7 +46,7 @@ export default function PdfToExcel({ lang = 'en' }: { lang?: Lang }) {
       const pdfjs = await import('pdfjs-dist');
       const PdfjsWorker = (await import('pdfjs-dist/build/pdf.worker.min.mjs?worker')).default;
       pdfjs.GlobalWorkerOptions.workerPort = new PdfjsWorker();
-      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), ...pdfjsAssets() }).promise;
       const allRows: TextItem[][] = [];
       for (let p = 1; p <= pdf.numPages; p++) {
         const page = await pdf.getPage(p);

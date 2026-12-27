@@ -1,9 +1,10 @@
-import { composite, decodeGif, editGif, type EditOptions, type Gif, type RgbaFrame } from './gif.lib';
+import { composite, decodeGif, editGif, encodeGif, type EditOptions, type EncodeOptions, type Gif, type RgbaFrame } from './gif.lib';
 
 export type GifRequest =
   | { type: 'open'; bytes: Uint8Array }
   | { type: 'frame'; index: number }
-  | { type: 'edit'; bytes: Uint8Array; options: EditOptions };
+  | { type: 'edit'; bytes: Uint8Array; options: EditOptions }
+  | { type: 'encode'; frames: RgbaFrame[]; options: Omit<EncodeOptions, 'onProgress'> };
 
 let gif: Gif | null = null;
 // Stepping forward continues from the last frame instead of starting over.
@@ -27,8 +28,14 @@ self.onmessage = (e: MessageEvent<GifRequest>) => {
       post({ value: data }, [data.buffer]);
     } else {
       let last = 0;
-      const value = editGif(m.bytes, m.options, done => { if (done - last > 0.02) { last = done; post({ progress: done }); } });
-      post({ value }, [value.bytes.buffer]);
+      const onProgress = (done: number) => { if (done - last > 0.02) { last = done; post({ progress: done }); } };
+      if (m.type === 'encode') {
+        const value = encodeGif(m.frames, { ...m.options, onProgress });
+        post({ value }, [value.buffer]);
+      } else {
+        const value = editGif(m.bytes, m.options, onProgress);
+        post({ value }, [value.bytes.buffer]);
+      }
     }
   } catch (err) {
     post({ error: err instanceof Error ? err.message : String(err) });

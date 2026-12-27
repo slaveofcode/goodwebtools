@@ -5,10 +5,16 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Video and audio:** **Video Speed**, **Add Subtitles**, **Add Text or Logo**, **Reverse & Boomerang**, **Volume & Normalize**, **Audio Speed & Pitch**, **BPM Finder** and **Online Piano**.
+- **Images and PDF:** **Rotate & Flip**, **Circle Cropper & Rounded Corners**, **Image to SVG**, **SVG to PNG**, **Photo to Sketch**, **GIF Maker**, **DPI Changer**, **PDF to Text**, **EPUB to PDF** and **PDF to PowerPoint**.
+- **Maths and investing:** **Fraction**, **Statistics**, **GCD & LCM**, **Matrix**, **Equation Solver**, **Graphing**, **Area & Volume** and **Compound Interest & Investment** (with Indonesian deposito and tax) calculators.
+- **Health and time:** **Pregnancy Due Date (HPL)**, **Ovulation & Fertile Window**, **Body Fat & Ideal Weight**, **Water Intake**, **Sleep**, **Running Pace**, **Calories Burned** and a **Time Calculator** with a weekly timesheet. General information, not medical advice.
+- **Work, tax and home costs in Indonesia:** **Severance Pay (Pesangon)** and **Overtime Pay (Lembur)** under the new UU 27/2026, **Annual Income Tax (SPT)** with a small-business mode, **Vehicle Tax & Late Fine**, **Electricity Token & Bill (PLN)** with appliance costs, **Fuel Cost (BBM)**, **Split Bill** and **Javanese Weton & Neptu**. Rates can be edited and show their source.
 - **Exams and school:** **CPNS SKD Practice Test** (110 original questions in 100 minutes with the 2026/2027 passing grades, or short practice per section with explanations), **SNBP Report Card Calculator** (averages, trend and school quota) and **Grade Calculator** (weighted scores and the score you need on the final).
 - **Ramadan Imsak & Iftar Times:** a live countdown to imsak and iftar for any Indonesian city, with the full Ramadan timetable to print or save as PDF or CSV. It moves on to the next Ramadan by itself, with dates calculated by the moon criterion Kemenag uses.
 - **Ramadan look for the Muslim tools:** Ramadan times, prayer times, zakat, Hijri dates and inheritance get an emerald and gold theme with a night-sky header, in light and dark mode.
 - **Header on tablets:** the search button no longer spills out of its box; the full labels show where there is room.
+- **Sitemap:** tool and guide pages carry the date they last changed, `/sitemap.xml` works, and the desktop-only settings page is left out.
 - **For online sellers:** **Marketplace Fee & Profit Calculator** (Shopee, Tokopedia and TikTok Shop side by side, every fee editable), **Production Cost (HPP) & Selling Price Calculator** and **Label Maker** (shipping, price and name labels for thermal printers and A4 sheets).
 - **Files:** **Edit PDF** (text, images, signatures, shapes, highlights and white-out), **Searchable PDF (OCR)** (an invisible text layer on scanned pages), **GIF Editor** (compress, resize, crop, trim and change speed) and **HTML to PDF** (scripts off, selectable text).
 - **Everyday helpers:** **WhatsApp Link Generator** (wa.me link with a pre-filled message, QR code and a website button), **Random Number, Dice & Coin** (fair, unbiased results from the browser's secure random source), **Hijri ⇄ Gregorian Converter** (both ways, with Javanese pasaran and a month table), **Islamic Inheritance (Faraid) Calculator** (fixed shares, 'asabah, blocking, 'aul and radd, in rupiah, for learning) and **Gold Calculator** (value by karat, karat ⇄ purity and buyback profit, using the price you enter).
@@ -33,6 +39,9 @@ All notable changes to GoodWebTools are documented here.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ### Fixed
+- **PDF tools:** scans stored as JBIG2 or JPEG 2000 no longer come out blank.
+- **SVG Viewer:** sizes in mm, cm, pt and inches are read correctly.
+- **Scientific Calculator:** `-2^2` is now -4 (it gave 4), and functions work without brackets, as in `sin 30 + 1`.
 - **Prayer times** now match the published Kemenag timetable to within a minute; Dzuhur and Maghrib ran slightly early and sunrise slightly late.
 
 ## Website & extension — October–November 2026
