@@ -1283,6 +1283,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'spt-tahunan-calculator',
+    name: "Annual Income Tax Calculator (SPT Tahunan)",
+    category: 'Calculators',
+    route: '/tools/spt-tahunan-calculator',
+    keywords: ["spt tahunan", "kalkulator spt", "hitung spt tahunan", "1770s", "1770ss", "1770 s", "1770 ss", "kurang bayar", "lebih bayar", "nihil", "pph orang pribadi", "pajak tahunan", "bukti potong a1", "1721 a1", "ptkp", "pph 29", "pajak umkm", "pph final umkm", "0,5%", "coretax", "annual income tax indonesia", "tax return indonesia"],
+    icon: ClipboardCheck,
+    summary: "Check your yearly income tax: underpaid, zero or overpaid, plus the final 0.5% for small businesses",
+    load: () => import('@/islands/calculators/SptTahunan'),
+    status: 'beta'
+  },
+  {
     id: 'salary-calculator',
     name: "Net Salary Calculator (PPh 21 & BPJS)",
     category: 'Calculators',

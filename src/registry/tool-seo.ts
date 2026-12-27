@@ -1800,6 +1800,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Which law is used?", a: "UU 27/2026 Articles 116 and 125, in force since 28 October 2026. The steps are the same as in PP 35/2021." },
     ],
   },
+  'spt-tahunan-calculator': {
+    title: "SPT Tahunan Calculator — Yearly PPh 21 & UMKM 0.5% Tax",
+    description: "Estimate your Indonesian annual tax return before filing: several employers, PTKP, position cost, tax credits, underpaid or overpaid, and the 0.5% UMKM tax.",
+    intro: "This calculator checks an Indonesian personal tax return before you file it. Copy the gross income, pension contributions and withheld tax from each A1 or A2 slip, choose your PTKP status, and it shows the taxable income, the tax per layer and whether you still owe money. It is made for employees who used to file the 1770 S or 1770 SS form, also when they changed jobs during the year. The second mode works out the final 0.5% tax for small businesses, with the first Rp500 million of turnover free for individuals.",
+    howTo: [
+      "Choose employee or small business.",
+      "For employees: fill in one block per employer with the figures from the withholding slip.",
+      "Choose your PTKP status and add other income, zakat or tax already paid.",
+      "Read whether the return is underpaid, zero or overpaid, and how it was calculated.",
+    ],
+    faqs: [
+      { q: "Why do I have to pay more after changing jobs?", a: "Each employer used the full tax-free amount and started at the 5% rate. Added together, your income is higher, so tax is left to pay. That is normal, not a mistake." },
+      { q: "Do the 1770 S and 1770 SS forms still exist?", a: "From tax year 2025 individuals use one form in Coretax, which opens the parts you need. The calculation for employees is the same." },
+      { q: "What is the position cost?", a: "A standard deduction of 5% of gross income, at most Rp500,000 for each month worked, so Rp6 million a year." },
+      { q: "Who can use the 0.5% tax?", a: "Individuals, one-person companies and cooperatives with turnover up to Rp4.8 billion a year. PP 20/2026 removed the time limit for individuals and excludes freelance professions such as doctors, consultants and content creators." },
+      { q: "Is my data uploaded?", a: "No. The calculation runs in your browser and nothing is sent to a server." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6337,6 +6355,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Berapa bayaran lembur di hari libur?", a: "Pada pola 5 hari kerja, 8 jam pertama dibayar 2 kali, jam ke-9 dibayar 3 kali, dan jam berikutnya 4 kali. Pada pola 6 hari kerja pengalinya naik setelah 7 jam, atau setelah 5 jam jika libur jatuh di hari kerja terpendek." },
       { q: "Apakah ada batas lembur?", a: "Di hari kerja paling lama 4 jam sehari dan 18 jam seminggu, dan perlu persetujuan Anda. Jam yang melewati batas tetap harus dibayar." },
       { q: "Aturan mana yang dipakai?", a: "UU 27/2026 Pasal 116 dan 125, berlaku sejak 28 Oktober 2026. Pengalinya sama dengan PP 35/2021." },
+    ],
+  },
+  'spt-tahunan-calculator': {
+    title: "Kalkulator SPT Tahunan — Kurang Bayar, Nihil, atau Lebih Bayar",
+    description: "Hitung SPT Tahunan orang pribadi sebelum lapor di Coretax: lebih dari satu pemberi kerja, PTKP, biaya jabatan, kredit pajak, dan PPh final UMKM 0,5%.",
+    intro: "Kalkulator ini membantu memeriksa SPT Tahunan sebelum dilaporkan. Salin penghasilan bruto, iuran pensiun, dan PPh yang dipotong dari setiap bukti potong A1 atau A2, pilih status PTKP, lalu lihat PKP, pajak per lapisan, dan apakah Anda masih harus membayar. Cocok untuk karyawan yang dulu memakai formulir 1770 S atau 1770 SS, termasuk yang pindah kerja di tengah tahun. Mode kedua menghitung PPh final UMKM 0,5% dengan omzet Rp500 juta pertama bebas pajak untuk orang pribadi.",
+    howTo: [
+      "Pilih karyawan atau UMKM.",
+      "Untuk karyawan: isi satu blok untuk setiap pemberi kerja sesuai bukti potong.",
+      "Pilih status PTKP dan tambahkan penghasilan lain, zakat, atau pajak yang sudah dibayar.",
+      "Lihat apakah SPT kurang bayar, nihil, atau lebih bayar beserta cara menghitungnya.",
+    ],
+    faqs: [
+      { q: "Kenapa jadi kurang bayar setelah pindah kerja?", a: "Setiap pemberi kerja memakai PTKP penuh dan mulai dari tarif 5%. Setelah digabung, penghasilan Anda lebih besar sehingga ada pajak yang masih harus dibayar. Itu wajar, bukan kesalahan." },
+      { q: "Apakah formulir 1770 S dan 1770 SS masih ada?", a: "Mulai tahun pajak 2025 orang pribadi memakai satu formulir di Coretax yang membuka bagian sesuai kebutuhan. Perhitungan untuk karyawan tetap sama." },
+      { q: "Apa itu biaya jabatan?", a: "Pengurang standar sebesar 5% dari penghasilan bruto, paling banyak Rp500.000 per bulan kerja atau Rp6 juta setahun." },
+      { q: "Siapa yang boleh memakai PPh final 0,5%?", a: "Orang pribadi, perseroan perorangan, dan koperasi dengan omzet sampai Rp4,8 miliar setahun. PP 20/2026 menghapus batas waktu untuk orang pribadi dan mengecualikan pekerjaan bebas seperti dokter, konsultan, dan pembuat konten." },
+      { q: "Apakah data saya diunggah?", a: "Tidak. Perhitungan berjalan di browser Anda dan tidak ada yang dikirim ke server." },
     ],
   },
   'salary-calculator': {
