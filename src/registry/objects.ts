@@ -474,6 +474,7 @@ export const tasks: ObjectDef[] = [
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),
         a('wheel-spinner', 'Pick at random (wheel)', 'Pilih acak (roda)', false),
         a('random-generator', "Random number, dice & coin", "Angka acak, dadu & koin", false),
+        a('split-bill', "Split a bill with friends", "Split bill / patungan", false),
       ]),
       g('maths', 'Maths', 'Matematika', [
         a('fraction-calculator', "Fractions with steps", "Pecahan & caranya", false),
@@ -486,8 +487,15 @@ export const tasks: ObjectDef[] = [
       ]),
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),
+        a('due-date-calculator', "Pregnancy due date", "HPL & usia kehamilan", false),
+        a('ovulation-calculator', "Fertile days & next period", "Masa subur & jadwal haid", false),
         a('bmi-calculator', 'BMI', 'BMI', false),
+        a('body-fat-calculator', "Body fat & ideal weight", "Lemak tubuh & berat badan ideal", false),
         a('tdee-calculator', 'Daily calories (TDEE)', 'Kalori harian (TDEE)', false),
+        a('calories-burned-calculator', "Calories burned by exercise", "Kalori terbakar saat olahraga", false),
+        a('water-intake-calculator', "Water to drink a day", "Kebutuhan air minum", false),
+        a('sleep-calculator', "Bedtime & sleep cycles", "Jam tidur & siklus tidur", false),
+        a('pace-calculator', "Running pace & splits", "Pace & split lari", false),
         a('gpa-calculator', 'GPA / IPK', 'IPK', false),
       ]),
       g('study', 'School & exams', 'Sekolah & ujian', [
@@ -507,6 +515,16 @@ export const tasks: ObjectDef[] = [
         a('currency-converter', "Currency converter (rupiah)", "Konversi mata uang (kurs rupiah)", false),
         a('ppn-pph-calculator', 'PPN & PPh tax', 'Pajak PPN & PPh', false),
       ]),
+      g('work', "Work & tax (Indonesia)", "Kerja & pajak", [
+        a('pesangon-calculator', "Severance pay (pesangon)", "Pesangon PHK", false),
+        a('lembur-calculator', "Overtime pay", "Upah lembur", false),
+        a('spt-tahunan-calculator', "Annual tax return (SPT) & 0.5% UMKM", "SPT Tahunan & pajak UMKM 0,5%", false),
+      ]),
+      g('home', "Home & vehicle costs", "Biaya rumah & kendaraan", [
+        a('pajak-kendaraan-calculator', "Vehicle tax & late fine", "Pajak kendaraan & denda", false),
+        a('token-listrik-calculator', "Electricity token & bill (PLN)", "Token & tagihan listrik", false),
+        a('bbm-calculator', "Fuel cost of a trip", "Biaya bensin perjalanan", false),
+      ]),
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
         a('hpp-calculator', 'Production cost (HPP) & selling price', 'HPP & harga jual', false),
@@ -514,11 +532,13 @@ export const tasks: ObjectDef[] = [
       ]),
       g('dates', 'Dates', 'Tanggal', [
         a('date-duration', 'Days between dates', 'Selisih hari', false),
+        a('time-calculator', "Hours & work time", "Selisih jam & jam kerja", false),
         a('timezone-converter', 'Time zones', 'Zona waktu', false),
         a('kalender-indonesia', 'Indonesian calendar & holidays', 'Kalender & libur nasional', false),
         a('hijri-converter', "Hijri ⇄ Gregorian dates", "Tanggal Hijriah ⇄ Masehi", false),
         a('jadwal-sholat', 'Prayer times', 'Jadwal sholat', false),
         a('imsakiyah-ramadan', "Ramadan imsak & iftar times", "Jadwal imsakiyah & buka puasa", false),
+        a('weton-calculator', "Javanese weton & selamatan days", "Weton, neptu & selamatan", false),
       ]),
     ],
   },
@@ -672,11 +692,13 @@ export const tasks: ObjectDef[] = [
       g('time', 'Time', 'Waktu', [
         a('clock', 'Clock', 'Jam', false),
         a('countdown', 'Countdown', 'Hitung mundur', false),
+        a('time-calculator', "Hours & work time", "Selisih jam & jam kerja", false),
         a('timer-stopwatch', 'Timer & stopwatch', 'Timer & stopwatch', false),
         a('pomodoro-timer', 'Pomodoro', 'Pomodoro', false),
       ]),
       g('focus', 'Focus & calm', 'Fokus & tenang', [
         a('white-noise', 'White noise', 'White noise', false),
+        a('sleep-calculator', "Bedtime & sleep cycles", "Jam tidur & siklus tidur", false),
         a('ambient-generator', 'Ambient sound', 'Suara ambient', false),
         a('meditation-session', 'Meditation', 'Meditasi', false),
         a('metronome', 'Metronome', 'Metronom', false),
