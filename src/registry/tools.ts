@@ -1,5 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
-import { FlipHorizontal, CircleDashed, Spline } from 'lucide-react';
+import { FlipHorizontal, CircleDashed, Spline, FileSymlink } from 'lucide-react';
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -2141,6 +2141,17 @@ export const tools: ToolDef[] = [
     icon: Spline,
     summary: "Trace logos, icons and line art into real SVG vector shapes with colour, smoothing and speck controls",
     load: () => import('@/islands/image/ImageToSvg'),
+    status: 'beta'
+  },
+  {
+    id: 'svg-to-png',
+    name: "SVG to PNG Converter",
+    category: 'Image',
+    route: '/tools/svg-to-png',
+    keywords: ["svg to png", "svg to jpg", "svg to webp", "convert svg", "svg converter", "export svg", "rasterize svg", "svg to image", "svg to transparent png", "svgz", "high resolution png from svg", "batch svg to png", "icon to png", "svg ke png", "svg ke jpg", "ubah svg ke png", "konversi svg", "svg jadi gambar", "svg transparan ke png"],
+    icon: FileSymlink,
+    summary: "Convert SVG files to PNG, JPG or WebP at any size, with a transparent or coloured background",
+    load: () => import('@/islands/image/SvgToPng'),
     status: 'beta'
   },
   {

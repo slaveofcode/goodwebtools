@@ -3394,6 +3394,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I use the SVG for a cutting machine?", a: "Usually yes. Black & white mode gives clean outlines for vinyl and laser cutters. Check the small parts in the machine’s own program before cutting." },
     ],
   },
+  'svg-to-png': {
+    title: "SVG to PNG Converter — Any Size, Transparent, Free Online",
+    description: "Convert SVG to PNG, JPG or WebP at any size: scale it up or set exact pixels, keep it transparent or add a background. Many files at once. Nothing is uploaded.",
+    intro: "SVG to PNG Converter draws your SVG at the size you need and saves it as an ordinary picture for documents, chats, app stores and websites that don’t accept SVG. Pick a scale such as 2× or 4×, or type an exact width or height in pixels. The drawing is made fresh for that size, so a 24-pixel icon becomes a sharp 2,000-pixel PNG. Keep the background see-through or fill it with a colour, choose PNG, JPG or WebP, and convert a whole folder of icons in one go. You can also paste SVG code copied from a design program or a web page.",
+    howTo: [
+      "Drop one or more SVG files onto the box, or paste SVG code.",
+      "Choose a scale, or set the width or height in pixels.",
+      "Pick PNG, JPG or WebP, and a see-through or coloured background.",
+      "Download the picture, or all of them in one ZIP.",
+    ],
+    faqs: [
+      { q: "Are my files uploaded?", a: "No. Your browser draws the SVG itself and the file stays on your device. Scripts inside an SVG are not run." },
+      { q: "How do I get a high-resolution PNG?", a: "Raise the scale or type a bigger width. An SVG has no fixed number of pixels, so there is no loss when you enlarge it. The limit is 8192 pixels on the longest side." },
+      { q: "Why does the text look different?", a: "The SVG names a font that isn’t installed on your device, so another one is used. Turn the text into outlines in your design program, or install the font, and convert again." },
+      { q: "Why is a picture missing in the result?", a: "For safety, browsers don’t load outside files for an SVG shown as a picture. Images must be embedded in the SVG itself." },
+      { q: "Should I use PNG, JPG or WebP?", a: "PNG for logos and icons that need a see-through background, WebP for websites because it is smaller, and JPG only when a program accepts nothing else." },
+    ],
+  },
   'image-annotate': {
     title: 'Free Image Annotator Tool — Arrows, Text & Blur',
     description: 'A free image annotator tool to mark up screenshots with arrows, shapes, text, highlighter and blur — in your browser. Nothing is uploaded, so your images stay private.',
@@ -7954,6 +7972,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa bedanya dengan konverter PNG ke SVG lain?", a: "Sebagian konverter hanya membungkus gambar dalam berkas SVG, sehingga tetap buram saat diperbesar. Di sini isinya hanya path vektor." },
       { q: "Bagaimana supaya tepinya lebih halus?", a: "Mulai dari gambar yang lebih besar dan bersih, naikkan sedikit Kehalusan, dan hapus lebih banyak bintik. Gambar yang sangat kecil memang kekurangan detail." },
       { q: "Bisakah dipakai untuk mesin cutting stiker?", a: "Umumnya bisa. Mode hitam putih menghasilkan garis luar yang bersih untuk cutting stiker dan laser. Periksa bagian-bagian kecilnya di program mesin sebelum memotong." },
+    ],
+  },
+  'svg-to-png': {
+    title: "SVG ke PNG — Ubah SVG Jadi Gambar Tajam & Transparan Gratis",
+    description: "Ubah SVG ke PNG, JPG, atau WebP dengan ukuran bebas: perbesar skalanya atau tentukan piksel, latar transparan atau berwarna. Bisa banyak berkas. Tanpa unggahan.",
+    intro: "SVG ke PNG menggambar SVG Anda pada ukuran yang dibutuhkan, lalu menyimpannya sebagai gambar biasa untuk dokumen, chat, toko aplikasi, atau situs yang tidak menerima SVG. Pilih skala seperti 2× atau 4×, atau ketik lebar atau tinggi yang pasti dalam piksel. Gambarnya dibuat ulang untuk ukuran itu, jadi ikon 24 piksel pun bisa menjadi PNG 2.000 piksel yang tajam. Biarkan latarnya transparan atau isi dengan warna, pilih PNG, JPG, atau WebP, dan ubah satu folder ikon sekaligus. Kode SVG yang disalin dari program desain atau halaman web juga bisa ditempel.",
+    howTo: [
+      "Letakkan satu atau beberapa berkas SVG di kotak, atau tempel kode SVG.",
+      "Pilih skala, atau tentukan lebar atau tinggi dalam piksel.",
+      "Pilih PNG, JPG, atau WebP, serta latar transparan atau berwarna.",
+      "Unduh gambarnya, atau semuanya dalam satu ZIP.",
+    ],
+    faqs: [
+      { q: "Apakah berkas saya diunggah?", a: "Tidak. Browser Anda sendiri yang menggambar SVG-nya dan berkas tetap di perangkat. Skrip di dalam SVG tidak dijalankan." },
+      { q: "Bagaimana mendapatkan PNG resolusi tinggi?", a: "Naikkan skalanya atau ketik lebar yang lebih besar. SVG tidak punya jumlah piksel tetap, jadi tidak ada kualitas yang hilang saat diperbesar. Batasnya 8192 piksel di sisi terpanjang." },
+      { q: "Mengapa tulisannya tampak berbeda?", a: "SVG menyebut font yang tidak terpasang di perangkat Anda, jadi font lain yang dipakai. Ubah teks menjadi outline di program desain, atau pasang fontnya, lalu ubah lagi." },
+      { q: "Mengapa ada gambar yang hilang di hasilnya?", a: "Demi keamanan, browser tidak memuat berkas luar untuk SVG yang ditampilkan sebagai gambar. Gambar harus disematkan di dalam SVG-nya." },
+      { q: "Pilih PNG, JPG, atau WebP?", a: "PNG untuk logo dan ikon yang butuh latar transparan, WebP untuk situs web karena lebih kecil, dan JPG hanya bila programnya tidak menerima yang lain." },
     ],
   },
   'image-annotate': {
