@@ -1208,6 +1208,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my text uploaded?", a: "No. It stays in your browser." },
     ],
   },
+  'password-strength': {
+    title: "Password Strength Checker — How Long to Crack It?",
+    description: "Check how strong your password is and how long it would take to crack. Finds common passwords, names, dates and keyboard patterns. Runs on your device only.",
+    intro: "Counting capitals and symbols says little about a password. This checker looks at it the way an attacker does: it spots common passwords (including Indonesian ones), dictionary words, swapped letters, keyboard rows, repeats and dates, and then estimates how long guessing would take. Everything happens on your device, and you can switch off your internet connection first if you want to be sure.",
+    howTo: [
+      "Type the password. Use the eye button if you want to see it.",
+      "Optionally add your name, city or birthday, so the check can spot them.",
+      "Read the rating, the cracking times and the parts an attacker would recognise.",
+      "Follow the tips, or generate a random password instead.",
+    ],
+    faqs: [
+      { q: "Is it safe to type my password here?", a: "The check runs entirely in your browser: nothing is sent, stored or logged, and it also works offline. As a general habit, test a similar password rather than the exact one you use for your bank or email." },
+      { q: "Why is P@ssw0rd rated weak?", a: "Attackers know the usual swaps, such as @ for a and 0 for o, and try them automatically. A swapped common password is only a few times harder to guess than the original." },
+      { q: "What makes a strong password?", a: "Length and randomness. Use 14 or more random characters, or at least four unrelated words picked at random, and never the same password twice. A password manager can remember them for you." },
+      { q: "Why is there a range for the cracking time?", a: "Both ends assume that known words and patterns are tried first. The low end also assumes the remaining characters are guessed cleverly, the high end that every combination of them has to be tried. The truth depends on how the site stores passwords and on the attacker's hardware." },
+      { q: "Does it check whether my password has leaked?", a: "No. That would mean sending something about it to another service. A leaked password can look strong here, so change any password from a site that was breached." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5763,6 +5781,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Karakter kosong mana yang sebaiknya dipakai?", a: "Hangul Filler dan Braille Pattern Blank memakan tempat dan diterima di banyak aplikasi. Karakter tanpa lebar tidak memakan tempat sama sekali. Setiap aplikasi punya aturan sendiri, jadi coba yang lain jika ditolak." },
       { q: "Mengapa teks yang saya salin berisi karakter tersembunyi?", a: "Halaman web dan dokumen sering memakai spasi tanpa lebar atau spasi tak terputus untuk tata letak. Karakter itu bisa mengacaukan pencarian, kata sandi, dan kode. Tempel teksnya di pencari untuk melihat karakter apa saja yang ada." },
       { q: "Apakah teks saya diunggah?", a: "Tidak. Teks tetap di browser Anda." },
+    ],
+  },
+  'password-strength': {
+    title: "Cek Kekuatan Password — Berapa Lama Dibobol?",
+    description: "Cek seberapa kuat password Anda dan berapa lama bisa dibobol. Mengenali password umum, nama, tanggal, dan pola keyboard. Hanya berjalan di perangkat Anda.",
+    intro: "Menghitung huruf besar dan simbol tidak banyak menjelaskan kekuatan password. Tool ini melihatnya seperti penyerang: mengenali password umum (termasuk yang sering dipakai di Indonesia seperti sayang dan bismillah), kata kamus, huruf yang diganti simbol, deretan keyboard, pengulangan, dan tanggal, lalu memperkirakan lama menebaknya. Semuanya terjadi di perangkat Anda, dan Anda boleh mematikan internet dulu agar yakin.",
+    howTo: [
+      "Ketik password. Tekan tombol mata jika ingin melihatnya.",
+      "Bila perlu, tambahkan nama, kota, atau tanggal lahir agar bisa dikenali.",
+      "Baca penilaian, waktu pembobolan, dan bagian yang dikenali penyerang.",
+      "Ikuti sarannya, atau buat password acak saja.",
+    ],
+    faqs: [
+      { q: "Apakah aman mengetik password saya di sini?", a: "Pengecekan sepenuhnya berjalan di browser: tidak ada yang dikirim, disimpan, atau dicatat, dan tetap berfungsi tanpa internet. Sebagai kebiasaan baik, uji password yang mirip, bukan password bank atau email yang persis sama." },
+      { q: "Mengapa P@ssw0rd dinilai lemah?", a: "Penyerang tahu penggantian yang lazim, seperti @ untuk a dan 0 untuk o, dan mencobanya secara otomatis. Password umum yang hurufnya diganti hanya beberapa kali lebih sulit ditebak daripada aslinya." },
+      { q: "Password seperti apa yang kuat?", a: "Yang panjang dan acak. Pakai 14 karakter acak atau lebih, atau minimal empat kata tidak berhubungan yang dipilih acak, dan jangan pakai password yang sama dua kali. Pengelola password bisa membantu mengingatnya." },
+      { q: "Mengapa waktu pembobolannya berupa rentang?", a: "Keduanya menganggap kata dan pola yang dikenal dicoba lebih dulu. Angka rendah menganggap karakter sisanya ditebak dengan cerdik, angka tinggi menganggap semua kombinasi sisanya harus dicoba. Kenyataannya tergantung cara situs menyimpan password dan perangkat penyerang." },
+      { q: "Apakah tool ini mengecek apakah password saya pernah bocor?", a: "Tidak. Untuk itu sebagian informasi password harus dikirim ke layanan lain. Password yang pernah bocor bisa tampak kuat di sini, jadi ganti password dari situs yang pernah dibobol." },
     ],
   },
   'http-status': {
