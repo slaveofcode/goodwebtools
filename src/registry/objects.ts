@@ -190,6 +190,7 @@ export const objects: ObjectDef[] = [
         a('media-trim', 'Trim', 'Potong durasi'),
         a('video-crop', 'Crop', 'Crop'),
         a('video-speed', 'Speed up / slow down', 'Percepat / perlambat'),
+        a('video-reverse', 'Reverse / boomerang', 'Balik / boomerang'),
         a('video-rotate', 'Rotate', 'Putar'),
         a('video-merge', 'Join videos', 'Gabung video'),
         a('photo-slideshow', 'Make a video from photos', 'Buat video dari foto', false),

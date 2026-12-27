@@ -38,7 +38,8 @@ interface JobSpec {
   slow: (onProgress: EncodeProgress) => Promise<Blob>;
 }
 
-export function useMediaJob(lang: Lang, failed: string) {
+/** `explain` turns a tool's own errors into a message (null = not one of them). */
+export function useMediaJob(lang: Lang, failed: string, explain?: (e: unknown) => string | null) {
   const t = TR[lang] ?? TR.en;
   const [busy, setBusy] = useState(false);
   const [percent, setPercent] = useState(0);
@@ -66,7 +67,9 @@ export function useMediaJob(lang: Lang, failed: string) {
       setResult({ blob: r.value, name: spec.name, url: URL.createObjectURL(r.value) });
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
-      if (e instanceof MediaInputError) setError(e.message === 'no-video' ? t.noVideo : e.message === 'no-audio' ? t.noAudio : failed);
+      const own = explain?.(e);
+      if (own) setError(own);
+      else if (e instanceof MediaInputError) setError(e.message === 'no-video' ? t.noVideo : e.message === 'no-audio' ? t.noAudio : failed);
       else setError(mediaErrorText(e, lang) ?? failed);
     } finally {
       setBusy(false);

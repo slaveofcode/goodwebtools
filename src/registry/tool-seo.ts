@@ -4276,6 +4276,25 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is the sound kept?", a: "Yes. The sound is copied as it is whenever the MP4 format allows it." },
     ],
   },
+  'video-reverse': {
+    title: "Reverse Video Online — Play Backwards, Boomerang & Loop",
+    description: "Play a video backwards, make a Boomerang that runs forth and back, or loop a clip up to 10 times. Free, in your browser, no upload and no watermark.",
+    intro: "Reverse & Loop Video turns a short clip into something fun to share: a jump that lands back on the diving board, a Boomerang that swings forth and back, or a loop that repeats up to ten times. Pick the part you want with the player, choose the effect, and save an MP4. The sound can be reversed along with the picture or left out. Frames are read a few at a time from the end, so even a phone can reverse up to 60 seconds without running out of memory.",
+    howTo: [
+      "Drop a video onto the box, or click to choose one.",
+      "Choose Reverse, Boomerang or Loop.",
+      "Set the part to use, up to 60 seconds, by typing times or with Start here and End here.",
+      "Choose how many times it plays and whether to keep the sound.",
+      "Press Make video, then Download the MP4.",
+    ],
+    faqs: [
+      { q: "Is my video uploaded?", a: "No. The clip is processed in your browser and never leaves your device." },
+      { q: "Why is there a 60-second limit?", a: "Playing backwards means decoding the clip in the wrong order, which costs far more work and memory than normal playback. Sixty seconds keeps it safe on phones. For a longer video, do it in parts and join them with Merge Videos." },
+      { q: "How do I make a Boomerang?", a: "Choose Boomerang and pick one to three seconds of movement. The clip plays forwards and then backwards; raise Times to keep it going." },
+      { q: "Is the sound reversed too?", a: "Only if you tick “Keep the sound”. Otherwise the result is silent, which suits most social posts." },
+      { q: "Does it lower the quality?", a: "The picture is encoded again at high quality at its original size, so you will hardly see a difference." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8833,6 +8852,25 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Format logo apa yang terbaik?", a: "PNG atau SVG dengan latar transparan. JPG akan menampilkan latarnya sebagai kotak." },
       { q: "Bisakah teks tampil hanya beberapa detik?", a: "Bisa. Isi “Tampil dari” dan “sampai”, misalnya 0:05 sampai 0:09. Tambahkan teks lain untuk momen lainnya." },
       { q: "Apakah suaranya tetap ada?", a: "Ya. Suara disalin apa adanya selama format MP4 memungkinkan." },
+    ],
+  },
+  'video-reverse': {
+    title: "Balik Video Online — Putar Mundur, Boomerang & Loop Gratis",
+    description: "Putar video secara mundur, buat Boomerang maju-mundur, atau ulangi klip sampai 10 kali. Gratis di browser, tanpa unggah dan tanpa watermark.",
+    intro: "Balik Video mengubah klip pendek jadi seru untuk dibagikan: lompatan yang kembali ke papan loncat, Boomerang yang bergerak maju-mundur, atau loop yang berulang sampai sepuluh kali. Pilih bagian yang diinginkan lewat pemutar, tentukan efeknya, lalu simpan sebagai MP4. Suara bisa ikut dibalik atau dihilangkan. Frame dibaca sedikit demi sedikit dari belakang, jadi HP pun bisa membalik hingga 60 detik tanpa kehabisan memori.",
+    howTo: [
+      "Letakkan video di kotak, atau klik untuk memilihnya.",
+      "Pilih Mundur, Boomerang, atau Ulang.",
+      "Tentukan bagian yang dipakai, maksimal 60 detik, dengan mengetik waktu atau tombol Mulai di sini dan Akhiri di sini.",
+      "Pilih berapa kali diputar dan apakah suaranya dipertahankan.",
+      "Tekan Buat video, lalu Unduh MP4-nya.",
+    ],
+    faqs: [
+      { q: "Apakah video saya diunggah?", a: "Tidak. Klip diproses di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Mengapa dibatasi 60 detik?", a: "Memutar mundur berarti membaca klip dalam urutan terbalik, yang butuh kerja dan memori jauh lebih besar daripada pemutaran biasa. Enam puluh detik aman untuk HP. Untuk video lebih panjang, kerjakan per bagian lalu satukan dengan Gabung Video." },
+      { q: "Bagaimana membuat Boomerang?", a: "Pilih Boomerang dan ambil satu sampai tiga detik gerakan. Klip diputar maju lalu mundur; naikkan jumlah pengulangan agar terus berlanjut." },
+      { q: "Apakah suaranya ikut dibalik?", a: "Hanya bila “Pertahankan suara” dicentang. Bila tidak, hasilnya tanpa suara, yang cocok untuk kebanyakan postingan." },
+      { q: "Apakah kualitasnya turun?", a: "Gambar di-encode ulang dengan kualitas tinggi pada ukuran aslinya, jadi bedanya hampir tidak terlihat." },
     ],
   },
   'video-compress': {
