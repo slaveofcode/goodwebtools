@@ -1244,6 +1244,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my name sent anywhere?", a: "No. All names are made in your browser." },
     ],
   },
+  'meta-tag-generator': {
+    title: "Meta Tag Generator — Open Graph, robots.txt & Sitemap",
+    description: "Make title, description, Open Graph and X card tags and see how your link looks in Google, WhatsApp and X. Also builds robots.txt and sitemap.xml. Free.",
+    intro: "Fill in a title, description and image and get the tags to paste into your page, with a preview of how the link will look in Google, in a WhatsApp chat and on X. The list of things to improve catches titles that get cut off and image addresses that will not load. Two more tabs write a robots.txt, with an option to ask AI crawlers to stay away, and a sitemap.xml from a list of addresses.",
+    howTo: [
+      "Fill in the page title, description, address and share image.",
+      "Check the previews and the list of things to improve.",
+      "Copy the tags and paste them inside the <head> of your page.",
+      "Use the other tabs to make robots.txt and sitemap.xml, and put both in the root of your site.",
+    ],
+    faqs: [
+      { q: "Why does WhatsApp still show the old preview?", a: "WhatsApp and Facebook keep a copy of the first preview. Refresh it with Facebook's Sharing Debugger, or share the link with ?v=2 at the end to force a new one." },
+      { q: "What size should the share image be?", a: "1200 × 630 pixels, as JPG or PNG, with an https address. Keep it light, because WhatsApp can skip heavy images, and keep important text away from the edges." },
+      { q: "How long should the title and description be?", a: "About 60 characters for the title and 155 to 160 for the description. Google cuts by width rather than by count, and sometimes writes its own text, so put the important words first." },
+      { q: "Does robots.txt hide a page from Google?", a: "Not reliably. It only asks crawlers not to open the page, and the address can still show up if other sites link to it. To hide a page, use a noindex tag and let Google open the page so that it can read the tag." },
+      { q: "Do I need a sitemap?", a: "A small site that links to all its pages can do without. It helps for new sites, large sites and pages with few links, and Google Search Console shows which addresses were read." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5835,6 +5853,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Perlukah memakai tahun lahir di username?", a: "Sebaiknya tidak. Itu memberi tahu orang asing usia Anda dan membantu orang yang mencoba menebak password. Angka acak atau kata tambahan lebih aman." },
       { q: "Apakah nama orangnya sungguhan?", a: "Nama disusun acak dari nama depan dan nama belakang yang umum, jadi kesamaan dengan orang sungguhan hanyalah kebetulan." },
       { q: "Apakah nama saya dikirim ke suatu tempat?", a: "Tidak. Semua nama dibuat di browser Anda." },
+    ],
+  },
+  'meta-tag-generator': {
+    title: "Pembuat Meta Tag & Open Graph + robots.txt, Sitemap",
+    description: "Buat tag judul, deskripsi, Open Graph, dan kartu X, lalu lihat tampilan tautan di Google, WhatsApp, dan X. Bisa juga membuat robots.txt dan sitemap.xml. Gratis.",
+    intro: "Isi judul, deskripsi, dan gambar, lalu dapatkan tag untuk ditempel di halaman Anda beserta pratinjau tautannya di Google, di chat WhatsApp, dan di X. Daftar perbaikan menandai judul yang akan terpotong dan alamat gambar yang tidak akan termuat. Dua tab lain membuat robots.txt, dengan pilihan meminta crawler AI tidak masuk, dan sitemap.xml dari daftar alamat.",
+    howTo: [
+      "Isi judul halaman, deskripsi, alamat, dan gambar untuk dibagikan.",
+      "Periksa pratinjau dan daftar perbaikannya.",
+      "Salin tag lalu tempel di dalam <head> halaman Anda.",
+      "Pakai tab lain untuk membuat robots.txt dan sitemap.xml, lalu simpan di folder utama situs.",
+    ],
+    faqs: [
+      { q: "Mengapa WhatsApp masih menampilkan pratinjau lama?", a: "WhatsApp dan Facebook menyimpan salinan pratinjau pertama. Perbarui lewat Sharing Debugger milik Facebook, atau bagikan tautan dengan tambahan ?v=2 di akhir agar pratinjau baru dibuat." },
+      { q: "Berapa ukuran gambar yang pas?", a: "1200 × 630 piksel, format JPG atau PNG, dengan alamat https. Buat ukurannya ringan karena WhatsApp bisa melewati gambar yang berat, dan jauhkan teks penting dari tepi." },
+      { q: "Berapa panjang judul dan deskripsi yang ideal?", a: "Sekitar 60 karakter untuk judul dan 155 sampai 160 untuk deskripsi. Google memotong berdasarkan lebar, bukan jumlah karakter, dan kadang menulis teksnya sendiri, jadi letakkan kata penting di depan." },
+      { q: "Apakah robots.txt menyembunyikan halaman dari Google?", a: "Tidak sepenuhnya. Berkas ini hanya meminta crawler tidak membuka halaman, dan alamatnya masih bisa muncul jika situs lain menautkannya. Untuk menyembunyikan halaman, pakai tag noindex dan biarkan Google membukanya agar tag itu terbaca." },
+      { q: "Apakah saya perlu sitemap?", a: "Situs kecil yang semua halamannya saling bertaut bisa tanpa sitemap. Sitemap membantu situs baru, situs besar, dan halaman yang jarang ditautkan, dan Google Search Console menunjukkan alamat mana yang sudah dibaca." },
     ],
   },
   'http-status': {
