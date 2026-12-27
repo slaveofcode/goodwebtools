@@ -25,6 +25,7 @@ function ActionLink({ a, withDrop, dim }: { a: ActionView; withDrop: boolean; di
       href={withDrop ? a.href + DROP_HASH : a.href}
       data-testid="object-action"
       data-tool={a.tool}
+      data-takes-file={a.takesFile ? '' : undefined}
       // A dropped file needs a real page load so the tool page can pick it up.
       {...(withDrop ? { 'data-astro-reload': '' } : {})}
       className={`block border-2 px-3 py-2 press-brutal ${dim ? 'border-dashed border-border bg-muted text-muted-foreground' : 'border-border bg-background shadow-brutal-sm'}`}
