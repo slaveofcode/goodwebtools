@@ -1712,6 +1712,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "What is en passant?", a: "If a pawn moves two squares and lands next to an enemy pawn, that pawn may capture it as if it had moved only one. It is only allowed on the very next move." },
     ],
   },
+  'mine-finder': {
+    title: "Mine Finder — Free Minesweeper-Style Logic Game",
+    description: "Find the hidden mines with logic, free in your browser. Three levels, a first click that is always safe, flags by long press or right click, and best times.",
+    intro: "A classic logic game in our own colours. Somewhere under the cells there are mines, and every number you uncover tells you how many are touching it. Work out which cells are safe, put a flag on the ones that are not, and clear the field. The first cell never has a mine and always opens a small area, so you have something to reason with. On a phone the field gets fewer and larger cells that fit your thumb.",
+    howTo: [
+      "Tap any cell to start. The first one is always safe.",
+      "Read the numbers: a 2 means that two of the cells around it hide a mine.",
+      "Flag a mine by holding the cell, right-clicking it, or switching to “Flag”.",
+      "When a number has all its flags, tap it to open the other cells around it at once.",
+      "Open every safe cell to win. Your best time is kept for each field size.",
+    ],
+    faqs: [
+      { q: "Can I lose on the first click?", a: "No. The mines are placed after your first click, away from that cell and the cells around it." },
+      { q: "Can every field be solved without guessing?", a: "Not always. The mines are placed at random, so now and then two cells are equally likely at the end. That is part of the game." },
+      { q: "How large are the fields?", a: "On a computer 9×9 with 10 mines, 16×16 with 40 and 30×16 with 99. On a phone 8×10 with 10, 10×16 with 25 and 12×20 with 48." },
+      { q: "Is there a trick for beginners?", a: "Look at the edges of an open area. If a 1 touches only one closed cell, that cell is the mine, and every other number touching it can use that." },
+    ],
+  },
   'fruit-merge': {
     title: 'Fruit Merge — Free Suika-Style Watermelon Game',
     description: 'Drop and merge fruits in this Suika-style physics puzzle: equal fruits fuse on contact, from cherry to watermelon. Free, no account, runs in your browser offline.',
@@ -6393,6 +6411,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Kapan permainan berakhir remis?", a: "Saat raja tidak diskak tetapi tidak ada langkah, saat tidak ada pihak yang bisa membuat skakmat, saat posisi yang sama muncul ketiga kalinya, dan setelah lima puluh langkah kedua pihak tanpa makan atau langkah pion. Di turnamen, dua yang terakhir harus diklaim pemain; di sini permainan langsung berakhir." },
       { q: "Mengapa saya tidak bisa rokade?", a: "Raja dan benteng itu belum boleh bergerak, petak di antaranya harus kosong, dan raja tidak boleh sedang diskak, melewati petak yang diserang, atau berhenti di sana." },
       { q: "Apa itu en passant?", a: "Jika pion maju dua petak dan berhenti di samping pion lawan, pion lawan boleh memakannya seolah-olah ia hanya maju satu petak. Ini hanya boleh dilakukan tepat di langkah berikutnya." },
+    ],
+  },
+  'mine-finder': {
+    title: "Game Cari Ranjau Online Gratis — Mudah sampai Sulit",
+    description: "Main game cari ranjau gratis di browser. Tiga tingkat, klik pertama selalu aman, bendera dengan tahan atau klik kanan, dan catatan waktu terbaik. Tanpa daftar.",
+    intro: "Game logika klasik dengan warna kami sendiri. Di bawah kotak-kotak ada ranjau, dan setiap angka yang terbuka memberi tahu berapa ranjau yang menempel padanya. Cari tahu kotak mana yang aman, pasang bendera di kotak yang berbahaya, dan bersihkan ladangnya. Kotak pertama tidak pernah berisi ranjau dan selalu membuka sebuah area kecil, jadi Anda punya petunjuk untuk mulai. Di ponsel, ladangnya memakai kotak yang lebih sedikit dan lebih besar supaya mudah diketuk.",
+    howTo: [
+      "Ketuk kotak mana pun untuk mulai. Kotak pertama selalu aman.",
+      "Baca angkanya: angka 2 berarti dua kotak di sekelilingnya berisi ranjau.",
+      "Pasang bendera dengan menahan kotak, klik kanan, atau beralih ke “Bendera”.",
+      "Jika bendera di sekitar sebuah angka sudah lengkap, ketuk angkanya untuk membuka sisanya sekaligus.",
+      "Buka semua kotak yang aman untuk menang. Waktu terbaik disimpan untuk tiap ukuran ladang.",
+    ],
+    faqs: [
+      { q: "Bisakah kalah di klik pertama?", a: "Tidak. Ranjau baru ditaruh setelah klik pertama, jauh dari kotak itu dan kotak di sekelilingnya." },
+      { q: "Apakah semua ladang bisa diselesaikan tanpa menebak?", a: "Tidak selalu. Ranjau ditaruh secara acak, jadi kadang di akhir ada dua kotak yang peluangnya sama. Itu bagian dari permainannya." },
+      { q: "Berapa ukuran ladangnya?", a: "Di komputer 9×9 dengan 10 ranjau, 16×16 dengan 40, dan 30×16 dengan 99. Di ponsel 8×10 dengan 10, 10×16 dengan 25, dan 12×20 dengan 48." },
+      { q: "Adakah trik untuk pemula?", a: "Perhatikan tepi area yang terbuka. Jika angka 1 hanya menempel pada satu kotak tertutup, kotak itu pasti ranjau, dan angka lain di sekitarnya bisa memakai petunjuk itu." },
     ],
   },
   'fruit-merge': {
