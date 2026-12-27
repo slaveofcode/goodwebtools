@@ -107,6 +107,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "bmi-calculator": { name: "Kalkulator BMI", summary: "Hitung Indeks Massa Tubuh dan rentang berat sehat Anda" },
   "tdee-calculator": { name: "Kalkulator Kalori / TDEE", summary: "Perkirakan kalori harian (BMR & TDEE) untuk tujuan Anda" },
   "due-date-calculator": { name: "Kalkulator HPL Kehamilan", summary: "Hitung hari perkiraan lahir (HPL) dan usia kehamilan hari ini" },
+  "ovulation-calculator": { name: "Kalkulator Masa Subur", summary: "Lihat masa subur, ovulasi, dan jadwal haid untuk enam siklus" },
   "cpns-skd-simulator": { name: "Simulasi SKD CPNS (CAT)", summary: "110 soal latihan dalam 100 menit, dinilai dengan ambang batas 2026" },
   "snbp-rapor-calculator": { name: "Kalkulator Nilai Rapor SNBP 2027", summary: "Rata-rata nilai rapor per semester dan mata pelajaran, plus kuota sekolah SNBP 2027" },
   "grade-calculator": { name: "Kalkulator Nilai Akhir", summary: "Hitung nilai akhir berbobot dan nilai UAS yang Anda perlukan" },

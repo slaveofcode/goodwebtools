@@ -478,6 +478,7 @@ export const tasks: ObjectDef[] = [
       g('people', 'Health & study', 'Kesehatan & studi', [
         a('age-calculator', 'Age', 'Umur', false),
         a('due-date-calculator', "Pregnancy due date", "HPL & usia kehamilan", false),
+        a('ovulation-calculator', "Fertile days & next period", "Masa subur & jadwal haid", false),
         a('bmi-calculator', 'BMI', 'BMI', false),
         a('tdee-calculator', 'Daily calories (TDEE)', 'Kalori harian (TDEE)', false),
         a('gpa-calculator', 'GPA / IPK', 'IPK', false),

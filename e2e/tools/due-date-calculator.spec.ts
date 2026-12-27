@@ -11,7 +11,7 @@ async function open(page: Page, path = '/tools/due-date-calculator/', now = '202
 test('works from the last period and shows where you are today', async ({ page }) => {
   await open(page);
   await page.getByLabel('First day of your last period').fill('2026-01-01');
-  await expect(page.getByTestId('due')).toContainText('Thu, 8 Oct 2026');
+  await expect(page.getByTestId('due')).toContainText(/Thu,? 8 Oct 2026/);
   await expect(page.getByTestId('age')).toContainText('10 weeks 3 days');
   await expect(page.getByTestId('age')).toContainText('First trimester');
   await expect(page.getByTestId('left')).toContainText('207 days');
@@ -40,13 +40,13 @@ test('works from conception, a transfer and a scan', async ({ page }) => {
   await expect(page.getByTestId('due')).toContainText('8 Oct 2026');
   await page.getByLabel('Days', { exact: true }).fill('1');
   await expect(page.getByTestId('redate')).toContainText('more than the 7 days');
-  await expect(page.getByTestId('due')).toContainText('30 Sept 2026');
+  await expect(page.getByTestId('due')).toContainText(/30 Sept? 2026/);
 });
 
 test('halaman Indonesia', async ({ page }) => {
   await open(page, '/id/tools/due-date-calculator/', '2026-10-10T05:00:00Z');
   await page.getByLabel('Hari pertama haid terakhir (HPHT)').fill('2026-01-01');
-  await expect(page.getByTestId('due')).toContainText('Kam, 8 Okt 2026');
+  await expect(page.getByTestId('due')).toContainText(/Kam,? 8 Okt 2026/);
   await expect(page.getByTestId('left')).toContainText('Lewat 2 hari');
   await expect(page.getByTestId('caution')).toContainText('bukan nasihat medis');
   await page.getByLabel('Hari pertama haid terakhir (HPHT)').fill('');

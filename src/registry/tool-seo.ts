@@ -1925,6 +1925,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How likely is birth on the due date?", a: "Only about 1 in 20 babies is born on the exact day. Most arrive between 37 and 42 weeks, so treat the date as the middle of a window." },
     ],
   },
+  'ovulation-calculator': {
+    title: "Ovulation Calculator — Fertile Window & Next Period Calendar",
+    description: "Find your fertile days, ovulation date and next period for the next six cycles, on a calendar. Works with irregular cycles. Private: nothing is stored.",
+    intro: "This ovulation calculator estimates your six fertile days, your likely ovulation day and your coming periods from the date of your last period. If your cycle length changes, enter your shortest and longest cycle and it shows a wider window that covers both. You get a colour-coded calendar and a list of the next six cycles.",
+    howTo: [
+      "Enter the first day of your last period.",
+      "Enter your cycle length, or choose “It varies” and give your shortest and longest cycle.",
+      "Read your next fertile days, likely ovulation and next period.",
+      "Move through the calendar to see the following months.",
+    ],
+    faqs: [
+      { q: "How does the calculator find my fertile days?", a: "It places ovulation 14 days before your next period, then marks the five days before ovulation and the day itself. A well-known study in the New England Journal of Medicine found that pregnancies came from sex during this six-day window." },
+      { q: "Can I use this to avoid pregnancy?", a: "No. A calendar cannot see when you actually ovulate, and ovulation often shifts. Talk to a doctor or midwife about a reliable method of contraception." },
+      { q: "Do I always ovulate on day 14?", a: "No. Day 14 only fits an average 28-day cycle. With a 32-day cycle, ovulation is usually around day 18, because the time after ovulation stays more constant than the time before it." },
+      { q: "What if my periods are irregular?", a: "Choose “It varies” and enter your shortest and longest cycle from the last few months. The fertile window becomes longer because ovulation could happen on more days. An ovulation test gives a better answer when cycles vary a lot." },
+      { q: "Are my dates stored anywhere?", a: "No. The dates stay on the page and disappear when you close it. Nothing is sent to a server." },
+    ],
+  },
   'gpa-calculator': {
     title: 'Free GPA Calculator — Weighted Grade Point Average (4.0)',
     description: 'Calculate your weighted GPA on a 4.0 scale from your course grades and credit hours. Add as many courses as you like — all in your browser, nothing uploaded.',
@@ -6445,6 +6463,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana menghitung HPL program bayi tabung?", a: "Usia embrio dan tanggal transfer diketahui dengan pasti. Untuk transfer embrio hari ke-5, HPL jatuh 261 hari kemudian. Untuk embrio hari ke-3, 263 hari kemudian." },
       { q: "HPL dari USG dan HPHT berbeda, mana yang dipakai?", a: "USG awal dipakai jika selisihnya besar. Menurut ACOG, HPL diganti jika selisih lebih dari 5 hari sebelum minggu ke-9, atau lebih dari 7 hari pada minggu ke-9 sampai sebelum minggu ke-16. Batasnya makin longgar di usia kehamilan lanjut. Pilih USG lalu isi HPHT untuk membandingkan keduanya." },
       { q: "Apakah bayi pasti lahir tepat pada HPL?", a: "Tidak. Hanya sekitar 1 dari 20 bayi lahir tepat pada tanggal itu. Sebagian besar lahir antara minggu ke-37 dan ke-42, jadi anggap HPL sebagai titik tengah." },
+    ],
+  },
+  'ovulation-calculator': {
+    title: "Kalkulator Masa Subur — Kalender Ovulasi & Jadwal Haid",
+    description: "Hitung masa subur, tanggal ovulasi, dan haid berikutnya untuk enam siklus lengkap dengan kalender. Bisa untuk siklus tidak teratur. Data tidak disimpan.",
+    intro: "Kalkulator masa subur ini memperkirakan enam hari subur, hari ovulasi, dan jadwal haid Anda dari tanggal haid terakhir. Jika siklus Anda berubah-ubah, isi siklus terpendek dan terpanjang agar rentang masa suburnya mencakup keduanya. Hasilnya tampil di kalender berwarna dan daftar enam siklus ke depan.",
+    howTo: [
+      "Isi hari pertama haid terakhir Anda.",
+      "Isi panjang siklus, atau pilih “Berubah-ubah” lalu isi siklus terpendek dan terpanjang.",
+      "Baca masa subur berikutnya, perkiraan ovulasi, dan haid berikutnya.",
+      "Geser kalender untuk melihat bulan-bulan selanjutnya.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung masa subur?", a: "Ovulasi diperkirakan 14 hari sebelum haid berikutnya. Masa subur adalah lima hari sebelum ovulasi ditambah hari ovulasi itu sendiri. Penelitian di New England Journal of Medicine menemukan bahwa kehamilan berasal dari hubungan intim dalam rentang enam hari ini." },
+      { q: "Apakah kalender ini bisa dipakai sebagai KB?", a: "Tidak. Kalender tidak bisa melihat kapan Anda benar-benar ovulasi, dan ovulasi sering bergeser. Bicarakan dengan dokter atau bidan tentang kontrasepsi yang andal." },
+      { q: "Apakah ovulasi selalu pada hari ke-14?", a: "Tidak. Hari ke-14 hanya cocok untuk siklus rata-rata 28 hari. Pada siklus 32 hari, ovulasi biasanya sekitar hari ke-18, karena jarak dari ovulasi ke haid lebih tetap daripada jarak sebelum ovulasi." },
+      { q: "Bagaimana jika haid saya tidak teratur?", a: "Pilih “Berubah-ubah” lalu isi siklus terpendek dan terpanjang dari beberapa bulan terakhir. Rentang masa subur menjadi lebih panjang karena ovulasi bisa terjadi di lebih banyak hari. Tes ovulasi lebih akurat jika siklus Anda sering berubah." },
+      { q: "Apakah tanggal haid saya disimpan?", a: "Tidak. Tanggal hanya ada di halaman ini dan hilang saat ditutup. Tidak ada yang dikirim ke server." },
     ],
   },
   'gpa-calculator': {
