@@ -202,6 +202,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "svg-to-png": { name: "SVG ke PNG", summary: "Ubah berkas SVG ke PNG, JPG, atau WebP dengan ukuran bebas, latar transparan atau berwarna" },
   "photo-to-sketch": { name: "Foto Jadi Sketsa", summary: "Ubah foto menjadi sketsa pensil, gambar tinta, kartun, atau poster dengan pengatur dan pratinjau langsung" },
   "gif-maker": { name: "Buat GIF dari Foto", summary: "Buat GIF bergerak dari beberapa gambar: atur urutan, lama tiap gambar, ukuran, dan putarannya" },
+  "dpi-changer": { name: "Ubah DPI Foto", summary: "Atur DPI JPG dan PNG ke 72, 150, 300, atau angka lain tanpa menurunkan kualitas, plus hitung ukuran cetaknya" },
   "image-annotate": { name: "Anotator Gambar", summary: "Anotasi tangkapan layar: panah, teks, bentuk, stabilo, blur" },
   "image-crop": { name: "Pemotong Gambar", summary: "Potong gambar dengan menyeret seleksi" },
   "image-watermark": { name: "Watermark Gambar", summary: "Tambahkan watermark teks ke gambar" },

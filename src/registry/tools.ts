@@ -2177,6 +2177,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'dpi-changer',
+    name: "Change Image DPI",
+    category: 'Image',
+    route: '/tools/dpi-changer',
+    keywords: ["change dpi", "dpi converter", "image dpi", "300 dpi", "convert to 300 dpi", "dpi changer", "ppi", "photo dpi", "dpi for print", "check image dpi", "print size calculator", "pixels to cm", "resolution for printing", "ubah dpi", "dpi foto", "foto 300 dpi", "cek dpi foto", "mengubah dpi", "resolusi cetak", "ukuran cetak foto", "piksel ke cm"],
+    icon: Ruler,
+    summary: "Set the DPI of JPG and PNG files to 72, 150, 300 or any number without losing quality, and work out print sizes",
+    load: () => import('@/islands/image/DpiChanger'),
+    status: 'beta'
+  },
+  {
     id: 'social-image-resize',
     name: 'Social Media Image Resizer',
     category: 'Image',

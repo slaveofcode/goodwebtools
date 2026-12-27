@@ -121,6 +121,7 @@ export const objects: ObjectDef[] = [
         a('image-compress', 'Compress', 'Kompres'),
         a('compress-to-size', 'Shrink to an exact size (e.g. under 200 KB)', 'Perkecil ke ukuran tertentu (mis. di bawah 200 KB)'),
         a('image-resize', 'Resize', 'Ubah ukuran'),
+        a('dpi-changer', 'Change the DPI for printing', 'Ubah DPI untuk cetak'),
         a('gif-editor', 'Compress or edit a GIF', 'Kompres atau edit GIF'),
         a('image-crop', 'Crop', 'Potong'),
         a('image-rotate', 'Rotate, mirror or straighten', 'Putar, cermin, atau luruskan'),

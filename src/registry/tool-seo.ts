@@ -3450,6 +3450,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Can I turn a video into a GIF?", a: "Yes, with the Video to GIF tool on this site. To shorten, crop or shrink a GIF you already have, use GIF Editor." },
     ],
   },
+  'dpi-changer': {
+    title: "Change Image DPI to 300 Online — JPG & PNG, No Quality Loss",
+    description: "Change the DPI of a JPG or PNG to 72, 150, 300 or any number without compressing it again. See the current DPI and the print size. Free, no upload.",
+    intro: "Change Image DPI sets the resolution value that is stored inside a JPG or PNG file. Print shops, journals, and application forms often ask for “300 DPI”, and this tool writes exactly that without touching the picture: the pixels are copied byte for byte, so nothing gets blurry or bigger. It shows the DPI the file has now, how large it will print at the new value, and which paper sizes the picture has enough pixels for. A calculator works the other way too: enter a size in centimetres or inches and see how many pixels you need. Many files can be changed in one go.",
+    howTo: [
+      "Drop JPG or PNG files onto the box. The DPI each file has now is shown.",
+      "Choose 300 DPI for print, or 72, 96, 150, 200, 600 or your own number.",
+      "Check the print size and the paper table to see if the picture has enough pixels.",
+      "Download the file, or all of them in a ZIP.",
+    ],
+    faqs: [
+      { q: "Does a higher DPI make my photo sharper?", a: "No. The number only says how tightly the existing pixels are printed. A 600×400 photo at 300 DPI prints sharply, but only about 5 cm wide. For a bigger sharp print you need a photo with more pixels." },
+      { q: "Will the quality or file size change?", a: "The quality stays the same because the picture isn’t compressed again. The file grows by at most a few bytes." },
+      { q: "Where is the DPI stored?", a: "In a JPG it is in the JFIF header and often again in the Exif details; both are updated. In a PNG it is in a small block called pHYs." },
+      { q: "What is the difference between DPI and PPI?", a: "PPI is pixels per inch in a picture, DPI is dots per inch from a printer. For image files people use both words for the same number." },
+      { q: "Why can’t I open a HEIC or WebP file?", a: "This tool edits the value directly, which works for JPG and PNG. Convert the picture with Image Converter first, then set the DPI here." },
+    ],
+  },
   'image-annotate': {
     title: 'Free Image Annotator Tool — Arrows, Text & Blur',
     description: 'A free image annotator tool to mark up screenshots with arrows, shapes, text, highlighter and blur — in your browser. Nothing is uploaded, so your images stay private.',
@@ -8066,6 +8084,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Mengapa foto saya tampak berbintik?", a: "GIF hanya bisa menampilkan paling banyak 256 warna per frame, jadi foto kehilangan sebagian kehalusannya. Untuk foto berkualitas bagus, video pendek lebih cocok." },
       { q: "Seberapa cepat bisa diputar?", a: "Waktu terpendeknya 0,02 detik per gambar, atau 50 gambar per detik. Banyak browser memperlambat GIF yang lebih cepat dari itu." },
       { q: "Bisakah video dijadikan GIF?", a: "Bisa, dengan tool Video ke GIF di situs ini. Untuk memendekkan, memotong, atau mengecilkan GIF yang sudah ada, pakai GIF Editor." },
+    ],
+  },
+  'dpi-changer': {
+    title: "Ubah DPI Foto ke 300 Online — JPG & PNG Tanpa Turun Kualitas",
+    description: "Ubah DPI foto JPG atau PNG menjadi 72, 150, 300, atau angka lain tanpa kompres ulang. Lihat DPI sekarang dan ukuran cetaknya. Gratis, tanpa unggahan.",
+    intro: "Ubah DPI Foto mengatur angka resolusi yang tersimpan di dalam berkas JPG atau PNG. Percetakan, jurnal, dan formulir pendaftaran sering meminta “300 DPI”, dan tool ini menuliskan angka itu tanpa menyentuh gambarnya: piksel disalin apa adanya, jadi tidak ada yang menjadi buram atau membengkak. Anda bisa melihat DPI berkas saat ini, ukuran cetaknya dengan nilai baru, dan ukuran kertas yang cukup untuk jumlah pikselnya. Kalkulatornya juga bekerja sebaliknya: masukkan ukuran dalam sentimeter atau inci untuk mengetahui piksel yang dibutuhkan. Banyak berkas bisa diubah sekaligus.",
+    howTo: [
+      "Letakkan berkas JPG atau PNG di kotak. DPI tiap berkas saat ini akan terlihat.",
+      "Pilih 300 DPI untuk cetak, atau 72, 96, 150, 200, 600, atau angka sendiri.",
+      "Periksa ukuran cetak dan tabel kertas untuk melihat apakah pikselnya cukup.",
+      "Unduh berkasnya, atau semuanya dalam satu ZIP.",
+    ],
+    faqs: [
+      { q: "Apakah DPI lebih tinggi membuat foto lebih tajam?", a: "Tidak. Angka itu hanya menentukan seberapa rapat piksel yang ada dicetak. Foto 600×400 pada 300 DPI memang tajam, tetapi lebarnya hanya sekitar 5 cm. Untuk cetakan besar yang tajam, Anda butuh foto dengan piksel lebih banyak." },
+      { q: "Apakah kualitas atau ukuran berkasnya berubah?", a: "Kualitasnya tetap karena gambar tidak dikompres ulang. Ukuran berkas hanya bertambah paling banyak beberapa byte." },
+      { q: "Di mana DPI disimpan?", a: "Di JPG ada pada header JFIF dan sering juga pada data Exif; keduanya diperbarui. Di PNG ada pada bagian kecil bernama pHYs." },
+      { q: "Apa bedanya DPI dan PPI?", a: "PPI adalah piksel per inci pada gambar, DPI adalah titik per inci dari printer. Untuk berkas gambar, kedua istilah itu dipakai untuk angka yang sama." },
+      { q: "Mengapa HEIC atau WebP tidak bisa dibuka?", a: "Tool ini mengubah nilainya langsung di dalam berkas, dan itu berlaku untuk JPG dan PNG. Ubah dulu gambarnya dengan Konversi Gambar, lalu atur DPI-nya di sini." },
     ],
   },
   'image-annotate': {
