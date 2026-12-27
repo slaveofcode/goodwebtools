@@ -1,15 +1,8 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { degrees, PDFDocument, rgb, StandardFonts, TextRenderingMode, setTextRenderingMode } from 'pdf-lib';
+import './older-browsers'; // for Node 20
 import { fontOf, readPageText, toBoxes, type SlideRun } from './pdf-slides.lib';
-
-// pdf.js needs this ES2024 method to read fonts, and Node 20 (used in CI) has no such method.
-const buffers = ArrayBuffer.prototype as { transferToFixedLength?: (size?: number) => ArrayBuffer };
-buffers.transferToFixedLength ??= function (this: ArrayBuffer, size = this.byteLength) {
-  const out = new Uint8Array(size);
-  out.set(new Uint8Array(this, 0, Math.min(size, this.byteLength)));
-  return out.buffer;
-};
 
 async function read(draw: (page: import('pdf-lib').PDFPage, doc: PDFDocument) => Promise<void> | void, rotate = 0) {
   const doc = await PDFDocument.create(), page = doc.addPage([600, 400]);

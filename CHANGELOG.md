@@ -40,6 +40,8 @@ All notable changes to GoodWebTools are documented here.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ### Fixed
+- **PDF to Excel** works again: every file ended in "destroy is not a function".
+- **PDF tools in older browsers:** viewing, converting and reading PDFs no longer needs a browser from the last few months.
 - **Homepage file drop:** tapping a tool before the page has finished loading no longer loses the file.
 - **PDF tools:** scans stored as JBIG2 or JPEG 2000 no longer come out blank.
 - **SVG Viewer:** sizes in mm, cm, pt and inches are read correctly.

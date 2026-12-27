@@ -1,4 +1,4 @@
-import { pdfjsAssets } from '@/tools/pdf/render.lib';
+import { openPdfjs } from '@/tools/pdf/pdfjs.lib';
 import { useState } from 'react';
 import { FileOutput } from 'lucide-react';
 import { Dropzone } from '@/components/ui/Dropzone';
@@ -51,11 +51,7 @@ export default function PdfToDocx({ lang = 'en' }: { lang?: Lang }) {
     setError('');
     setBusy(true);
     setProgress(0);
-    const pdfjs = await import('pdfjs-dist');
-    const PdfjsWorker = (await import('pdfjs-dist/build/pdf.worker.min.mjs?worker')).default;
-    const worker = new PdfjsWorker();
-    pdfjs.GlobalWorkerOptions.workerPort = worker;
-    const loadingTask = pdfjs.getDocument({ data: await f.arrayBuffer(), ...pdfjsAssets() });
+    const { pdfjs, loadingTask, close } = await openPdfjs(await f.arrayBuffer());
     try {
       const pdf = await loadingTask.promise;
       const total = pdf.numPages;
@@ -91,8 +87,7 @@ export default function PdfToDocx({ lang = 'en' }: { lang?: Lang }) {
     } catch {
       setError(t.errConvert);
     } finally {
-      loadingTask.destroy();
-      worker.terminate();
+      close();
       setBusy(false);
       setStatus('');
     }
