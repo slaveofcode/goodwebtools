@@ -265,6 +265,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "todo": { name: "To-Do Cepat", summary: "Daftar to-do cepat yang tersimpan ke browser Anda" },
   "flashcards": { name: "Kartu Belajar (Flashcard)", summary: "Buat dek flashcard dan hafalkan dengan jadwal pengulangan, tersimpan di browser Anda" },
   "mind-map": { name: "Pembuat Mind Map", summary: "Buat mind map yang tersusun sendiri dengan keyboard atau sentuhan, simpan sebagai PNG, SVG, atau kerangka" },
+  "kanban-board": { name: "Papan Kanban", summary: "Papan tugas dengan kolom, label, dan tenggat, dipindah lewat mouse, sentuhan, atau keyboard, tersimpan di browser" },
   "whiteboard": { name: "Papan Tulis", summary: "Sketsa, diagram, dan mind-map di kanvas tanpa batas" },
   "db-diagram": { name: "Diagram DB", summary: "Rancang skema database dalam DBML dengan diagram ER langsung, ekspor SQL dan gambar" },
   "signature": { name: "Papan Tanda Tangan", summary: "Gambar tanda tangan dan ekspor sebagai PNG atau SVG" },

@@ -606,6 +606,7 @@ export const tasks: ObjectDef[] = [
       g('write', 'Write', 'Tulis', [
         a('notepad', 'Notepad', 'Notepad', false),
         a('todo', 'To-do list', 'Daftar tugas', false),
+        a('kanban-board', "Kanban board", "Papan kanban", false),
         a('flashcards', "Study with flashcards", "Belajar dengan flashcard", false),
         a('code-scratchpad', 'Code scratchpad', 'Coret-coret kode', false),
         a('sqlite-playground', 'Try SQL (SQLite)', 'Coba SQL (SQLite)', false),

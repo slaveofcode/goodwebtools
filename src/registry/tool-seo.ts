@@ -4520,6 +4520,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it work without a mouse?", a: "Yes. Every action has a key: arrows to move around, Tab, Enter, F2, Delete, M to move a branch, and Ctrl+Z to undo." },
     ],
   },
+  'kanban-board': {
+    title: "Kanban Board Online — Free, No Login, Works Offline",
+    description: "Free online kanban board without an account. Columns, coloured labels, due dates and notes. Move cards by mouse, touch or keyboard, and export to CSV or JSON.",
+    intro: "This kanban board is for your own work: a thesis, a house move, an order list, a side project. Write each task on a card and move it from “To do” to “Done”. Columns can be renamed, added and reordered, cards carry a note, coloured labels and a due date that turns yellow today and red when it has passed. There is nothing to sign up for. The board stays in this browser, and you can save it to a file to move it to another device or share it.",
+    howTo: [
+      "Press “Add card” under a column and type a task. Enter adds it and lets you type the next one.",
+      "Drag a card to another column. On a phone, drag it by the grip on its right side.",
+      "Open a card to add a note, a due date and labels.",
+      "Rename the columns, change their order, or add new ones.",
+      "Save the board to a file as a backup, or export a CSV for a spreadsheet.",
+    ],
+    faqs: [
+      { q: "Can several people use the same board?", a: "Not at the same time. The board lives in your browser and nothing is sent to a server. You can send the saved file to someone, who can open it as their own copy." },
+      { q: "Can I use it without a mouse?", a: "Yes. Arrow keys go from card to card and Shift with an arrow key moves the card. Enter opens it, N adds one and Delete removes it." },
+      { q: "How many columns should a board have?", a: "Three is a good start: to do, in progress, done. Add one when work often waits for something, such as “Waiting for reply”. Keep “In progress” short so that things get finished." },
+      { q: "What happens if I clear my browser data?", a: "The board is deleted too. Use “Save board” now and then, and “Open board” to bring it back." },
+    ],
+  },
   'whiteboard': {
     title: 'Free Whiteboard Tool — Sketch & Diagram Online',
     description: 'A free online whiteboard tool to sketch, diagram, flowchart, and mind-map on an infinite canvas. Runs in your browser and saves locally — nothing uploaded.',
@@ -9131,6 +9149,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah ada batas ukurannya?", a: "Satu peta bisa memuat 2.000 kotak. Tidak ada watermark dan jumlah unduhan tidak dibatasi." },
       { q: "Bagaimana menyimpan lebih dari satu peta?", a: "Browser mengingat peta yang sedang dikerjakan. Pakai “Simpan peta” untuk menyimpan tiap peta sebagai berkas dan membukanya lagi nanti." },
       { q: "Apa bedanya mind map dengan peta konsep?", a: "Mind map berangkat dari satu ide di tengah lalu bercabang keluar. Peta konsep menghubungkan banyak konsep dengan keterangan di garisnya. Untuk peta konsep bebas, pakai Papan Tulis." },
+    ],
+  },
+  'kanban-board': {
+    title: "Papan Kanban Online Gratis — Kelola Tugas Tanpa Login",
+    description: "Papan kanban online gratis tanpa akun. Kolom, label warna, tenggat, dan catatan. Pindahkan kartu lewat mouse, sentuhan, atau keyboard, ekspor ke CSV atau JSON.",
+    intro: "Papan kanban ini untuk pekerjaan Anda sendiri: skripsi, pindahan rumah, daftar pesanan, atau proyek sampingan. Tulis tiap tugas di satu kartu, lalu pindahkan dari “Akan dikerjakan” sampai “Selesai”. Kolomnya bisa diganti nama, ditambah, dan diurutkan. Setiap kartu bisa diberi catatan, label warna, dan tenggat yang menjadi kuning pada harinya dan merah jika terlewat. Tidak perlu mendaftar. Papan tersimpan di browser ini, dan bisa disimpan ke berkas untuk dipindah ke perangkat lain.",
+    howTo: [
+      "Tekan “Tambah kartu” di bawah kolom lalu ketik tugasnya. Enter menambahkannya dan Anda bisa langsung mengetik yang berikutnya.",
+      "Seret kartu ke kolom lain. Di ponsel, seret lewat pegangan di sisi kanannya.",
+      "Buka kartu untuk mengisi catatan, tenggat, dan label.",
+      "Ganti nama kolom, ubah urutannya, atau tambah kolom baru.",
+      "Simpan papan ke berkas sebagai cadangan, atau ekspor CSV untuk spreadsheet.",
+    ],
+    faqs: [
+      { q: "Apa itu kanban?", a: "Kanban adalah cara mengatur pekerjaan dengan kartu dan kolom. Setiap kolom adalah satu tahap, jadi sekali lihat Anda tahu mana yang belum, sedang, dan sudah dikerjakan." },
+      { q: "Bisakah papan dipakai bersama tim?", a: "Tidak secara bersamaan. Papan berada di browser Anda dan tidak dikirim ke server. Anda bisa mengirim berkas papan ke orang lain, yang membukanya sebagai salinan sendiri." },
+      { q: "Bisakah dipakai tanpa mouse?", a: "Bisa. Tombol panah berpindah antar kartu, Shift dan panah memindahkan kartunya. Enter membuka, N menambah, dan Delete menghapus kartu." },
+      { q: "Apa yang terjadi jika data browser dihapus?", a: "Papannya ikut terhapus. Pakai “Simpan papan” sesekali, lalu “Buka papan” untuk memuatnya kembali." },
     ],
   },
   'whiteboard': {
