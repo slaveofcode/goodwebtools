@@ -1694,6 +1694,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How many different games are there?", a: "There are 255,168 ways a game can run from the first move to the end. X wins 131,184 of them, O wins 77,904 and 46,080 are draws." },
     ],
   },
+  'chess': {
+    title: "Chess vs Computer — Play Free Online, 5 Levels",
+    description: "Play chess against the computer for free, from beginner to expert, or with two players on one screen. Hints, take back, move list and PGN. No sign-up.",
+    intro: "Chess with all the rules: castling, en passant, promotion to any piece, and every kind of draw. Choose one of five opponents. The beginner sees one move ahead and makes real mistakes, the expert thinks for up to three seconds and sees many. The computer runs on your own device, so it also plays without a connection. Take back moves, ask for a hint, turn the board around, or play against someone sitting next to you. The game is still there when you come back.",
+    howTo: [
+      "Choose the opponent and your colour. White moves first.",
+      "Tap a piece to see its moves, then tap a square. You can also drag it.",
+      "When a pawn reaches the other side, choose the piece it becomes.",
+      "Use “Take back” to undo a move and “Hint” when you are stuck.",
+      "Copy or download the game as PGN to look at it in another chess program.",
+    ],
+    faqs: [
+      { q: "How strong is the computer?", a: "There is no official rating. Beginner is meant for people who just learned the moves, expert plays sound tactics and will punish most mistakes, but it is far weaker than the well-known chess engines." },
+      { q: "When is a game a draw?", a: "With stalemate, when neither side can still give mate, when the same position comes up for the third time, and after fifty moves by both sides without a capture or pawn move. In tournaments a player has to claim the last two; here the game ends by itself." },
+      { q: "Why can’t I castle?", a: "The king and that rook must not have moved, the squares between them must be empty, and the king may not be in check, pass over an attacked square or land on one." },
+      { q: "What is en passant?", a: "If a pawn moves two squares and lands next to an enemy pawn, that pawn may capture it as if it had moved only one. It is only allowed on the very next move." },
+    ],
+  },
   'fruit-merge': {
     title: 'Fruit Merge — Free Suika-Style Watermelon Game',
     description: 'Drop and merge fruits in this Suika-style physics puzzle: equal fruits fuse on contact, from cherry to watermelon. Free, no account, runs in your browser offline.',
@@ -6357,6 +6375,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bisakah mengalahkan tingkat sulit?", a: "Tidak. Komputer menghitung semua kelanjutan permainan, dan jika kedua pihak bermain sempurna hasilnya selalu seri. Tanpa kesalahan, Anda juga akan seri." },
       { q: "Apa langkah pertama terbaik?", a: "Sudut. Lawan hanya punya satu jawaban yang baik, yaitu tengah, jadi peluang mereka salah langkah paling besar." },
       { q: "Berapa banyak kemungkinan permainannya?", a: "Ada 255.168 urutan permainan dari langkah pertama sampai selesai. X menang di 131.184 urutan, O di 77.904, dan 46.080 berakhir seri." },
+    ],
+  },
+  'chess': {
+    title: "Main Catur Online Gratis Lawan Komputer — 5 Tingkat",
+    description: "Main catur online gratis lawan komputer, dari pemula sampai ahli, atau berdua di satu layar. Ada petunjuk, tarik langkah, daftar langkah, dan PGN. Tanpa daftar.",
+    intro: "Catur dengan aturan lengkap: rokade, en passant, promosi menjadi bidak apa pun, dan semua jenis remis. Pilih satu dari lima lawan. Tingkat pemula hanya melihat satu langkah ke depan dan benar-benar bisa salah, tingkat ahli berpikir sampai tiga detik dan melihat jauh ke depan. Komputernya berjalan di perangkat Anda sendiri, jadi bisa dimainkan tanpa koneksi. Anda bisa menarik langkah, meminta petunjuk, membalik papan, atau main dengan orang di sebelah Anda. Permainan tetap tersimpan saat Anda kembali.",
+    howTo: [
+      "Pilih lawan dan warna Anda. Putih jalan lebih dulu.",
+      "Ketuk bidak untuk melihat langkahnya, lalu ketuk petak tujuan. Bidak juga bisa diseret.",
+      "Saat pion sampai di ujung, pilih bidak penggantinya.",
+      "Pakai “Tarik langkah” untuk membatalkan langkah dan “Petunjuk” saat buntu.",
+      "Salin atau unduh permainan sebagai PGN untuk dibuka di program catur lain.",
+    ],
+    faqs: [
+      { q: "Seberapa kuat komputernya?", a: "Tidak ada rating resmi. Tingkat pemula cocok untuk yang baru belajar langkahnya. Tingkat ahli bertaktik dengan baik dan menghukum kebanyakan kesalahan, tetapi jauh lebih lemah dari mesin catur ternama." },
+      { q: "Kapan permainan berakhir remis?", a: "Saat raja tidak diskak tetapi tidak ada langkah, saat tidak ada pihak yang bisa membuat skakmat, saat posisi yang sama muncul ketiga kalinya, dan setelah lima puluh langkah kedua pihak tanpa makan atau langkah pion. Di turnamen, dua yang terakhir harus diklaim pemain; di sini permainan langsung berakhir." },
+      { q: "Mengapa saya tidak bisa rokade?", a: "Raja dan benteng itu belum boleh bergerak, petak di antaranya harus kosong, dan raja tidak boleh sedang diskak, melewati petak yang diserang, atau berhenti di sana." },
+      { q: "Apa itu en passant?", a: "Jika pion maju dua petak dan berhenti di samping pion lawan, pion lawan boleh memakannya seolah-olah ia hanya maju satu petak. Ini hanya boleh dilakukan tepat di langkah berikutnya." },
     ],
   },
   'fruit-merge': {

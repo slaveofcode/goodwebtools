@@ -656,6 +656,7 @@ export const tasks: ObjectDef[] = [
       g('classics', 'Board & card games', 'Game papan & kartu', [
         a('sudoku', "Sudoku", "Sudoku", false),
         a('tic-tac-toe', "Tic-tac-toe", "Tic-tac-toe (XOX)", false),
+        a('chess', "Chess vs computer", "Catur lawan komputer", false),
       ]),
     ],
   },
