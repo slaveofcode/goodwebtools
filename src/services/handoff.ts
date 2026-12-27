@@ -76,6 +76,15 @@ const DROP_KEY = 'drop';
 /** How long a dropped file waits for the visitor to pick a tool. */
 export const DROP_MAX_AGE = 300_000; // 5 minutes
 
+/**
+ * The parked drop's object and time, readable at once: the object page uses it when a
+ * tool is tapped before its scripts have looked in the database (see [object].astro).
+ */
+export const DROP_FLAG = 'gwt-drop';
+function setDropFlag(value: string | null): void {
+  try { if (value) sessionStorage.setItem(DROP_FLAG, value); else sessionStorage.removeItem(DROP_FLAG); } catch { /* storage off */ }
+}
+
 /** Park files dropped on the homepage. Overwrites any earlier drop. */
 export async function putDroppedFiles(files: File[]): Promise<void> {
   const first = files[0];
@@ -87,6 +96,7 @@ export async function putDroppedFiles(files: File[]): Promise<void> {
   };
   try {
     await (await db()).put(STORE, rec, DROP_KEY);
+    setDropFlag(slug && `${slug}|${rec.ts}`);
   } catch {
     /* storage unavailable — the drop just won't carry over */
   }
@@ -112,6 +122,7 @@ export async function peekDroppedFiles(
 /** Take (and clear) the parked drop, if still fresh. */
 export async function takeDroppedFiles(maxAgeMs = DROP_MAX_AGE): Promise<File[] | null> {
   const rec = await readDropped(maxAgeMs);
+  setDropFlag(null);
   try {
     await (await db()).delete(STORE, DROP_KEY); // one-shot: always clear
   } catch {
