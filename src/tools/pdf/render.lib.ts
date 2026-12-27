@@ -35,6 +35,9 @@ export interface PdfRenderer {
   destroy(): void;
 }
 
+/** Where pdf.js finds its picture decoders and character maps: pass it to every getDocument call. */
+export const pdfjsAssets = () => ({ wasmUrl: `${location.origin}/pdfjs/wasm/`, cMapUrl: `${location.origin}/pdfjs/cmaps/`, cMapPacked: true });
+
 /**
  * Open a PDF (from raw bytes) once and render its pages on demand. The document
  * and worker stay alive until destroy(), so flipping between pages is fast
@@ -47,7 +50,7 @@ export async function openPdfRenderer(data: ArrayBuffer | Uint8Array): Promise<P
   const worker = new PdfjsWorker();
   pdfjs.GlobalWorkerOptions.workerPort = worker;
 
-  const loadingTask = pdfjs.getDocument({ data, wasmUrl: `${location.origin}/pdfjs/wasm/`, cMapUrl: `${location.origin}/pdfjs/cmaps/`, cMapPacked: true });
+  const loadingTask = pdfjs.getDocument({ data, ...pdfjsAssets() });
   const pdf = await loadingTask.promise;
 
   return {

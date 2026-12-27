@@ -8,20 +8,22 @@
 
 export type AngleMode = 'deg' | 'rad';
 
-const CONSTANTS: Record<string, number> = { pi: Math.PI, e: Math.E };
-const FUNCTIONS: Record<string, (x: number) => number> = {
+export const CONSTANTS: Record<string, number> = { pi: Math.PI, e: Math.E };
+export const FUNCTIONS: Record<string, (x: number) => number> = {
   sin: Math.sin, cos: Math.cos, tan: Math.tan,
   asin: Math.asin, acos: Math.acos, atan: Math.atan,
   ln: Math.log, log: Math.log10, sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp,
 };
-const TRIG = new Set(['sin', 'cos', 'tan']);
-const INV_TRIG = new Set(['asin', 'acos', 'atan']);
+export const TRIG = new Set(['sin', 'cos', 'tan']);
+export const INV_TRIG = new Set(['asin', 'acos', 'atan']);
 
 type TokType = 'num' | 'op' | 'func' | 'const' | 'lparen' | 'rparen';
 interface Tok { type: TokType; value: string }
 
-const PREC: Record<string, number> = { '+': 2, '-': 2, '*': 3, '/': 3, '^': 4, neg: 5 };
-const RIGHT_ASSOC = new Set(['^', 'neg']);
+const PREC: Record<string, number> = { '+': 2, '-': 2, '*': 3, '/': 3, '^': 4 };
+/** A leading minus or a function written without brackets: "-2^2" is -(2^2), "sin 30 + 1" is sin(30) + 1. */
+const PREFIX = 3.5;
+const prec = (t: Tok) => PREC[t.value] ?? PREFIX;
 
 function tokenize(expr: string): Tok[] {
   const s = expr.replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi');
@@ -44,7 +46,7 @@ function tokenize(expr: string): Tok[] {
     }
     if (/[a-zA-Z]/.test(c)) {
       let j = i + 1;
-      while (j < s.length && /[a-zA-Z0-9]/.test(s[j])) j++;
+      while (j < s.length && /[a-zA-Z]/.test(s[j])) j++; // no digits: "sin 30" arrives as "sin30"
       const name = s.slice(i, j).toLowerCase();
       if (name in FUNCTIONS) toks.push({ type: 'func', value: name });
       else if (name in CONSTANTS) toks.push({ type: 'const', value: name });
@@ -71,16 +73,16 @@ function toRpn(toks: Tok[]): Tok[] {
       stack.push(tok);
     } else if (tok.type === 'op') {
       const unary = (tok.value === '-' || tok.value === '+')
-        && (prev === null || prev.type === 'op' || prev.type === 'lparen');
+        && (prev === null || prev.type === 'op' || prev.type === 'lparen' || prev.type === 'func');
       if (unary) {
         if (tok.value === '-') stack.push({ type: 'op', value: 'neg' });
         // unary '+' is a no-op
       } else {
         while (stack.length) {
           const top = stack[stack.length - 1];
-          if (top.type !== 'op') break;
-          const p = PREC[top.value], q = PREC[tok.value];
-          if (p > q || (p === q && !RIGHT_ASSOC.has(tok.value))) out.push(stack.pop()!);
+          if (top.type === 'lparen') break;
+          const p = prec(top), q = prec(tok);
+          if (p > q || (p === q && tok.value !== '^')) out.push(stack.pop()!);
           else break;
         }
         stack.push(tok);

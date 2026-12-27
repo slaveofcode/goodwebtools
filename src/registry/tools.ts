@@ -1,5 +1,8 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
 import { FlipHorizontal, CircleDashed, Spline, FileSymlink, BookDown } from 'lucide-react';
+import { Slice, BarChart3, Divide, Brackets, Variable, LineChart, Cuboid, Sprout } from 'lucide-react';
+import { Baby, CalendarHeart, PersonStanding, GlassWater, BedDouble, Medal, Dumbbell } from 'lucide-react';
+import { Briefcase, Clock9, Car, Zap, Fuel, UtensilsCrossed } from 'lucide-react'; // work, tax and home costs
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -1069,6 +1072,94 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'due-date-calculator',
+    name: "Pregnancy Due Date Calculator",
+    category: 'Calculators',
+    route: '/tools/due-date-calculator',
+    keywords: ["due date calculator", "pregnancy calculator", "how many weeks pregnant am i", "gestational age", "naegele", "ivf due date", "conception date", "trimester", "edd", "hpl", "kalkulator hpl", "hari perkiraan lahir", "hpht", "usia kehamilan", "kalkulator kehamilan", "hitung usia kandungan", "taksiran persalinan"],
+    icon: Baby,
+    summary: "Estimate your due date and how many weeks pregnant you are today",
+    load: () => import('@/islands/calculators/DueDateCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'ovulation-calculator',
+    name: "Ovulation & Fertile Window Calculator",
+    category: 'Calculators',
+    route: '/tools/ovulation-calculator',
+    keywords: ["ovulation calculator", "fertile window", "fertility calculator", "period calculator", "period tracker", "menstrual cycle", "when do i ovulate", "trying to conceive", "next period", "masa subur", "kalkulator masa subur", "kalender masa subur", "hitung masa subur", "ovulasi", "siklus haid", "kalender haid", "menstruasi", "jadwal haid", "program hamil", "promil"],
+    icon: CalendarHeart,
+    summary: "See your fertile days, ovulation and next periods for six cycles",
+    load: () => import('@/islands/calculators/OvulationCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'body-fat-calculator',
+    name: "Body Fat & Ideal Weight Calculator",
+    category: 'Calculators',
+    route: '/tools/body-fat-calculator',
+    keywords: ["body fat calculator", "body fat percentage", "ideal weight calculator", "navy body fat", "ideal body weight", "waist to height ratio", "lean body mass", "devine", "robinson", "broca", "healthy weight", "kalkulator lemak tubuh", "persentase lemak tubuh", "berat badan ideal", "kalkulator berat badan ideal", "rumus broca", "lingkar perut", "lingkar pinggang", "berat ideal"],
+    icon: PersonStanding,
+    summary: "Body fat with a tape measure, plus healthy weight for your height",
+    load: () => import('@/islands/calculators/BodyFatCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'water-intake-calculator',
+    name: "Water Intake Calculator",
+    category: 'Calculators',
+    route: '/tools/water-intake-calculator',
+    keywords: ["water intake calculator", "how much water should i drink", "daily water intake", "hydration calculator", "water per day", "drink water", "glasses of water", "kebutuhan air minum", "kebutuhan cairan", "kalkulator air minum", "berapa liter air per hari", "8 gelas sehari", "minum air putih", "akg air", "hidrasi"],
+    icon: GlassWater,
+    summary: "How much water to drink a day, in litres and glasses",
+    load: () => import('@/islands/calculators/WaterIntakeCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'sleep-calculator',
+    name: "Sleep Calculator",
+    category: 'Calculators',
+    route: '/tools/sleep-calculator',
+    keywords: ["sleep calculator", "bedtime calculator", "wake up time", "sleep cycle calculator", "90 minute sleep", "when should i go to bed", "how much sleep do i need", "sleep by age", "kalkulator tidur", "jam tidur", "kalkulator jam tidur", "siklus tidur", "jam bangun", "waktu tidur ideal", "berapa jam tidur", "kebutuhan tidur menurut usia"],
+    icon: BedDouble,
+    summary: "Best bedtime or wake-up time in 90-minute sleep cycles",
+    load: () => import('@/islands/calculators/SleepCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'pace-calculator',
+    name: "Running Pace Calculator",
+    category: 'Calculators',
+    route: '/tools/pace-calculator',
+    keywords: ["pace calculator", "running pace calculator", "marathon pace", "half marathon pace", "5k pace", "10k pace", "race time predictor", "running splits", "min per km", "min per mile", "treadmill speed", "negative split", "kalkulator pace", "pace lari", "hitung pace", "kalkulator lari", "waktu finis", "kecepatan lari", "kecepatan treadmill", "lari marathon", "prediksi waktu lomba"],
+    icon: Medal,
+    summary: "Pace, finish time or distance, with splits and race predictions",
+    load: () => import('@/islands/calculators/PaceCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'time-calculator',
+    name: "Time Calculator & Timesheet",
+    category: 'Calculators',
+    route: '/tools/time-calculator',
+    keywords: ["time calculator", "add time", "subtract time", "hours calculator", "work hours calculator", "timesheet calculator", "time card calculator", "hours between two times", "time duration", "decimal hours", "hours and minutes", "overnight shift", "kalkulator waktu", "kalkulator jam", "hitung jam kerja", "jam kerja", "selisih jam", "menghitung durasi", "jam desimal", "lembur", "shift malam", "timesheet", "upah per jam"],
+    icon: Clock,
+    summary: "Add or subtract time, find hours between two times, total a work week",
+    load: () => import('@/islands/calculators/TimeCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'calories-burned-calculator',
+    name: "Calories Burned Calculator",
+    category: 'Calculators',
+    route: '/tools/calories-burned-calculator',
+    keywords: ["calories burned calculator", "calorie burn calculator", "exercise calories", "calories burned walking", "calories burned running", "calories burned cycling", "met calculator", "met values", "swimming calories", "jump rope calories", "kalori terbakar", "kalkulator kalori terbakar", "pembakaran kalori", "kalori olahraga", "kalori jalan kaki", "kalori lari", "kalori badminton", "kalori lompat tali", "kalori renang", "bakar kalori"],
+    icon: Dumbbell,
+    summary: "Calories burned by 70 sports, exercises and chores at your weight",
+    load: () => import('@/islands/calculators/CaloriesBurnedCalculator'),
+    status: 'beta'
+  },
+  {
     id: 'cpns-skd-simulator',
     name: "CPNS SKD Practice Test",
     category: 'Calculators',
@@ -1132,6 +1223,94 @@ export const tools: ToolDef[] = [
     icon: Calculator,
     summary: 'Scientific calculator with functions, powers & constants',
     load: () => import('@/islands/calculators/ScientificCalc'),
+    status: 'beta'
+  },
+  {
+    id: 'fraction-calculator',
+    name: "Fraction Calculator",
+    category: 'Calculators',
+    route: '/tools/fraction-calculator',
+    keywords: ["fraction calculator", "mixed number calculator", "simplify fractions", "adding fractions", "dividing fractions", "compare fractions", "decimal to fraction", "fraction to decimal", "repeating decimal", "kalkulator pecahan", "hitung pecahan", "pecahan campuran", "penjumlahan pecahan", "perkalian pecahan", "pembagian pecahan", "sederhanakan pecahan", "desimal ke pecahan", "pecahan ke desimal"],
+    icon: Slice,
+    summary: "Add, subtract, multiply, divide, simplify and compare fractions with steps",
+    load: () => import('@/islands/calculators/FractionCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'statistics-calculator',
+    name: "Average & Standard Deviation Calculator",
+    category: 'Calculators',
+    route: '/tools/statistics-calculator',
+    keywords: ["average calculator", "mean median mode", "standard deviation calculator", "variance calculator", "quartile calculator", "statistics calculator", "grouped data", "histogram maker", "frequency table", "kalkulator rata-rata", "hitung rata-rata", "mean median modus", "simpangan baku", "standar deviasi", "varians", "kuartil", "data kelompok", "statistika", "histogram"],
+    icon: BarChart3,
+    summary: "Mean, median, mode, quartiles and standard deviation, also for grouped data",
+    load: () => import('@/islands/calculators/StatisticsCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'gcd-lcm-calculator',
+    name: "GCD, LCM & Prime Factor Calculator",
+    category: 'Calculators',
+    route: '/tools/gcd-lcm-calculator',
+    keywords: ["gcd calculator", "lcm calculator", "gcf", "hcf", "greatest common divisor", "greatest common factor", "least common multiple", "prime factorization", "prime number checker", "factor tree", "divisors", "kalkulator fpb", "kalkulator kpk", "fpb dan kpk", "faktor persekutuan terbesar", "kelipatan persekutuan terkecil", "faktor prima", "pohon faktor", "cek bilangan prima", "faktorisasi prima"],
+    icon: Divide,
+    summary: "Greatest common divisor, least common multiple, prime factors and prime check with steps",
+    load: () => import('@/islands/calculators/GcdLcmCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'matrix-calculator',
+    name: "Matrix Calculator",
+    category: 'Calculators',
+    route: '/tools/matrix-calculator',
+    keywords: ["matrix calculator", "matrix multiplication", "determinant calculator", "inverse matrix", "rref calculator", "row reduction", "gauss jordan", "matrix rank", "transpose", "linear algebra", "kalkulator matriks", "perkalian matriks", "determinan matriks", "invers matriks", "transpos matriks", "rank matriks", "eliminasi gauss jordan", "operasi baris elementer", "aljabar linear"],
+    icon: Brackets,
+    summary: "Multiply, add, invert and row-reduce matrices, with determinant, rank and steps",
+    load: () => import('@/islands/calculators/MatrixCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'equation-solver',
+    name: "Equation Solver (Linear, Quadratic, Systems)",
+    category: 'Calculators',
+    route: '/tools/equation-solver',
+    keywords: ["equation solver", "quadratic equation solver", "quadratic formula calculator", "solve for x", "linear equation", "cubic equation", "system of equations", "simultaneous equations", "discriminant", "complex roots", "kalkulator persamaan", "persamaan kuadrat", "rumus abc", "akar persamaan", "diskriminan", "persamaan linear", "spldv", "spltv", "sistem persamaan linear", "persamaan kubik"],
+    icon: Variable,
+    summary: "Solve linear, quadratic and cubic equations and systems with exact steps",
+    load: () => import('@/islands/calculators/EquationSolver'),
+    status: 'beta'
+  },
+  {
+    id: 'graphing-calculator',
+    name: "Graphing Calculator",
+    category: 'Calculators',
+    route: '/tools/graphing-calculator',
+    keywords: ["graphing calculator", "function plotter", "plot a function", "graph maker math", "y = f(x)", "parabola graph", "trigonometric graph", "find roots", "intersection of graphs", "kalkulator grafik", "grafik fungsi", "menggambar grafik fungsi", "grafik fungsi kuadrat", "grafik trigonometri", "parabola", "titik potong", "grafik persamaan", "plot fungsi"],
+    icon: LineChart,
+    summary: "Plot functions, trace values, find roots and crossings, export PNG or SVG",
+    load: () => import('@/islands/calculators/GraphingCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'area-volume-calculator',
+    name: "Area & Volume Calculator",
+    category: 'Calculators',
+    route: '/tools/area-volume-calculator',
+    keywords: ["area calculator", "volume calculator", "surface area", "perimeter", "circle area", "triangle area", "cylinder volume", "square metres", "land area", "hectare", "paint calculator", "tile calculator", "concrete calculator", "kalkulator luas", "kalkulator volume", "luas lingkaran", "luas segitiga", "volume tabung", "luas permukaan", "keliling", "luas tanah", "ubin", "bata", "tumbak", "are", "hektare", "hitung keramik", "hitung cat", "hitung beton cor"],
+    icon: Cuboid,
+    summary: "Area, perimeter, volume and surface of shapes, land units, plus paint, tile and concrete estimates",
+    load: () => import('@/islands/calculators/AreaVolumeCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'compound-interest-calculator',
+    name: "Compound Interest & Investment Calculator",
+    category: 'Calculators',
+    route: '/tools/compound-interest-calculator',
+    keywords: ["compound interest", "investment calculator", "savings calculator", "interest calculator", "future value", "monthly deposit", "savings goal", "return on investment", "time deposit", "inflation", "retirement", "doubling time", "bunga majemuk", "kalkulator investasi", "kalkulator deposito", "bunga deposito", "pajak deposito", "simulasi investasi", "target tabungan", "nabung rutin", "reksa dana", "dana pensiun", "bunga berbunga", "imbal hasil"],
+    icon: Sprout,
+    summary: "Investment growth with monthly deposits, savings goals and time deposits after tax",
+    load: () => import('@/islands/calculators/CompoundInterestCalculator'),
     status: 'beta'
   },
   {
@@ -1258,6 +1437,94 @@ export const tools: ToolDef[] = [
     icon: Gift,
     summary: 'Calculate THR (holiday allowance), full or prorated',
     load: () => import('@/islands/calculators/ThrCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'pesangon-calculator',
+    name: "Severance Pay Calculator (Indonesia)",
+    category: 'Calculators',
+    route: '/tools/pesangon-calculator',
+    keywords: ["severance calculator", "severance pay indonesia", "pesangon", "kalkulator pesangon", "hitung pesangon", "pesangon phk", "uang pesangon", "upmk", "uang penghargaan masa kerja", "uang penggantian hak", "uang pisah", "phk", "layoff", "resign", "pensiun", "kompensasi pkwt", "uang kompensasi kontrak", "uu 27 2026", "pp 35 2021", "pajak pesangon"],
+    icon: Briefcase,
+    summary: "Severance, long-service pay and contract compensation under Indonesian labour law, with the articles",
+    load: () => import('@/islands/calculators/PesangonCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'lembur-calculator',
+    name: "Overtime Pay Calculator (Indonesia)",
+    category: 'Calculators',
+    route: '/tools/lembur-calculator',
+    keywords: ["overtime calculator", "overtime pay", "overtime indonesia", "lembur", "upah lembur", "kalkulator lembur", "hitung lembur", "uang lembur", "lembur hari libur", "lembur 5 hari kerja", "lembur 6 hari kerja", "1/173", "upah per jam", "lembur tanggal merah", "gaji lembur"],
+    icon: Clock9,
+    summary: "Overtime pay per shift or month: 1/173, working days, rest days and public holidays",
+    load: () => import('@/islands/calculators/LemburCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'spt-tahunan-calculator',
+    name: "Annual Income Tax Calculator (SPT Tahunan)",
+    category: 'Calculators',
+    route: '/tools/spt-tahunan-calculator',
+    keywords: ["spt tahunan", "kalkulator spt", "hitung spt tahunan", "1770s", "1770ss", "1770 s", "1770 ss", "kurang bayar", "lebih bayar", "nihil", "pph orang pribadi", "pajak tahunan", "bukti potong a1", "1721 a1", "ptkp", "pph 29", "pajak umkm", "pph final umkm", "0,5%", "coretax", "annual income tax indonesia", "tax return indonesia"],
+    icon: ClipboardCheck,
+    summary: "Check your yearly income tax: underpaid, zero or overpaid, plus the final 0.5% for small businesses",
+    load: () => import('@/islands/calculators/SptTahunan'),
+    status: 'beta'
+  },
+  {
+    id: 'pajak-kendaraan-calculator',
+    name: "Vehicle Tax & Late Fine Calculator (Indonesia)",
+    category: 'Calculators',
+    route: '/tools/pajak-kendaraan-calculator',
+    keywords: ["pajak kendaraan", "pajak motor", "pajak mobil", "denda pajak motor", "denda pajak mobil", "hitung denda pajak kendaraan", "telat bayar pajak motor", "pkb", "opsen pkb", "swdkllj", "njkb", "stnk", "samsat", "pajak progresif", "vehicle tax indonesia", "motorcycle tax", "road tax", "late fine"],
+    icon: Car,
+    summary: "Yearly PKB, opsen and SWDKLLJ with the late fine, also for several unpaid years",
+    load: () => import('@/islands/calculators/PajakKendaraan'),
+    status: 'beta'
+  },
+  {
+    id: 'token-listrik-calculator',
+    name: "Electricity Token & Bill Calculator (PLN)",
+    category: 'Calculators',
+    route: '/tools/token-listrik-calculator',
+    keywords: ["token listrik", "kalkulator token listrik", "token listrik 100 ribu berapa kwh", "kwh", "pln", "tarif listrik", "tarif listrik 2026", "hitung tagihan listrik", "biaya listrik", "pemakaian listrik", "watt ke kwh", "ppj", "listrik 900 va", "listrik 1300 va", "listrik 2200 va", "electricity calculator", "electricity cost", "prepaid electricity", "appliance energy cost"],
+    icon: Zap,
+    summary: "Turn a PLN token into kWh and back, and see what each appliance costs a month",
+    load: () => import('@/islands/calculators/TokenListrik'),
+    status: 'beta'
+  },
+  {
+    id: 'bbm-calculator',
+    name: "Fuel Cost Calculator",
+    category: 'Calculators',
+    route: '/tools/bbm-calculator',
+    keywords: ["fuel cost calculator", "gas calculator", "petrol cost", "trip cost", "fuel consumption", "km per litre", "l/100km", "bbm", "kalkulator bbm", "hitung bensin", "biaya bensin", "biaya perjalanan", "konsumsi bbm", "ongkos mudik", "biaya tol", "pertalite", "pertamax", "patungan bensin"],
+    icon: Fuel,
+    summary: "Fuel cost of a trip with toll, parking, return journey and a share per passenger",
+    load: () => import('@/islands/calculators/BbmCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'split-bill',
+    name: "Split Bill Calculator",
+    category: 'Calculators',
+    route: '/tools/split-bill',
+    keywords: ["split bill", "split the bill", "bill splitter", "split bill calculator", "patungan", "bagi tagihan", "bagi bill", "hitung patungan", "split bill online", "restaurant bill", "pajak restoran", "pb1", "service charge", "who owes whom", "utang teman", "makan bareng"],
+    icon: UtensilsCrossed,
+    summary: "Split a restaurant bill by item, with discount, service and tax, and see who pays whom",
+    load: () => import('@/islands/calculators/SplitBill'),
+    status: 'beta'
+  },
+  {
+    id: 'weton-calculator',
+    name: "Javanese Weton Calculator",
+    category: 'Calculators',
+    route: '/tools/weton-calculator',
+    keywords: ["weton", "cek weton", "kalkulator weton", "neptu", "hitung neptu", "weton jodoh", "hitung weton jodoh", "primbon jawa", "pasaran jawa", "javanese calendar", "javanese weton", "ratu pegat topo pesthi", "hari baik", "selamatan", "40 hari", "100 hari", "1000 hari", "hitung 1000 hari orang meninggal", "nyewu", "matang puluh"],
+    icon: CalendarHeart,
+    summary: "Weton and neptu of a date, combined neptu of two people, and 40, 100 and 1000 day selamatan dates",
+    load: () => import('@/islands/calculators/WetonCalculator'),
     status: 'beta'
   },
   {
