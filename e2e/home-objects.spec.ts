@@ -12,7 +12,7 @@ test.describe('object pages', () => {
 
   test('object page without a drop shows no banner', async ({ page }) => {
     await page.goto('/pdf/');
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForHydration(page.getByRole('searchbox'));
     await expect(page.getByTestId('drop-banner')).toHaveCount(0);
     await expect(page.locator('[data-testid="object-action"][aria-disabled="true"]')).toHaveCount(0);
   });
@@ -156,6 +156,23 @@ test.describe('homepage', () => {
     await page.locator('[data-tool="word-counter"]').click();
     await page.waitForURL(/\/tools\/word-counter\/$/);
     await expect(page.locator('textarea').first()).toHaveValue('one two three', { timeout: 20000 });
+  });
+
+  test('a tool tapped before the object page is ready still gets the file', async ({ page }) => {
+    await page.route(/ObjectActions/, r => r.abort()); // the page's own script never arrives
+    await page.goto('/');
+    await waitForHydration(page.getByTestId('file-drop-input'));
+    await page.getByTestId('file-drop-input').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('one two three') });
+    await page.waitForURL(/\/text\/$/);
+    await page.locator('[data-tool="word-counter"]').click();
+    await page.waitForURL(/\/tools\/word-counter\/$/);
+    await expect(page.locator('textarea').first()).toHaveValue('one two three', { timeout: 20000 });
+    // Used once: the next visit starts empty.
+    await page.goto('/text/');
+    await page.locator('[data-tool="word-counter"]').click();
+    await page.waitForURL(/\/tools\/word-counter\/$/);
+    await waitForHydration(page.locator('textarea').first());
+    await expect(page.locator('textarea').first()).toHaveValue('');
   });
 
   test('going back after using the file shows no stale banner', async ({ page }) => {
