@@ -353,6 +353,7 @@ export const objects: ObjectDef[] = [
         a('html-markdown', 'HTML ↔ Markdown', 'HTML ↔ Markdown'),
         a('lorem-ipsum', 'Placeholder text', 'Teks contoh (lorem ipsum)', false),
         a('emoji-picker', 'Find an emoji', 'Cari emoji', false),
+        a('morse-code', "Morse code", "Kode Morse"),
       ]),
     ],
   },

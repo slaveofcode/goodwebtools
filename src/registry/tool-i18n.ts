@@ -82,6 +82,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "case-converter": { name: "Konverter Case", summary: "Konversi teks antara UPPER, lower, Title, camel, snake & kebab case" },
   "text-cleanup": { name: "Pembersih Teks", summary: "Bersihkan teks — pangkas, hapus HTML, hapus baris baru, hilangkan duplikat & urutkan" },
   "slugify": { name: "Slugify", summary: "Ubah teks atau judul apa pun menjadi slug yang rapi dan aman untuk URL" },
+  "morse-code": { name: "Penerjemah Kode Morse", summary: "Teks ke kode Morse dan sebaliknya, dengan suara, cahaya berkedip, dan berkas WAV" },
   "http-status": { name: "Kode Status HTTP", summary: "Cari kode status HTTP apa pun — angka, kelas, atau nama" },
   "mime-lookup": { name: "Pencarian Tipe MIME", summary: "Temukan tipe MIME untuk ekstensi berkas (dan sebaliknya)" },
   "lorem-ipsum": { name: "Generator Lorem Ipsum", summary: "Buat teks placeholder Lorem Ipsum per paragraf, kalimat, atau kata" },

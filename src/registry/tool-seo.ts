@@ -1154,6 +1154,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it work offline?', a: 'Yes. As a PWA it keeps working with no connection once loaded.' },
     ],
   },
+  'morse-code': {
+    title: "Morse Code Translator — Text to Morse with Sound & Light",
+    description: "Translate text to Morse code and Morse back to text. Hear it, watch it flash, set the speed and tone, and download a WAV file. Free, with a full Morse chart.",
+    intro: "Type a message to see it in Morse code, or paste dots and dashes to read them as text. You can play the code as beeps, flash it on the screen, slow down only the gaps while you are learning (Farnsworth timing) and save the sound as a WAV file. The chart below lists every letter, number and punctuation mark.",
+    howTo: [
+      "Choose Text → Morse or Morse → Text.",
+      "Type or paste your message. In Morse, put a space between letters and a slash between words.",
+      "Set the speed and tone, then press Play. Turn on the screen light if you want it to flash.",
+      "Copy the result, or download the sound as a WAV file.",
+    ],
+    faqs: [
+      { q: "What is SOS in Morse code?", a: "Three dots, three dashes, three dots: ... --- ... It is sent as one signal without pauses between the letters, and was chosen because it is easy to recognise." },
+      { q: "How do I separate letters and words?", a: "Use one space between letters and a slash (/) between words. A vertical bar, three or more spaces, or a new line also count as a word break." },
+      { q: "What does words per minute mean in Morse?", a: "It counts how many times the word PARIS fits in a minute. PARIS with the gap after it is 50 dot lengths, so at 20 words per minute one dot lasts 60 milliseconds." },
+      { q: "What is Farnsworth timing?", a: "Each letter is sent at full speed while the gaps between letters and words are longer. Learners use it to get used to the real sound of a letter and still have time to think." },
+      { q: "Is my message uploaded?", a: "No. The translation, the sound and the WAV file are all made in your browser." },
+    ],
+  },
   'http-status': {
     title: 'HTTP Status Code Lookup — 404, 422, 500 & More Explained',
     description: 'Look up any HTTP status code by number (422), class (4xx) or name. See the meaning of 200, 301, 404, 429, 500 and every other code. Free and in your browser.',
@@ -5655,6 +5673,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa itu slug URL?', a: 'Slug adalah bagian URL yang mudah dibaca yang mengidentifikasi sebuah halaman, mis. "postingan-saya" pada /blog/postingan-saya. Slug memakai huruf kecil, angka, dan tanda hubung.' },
       { q: 'Bagaimana karakter beraksen ditangani?', a: 'Secara default aksen diratakan ke huruf dasarnya (é → e, ü → u) agar slug tetap ASCII dan aman untuk URL. Anda bisa mematikannya.' },
       { q: 'Apakah bekerja offline?', a: 'Ya. Sebagai PWA tetap berjalan tanpa koneksi setelah dimuat.' },
+    ],
+  },
+  'morse-code': {
+    title: "Penerjemah Kode Morse — Teks ke Sandi Morse + Suara",
+    description: "Terjemahkan teks ke kode Morse dan sandi Morse ke teks. Dengarkan bunyinya, lihat kedipannya, atur kecepatan, lalu unduh WAV. Gratis, lengkap dengan tabel Morse.",
+    intro: "Ketik pesan untuk melihatnya dalam sandi Morse, atau tempel titik dan garis untuk membacanya sebagai teks. Kode bisa diputar sebagai bunyi, dikedipkan di layar, diperlambat hanya pada jedanya saat Anda belajar (metode Farnsworth), dan disimpan sebagai berkas WAV. Tabel di bawah memuat semua huruf, angka, dan tanda baca, cocok untuk latihan Pramuka.",
+    howTo: [
+      "Pilih Teks → Morse atau Morse → Teks.",
+      "Ketik atau tempel pesan. Untuk Morse, beri spasi di antara huruf dan garis miring di antara kata.",
+      "Atur kecepatan dan nada, lalu tekan Putar. Aktifkan cahaya layar jika ingin kodenya berkedip.",
+      "Salin hasilnya, atau unduh bunyinya sebagai berkas WAV.",
+    ],
+    faqs: [
+      { q: "Apa kode Morse untuk SOS?", a: "Tiga titik, tiga garis, tiga titik: ... --- ... SOS dikirim sebagai satu sinyal tanpa jeda antar huruf dan dipilih karena mudah dikenali." },
+      { q: "Bagaimana cara memisahkan huruf dan kata?", a: "Pakai satu spasi di antara huruf dan garis miring (/) di antara kata. Garis tegak, tiga spasi atau lebih, dan baris baru juga dihitung sebagai pemisah kata." },
+      { q: "Apa arti kata per menit dalam Morse?", a: "Artinya berapa kali kata PARIS bisa dikirim dalam satu menit. PARIS beserta jeda setelahnya sama dengan 50 panjang titik, jadi pada 20 kata per menit satu titik berlangsung 60 milidetik." },
+      { q: "Apa itu metode Farnsworth?", a: "Setiap huruf dikirim dengan kecepatan penuh, tetapi jeda antar huruf dan kata dibuat lebih panjang. Pemula memakainya agar terbiasa dengan bunyi asli huruf dan tetap punya waktu berpikir." },
+      { q: "Apakah pesan saya diunggah?", a: "Tidak. Terjemahan, bunyi, dan berkas WAV semuanya dibuat di browser Anda." },
     ],
   },
   'http-status': {
