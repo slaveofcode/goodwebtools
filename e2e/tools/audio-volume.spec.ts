@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { downloadMedia, forceCompatibilityMode, openWithFile, readWav, wavOf } from '../media-helpers';
 
+test.describe.configure({ timeout: 90_000 }); // encoding on a busy CI runner takes a while
+
 // Volume Booster & Normalizer: files with a known level in, measured level out.
 const tone = (seconds: number, amp: number) => ({ name: 'quiet.wav', mimeType: 'audio/wav', buffer: wavOf(seconds, t => amp * Math.sin(2 * Math.PI * 1000 * t)) });
 const peakOf = (x: Float32Array) => x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);

@@ -226,6 +226,7 @@ export const objects: ObjectDef[] = [
         a('media-trim', 'Trim', 'Potong durasi'),
         a('audio-merge', 'Join several files into one', 'Gabung beberapa berkas jadi satu'),
         a('audio-volume', 'Make it louder / normalize', 'Perbesar volume / normalisasi'),
+        a('audio-speed-pitch', 'Change speed or pitch', 'Ubah kecepatan atau nada'),
         a('media-info', 'See its details', 'Lihat detailnya'),
       ]),
       g('speech', 'Record & transcribe', 'Rekam & transkripsi', [

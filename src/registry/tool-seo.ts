@@ -4313,6 +4313,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Will background noise get louder too?", a: "Yes. Everything in the recording is turned up together. This tool does not remove noise." },
     ],
   },
+  'audio-speed-pitch': {
+    title: "Change Audio Speed & Pitch Online — Transpose or Slow Down a Song",
+    description: "Change the tempo or the key of an MP3 independently: ±12 semitones and 0.25× to 4× speed, with live preview. Export MP3, M4A or WAV. Free, nothing uploaded.",
+    intro: "Change Audio Speed & Pitch has two separate sliders: one for how fast a recording plays, one for how high it sounds. Slow a guitar solo to 0.5× without it dropping an octave, lower a karaoke track by two semitones to fit your voice, or listen to a lecture at 1.5×. Press play and move the sliders to hear the change straight away, then save the result as MP3, M4A or WAV.",
+    howTo: [
+      "Drop an audio file onto the box, or a video if you only need its sound.",
+      "Press play, then move Speed and Pitch until it sounds right.",
+      "Choose MP3, M4A or WAV.",
+      "Press Save audio, then Download.",
+    ],
+    faqs: [
+      { q: "Is my file uploaded?", a: "No. It is processed in your browser and never leaves your device." },
+      { q: "How many semitones do I need to change the key?", a: "One semitone is one piano key or one guitar fret. From C to D is +2, from C to A below it is −3, and 12 is a full octave." },
+      { q: "Can I slow down a song without changing the key?", a: "Yes. Leave Pitch at 0 and move only Speed. The length changes and the key stays the same." },
+      { q: "Why does it sound a little rough at extreme settings?", a: "Stretching repeats or skips tiny slices of the sound. Between about 0.7× and 1.5×, or within a few semitones, it is hard to notice; dense music at 0.25× or ±12 semitones shows it." },
+      { q: "Will voices sound like chipmunks when I raise the pitch?", a: "With large changes, yes. The whole sound moves up, including the character of the voice. Small changes of one to three semitones stay natural." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8907,6 +8925,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apa itu LUFS?", a: "Ukuran seberapa keras sebuah file terdengar secara keseluruhan, dipakai oleh penyiaran dan layanan streaming. Spotify memutar musik di sekitar −14 LUFS, Apple menyarankan sekitar −16 untuk podcast, dan televisi Eropa memakai −23." },
       { q: "Bisakah untuk video?", a: "Bisa. Gambarnya disalin persis apa adanya dan hanya suaranya yang di-encode ulang, jadi kualitas gambar tidak turun." },
       { q: "Apakah suara bising ikut keras?", a: "Ya. Semua yang ada di rekaman dikeraskan bersama. Tool ini tidak menghilangkan noise." },
+    ],
+  },
+  'audio-speed-pitch': {
+    title: "Ubah Kecepatan & Nada Audio Online — Transpose & Perlambat Lagu",
+    description: "Ubah tempo atau nada dasar MP3 secara terpisah: ±12 semitone dan 0,25× sampai 4×, dengan pratinjau langsung. Simpan MP3, M4A, atau WAV. Gratis, tanpa unggah.",
+    intro: "Ubah Kecepatan & Nada Audio punya dua slider terpisah: satu untuk seberapa cepat rekaman diputar, satu lagi untuk tinggi nadanya. Perlambat solo gitar ke 0,5× tanpa turun satu oktaf, turunkan lagu karaoke dua semitone agar pas dengan suara Anda, atau dengarkan kuliah di 1,5×. Tekan putar dan geser slider untuk langsung mendengar perubahannya, lalu simpan hasilnya sebagai MP3, M4A, atau WAV.",
+    howTo: [
+      "Letakkan file audio di kotak, atau video bila hanya butuh suaranya.",
+      "Tekan putar, lalu geser Kecepatan dan Nada sampai terdengar pas.",
+      "Pilih MP3, M4A, atau WAV.",
+      "Tekan Simpan audio, lalu Unduh.",
+    ],
+    faqs: [
+      { q: "Apakah file saya diunggah?", a: "Tidak. File diproses di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Berapa semitone untuk mengganti nada dasar?", a: "Satu semitone sama dengan satu tuts piano atau satu fret gitar. Dari C ke D adalah +2, dari C ke A di bawahnya −3, dan 12 berarti satu oktaf penuh." },
+      { q: "Bisakah memperlambat lagu tanpa mengubah nadanya?", a: "Bisa. Biarkan Nada di 0 dan geser hanya Kecepatan. Durasinya berubah, nada dasarnya tetap." },
+      { q: "Mengapa terdengar agak kasar di pengaturan ekstrem?", a: "Peregangan mengulang atau melewati potongan suara yang sangat kecil. Di antara 0,7× dan 1,5×, atau dalam beberapa semitone, hampir tidak terasa; musik yang padat di 0,25× atau ±12 semitone lebih terdengar." },
+      { q: "Apakah suara jadi seperti tupai bila nada dinaikkan?", a: "Untuk perubahan besar, ya. Seluruh suara naik, termasuk karakter vokalnya. Perubahan satu sampai tiga semitone tetap terdengar wajar." },
     ],
   },
   'video-compress': {

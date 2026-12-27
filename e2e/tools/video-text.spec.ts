@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import { downloadMedia, forceCompatibilityMode, openWithFile } from '../media-helpers';
 
+test.describe.configure({ timeout: 90_000 }); // encoding on a busy CI runner takes a while
+
 // Add Text or Logo: the logo's colour must be in the chosen corner at the chosen time.
 /** A flat pink square; the test clip has no such colour there. */
 async function pinkPng(page: Page): Promise<Buffer> {

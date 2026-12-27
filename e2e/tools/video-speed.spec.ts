@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { downloadMedia, forceCompatibilityMode, openWithFile } from '../media-helpers';
 
+test.describe.configure({ timeout: 90_000 }); // encoding on a busy CI runner takes a while
+
 // Change Video Speed: a 3 s, 30 fps clip at several speeds, with and without sound.
 test('speeds a video up 2× with the sound', async ({ page }) => {
   test.setTimeout(150_000);

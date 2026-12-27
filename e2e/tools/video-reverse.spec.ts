@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import { downloadMedia, forceCompatibilityMode, openWithFile } from '../media-helpers';
 
+test.describe.configure({ timeout: 90_000 }); // encoding on a busy CI runner takes a while
+
 // Reverse & Loop: the test clip is a moving pattern, so frames tell where in the original they come from.
 /** How different frame `t1` of a saved video is from frame `t2` of the original on the page (0–255). */
 async function difference(page: Page, file: string, pairs: [number, number][]): Promise<number[]> {

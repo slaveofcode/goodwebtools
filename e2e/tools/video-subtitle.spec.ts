@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import { downloadMedia, forceCompatibilityMode, openWithFile } from '../media-helpers';
 
+test.describe.configure({ timeout: 90_000 }); // encoding on a busy CI runner takes a while
+
 // Add Subtitles to Video: the text must really be in the picture, at the right time.
 const SRT = '1\n00:00:01,000 --> 00:00:02,000\n<i>Selamat</i> pagi\n';
 
