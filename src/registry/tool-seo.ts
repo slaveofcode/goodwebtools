@@ -964,6 +964,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "How long can the list be?", a: "Up to 500 names. The table continues on new pages with the header repeated and the numbering kept." },
     ],
   },
+  'invitation-maker': {
+    title: "Invitation Maker — Birthday, Wedding & Event Cards",
+    description: "Make a free invitation for a birthday, wedding, aqiqah, prayer gathering or meeting. Save it as a picture for WhatsApp or a PDF, with a name for each guest.",
+    intro: "Invitation Maker writes and designs an invitation in a minute. Choose the event and the wording is filled in for you, then pick one of six original designs, change the colours and add the date, time and place. Save it as a picture sized for a WhatsApp status, a post or a square, or as a PDF to print on A5. If you paste a guest list, every guest gets a copy with their own name, as one PDF or a ZIP of pictures. The design and the guest list are handled on your device only.",
+    howTo: [
+      "Choose the kind of event; the text is filled in to start with.",
+      "Pick a design and a size, and change the colours if you like.",
+      "Edit the name, text, date, time and place.",
+      "Paste guest names if every copy should be addressed to someone.",
+      "Download the PNG for WhatsApp or the PDF for printing, or copy the text message.",
+    ],
+    faqs: [
+      { q: "Which size should I use for WhatsApp?", a: "Use “Post 4:5” for a chat or group, and “Status / story 9:16” for a status. Pictures are 1080 pixels wide." },
+      { q: "How do I put guest names on the invitations?", a: "Paste the names, one per line. You can step through the previews and download one PDF with a page per guest, or a ZIP with a picture per guest, up to 200 guests." },
+      { q: "Can I change the wording?", a: "Yes, every line can be edited or left empty. An empty line simply disappears from the design." },
+      { q: "Is the guest list uploaded?", a: "No. The invitations are drawn in your browser and nothing is sent anywhere. The draft is saved only in this browser." },
+    ],
+  },
   'twibbon-maker': {
     title: 'Twibbon Maker — Put Your Photo in a Frame (PNG, JPG)',
     description: 'Free twibbon maker: load a transparent PNG frame or a sample, add your photo, drag, zoom, rotate and flip it, then download a 1080×1080 PNG or JPG. Nothing is uploaded.',
@@ -5501,6 +5519,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah berkas Excel menghitung kehadiran otomatis?", a: "Ya. Ketik kode seperti H, S, I, atau A di kolom tanggal, dan kolom jumlah menghitungnya untuk setiap orang." },
       { q: "Bisakah kodenya diganti?", a: "Bisa. Tulis dalam bentuk “kode = arti”, dipisahkan koma. Maksimal enam kode, dan masing-masing mendapat kolom jumlah." },
       { q: "Berapa panjang daftarnya?", a: "Sampai 500 nama. Tabel berlanjut ke halaman baru dengan judul yang diulang dan nomor yang berlanjut." },
+    ],
+  },
+  'invitation-maker': {
+    title: "Buat Undangan Online Gratis — Ulang Tahun, Tahlilan, Aqiqah",
+    description: "Buat undangan ulang tahun, tahlilan, aqiqah, pernikahan, atau rapat secara gratis. Simpan jadi gambar untuk WhatsApp atau PDF, lengkap dengan nama tiap tamu.",
+    intro: "Pembuat Undangan membantu Anda menulis dan mendesain undangan dalam satu menit. Pilih acaranya dan kalimatnya langsung terisi, lalu pilih salah satu dari enam desain orisinal, ganti warnanya, dan isi tanggal, waktu, serta tempat. Simpan sebagai gambar seukuran status WhatsApp, post, atau persegi, atau sebagai PDF untuk dicetak di A5. Jika Anda menempel daftar tamu, setiap tamu mendapat undangan dengan namanya sendiri, dalam satu PDF atau ZIP berisi gambar. Desain dan daftar tamu hanya diproses di perangkat Anda.",
+    howTo: [
+      "Pilih jenis acara; teks awalnya langsung terisi.",
+      "Pilih desain dan ukuran, lalu ganti warnanya bila perlu.",
+      "Ubah nama, teks, tanggal, waktu, dan tempat.",
+      "Tempel nama tamu jika setiap undangan harus bertuliskan namanya.",
+      "Unduh PNG untuk WhatsApp atau PDF untuk dicetak, atau salin pesan teksnya.",
+    ],
+    faqs: [
+      { q: "Ukuran mana yang cocok untuk WhatsApp?", a: "Pakai “Post 4:5” untuk chat atau grup, dan “Status / story 9:16” untuk status. Lebar gambarnya 1080 piksel." },
+      { q: "Bagaimana menulis nama tamu di undangan?", a: "Tempel namanya, satu per baris. Anda bisa melihat pratinjau satu per satu, lalu mengunduh satu PDF dengan satu halaman per tamu atau ZIP berisi satu gambar per tamu, maksimal 200 tamu." },
+      { q: "Apakah kalimatnya bisa diubah?", a: "Bisa, setiap baris dapat diubah atau dikosongkan. Baris yang kosong otomatis hilang dari desain." },
+      { q: "Apakah daftar tamu diunggah?", a: "Tidak. Undangan digambar di browser Anda dan tidak ada yang dikirim ke mana pun. Drafnya hanya tersimpan di browser ini." },
     ],
   },
   'twibbon-maker': {

@@ -269,6 +269,7 @@ export const objects: ObjectDef[] = [
         a('surat-generator', 'Write a formal letter (izin, kuasa, resign…)', 'Buat surat (izin, kuasa, resign…)', false),
         a('certificate-maker', "Make certificates for a list of names", "Buat sertifikat untuk banyak nama", false),
         a('attendance-sheet', "Make an attendance or sign-in sheet", "Buat daftar hadir atau absensi", false),
+        a('invitation-maker', "Make an invitation (birthday, wedding, aqiqah…)", "Buat undangan (ulang tahun, tahlilan, aqiqah…)", false),
       ]),
     ],
   },

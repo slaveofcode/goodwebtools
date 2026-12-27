@@ -4,7 +4,7 @@
  */
 import { holidaysFor } from '@/tools/calculators/kalender.lib';
 import { fitSize, polyPath, rectPath, type ArtFont, type ArtMeasure, type ArtOp, type ArtPage } from './art.lib';
-import { formatTanggal } from './doc-common.lib';
+import { formatHariTanggal, formatTanggal } from './doc-common.lib';
 import { colName, type XCell, type XSheet } from './xlsx-lite.lib';
 import type { Lang } from '@/i18n/config';
 
@@ -169,11 +169,7 @@ export function signInPages(o: SignIn, m: ArtMeasure, lang: Lang): ArtPage[] {
   const noW = 9, total = cols.reduce((s, c) => s + SHARE[c], 0), xs = [M, M + noW];
   cols.forEach(c => xs.push(xs[xs.length - 1] + (SHARE[c] / total) * (w - 2 * M - noW)));
   const rows = rowsOf(o.names, o.rows), rowH = 9, headH = 8, right = xs[xs.length - 1], signX = xs[xs.length - 2];
-  const info = [[id(lang) ? 'Hari/tanggal' : 'Date', formatTanggal(o.date, lang)], [id(lang) ? 'Waktu' : 'Time', o.time.trim()], [id(lang) ? 'Tempat' : 'Place', o.place.trim()]].filter(([, v]) => v);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(o.date) && info[0]?.[1]) {
-    const wd = new Date(`${o.date}T00:00:00Z`).getUTCDay();
-    info[0][1] = `${(id(lang) ? ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'] : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])[wd]}, ${info[0][1]}`;
-  }
+  const info = [[id(lang) ? 'Hari/tanggal' : 'Date', formatHariTanggal(o.date, lang)], [id(lang) ? 'Waktu' : 'Time', o.time.trim()], [id(lang) ? 'Tempat' : 'Place', o.place.trim()]].filter(([, v]) => v);
   const pages: ArtPage[] = [];
   let at = 0;
   while (at < rows.length) {
