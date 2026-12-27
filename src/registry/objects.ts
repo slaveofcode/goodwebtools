@@ -195,6 +195,7 @@ export const objects: ObjectDef[] = [
         a('video-merge', 'Join videos', 'Gabung video'),
         a('photo-slideshow', 'Make a video from photos', 'Buat video dari foto', false),
         a('video-audio-replace', 'Remove or replace the sound', 'Hapus atau ganti suara'),
+        a('audio-volume', 'Make the sound louder', 'Keraskan suaranya', false),
         a('video-subtitle', 'Add subtitles', 'Tambah subtitle'),
         a('video-text', 'Add text or a logo', 'Tambah teks atau logo'),
       ]),
@@ -224,6 +225,7 @@ export const objects: ObjectDef[] = [
         a('audio-convert', 'Change format (MP3, WAV…)', 'Ubah format (MP3, WAV…)'),
         a('media-trim', 'Trim', 'Potong durasi'),
         a('audio-merge', 'Join several files into one', 'Gabung beberapa berkas jadi satu'),
+        a('audio-volume', 'Make it louder / normalize', 'Perbesar volume / normalisasi'),
         a('media-info', 'See its details', 'Lihat detailnya'),
       ]),
       g('speech', 'Record & transcribe', 'Rekam & transkripsi', [

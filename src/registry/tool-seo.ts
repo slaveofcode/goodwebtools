@@ -4295,6 +4295,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Does it lower the quality?", a: "The picture is encoded again at high quality at its original size, so you will hardly see a difference." },
     ],
   },
+  'audio-volume': {
+    title: "Volume Booster Online — Make MP3 & Video Louder, Normalize Audio",
+    description: "Make an MP3, WAV or video louder without distortion, or normalize it to −14 or −16 LUFS. A limiter stops crackling. Free, in your browser, nothing uploaded.",
+    intro: "Volume Booster & Normalizer fixes recordings that are too quiet and playlists where every track has a different volume. Turn a file up by a fixed amount, or let the page measure the whole file and bring it to the level used for music streaming, podcasts or television. A look-ahead limiter holds back the peaks, so a voice note can get much louder without crackling. Drop a video and only its sound changes; the picture is copied untouched.",
+    howTo: [
+      "Drop an audio or video file onto the box, or click to choose one.",
+      "Choose Make louder and move the slider, or choose Normalize and pick a target.",
+      "Press play on the preview to hear the result.",
+      "For audio, choose MP3, M4A or WAV. Press Save the result, then Download.",
+    ],
+    faqs: [
+      { q: "Is my file uploaded?", a: "No. It is measured and processed in your browser and never leaves your device." },
+      { q: "How much louder can I go?", a: "Up to +30 dB. About +6 dB doubles the signal, and roughly +10 dB sounds twice as loud to most people. When the peaks reach the ceiling, the limiter holds them back, so extreme boosts sound flatter." },
+      { q: "What does LUFS mean?", a: "It is a measure of how loud a whole file sounds, used by broadcasters and streaming services. Spotify plays music at about −14 LUFS, Apple recommends about −16 for podcasts, and European television uses −23." },
+      { q: "Does it work on videos?", a: "Yes. The picture is copied exactly as it is and only the sound is encoded again, so there is no loss in picture quality." },
+      { q: "Will background noise get louder too?", a: "Yes. Everything in the recording is turned up together. This tool does not remove noise." },
+    ],
+  },
   'video-compress': {
     title: 'Free Video Compressor — Compress Video to a Target Size',
     description: 'Compress a video to a target file size (e.g. under 25 MB for Discord or 16 MB for WhatsApp) right in your browser. Nothing is uploaded — the video stays on your device.',
@@ -8871,6 +8889,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Bagaimana membuat Boomerang?", a: "Pilih Boomerang dan ambil satu sampai tiga detik gerakan. Klip diputar maju lalu mundur; naikkan jumlah pengulangan agar terus berlanjut." },
       { q: "Apakah suaranya ikut dibalik?", a: "Hanya bila “Pertahankan suara” dicentang. Bila tidak, hasilnya tanpa suara, yang cocok untuk kebanyakan postingan." },
       { q: "Apakah kualitasnya turun?", a: "Gambar di-encode ulang dengan kualitas tinggi pada ukuran aslinya, jadi bedanya hampir tidak terlihat." },
+    ],
+  },
+  'audio-volume': {
+    title: "Perbesar Volume Audio Online — Keraskan MP3 & Suara Video Gratis",
+    description: "Keraskan MP3, WAV, atau suara video tanpa pecah, atau normalisasi ke −14 atau −16 LUFS. Ada limiter agar suara tidak kresek. Gratis di browser, tanpa unggah.",
+    intro: "Perbesar Volume Audio memperbaiki rekaman yang terlalu pelan dan daftar lagu yang volumenya berbeda-beda. Naikkan volume sebesar angka tertentu, atau biarkan halaman ini mengukur seluruh file lalu membawanya ke tingkat yang dipakai layanan musik, podcast, atau televisi. Limiter menahan bagian puncak, sehingga pesan suara bisa jauh lebih keras tanpa pecah. Letakkan video dan hanya suaranya yang berubah; gambarnya disalin apa adanya.",
+    howTo: [
+      "Letakkan file audio atau video di kotak, atau klik untuk memilihnya.",
+      "Pilih Perbesar volume lalu geser slider, atau pilih Normalisasi lalu tentukan targetnya.",
+      "Tekan putar di pratinjau untuk mendengar hasilnya.",
+      "Untuk audio, pilih MP3, M4A, atau WAV. Tekan Simpan hasilnya, lalu Unduh.",
+    ],
+    faqs: [
+      { q: "Apakah file saya diunggah?", a: "Tidak. File diukur dan diproses di browser Anda dan tidak pernah keluar dari perangkat." },
+      { q: "Seberapa keras bisa dinaikkan?", a: "Sampai +30 dB. Sekitar +6 dB menggandakan sinyal, dan kira-kira +10 dB terdengar dua kali lebih keras bagi kebanyakan orang. Saat puncaknya mencapai batas, limiter menahannya, jadi kenaikan ekstrem terdengar lebih datar." },
+      { q: "Apa itu LUFS?", a: "Ukuran seberapa keras sebuah file terdengar secara keseluruhan, dipakai oleh penyiaran dan layanan streaming. Spotify memutar musik di sekitar −14 LUFS, Apple menyarankan sekitar −16 untuk podcast, dan televisi Eropa memakai −23." },
+      { q: "Bisakah untuk video?", a: "Bisa. Gambarnya disalin persis apa adanya dan hanya suaranya yang di-encode ulang, jadi kualitas gambar tidak turun." },
+      { q: "Apakah suara bising ikut keras?", a: "Ya. Semua yang ada di rekaman dikeraskan bersama. Tool ini tidak menghilangkan noise." },
     ],
   },
   'video-compress': {

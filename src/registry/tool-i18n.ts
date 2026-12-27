@@ -253,6 +253,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "video-subtitle": { name: "Tambah Subtitle ke Video", summary: "Tempelkan subtitle SRT, VTT, atau ketikan sendiri ke video dengan ukuran, warna, dan posisi pilihan Anda" },
   "video-text": { name: "Tambah Teks / Logo ke Video", summary: "Pasang judul, watermark, atau logo di video, lengkap dengan posisi, kepekatan, dan rentang waktu" },
   "video-reverse": { name: "Balik Video (Reverse & Boomerang)", summary: "Putar klip secara mundur, maju-mundur seperti Boomerang, atau berulang-ulang" },
+  "audio-volume": { name: "Perbesar Volume Audio", summary: "Keraskan audio atau suara video tanpa pecah, atau normalisasi ke tingkat volume standar" },
   "video-compress": { name: "Kompres Video", summary: "Kompres video ke ukuran file target (sisi klien)" },
   "media-trim": { name: "Pemotong Audio & Video", summary: "Potong bagian dari audio atau video (sisi klien)" },
   "video-to-audio": { name: "Video → Audio", summary: "Ekstrak trek audio dari video (sisi klien)" },

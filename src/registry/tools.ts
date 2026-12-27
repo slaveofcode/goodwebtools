@@ -2772,6 +2772,17 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'audio-volume',
+    name: "Volume Booster & Normalizer",
+    category: 'Media',
+    route: '/tools/audio-volume',
+    keywords: ["volume booster", "increase volume", "make audio louder", "mp3 louder", "mp3 volume increaser", "normalize audio", "audio normalizer", "loudness", "lufs", "gain", "boost video volume", "perbesar volume", "keraskan suara", "perbesar volume mp3", "keraskan audio video", "normalisasi audio", "suara terlalu pelan"],
+    icon: Volume2,
+    summary: "Make audio or a video's sound louder without crackling, or normalize it to a standard loudness",
+    load: () => import('@/islands/media/AudioVolume'),
+    status: 'beta'
+  },
+  {
     id: 'video-compress',
     name: 'Video Compressor',
     category: 'Media',
