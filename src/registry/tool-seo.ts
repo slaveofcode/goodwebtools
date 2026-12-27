@@ -1782,6 +1782,24 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is severance taxed?", a: "Severance paid within two calendar years has a final PPh 21: 0% up to Rp50 million, 5% up to Rp100 million, 15% up to Rp500 million and 25% above that." },
     ],
   },
+  'lembur-calculator': {
+    title: "Overtime Pay Calculator Indonesia — Weekday, Weekend & Holiday",
+    description: "Calculate Indonesian overtime pay (upah lembur): 1/173 hourly wage, 1.5× and 2× on working days, 2×, 3× and 4× on rest days. Add a whole month of shifts.",
+    intro: "This overtime calculator turns your monthly or daily pay into an hourly wage and applies the Indonesian overtime steps to every day you worked late. It knows the difference between a working day, a rest day in a five-day or six-day week, and a public holiday that falls on the shortest working day. Add all the shifts of a month, see the pay for each one, and get a warning when a day or week goes over the legal limit.",
+    howTo: [
+      "Enter your base pay plus fixed allowances, or your pay per day.",
+      "Add a line for each day of overtime with the number of hours.",
+      "Choose whether it was a working day, a rest day or a public holiday.",
+      "Read the pay for each day and the total for the month.",
+    ],
+    faqs: [
+      { q: "How is the hourly wage calculated?", a: "It is 1/173 of the monthly base pay plus fixed allowances. A wage of Rp5,190,000 gives Rp30,000 an hour." },
+      { q: "How much is three hours of overtime on a working day?", a: "The first hour pays 1.5× and the next two pay 2× each, so 5.5 times the hourly wage. At Rp30,000 an hour that is Rp165,000." },
+      { q: "What does working on a holiday pay?", a: "In a five-day week the first 8 hours pay 2×, the 9th pays 3× and later hours 4×. In a six-day week the steps change after 7 hours, or after 5 hours if the holiday falls on the shortest working day." },
+      { q: "Is there a maximum?", a: "On working days overtime is at most 4 hours a day and 18 hours a week, and you have to agree to it. Your employer must still pay for hours above the limit." },
+      { q: "Which law is used?", a: "UU 27/2026 Articles 116 and 125, in force since 28 October 2026. The steps are the same as in PP 35/2021." },
+    ],
+  },
   'salary-calculator': {
     title: "Net Salary Calculator Indonesia 2026 — PPh 21 TER & BPJS",
     description: "Work out Indonesian take-home pay: BPJS Kesehatan, JHT and JP deductions, PPh 21 with the monthly TER rates and the December Pasal 17 reconciliation. Free and private.",
@@ -6301,6 +6319,24 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah resign dapat pesangon?", a: "Tidak ada pesangon atau UPMK. Anda mendapat sisa hak, misalnya cuti yang belum diambil, dan uang pisah. Jika perusahaan tidak mengaturnya, UU 27/2026 menetapkan paling sedikit satu bulan upah." },
       { q: "Bagaimana kalau PHK karena efisiensi?", a: "Undang-undang baru tidak mencantumkan efisiensi sebagai alasan PHK dan kami belum menemukan panduan resminya. Kalkulator menampilkan angka rujukan dengan penjelasan itu. Tanyakan ke Disnaker setempat atau serikat pekerja." },
       { q: "Apakah pesangon kena pajak?", a: "Pesangon yang dibayar dalam dua tahun kalender kena PPh 21 final: 0% sampai Rp50 juta, 5% sampai Rp100 juta, 15% sampai Rp500 juta, dan 25% di atasnya." },
+    ],
+  },
+  'lembur-calculator': {
+    title: "Kalkulator Lembur — Hitung Upah Lembur Hari Kerja & Libur",
+    description: "Hitung upah lembur gratis: upah sejam 1/173, 1,5 dan 2 kali di hari kerja, 2, 3, dan 4 kali di hari libur. Bisa untuk banyak hari dalam sebulan.",
+    intro: "Kalkulator lembur ini mengubah upah bulanan atau harian menjadi upah sejam, lalu menerapkan pengali lembur untuk setiap hari Anda bekerja lebih lama. Hari kerja, hari istirahat pada pola 5 atau 6 hari kerja, dan libur resmi yang jatuh di hari kerja terpendek dihitung berbeda. Masukkan semua lembur dalam sebulan, lihat upah tiap harinya, dan dapatkan peringatan jika melewati batas harian atau mingguan.",
+    howTo: [
+      "Isi gaji pokok plus tunjangan tetap, atau upah per hari.",
+      "Tambahkan satu baris untuk setiap hari lembur beserta jumlah jamnya.",
+      "Pilih hari kerja, hari istirahat, atau libur resmi.",
+      "Lihat upah tiap hari dan total sebulan.",
+    ],
+    faqs: [
+      { q: "Bagaimana cara menghitung upah sejam?", a: "Upah sejam adalah 1/173 dari gaji pokok plus tunjangan tetap sebulan. Upah Rp5.190.000 berarti Rp30.000 per jam." },
+      { q: "Berapa upah lembur 3 jam di hari kerja?", a: "Jam pertama dibayar 1,5 kali dan dua jam berikutnya masing-masing 2 kali, jadi 5,5 kali upah sejam. Dengan upah sejam Rp30.000 hasilnya Rp165.000." },
+      { q: "Berapa bayaran lembur di hari libur?", a: "Pada pola 5 hari kerja, 8 jam pertama dibayar 2 kali, jam ke-9 dibayar 3 kali, dan jam berikutnya 4 kali. Pada pola 6 hari kerja pengalinya naik setelah 7 jam, atau setelah 5 jam jika libur jatuh di hari kerja terpendek." },
+      { q: "Apakah ada batas lembur?", a: "Di hari kerja paling lama 4 jam sehari dan 18 jam seminggu, dan perlu persetujuan Anda. Jam yang melewati batas tetap harus dibayar." },
+      { q: "Aturan mana yang dipakai?", a: "UU 27/2026 Pasal 116 dan 125, berlaku sejak 28 Oktober 2026. Pengalinya sama dengan PP 35/2021." },
     ],
   },
   'salary-calculator': {

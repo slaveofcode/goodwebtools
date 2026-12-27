@@ -499,6 +499,7 @@ export const tasks: ObjectDef[] = [
       ]),
       g('work', "Work & tax (Indonesia)", "Kerja & pajak", [
         a('pesangon-calculator', "Severance pay (pesangon)", "Pesangon PHK", false),
+        a('lembur-calculator', "Overtime pay", "Upah lembur", false),
       ]),
       g('selling', 'Selling & small business', 'Jualan & usaha', [
         a('marketplace-profit', 'Marketplace fees & profit', 'Biaya & laba marketplace', false),
