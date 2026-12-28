@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useMemo, type ComponentType, type ReactNode } from 'react';
+import { Component, lazy, startTransition, Suspense, useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
 import { getToolById } from '@/registry/tools';
 import type { Lang } from '@/i18n/config';
 import ReportButton from '@/islands/report/ReportButton';
@@ -63,6 +63,19 @@ class ToolErrorBoundary extends Component<BoundaryProps, BoundaryState> {
 }
 
 /**
+ * For tools whose first screen depends on the visit (`perVisit` in the registry). React would find
+ * that the server's HTML doesn't match and throw it away with errors. Instead, leave that HTML
+ * alone while the page starts, then swap in the visitor's own version in one go.
+ */
+function PerVisit({ children }: { children: ReactNode }) {
+  const [started, setStarted] = useState(false);
+  // As a transition, the server's version stays on screen until the tool's code has loaded.
+  useEffect(() => startTransition(() => setStarted(true)), []);
+  if (typeof window === 'undefined') return <div>{children}</div>;
+  return started ? <div key="visit">{children}</div> : <div key="server" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />;
+}
+
+/**
  * Client-side dynamic loader for a tool island. Looks the tool up in the
  * registry and lazily imports its component via the registry `load()` fn, so
  * one route file serves every tool without hardcoding imports.
@@ -107,7 +120,7 @@ export default function ToolHost({ toolId, lang }: ToolHostProps) {
         <Suspense
           fallback={<div className="py-12 text-center text-muted-foreground">Loading tool…</div>}
         >
-          <LazyTool lang={lang} />
+          {tool.perVisit ? <PerVisit><LazyTool lang={lang} /></PerVisit> : <LazyTool lang={lang} />}
         </Suspense>
       </ToolErrorBoundary>
       <ExtensionPromo lang={lang} variant="tool" toolId={toolId} category={tool.category} />

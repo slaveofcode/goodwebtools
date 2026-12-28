@@ -97,7 +97,8 @@ export default function OdtViewer({ lang = 'en' }: { lang?: Lang }) {
   return (
     <ExpandableViewer lang={lang}>
     <div className="space-y-4">
-      <style>{DOC_CSS}</style>
+      {/* Not as text: the server would escape the quotes, which style rules don't allow. */}
+      <style dangerouslySetInnerHTML={{ __html: DOC_CSS }} />
       <p className="text-sm text-muted-foreground print:hidden">{t.intro}</p>
 
       {!hasDoc && (

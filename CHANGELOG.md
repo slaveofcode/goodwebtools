@@ -42,6 +42,7 @@ All notable changes to GoodWebTools are documented here.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ### Fixed
+- **Nine tools that show the time, your language or random words** (such as Clock, Prayer Times and Net Salary) no longer rebuild themselves with errors when they open.
 - **PDF to Excel** works again: every file ended in "destroy is not a function".
 - **PDF tools in older browsers:** viewing, converting and reading PDFs no longer needs a browser from the last few months.
 - **Homepage file drop:** tapping a tool before the page has finished loading no longer loses the file.
