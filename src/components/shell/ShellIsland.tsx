@@ -155,7 +155,7 @@ export function ShellIsland() {
                 <a href="/about/" aria-label={s.about} title={s.about} className={iconBtn}>
                   <Info className="h-4 w-4" />
                 </a>
-                <a href="/support/" aria-label={s.support} title={s.support} className={iconBtn}>
+                <a href={lang === 'id' ? '/id/support/' : '/support/'} aria-label={s.support} title={s.support} className={iconBtn}>
                   <Coffee className="h-4 w-4" />
                 </a>
                 <button onClick={() => setModal('github')} aria-label={s.contribute} title={s.contribute} className={iconBtn}>
@@ -188,7 +188,7 @@ export function ShellIsland() {
                     <a href={lang === 'id' ? '/id/tools/' : '/tools/'} role="menuitem" className={menuItem}><LayoutGrid className="h-4 w-4" /> {s.allTools}</a>
                     <a href={lang === 'id' ? '/id/guides/' : '/guides/'} role="menuitem" className={menuItem}><BookOpen className="h-4 w-4" /> {s.guides}</a>
                     <a href="/about/" role="menuitem" className={menuItem}><Info className="h-4 w-4" /> {s.about}</a>
-                    <a href="/support/" role="menuitem" className={menuItem}><Coffee className="h-4 w-4" /> {s.support}</a>
+                    <a href={lang === 'id' ? '/id/support/' : '/support/'} role="menuitem" className={menuItem}><Coffee className="h-4 w-4" /> {s.support}</a>
                     <button role="menuitem" onClick={() => { setMenuOpen(false); setModal('github'); }} className={menuItem}>
                       <Github className="h-4 w-4" /> {s.contribMenu}
                     </button>

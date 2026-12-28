@@ -1,7 +1,7 @@
 ---
 import { ChevronRight, Heart, Coffee } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
-import { POLAR_CHECKOUT_URL } from '@/config';
+import { POLAR_CHECKOUT_URL, SAWERIA_URL } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 
 export function getStaticPaths() {
@@ -15,20 +15,29 @@ const A = {
   en: {
     title: 'Support', metaDesc: 'GoodWebTools is free and private, with no accounts. If a tool saved you time, you can buy me a coffee — entirely optional.',
     crumb: 'Support', home: 'Home', h1: 'Support GoodWebTools',
-    leadH: 'Buy me a coffee', cta: 'Buy me a coffee',
+    leadH: 'Buy me a coffee',
+    polarH: 'From anywhere in the world', polarP: 'Buy me a coffee through Polar.', polar: 'Coffee via Polar',
+    saweriaH: 'From Indonesia', saweriaP: 'In Indonesia, you can use Saweria:', saweria: 'Coffee via Saweria',
     leadP: "GoodWebTools is free, runs entirely in your browser, and has no accounts or paywalls. If a tool saved you time and you'd like to chip in toward the running costs, you can buy me a coffee. It's completely optional — the tools stay free either way.",
-    privP: 'Payment is handled securely by Polar in a new tab; your files and data never touch it, and nothing here is tracked.',
+    privP: "Payment happens on Polar's or Saweria's own site, in a new tab. The files you use in the tools never go there.",
     thanks: 'Thank you for using GoodWebTools. ❤️',
   },
   id: {
     title: 'Dukungan', metaDesc: 'GoodWebTools gratis dan privat, tanpa akun. Jika sebuah tool menghemat waktu Anda, Anda bisa membelikan saya kopi — sepenuhnya opsional.',
     crumb: 'Dukungan', home: 'Beranda', h1: 'Dukung GoodWebTools',
-    leadH: 'Belikan saya kopi', cta: 'Belikan saya kopi',
+    leadH: 'Belikan saya kopi',
+    polarH: 'Dari luar Indonesia', polarP: 'Dari negara lain, Anda bisa memakai Polar.', polar: 'Kopi lewat Polar',
+    saweriaH: 'Untuk Indonesia', saweriaP: 'Untuk Anda di Indonesia, bisa gunakan Saweria berikut:', saweria: 'Kopi lewat Saweria',
     leadP: 'GoodWebTools gratis, berjalan sepenuhnya di browser Anda, tanpa akun atau paywall. Jika sebuah tool menghemat waktu Anda dan Anda ingin ikut membantu biaya operasional, Anda bisa membelikan saya kopi. Ini sepenuhnya opsional — tool-nya tetap gratis.',
-    privP: 'Pembayaran ditangani dengan aman oleh Polar di tab baru; berkas dan data Anda tidak menyentuhnya, dan tidak ada yang dilacak di sini.',
+    privP: 'Pembayaran dilakukan di situs Saweria atau Polar sendiri, di tab baru. Berkas yang Anda pakai di tool tidak pernah dikirim ke sana.',
     thanks: 'Terima kasih telah memakai GoodWebTools. ❤️',
   },
 }[lang === 'id' ? 'id' : 'en'];
+
+const polar = { url: POLAR_CHECKOUT_URL, heading: A.polarH, text: A.polarP, cta: A.polar, shown: '' };
+const saweria = { url: SAWERIA_URL, heading: A.saweriaH, text: A.saweriaP, cta: A.saweria, shown: SAWERIA_URL.replace('https://', '') };
+// The one that suits the reader comes first.
+const ways = (lang === 'id' ? [saweria, polar] : [polar, saweria]).filter(way => way.url);
 ---
 
 <Base title={A.title} description={A.metaDesc} lang={lang} localized>
@@ -51,18 +60,25 @@ const A = {
           <Heart className="h-5 w-5" /> {A.leadH}
         </h2>
         <p>{A.leadP}</p>
-        {POLAR_CHECKOUT_URL && (
+      </section>
+
+      {ways.map((way, i) => (
+        <section class="space-y-3 border-2 border-border p-5 shadow-brutal-sm">
+          <h2 class="text-lg font-bold uppercase tracking-tight">{way.heading}</h2>
+          <p>{way.text}</p>
           <a
-            href={POLAR_CHECKOUT_URL}
+            href={way.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 border-2 border-border bg-accent px-4 py-2 font-bold uppercase tracking-wide text-accent-foreground shadow-brutal press-brutal"
+            class={`inline-flex items-center gap-2 border-2 border-border px-4 py-2 font-bold uppercase tracking-wide shadow-brutal press-brutal ${i === 0 ? 'bg-accent text-accent-foreground' : 'bg-background text-foreground'}`}
           >
-            <Coffee className="h-4 w-4" /> {A.cta}
+            <Coffee className="h-4 w-4 shrink-0" /> {way.cta}
           </a>
-        )}
-        <p class="text-sm text-muted-foreground">{A.privP}</p>
-      </section>
+          {way.shown && <p class="text-sm text-muted-foreground">{way.shown}</p>}
+        </section>
+      ))}
+
+      <p class="text-sm text-muted-foreground">{A.privP}</p>
 
       <p class="font-bold">{A.thanks}</p>
     </div>
