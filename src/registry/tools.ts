@@ -1,9 +1,10 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
-import { FastForward, Rewind, AudioWaveform, Drum, Piano } from 'lucide-react';
+import { RadioTower, FileDigit, Repeat, ShieldQuestion, AtSign, Megaphone, Route, FileJson2, DatabaseZap, FileLock2, Ratio, MousePointer2, Zap, PencilRuler, AudioWaveform } from 'lucide-react';
+import { FastForward, Rewind, Drum, Piano } from 'lucide-react';
 import { FlipHorizontal, CircleDashed, Spline, FileSymlink, BookDown } from 'lucide-react';
 import { Slice, BarChart3, Divide, Brackets, Variable, LineChart, Cuboid, Sprout } from 'lucide-react';
 import { Baby, CalendarHeart, PersonStanding, GlassWater, BedDouble, Medal, Dumbbell } from 'lucide-react';
-import { Briefcase, Clock9, Car, Zap, Fuel, UtensilsCrossed } from 'lucide-react'; // work, tax and home costs
+import { Briefcase, Clock9, Car, Fuel, UtensilsCrossed } from 'lucide-react'; // work, tax and home costs
 import type { ToolDef } from '@/types/tool';
 
 export const tools: ToolDef[] = [
@@ -504,6 +505,61 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'cps-test',
+    name: "Click Speed Test (CPS)",
+    category: 'Testers',
+    route: '/tools/cps-test',
+    keywords: ["cps test", "click speed test", "clicks per second", "click counter", "spacebar test", "spacebar counter", "jitter click", "butterfly click", "kohi click test", "tap speed", "tes klik", "tes cps", "tes kecepatan klik", "tes spasi", "hitung klik"],
+    icon: MousePointer2,
+    summary: "How many clicks or spacebar hits per second, over 1, 5, 10 or 60 s",
+    load: () => import('@/islands/testers/CpsTest'),
+    status: 'beta'
+  },
+  {
+    id: 'reaction-test',
+    name: "Reaction Time Test",
+    category: 'Testers',
+    route: '/tools/reaction-test',
+    keywords: ["reaction time test", "reaction test", "reflex test", "human benchmark", "reaction speed", "visual reaction", "auditory reaction", "click reaction", "tes reaksi", "tes refleks", "kecepatan reaksi", "waktu reaksi", "uji refleks"],
+    icon: Zap,
+    summary: "How fast you react to a colour or a sound, median of five rounds",
+    load: () => import('@/islands/testers/ReactionTest'),
+    status: 'beta'
+  },
+  {
+    id: 'online-ruler',
+    name: "Online Ruler (cm & inch)",
+    category: 'Testers',
+    route: '/tools/online-ruler',
+    keywords: ["online ruler", "screen ruler", "ruler cm", "ruler inch", "actual size ruler", "protractor", "angle measure", "measure on screen", "mm ruler", "penggaris online", "penggaris", "mistar online", "penggaris cm", "busur derajat", "ukur sudut", "ukuran asli"],
+    icon: PencilRuler,
+    summary: "Real-size ruler and protractor on your screen, calibrated with a card or coin",
+    load: () => import('@/islands/testers/OnlineRuler'),
+    status: 'beta'
+  },
+  {
+    id: 'decibel-meter',
+    name: "Decibel Meter",
+    category: 'Testers',
+    route: '/tools/decibel-meter',
+    keywords: ["decibel meter", "sound level meter", "db meter", "noise meter", "measure noise", "loudness", "dba", "spl meter", "noise level", "pengukur desibel", "desibel meter", "sound meter", "ukur kebisingan", "ukur suara", "tingkat kebisingan"],
+    icon: AudioWaveform,
+    summary: "Estimate how loud it is with your microphone: min, average and max",
+    load: () => import('@/islands/testers/DecibelMeter'),
+    status: 'beta'
+  },
+  {
+    id: 'compass-level',
+    name: "Compass & Spirit Level",
+    category: 'Testers',
+    route: '/tools/compass-level',
+    keywords: ["compass", "online compass", "spirit level", "bubble level", "level tool", "inclinometer", "north", "direction", "tilt", "qibla compass", "kompas", "kompas online", "waterpas", "waterpas online", "arah utara", "kemiringan", "arah kiblat", "kompas kiblat"],
+    icon: Compass,
+    summary: "Find north and check whether something is level with your phone",
+    load: () => import('@/islands/testers/CompassLevel'),
+    status: 'beta'
+  },
+  {
     id: 'screen-test',
     name: 'Dead Pixel Test',
     category: 'Testers',
@@ -795,6 +851,138 @@ export const tools: ToolDef[] = [
     icon: Link,
     summary: 'Turn any text or title into a clean, URL-safe slug',
     load: () => import('@/islands/dev/Slugify'),
+    status: 'beta'
+  },
+  {
+    id: 'morse-code',
+    name: "Morse Code Translator",
+    category: 'Dev',
+    route: '/tools/morse-code',
+    keywords: ["morse code", "morse code translator", "morse to text", "text to morse", "morse decoder", "sos morse", "morse sound", "morse light", "dots and dashes", "cw", "kode morse", "sandi morse", "penerjemah morse", "terjemah morse", "huruf morse", "pramuka"],
+    icon: RadioTower,
+    summary: "Text to Morse code and back, with sound, a flashing light and a WAV file",
+    load: () => import('@/islands/dev/MorseCode'),
+    status: 'beta'
+  },
+  {
+    id: 'text-to-binary',
+    name: "Text to Binary, Hex & Cipher",
+    category: 'Dev',
+    route: '/tools/text-to-binary',
+    keywords: ["text to binary", "binary to text", "text to hex", "hex to text", "ascii to binary", "binary translator", "octal", "decimal", "ascii", "utf-8", "caesar cipher", "rot13", "vigenere", "atbash", "cipher", "decode cipher", "teks ke biner", "biner ke teks", "hex ke teks", "kode biner", "sandi caesar", "sandi vigenere", "kriptografi", "penerjemah biner"],
+    icon: FileDigit,
+    summary: "Text to binary, hex, octal and decimal and back, plus Caesar, ROT13, Vigenère and Atbash",
+    load: () => import('@/islands/dev/TextToBinary'),
+    status: 'beta'
+  },
+  {
+    id: 'text-repeater',
+    name: "Text Repeater",
+    category: 'Dev',
+    route: '/tools/text-repeater',
+    keywords: ["text repeater", "repeat text", "repeat emoji", "copy text many times", "message repeater", "blank character", "invisible character", "empty character", "invisible text", "zero width space", "blank message whatsapp", "pengulang teks", "teks berulang", "ulang teks", "spam teks", "karakter kosong", "teks kosong", "pesan kosong whatsapp", "nama kosong", "spasi kosong", "karakter tak terlihat"],
+    icon: Repeat,
+    summary: "Repeat text or emoji as many times as you want, and copy blank characters",
+    load: () => import('@/islands/dev/TextRepeater'),
+    status: 'beta'
+  },
+  {
+    id: 'password-strength',
+    name: "Password Strength Checker",
+    category: 'Dev',
+    route: '/tools/password-strength',
+    keywords: ["password strength", "password strength checker", "password checker", "how strong is my password", "test password", "password meter", "time to crack password", "secure password", "password entropy", "cek password", "kekuatan password", "kekuatan kata sandi", "cek kata sandi", "uji password", "password aman"],
+    icon: ShieldQuestion,
+    summary: "See how strong a password is, how long it takes to crack and why. Never sent anywhere",
+    load: () => import('@/islands/dev/PasswordStrength'),
+    status: 'beta'
+  },
+  {
+    id: 'username-generator',
+    name: "Username & Random Name Generator",
+    category: 'Dev',
+    route: '/tools/username-generator',
+    keywords: ["username generator", "username ideas", "random username", "instagram username", "tiktok username", "gamertag", "nickname generator", "random name generator", "name generator", "fake name", "indonesian names", "nama acak", "username keren", "username instagram", "username aesthetic", "ide username", "nama random", "generator nama", "nama karakter", "nama pengguna"],
+    icon: AtSign,
+    summary: "Username ideas from random words or your name, and random Indonesian and English names",
+    load: () => import('@/islands/dev/UsernameGenerator'),
+    status: 'beta'
+  },
+  {
+    id: 'meta-tag-generator',
+    name: "Meta Tag & Open Graph Generator",
+    category: 'Dev',
+    route: '/tools/meta-tag-generator',
+    keywords: ["meta tag generator", "open graph generator", "og image", "og tags", "link preview", "whatsapp preview", "twitter card", "seo tags", "google snippet preview", "serp preview", "robots.txt generator", "sitemap generator", "sitemap.xml", "noindex", "block ai crawlers", "pembuat meta tag", "meta tag", "meta description", "pratinjau link", "preview link whatsapp", "buat robots.txt", "buat sitemap", "seo"],
+    icon: Megaphone,
+    summary: "Meta and Open Graph tags with Google, WhatsApp and X previews, plus robots.txt and sitemap.xml",
+    load: () => import('@/islands/dev/MetaTagGenerator'),
+    status: 'beta'
+  },
+  {
+    id: 'utm-builder',
+    name: "UTM Link Builder",
+    category: 'Dev',
+    route: '/tools/utm-builder',
+    keywords: ["utm builder", "utm generator", "utm link", "campaign url builder", "utm_source", "utm_medium", "utm_campaign", "google analytics", "ga4", "tracking link", "campaign link", "bulk utm", "utm qr code", "buat link utm", "link utm", "link kampanye", "link iklan", "lacak link", "link promo"],
+    icon: Route,
+    summary: "Campaign links with UTM tags for many pages and channels at once, with QR codes and saved settings",
+    load: () => import('@/islands/dev/UtmBuilder'),
+    status: 'beta'
+  },
+  {
+    id: 'json-to-code',
+    name: "JSON to TypeScript, Go, Python…",
+    category: 'Dev',
+    route: '/tools/json-to-code',
+    keywords: ["json to typescript", "json to go", "json to go struct", "json to python", "json to pydantic", "json to dataclass", "json to rust", "json to kotlin", "json to c#", "json to csharp", "json to code", "typescript interface", "type generator", "quicktype", "struct generator", "json ke typescript", "json ke go", "json ke python", "ubah json ke kode", "generate interface", "generate struct"],
+    icon: FileJson2,
+    summary: "Types from a JSON sample: TypeScript, Go, Python, Rust, Kotlin and C#",
+    load: () => import('@/islands/dev/JsonToCode'),
+    status: 'beta'
+  },
+  {
+    id: 'fake-data-generator',
+    name: "Fake Data Generator",
+    category: 'Dev',
+    route: '/tools/fake-data-generator',
+    keywords: ["fake data generator", "dummy data", "mock data", "test data", "sample data", "random data", "csv generator", "sql insert generator", "json mock", "seed data", "faker", "indonesian names", "data dummy", "data palsu", "data contoh", "data acak", "data testing", "contoh data csv", "generator data", "dummy excel"],
+    icon: DatabaseZap,
+    summary: "Made-up names, addresses, orders and numbers as CSV, JSON or SQL",
+    load: () => import('@/islands/dev/FakeDataGenerator'),
+    status: 'beta'
+  },
+  {
+    id: 'html-viewer',
+    name: "HTML Viewer & Live Editor",
+    category: 'Dev',
+    route: '/tools/html-viewer',
+    keywords: ["html viewer", "html editor", "live html editor", "html preview", "online html editor", "html css js", "run html", "html runner", "css editor", "javascript playground", "codepen", "jsfiddle", "html tester", "console", "html viewer online", "jalankan html", "editor html", "lihat html", "buka file html", "coba kode html"],
+    icon: AppWindow,
+    summary: "Write HTML, CSS and JavaScript and see the page live, with a console",
+    load: () => import('@/islands/dev/HtmlViewer'),
+    status: 'beta'
+  },
+  {
+    id: 'chmod-calculator',
+    name: "Chmod Calculator",
+    category: 'Dev',
+    route: '/tools/chmod-calculator',
+    keywords: ["chmod", "chmod calculator", "file permissions", "linux permissions", "unix permissions", "755", "644", "777", "rwx", "octal permissions", "setuid", "sticky bit", "umask", "izin file", "hak akses file", "kalkulator chmod", "permission linux", "chmod folder"],
+    icon: FileLock2,
+    summary: "Linux file permissions in octal, rwx and commands, in plain words",
+    load: () => import('@/islands/dev/ChmodCalculator'),
+    status: 'beta'
+  },
+  {
+    id: 'aspect-ratio-calculator',
+    name: "Aspect Ratio & PPI Calculator",
+    category: 'Calculators',
+    route: '/tools/aspect-ratio-calculator',
+    keywords: ["aspect ratio calculator", "aspect ratio", "16:9", "9:16", "4:5", "ppi calculator", "pixel density", "dpi", "screen size", "resolution calculator", "resize calculator", "letterbox", "dot pitch", "rasio aspek", "kalkulator rasio", "ukuran layar", "kerapatan piksel", "rasio gambar", "rasio video"],
+    icon: Ratio,
+    summary: "Aspect ratio, matching sizes, letterbox bars and screen PPI",
+    load: () => import('@/islands/dev/AspectRatioCalculator'),
     status: 'beta'
   },
   {
