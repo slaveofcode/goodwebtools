@@ -11,6 +11,8 @@ async function start(page: Page, store: string | null, path = '/tools/mine-finde
   await page.addInitScript(s => { if (s && !sessionStorage.getItem('set')) { localStorage.setItem('gwt:mine-finder:v1', s); sessionStorage.setItem('set', '1'); } }, store);
   await page.goto(path);
   await waitForHydration(page.getByRole('button', { name: button, exact: true }));
+  // The saved field replaces the empty one just after that.
+  if (store) await expect(page.locator('[data-i]')).toHaveCount(12);
 }
 const cell = (page: Page, i: number) => page.locator(`[data-i="${i}"]`);
 
