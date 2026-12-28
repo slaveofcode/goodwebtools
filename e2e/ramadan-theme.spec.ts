@@ -12,7 +12,9 @@ for (const id of THEMED) {
     await expect(banner.locator('.ramadan-lantern')).toHaveCount(id === 'waris-calculator' ? 0 : 4);
     const accent = () => page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--accent').trim());
     expect(await accent()).toBe('4 120 87');
-    await page.evaluate(() => document.documentElement.classList.add('dark'));
+    // As a saved choice: the page puts back the saved theme once it has loaded.
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+    await page.reload();
     expect(await accent()).toBe('252 211 77');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });

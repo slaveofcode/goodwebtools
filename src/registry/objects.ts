@@ -373,6 +373,9 @@ export const objects: ObjectDef[] = [
         a('html-markdown', 'HTML ↔ Markdown', 'HTML ↔ Markdown'),
         a('lorem-ipsum', 'Placeholder text', 'Teks contoh (lorem ipsum)', false),
         a('emoji-picker', 'Find an emoji', 'Cari emoji', false),
+        a('morse-code', "Morse code", "Kode Morse"),
+        a('text-to-binary', "Binary code & ciphers", "Kode biner & sandi"),
+        a('text-repeater', "Repeat text, blank characters", "Ulangi teks, karakter kosong"),
       ]),
     ],
   },
@@ -398,6 +401,7 @@ export const objects: ObjectDef[] = [
         a('minifier', 'Minify code', 'Perkecil kode (minify)'),
         a('regex-tester', 'Test a regex', 'Uji regex'),
         a('cron-expression', 'Read a cron schedule', 'Baca jadwal cron'),
+        a('html-viewer', "HTML, CSS & JS live preview", "Pratinjau langsung HTML, CSS & JS"),
       ]),
       g('convert', 'Convert', 'Konversi', [
         a('json-yaml', 'JSON ↔ YAML', 'JSON ↔ YAML'),
@@ -407,6 +411,7 @@ export const objects: ObjectDef[] = [
         a('timestamp', 'Unix timestamp ↔ date', 'Timestamp Unix ↔ tanggal'),
         a('base-convert', 'Number bases (hex, binary…)', 'Basis bilangan (hex, biner…)'),
         a('color-convert', 'Colour formats', 'Format warna'),
+        a('json-to-code', "JSON → TypeScript, Go, Python types", "JSON → tipe TypeScript, Go, Python"),
       ]),
       g('encode', 'Encode, hash & keys', 'Encode, hash & kunci', [
         a('base64', 'Base64', 'Base64'),
@@ -418,6 +423,8 @@ export const objects: ObjectDef[] = [
         a('gpg-tool', 'GPG', 'GPG'),
         a('openssl-tool', 'OpenSSL', 'OpenSSL'),
         a('ssh-keygen', 'Make an SSH key', 'Buat kunci SSH', false),
+        a('text-to-binary', "Text ↔ binary & hex, ciphers", "Teks ↔ biner & hex, sandi"),
+        a('password-strength', "Check a password's strength", "Cek kekuatan password", false),
       ]),
       g('generate', 'Generate', 'Buat', [
         a('uuid-gen', 'UUID', 'UUID', false),
@@ -427,6 +434,10 @@ export const objects: ObjectDef[] = [
         a('barcode-generator', 'Barcode', 'Barcode', false),
         a('css-generator', 'CSS (shadows, gradients…)', 'CSS (bayangan, gradien…)', false),
         a('contrast-checker', 'Check colour contrast', 'Cek kontras warna', false),
+        a('username-generator', "Username or random name", "Username atau nama acak", false),
+        a('meta-tag-generator', "Meta tags, robots.txt & sitemap", "Meta tag, robots.txt & sitemap", false),
+        a('utm-builder', "UTM campaign links", "Link kampanye UTM", false),
+        a('fake-data-generator', "Fake test data (CSV, JSON, SQL)", "Data dummy (CSV, JSON, SQL)", false),
       ]),
       g('system', 'Network & system', 'Jaringan & sistem', [
         a('api-client', 'Send API requests', 'Kirim request API'),
@@ -440,6 +451,7 @@ export const objects: ObjectDef[] = [
         a('ssl-checker', 'Check an SSL certificate', 'Cek sertifikat SSL', false),
         a('browser-info', 'My browser info', 'Info browser saya', false),
         a('clipboard-inspector', 'Inspect the clipboard', 'Periksa clipboard', false),
+        a('chmod-calculator', "Linux file permissions (chmod)", "Izin berkas Linux (chmod)", false),
       ]),
     ],
   },
@@ -494,6 +506,7 @@ export const tasks: ObjectDef[] = [
         a('roman-numerals', 'Roman numerals', 'Angka Romawi', false),
         a('wheel-spinner', 'Pick at random (wheel)', 'Pilih acak (roda)', false),
         a('random-generator', "Random number, dice & coin", "Angka acak, dadu & koin", false),
+        a('aspect-ratio-calculator', "Aspect ratio & screen PPI", "Rasio aspek & PPI layar", false),
         a('split-bill', "Split a bill with friends", "Split bill / patungan", false),
       ]),
       g('maths', 'Maths', 'Matematika', [
@@ -583,6 +596,11 @@ export const tasks: ObjectDef[] = [
         a('screen-test', 'Screen (dead pixels)', 'Layar (dead pixel)', false),
         a('speed-test', 'Internet speed', 'Kecepatan internet', false),
         a('typing-test', 'Typing speed', 'Kecepatan mengetik', false),
+        a('cps-test', "Click speed (CPS)", "Kecepatan klik (CPS)", false),
+        a('reaction-test', "Your reaction time", "Kecepatan reaksi Anda", false),
+        a('online-ruler', "Ruler & protractor on screen", "Penggaris & busur di layar", false),
+        a('decibel-meter', "Noise level (decibel meter)", "Tingkat kebisingan (desibel)", false),
+        a('compass-level', "Compass & spirit level", "Kompas & waterpas", false),
       ]),
       g('flash', 'Flash a board or phone', 'Flash board atau ponsel', [
         a('esp-flasher', 'ESP32 / ESP8266', 'ESP32 / ESP8266', false),
