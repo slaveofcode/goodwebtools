@@ -129,7 +129,7 @@ test('the popup has productivity tools that open in the side panel', async ({ ct
   await expect(popup.locator('#prod button')).toHaveCount(6);
   await expect(popup.locator('#pgLinks')).toHaveText('All links');
   await expect(popup.locator('#pgPalette')).toHaveText('Color palette of this page');
-  await popup.locator('#prod button', { hasText: 'Pomodoro Timer' }).click();
+  await popup.locator('#prod button', { hasText: 'Pomodoro Timer' }).click().catch(() => {}); // the launcher closes itself
   // The click asks for the side panel (a real browser opens it) and switches it to that tool.
   await expect.poll(() => sw.evaluate(async () => (await chrome.storage.local.get('panelTool')).panelTool)).toBe('pomodoro-timer');
 });
