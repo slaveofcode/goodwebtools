@@ -19,6 +19,16 @@ export function formatTanggal(iso: string, lang: 'id' | 'en' = 'id'): string {
   return `${Number(m[3])} ${MONTHS[lang][month - 1]} ${m[1]}`;
 }
 
+const DAYS = {
+  id: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+};
+/** "2027-08-05" → "Kamis, 5 Agustus 2027". */
+export function formatHariTanggal(iso: string, lang: 'id' | 'en' = 'id'): string {
+  const date = formatTanggal(iso, lang), day = DAYS[lang][new Date(`${iso}T00:00:00Z`).getUTCDay()];
+  return date && day ? `${day}, ${date}` : date;
+}
+
 /** Today's date as YYYY-MM-DD in local time. */
 export function todayIso(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');

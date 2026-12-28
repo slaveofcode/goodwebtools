@@ -6,7 +6,6 @@
 import { PDFDocument, StandardFonts, type PDFFont } from 'pdf-lib';
 import JsBarcode from 'jsbarcode';
 import QRCode from 'qrcode';
-import { parseCsv } from '@/tools/dev/csv.lib';
 import { toWinAnsi } from '@/tools/pdf/xlsx-pdf.lib';
 import { mmToPt, wrapText } from './doc-common.lib';
 import { drawOpsOnPdf, A4, PT, type FontStyle, type KOp, type Measure, type PdfFonts } from './doc-draw.lib';
@@ -423,16 +422,7 @@ export function countUnprintable(job: Pick<LabelJob, 'type' | 'labels' | 'sender
 
 // ---------------------------------------------------------------- pasted tables
 
-/** Read cells copied from a spreadsheet (tabs) or CSV text with commas, semicolons or pipes. */
-export function parseTable(text: string): string[][] {
-  const src = text.replace(/^\uFEFF/, '');
-  const first = src.split(/\r?\n/).find(l => l.trim()) ?? '';
-  const count = (d: string) => first.split(d).length - 1;
-  const delimiter = ['\t', ';', ',', '|'].reduce((best, d) => (count(d) > count(best) ? d : best), '\t');
-  const quoted = new RegExp(`(^|[\\n\\r${delimiter === '|' ? '\\|' : delimiter}])"`).test(src);
-  const rows = quoted ? parseCsv(src, delimiter) : src.split(/\r\n|\r|\n/).map(l => l.split(delimiter));
-  return rows.map(r => r.map(c => c.trim())).filter(r => r.some(Boolean));
-}
+export { parseTable } from './table-paste.lib';
 
 const PATTERNS: Record<Field, RegExp> = {
   oldPrice: /old price|was|coret|harga (lama|normal|awal|asli)|sebelum/,
