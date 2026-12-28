@@ -48,6 +48,11 @@ export interface ToolDef {
   desktopOnly?: boolean;
   assets?: AssetRef[];
   status: 'stable' | 'beta' | 'experimental';
+  /**
+   * What the tool shows first depends on the visit (time, language, random words), so it can differ
+   * from the page built on the server. ToolHost then swaps in the visitor's version (see PerVisit).
+   */
+  perVisit?: boolean;
   /** Special look for the tool's page: `ramadan` for the Muslim tools (see global.css). */
   theme?: 'ramadan';
 }
