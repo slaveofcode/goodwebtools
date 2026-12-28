@@ -1098,6 +1098,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'percentage-calculator',
+    perVisit: true,
     name: 'Percentage Calculator',
     category: 'Calculators',
     route: '/tools/percentage-calculator',
@@ -1142,6 +1143,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'clock',
+    perVisit: true,
     name: 'Digital Clock',
     category: 'Calculators',
     route: '/tools/clock',
@@ -1219,6 +1221,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'typing-test',
+    perVisit: true,
     name: 'Typing Speed Test',
     category: 'Calculators',
     route: '/tools/typing-test',
@@ -1395,6 +1398,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'date-duration',
+    perVisit: true,
     name: 'Date Duration Calculator',
     category: 'Calculators',
     route: '/tools/date-duration',
@@ -1551,6 +1555,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'jadwal-sholat',
+    perVisit: true,
     name: "Prayer Times & Qibla Direction",
     category: 'Calculators',
     route: '/tools/jadwal-sholat',
@@ -1719,6 +1724,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'salary-calculator',
+    perVisit: true,
     name: "Net Salary Calculator (PPh 21 & BPJS)",
     category: 'Calculators',
     route: '/tools/salary-calculator',
@@ -1796,6 +1802,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'word-guess',
+    perVisit: true,
     name: 'Daily Word Guess',
     category: 'Games',
     route: '/tools/word-guess',
@@ -2093,6 +2100,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'cron-expression',
+    perVisit: true,
     name: 'Cron Expression',
     category: 'Dev',
     route: '/tools/cron-expression',
