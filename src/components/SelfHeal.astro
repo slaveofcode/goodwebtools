@@ -1,0 +1,107 @@
+---
+// A release removes the previous version's script files, and for a short while Cloudflare can serve
+// a new page before its scripts. A page that misses one would stay dead. This tells the visitor and
+// offers a Reload button; it reloads by itself only when nothing has been entered yet, and at most
+// three times. It also tells someone who still has the page open that a new version is out, by comparing
+// the page's build with /version.json. Inline on purpose: a separate file could be the missing one.
+---
+<meta name="gwt-build" content={import.meta.env.BUILD_ID} />
+<script is:inline>
+  (function () {
+    if (window.__gwtHeal) return;
+    window.__gwtHeal = true;
+    var KEY = 'gwt-heal', WAIT = [1500, 4000, 9000], used = false, broken = false, timer = 0;
+
+    function text(kind) {
+      var id = document.documentElement.lang === 'id';
+      return {
+        reload: id ? 'Muat ulang' : 'Reload', later: id ? 'Nanti' : 'Later',
+        retry: id ? 'Situs baru saja diperbarui. Memuat ulang halaman…' : 'The site was just updated. Reloading the page…',
+        used: id ? 'Situs baru saja diperbarui dan sebagian halaman ini gagal dimuat. Simpan pekerjaan Anda, lalu muat ulang.' : 'The site was just updated and part of this page could not load. Save your work, then reload.',
+        failed: id ? 'Sebagian halaman ini gagal dimuat. Coba muat ulang sebentar lagi.' : 'Part of this page could not load. Try reloading in a moment.',
+        fresh: id ? 'Versi baru situs ini sudah tersedia.' : 'A new version of this site is ready.',
+      }[kind];
+    }
+    function close() { var el = document.getElementById('gwt-heal'); if (el) el.remove(); clearTimeout(timer); timer = 0; }
+    function button(label, act, main) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.onclick = act;
+      b.className = 'border-2 border-border px-3 py-1 text-sm font-bold ' + (main ? 'bg-accent text-accent-foreground' : 'bg-background text-foreground');
+      return b;
+    }
+    function show(kind) {
+      close();
+      var box = document.createElement('div'), p = document.createElement('p'), row = document.createElement('div');
+      box.id = 'gwt-heal'; box.setAttribute('role', 'status');
+      box.className = 'fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-md space-y-2 border-2 border-border bg-background p-3 text-foreground shadow-brutal print:hidden';
+      p.className = 'text-sm font-semibold'; p.textContent = text(kind);
+      row.className = 'flex gap-2';
+      row.append(button(text('reload'), function () { location.reload(); }, true), button(text('later'), close));
+      box.append(p, row);
+      document.body.append(box);
+    }
+    function ready(fn) { if (document.body) fn(); else document.addEventListener('DOMContentLoaded', fn, { once: true }); }
+
+    // How often this page reloaded itself in the last two minutes; no storage means never by itself.
+    function tries() {
+      try {
+        var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        return s && s.path === location.pathname && Date.now() - s.at < 120000 ? s.n : 0;
+      } catch (e) { return WAIT.length; }
+    }
+    function heal() {
+      if (broken || navigator.onLine === false) return;
+      broken = true;
+      ready(function () {
+        var n = tries();
+        if (used) return show('used');
+        if (n >= WAIT.length) return show('failed');
+        show('retry');
+        timer = setTimeout(function () {
+          if (used) return show('used');
+          try { sessionStorage.setItem(KEY, JSON.stringify({ path: location.pathname, n: n + 1, at: Date.now() })); } catch (e) { return show('failed'); }
+          location.reload();
+        }, WAIT[n]);
+      });
+    }
+
+    // Anything entered in a tool counts as work; so does a click once the tool is running.
+    ['input', 'change', 'drop', 'paste'].forEach(function (t) { document.addEventListener(t, function () { used = true; }, true); });
+    document.addEventListener('click', function (e) {
+      var island = e.target && e.target.closest && e.target.closest('main astro-island');
+      if (island && !island.hasAttribute('ssr')) used = true;
+    }, true);
+    document.addEventListener('astro:after-swap', function () { used = false; broken = false; close(); });
+
+    var FAILED = /dynamically imported module|importing a module script failed|unable to preload css/i;
+    // Tools' parts loaded on demand.
+    window.addEventListener('vite:preloadError', heal);
+    window.addEventListener('unhandledrejection', function (e) { if (e.reason && FAILED.test(e.reason.message)) heal(); });
+    // <script> and <link> files of our own.
+    window.addEventListener('error', function (e) {
+      var el = e.target, url = el && (el.tagName === 'SCRIPT' ? el.src : el.tagName === 'LINK' && /stylesheet|modulepreload/.test(el.rel) ? el.href : '');
+      if (url && url.indexOf(location.origin + '/_astro/') === 0) heal();
+    }, true);
+    // Astro reports an island whose script is missing only in the console.
+    var log = console.error;
+    console.error = function (first, err) {
+      if (typeof first === 'string' && first.indexOf('[astro-island] Error hydrating') === 0 && err && FAILED.test(err.message)) heal();
+      return log.apply(console, arguments);
+    };
+
+    // A new version came out while this page was open: ask when the tab is shown again and every half hour.
+    var asked = Date.now(), told = '';
+    function check() {
+      if (document.visibilityState !== 'visible' || navigator.onLine === false || Date.now() - asked < 300000) return;
+      asked = Date.now();
+      fetch('/version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (v) {
+        var own = document.querySelector('meta[name="gwt-build"]');
+        if (!v.build || !own || v.build === own.content || v.build === told || broken) return;
+        told = v.build; // each version is announced once
+        show('fresh');
+      }).catch(function () {});
+    }
+    document.addEventListener('visibilitychange', check);
+    setInterval(check, 1800000);
+  })();
+</script>
