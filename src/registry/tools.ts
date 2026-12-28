@@ -1,4 +1,5 @@
 import { Hash, Braces, Binary, Link, KeyRound, Fingerprint, KeySquare, FileDiff, Table, FileText, QrCode, ScanLine, Clock, Calculator, Palette, FilePlus2, Scissors, RotateCw, FileImage, FileX, Stamp, Image, Replace, Minimize2, Maximize2, Eraser, Archive, Lock, Unlock, Crop, Droplet, PenTool, Combine, ShieldCheck, FileCode, FileCode2, FileCog, FileArchive, FolderArchive, Sparkles, ScanFace, Scaling, Aperture, Wand2, PenLine, Shapes, Film, FileVideo, Music, AudioLines, MonitorPlay, Camera, Code2, Database, Keyboard, Contrast, Eye, ScanText, Receipt, Webcam, Mic, Send, Video, Wrench, Compass, Map, Waypoints, ImageDown, ScrollText, Ghost, FileSpreadsheet, BookOpen, FileType2, FileDown, GitCompare, FileOutput, CalendarClock, ClipboardPaste, PlugZap, Regex, Contact, Wallet, Network, Subtitles, Presentation, SquareUser, WholeWord, Percent, Baseline, CaseSensitive, Brush, AppWindow, ListOrdered, FileSignature, Shrink, Cake, Ruler, Timer, Highlighter, Gauge, Speech, Accessibility, Tags, Link2Off, Home, HeartHandshake, Gift, Barcode, Disc3, Sticker, Glasses, HeartPulse, BookCopy, Users, Grip, MailOpen, Scan, Activity, Grid3x3, Apple, Bird, ServerCog, Pilcrow, MonitorSmartphone, Volume2, Monitor, MousePointerClick, ListChecks, Landmark, Hourglass, Globe, Smile, StickyNote, Waves, Music4, ScanBarcode, Brain, ToyBrick, Footprints, Rabbit, ListMusic, Link2, AlarmClock, Scale, Flame, GraduationCap, ArrowDownAZ, Box, ListTree, FileSearch, ListVideo, CalendarRange, Languages, TerminalSquare, FileCheck2, Cpu, CircuitBoard, Smartphone, Type, Container, MonitorUp, FileBadge, Mails, Sigma, Banknote, Coins, BadgePercent, PiggyBank, Mail, Frame, MessageCircle, Dices, MoonStar, Split, Gem, MapPin, Signpost, LockKeyhole, Clapperboard, Store, ChefHat, Tag, Target, School, Sunset, ClipboardCheck, Pencil, TextSelect } from 'lucide-react';
+import { Award, ClipboardList, PartyPopper, Quote, Layers, GitFork, KanbanSquare, Crown, Bomb, Spade, Copy } from 'lucide-react';
 import { RadioTower, FileDigit, Repeat, ShieldQuestion, AtSign, Megaphone, Route, FileJson2, DatabaseZap, FileLock2, Ratio, MousePointer2, Zap, PencilRuler, AudioWaveform } from 'lucide-react';
 import { FastForward, Rewind, Drum, Piano } from 'lucide-react';
 import { FlipHorizontal, CircleDashed, Spline, FileSymlink, BookDown } from 'lucide-react';
@@ -1860,6 +1861,72 @@ export const tools: ToolDef[] = [
     status: 'beta'
   },
   {
+    id: 'sudoku',
+    name: "Sudoku",
+    category: 'Games',
+    route: '/tools/sudoku',
+    keywords: ["sudoku", "sudoku online", "free sudoku", "easy sudoku", "hard sudoku", "expert sudoku", "sudoku puzzle", "sudoku generator", "number puzzle", "sudoku gratis", "main sudoku", "game sudoku", "teka-teki angka", "sudoku mudah", "sudoku sulit"],
+    icon: Grid3x3,
+    summary: "Sudoku in four levels with notes, hints that explain themselves and exactly one solution",
+    load: () => import('@/islands/games/SudokuGame'),
+    status: 'beta'
+  },
+  {
+    id: 'tic-tac-toe',
+    name: "Tic-Tac-Toe",
+    category: 'Games',
+    route: '/tools/tic-tac-toe',
+    keywords: ["tic tac toe", "tic-tac-toe", "tictactoe", "noughts and crosses", "xo game", "three in a row", "two player game", "xox", "catur jawa", "game xo", "game berdua", "game 2 pemain", "tiga berjajar"],
+    icon: Hash,
+    summary: "Three in a row against the computer in three levels, or for two players on one screen",
+    load: () => import('@/islands/games/TicTacToe'),
+    status: 'beta'
+  },
+  {
+    id: 'chess',
+    name: "Chess vs Computer",
+    category: 'Games',
+    route: '/tools/chess',
+    keywords: ["chess", "chess online", "chess vs computer", "play chess", "chess against computer", "free chess", "chess engine", "two player chess", "chess game", "catur", "main catur", "catur online", "catur lawan komputer", "game catur", "catur gratis", "catur 2 pemain", "skakmat"],
+    icon: Crown,
+    summary: "Full chess against a computer in five levels, or for two players on one screen",
+    load: () => import('@/islands/games/ChessGame'),
+    status: 'beta'
+  },
+  {
+    id: 'mine-finder',
+    name: "Mine Finder",
+    category: 'Games',
+    route: '/tools/mine-finder',
+    keywords: ["mine finder", "mines game", "minesweeper", "minesweeper online", "mine sweeper", "find the mines", "logic game", "game ranjau", "cari ranjau", "game bom", "penyapu ranjau", "game logika", "ladang ranjau"],
+    icon: Bomb,
+    summary: "Find the hidden mines by logic in three levels, with a first click that is always safe",
+    load: () => import('@/islands/games/MineFinder'),
+    status: 'beta'
+  },
+  {
+    id: 'solitaire',
+    name: "Solitaire",
+    category: 'Games',
+    route: '/tools/solitaire',
+    keywords: ["solitaire", "klondike", "klondike solitaire", "free solitaire", "solitaire online", "patience", "card game", "draw 3 solitaire", "solitaire gratis", "game kartu", "main solitaire", "game solitaire", "kartu remi"],
+    icon: Spade,
+    summary: "Klondike solitaire with draw 1 or draw 3, tap or drag, hints and unlimited undo",
+    load: () => import('@/islands/games/SolitaireGame'),
+    status: 'beta'
+  },
+  {
+    id: 'memory-game',
+    name: "Memory Game",
+    category: 'Games',
+    route: '/tools/memory-game',
+    keywords: ["memory game", "matching game", "find the pairs", "card matching game", "memory cards", "concentration game", "brain game", "memory game for kids", "game memori", "cari pasangan", "game mencocokkan gambar", "game ingatan", "game asah otak", "game anak", "kartu berpasangan"],
+    icon: Copy,
+    summary: "Find the pairs of cards, alone or with two players, from 12 to 36 cards",
+    load: () => import('@/islands/games/MemoryGame'),
+    status: 'beta'
+  },
+  {
     id: 'onet',
     name: 'Onet Connect',
     category: 'Games',
@@ -2287,6 +2354,50 @@ export const tools: ToolDef[] = [
     icon: Mail,
     summary: 'Formal Indonesian letters (izin, kuasa, pernyataan, resign, cuti…) as PDF or DOCX',
     load: () => import('@/islands/documents/SuratGenerator'),
+    status: 'beta'
+  },
+  {
+    id: 'certificate-maker',
+    name: "Certificate Maker",
+    category: 'Documents',
+    route: '/tools/certificate-maker',
+    keywords: ["certificate maker", "certificate generator", "bulk certificate", "award certificate", "certificate of achievement", "certificate of participation", "sertifikat", "buat sertifikat", "pembuat sertifikat", "sertifikat massal", "sertifikat online", "template sertifikat", "piagam", "piagam penghargaan", "sertifikat webinar", "sertifikat pelatihan"],
+    icon: Award,
+    summary: "Make certificates for a whole list of names, with numbers and signatures, as PDF",
+    load: () => import('@/islands/documents/CertificateMaker'),
+    status: 'beta'
+  },
+  {
+    id: 'attendance-sheet',
+    name: "Attendance Sheet Generator",
+    category: 'Documents',
+    route: '/tools/attendance-sheet',
+    keywords: ["attendance sheet", "attendance list", "attendance register", "class attendance", "employee attendance", "sign in sheet", "event sign-in", "daftar hadir", "absensi", "absen siswa", "absensi kelas", "absensi karyawan", "daftar hadir rapat", "daftar hadir tamu", "format absensi excel", "buku absen", "presensi"],
+    icon: ClipboardList,
+    summary: "Monthly class or staff attendance grid and event sign-in sheet, as PDF or Excel",
+    load: () => import('@/islands/documents/AttendanceSheet'),
+    status: 'beta'
+  },
+  {
+    id: 'invitation-maker',
+    name: "Invitation Maker",
+    category: 'Documents',
+    route: '/tools/invitation-maker',
+    keywords: ["invitation maker", "invitation card", "birthday invitation", "wedding invitation", "digital invitation", "e-invitation", "party invitation", "meeting invitation", "undangan", "buat undangan", "undangan ulang tahun", "undangan tahlilan", "undangan aqiqah", "undangan pernikahan", "undangan rapat", "undangan digital", "undangan whatsapp", "undangan syukuran", "template undangan"],
+    icon: PartyPopper,
+    summary: "Birthday, wedding, aqiqah, tahlilan and meeting invitations as a picture or PDF, with guest names",
+    load: () => import('@/islands/documents/InvitationMaker'),
+    status: 'beta'
+  },
+  {
+    id: 'citation-generator',
+    name: "Citation Generator (APA, MLA, Harvard)",
+    category: 'Documents',
+    route: '/tools/citation-generator',
+    keywords: ["citation generator", "apa citation", "apa 7", "mla citation", "harvard referencing", "reference generator", "bibliography maker", "works cited", "in-text citation", "bibtex", "ris", "daftar pustaka", "pembuat daftar pustaka", "buat daftar pustaka", "daftar pustaka online", "sitasi", "kutipan", "format apa", "daftar pustaka skripsi", "daftar pustaka jurnal"],
+    icon: Quote,
+    summary: "References and in-text citations in APA 7, MLA 9 and Harvard, with Word, RIS and BibTeX export",
+    load: () => import('@/islands/documents/CitationGenerator'),
     status: 'beta'
   },
   {
@@ -3500,6 +3611,39 @@ export const tools: ToolDef[] = [
     icon: StickyNote,
     summary: 'A quick to-do list that saves to your browser',
     load: () => import('@/islands/playground/StickyTodo'),
+    status: 'beta'
+  },
+  {
+    id: 'flashcards',
+    name: "Flashcard Maker",
+    category: 'Playground',
+    route: '/tools/flashcards',
+    keywords: ["flashcards", "flashcard maker", "flash cards online", "spaced repetition", "study cards", "memorize", "vocabulary cards", "csv flashcards", "kartu belajar", "flashcard", "kartu hafalan", "kartu kosakata", "hafalan", "belajar kosakata", "pengulangan berjarak"],
+    icon: Layers,
+    summary: "Make flashcard decks and study them with spaced repetition, saved in your browser",
+    load: () => import('@/islands/playground/Flashcards'),
+    status: 'beta'
+  },
+  {
+    id: 'mind-map',
+    name: "Mind Map Maker",
+    category: 'Draw',
+    route: '/tools/mind-map',
+    keywords: ["mind map", "mindmap", "mind map maker", "mind mapping", "brainstorm", "concept map", "idea map", "outline to mind map", "markdown mind map", "peta pikiran", "peta konsep", "buat mind map", "mind map online", "mind mapping online", "membuat peta konsep"],
+    icon: GitFork,
+    summary: "Make a mind map that arranges itself, by keyboard or touch, and save it as PNG, SVG or an outline",
+    load: () => import('@/islands/draw/MindMap'),
+    status: 'beta'
+  },
+  {
+    id: 'kanban-board',
+    name: "Kanban Board",
+    category: 'Playground',
+    route: '/tools/kanban-board',
+    keywords: ["kanban", "kanban board", "task board", "project board", "personal kanban", "to do doing done", "task manager", "scrum board", "kanban online", "papan kanban", "papan tugas", "manajemen tugas", "kelola proyek", "kanban gratis"],
+    icon: KanbanSquare,
+    summary: "Task board with columns, labels and due dates, moved by mouse, touch or keyboard and saved in your browser",
+    load: () => import('@/islands/playground/KanbanBoard'),
     status: 'beta'
   },
   {

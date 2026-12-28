@@ -35,7 +35,8 @@ test('the launcher finds a tool and opens it on the site', async ({ ctx, sw, ext
   await popup.goto(`chrome-extension://${extId}/popup.html`);
   await popup.locator('#q').fill('json view');
   await expect(popup.locator('#results li').first()).toContainText('JSON Viewer');
-  const [tab] = await Promise.all([ctx.waitForEvent('page'), popup.locator('#q').press('Enter')]);
+  // The launcher closes itself, sometimes before the key press is reported back; the new tab is the proof.
+  const [tab] = await Promise.all([ctx.waitForEvent('page'), popup.locator('#q').press('Enter').catch(() => {})]);
   await tab.waitForLoadState();
   expect(tab.url()).toBe('http://localhost:4321/tools/json-viewer/');
 });

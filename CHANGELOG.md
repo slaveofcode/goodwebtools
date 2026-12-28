@@ -5,6 +5,7 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Documents, study and games:** **Certificate Maker**, **Attendance Sheet**, **Invitation Maker**, **Citation Generator**, **Flashcards**, **Mind Map**, **Kanban Board**, and the games **Sudoku**, **Tic-Tac-Toe**, **Chess**, **Mine Finder**, **Solitaire** and **Memory**.
 - **Text, web and testing:** **Morse Code**, **Text to Binary**, **Text Repeater**, **Password Strength**, **Username Generator**, **Meta Tag Generator**, **UTM Builder**, **JSON to Code**, **Fake Data Generator**, **HTML Viewer**, **Chmod**, **Aspect Ratio & PPI**, **CPS Test**, **Reaction Test**, **Online Ruler**, **Decibel Meter** and **Compass & Spirit Level**.
 - **Video and audio:** **Video Speed**, **Add Subtitles**, **Add Text or Logo**, **Reverse & Boomerang**, **Volume & Normalize**, **Audio Speed & Pitch**, **BPM Finder** and **Online Piano**.
 - **Images and PDF:** **Rotate & Flip**, **Circle Cropper & Rounded Corners**, **Image to SVG**, **SVG to PNG**, **Photo to Sketch**, **GIF Maker**, **DPI Changer**, **PDF to Text**, **EPUB to PDF** and **PDF to PowerPoint**.
