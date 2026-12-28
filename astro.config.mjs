@@ -58,6 +58,8 @@ export default defineConfig({
   site: 'https://goodwebtools.com',
   trailingSlash: 'ignore',
   vite: {
+    // Names this build, so an open page can notice that a newer one is live (SelfHeal.astro).
+    define: { 'import.meta.env.BUILD_ID': JSON.stringify(process.env.WORKERS_CI_COMMIT_SHA || String(Date.now())) },
     plugins: [
       // Dev-only: COOP/COEP for tools that run a Linux engine (SharedArrayBuffer),
       // mirroring the _headers file emitted for deploys. Routes come from src/generated/isolated-routes.json
