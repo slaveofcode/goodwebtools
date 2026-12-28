@@ -12,4 +12,6 @@ export async function waitForHydration(el: Locator, timeout = 60_000) {
     () => el.evaluate(n => Object.keys(n).some(k => k.startsWith('__reactProps')), undefined, { timeout: 1_000 }).catch(() => false),
     { timeout, message: 'island never hydrated' },
   ).toBe(true);
+  // Effects run just after that, and a saved game or draft is put back in one: let the page paint twice.
+  await el.page().evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))))).catch(() => {});
 }
