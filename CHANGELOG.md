@@ -5,6 +5,7 @@ All notable changes to GoodWebTools are documented here.
 ## Website — December 2026
 
 ### Added
+- **Support page:** donate through **Saweria** as well as Polar. The coffee button now opens the page in your language.
 - **Documents, study and games:** **Certificate Maker**, **Attendance Sheet**, **Invitation Maker**, **Citation Generator**, **Flashcards**, **Mind Map**, **Kanban Board**, and the games **Sudoku**, **Tic-Tac-Toe**, **Chess**, **Mine Finder**, **Solitaire** and **Memory**.
 - **Text, web and testing:** **Morse Code**, **Text to Binary**, **Text Repeater**, **Password Strength**, **Username Generator**, **Meta Tag Generator**, **UTM Builder**, **JSON to Code**, **Fake Data Generator**, **HTML Viewer**, **Chmod**, **Aspect Ratio & PPI**, **CPS Test**, **Reaction Test**, **Online Ruler**, **Decibel Meter** and **Compass & Spirit Level**.
 - **Video and audio:** **Video Speed**, **Add Subtitles**, **Add Text or Logo**, **Reverse & Boomerang**, **Volume & Normalize**, **Audio Speed & Pitch**, **BPM Finder** and **Online Piano**.
