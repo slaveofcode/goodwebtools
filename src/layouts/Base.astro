@@ -3,6 +3,7 @@ import { ViewTransitions } from 'astro:transitions';
 import { ShellIsland } from '@/components/shell/ShellIsland';
 import { GlobalHotkeyInit } from '@/components/shell/GlobalHotkeyInit';
 import { ConsentRibbon } from '@/components/shell/ConsentRibbon';
+import SelfHeal from '@/components/SelfHeal.astro';
 import SiteFooter from '@/components/shell/SiteFooter.astro';
 import { SITE_NAME, SITE_TAGLINE, SITE_URL, GA_ID, GA_ALLOWED_HOSTS, NOINDEX } from '@/config';
 import { LOCALES, DEFAULT_LOCALE, localizePath, stripLocale, type Lang } from '@/i18n/config';
@@ -89,6 +90,7 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SelfHeal />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
