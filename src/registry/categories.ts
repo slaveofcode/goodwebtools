@@ -120,14 +120,14 @@ export function categoryFaqs(category: Category, lang: Lang): { q: string; a: st
     return [
       { q: `Apakah ${f.noun} saya diunggah ke server?`, a: `Tidak. Setiap tool kategori ${category} berjalan di browser Anda — ${f.actions} semuanya terjadi di perangkat Anda, jadi ${f.noun} Anda tidak pernah diunggah.` },
       { q: 'Apakah perlu memasang aplikasi atau membuat akun?', a: 'Tidak. Buka halaman dan langsung pakai tool mana pun — tanpa instalasi, tanpa pendaftaran, tanpa batas, dan tanpa tanda air.' },
-      { q: `Apakah tool ${category} ini bekerja offline?`, a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool tetap berjalan tanpa koneksi internet.' },
+      { q: `Apakah tool ${category} ini bekerja offline?`, a: 'Sebagian. Setelah sebuah tool terbuka dan pernah dipakai, sebagian besar tetap berjalan meskipun koneksi terputus. Anda perlu internet untuk membuka atau memuat ulang halaman.' },
       { q: `Apakah tool ${category} ini gratis?`, a: `Ya, setiap tool di kategori ${category} gratis sepenuhnya — tanpa batas dan tanpa tanda air.` },
     ];
   }
   return [
     { q: `Are my ${f.noun} uploaded to a server?`, a: `No. Every ${category} tool on GoodWebTools runs in your browser — ${f.actions} all happen on your device, so your ${f.noun} never leave it.` },
     { q: 'Do I need to install anything or create an account?', a: 'No install and no sign-up. Open the page and use any tool instantly — no limits and no watermarks.' },
-    { q: `Do these ${category} tools work offline?`, a: 'Yes. GoodWebTools is a PWA, so once loaded the tools keep working with no internet connection.' },
+    { q: `Do these ${category} tools work offline?`, a: 'Partly. Once a tool is open and has been used, most keep working if your connection drops. You need internet to open or refresh a page.' },
     { q: `Are these ${category} tools free?`, a: `Yes — every tool in the ${category} category is completely free, with no limits or watermarks.` },
   ];
 }

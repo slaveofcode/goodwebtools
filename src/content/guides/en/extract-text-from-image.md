@@ -59,7 +59,7 @@ Yes. Drop the PDF, choose the page with **Prev** and **Next**, and click **Run O
 
 ### Does it work offline?
 
-After the first successful run the model is stored by your browser, so later runs don't need to download it again. The very first run needs an internet connection to fetch the model.
+After the first successful run the model is stored by your browser, so later runs don't need to download it again. The very first run needs an internet connection to fetch the model, and you also need one to open or refresh the page.
 
 ### Why is it slow on my computer?
 

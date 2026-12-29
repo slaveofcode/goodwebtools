@@ -746,7 +746,7 @@ export const tools: ToolDef[] = [
     route: '/tools/translator',
     keywords: ["translate", "translator", "english to indonesian", "indonesian to english", "terjemahan", "terjemahkan", "translate inggris indonesia", "translate indonesia inggris", "offline translator", "private translation"],
     icon: Languages,
-    summary: "Translate English \u21c4 Indonesian on your device \u2014 private, works offline",
+    summary: "Translate English \u21c4 Indonesian on your device \u2014 private, no uploads",
     load: () => import('@/islands/dev/Translator'),
     status: 'beta'
   },

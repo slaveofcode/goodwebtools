@@ -59,7 +59,7 @@ The photo and the AI model both stay on your device. Nothing is uploaded, which 
 
 ### Why does the first photo take longer?
 
-The first run downloads the AI model, about 40 MB. Your browser then caches it, so the next photos start processing almost immediately, even offline once it has been cached.
+The first run downloads the AI model, about 40 MB. Your browser then caches it, so the next photos start processing almost immediately.
 
 ### Can I choose a background colour directly?
 

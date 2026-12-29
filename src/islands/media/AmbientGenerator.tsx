@@ -11,14 +11,14 @@ const TR: Record<Lang, {
   play: string; stop: string; headphone: string; disclaimer: string;
 }> = {
   en: {
-    intro: 'Generate binaural and isochronic tones with a soft noise bed — an ambient soundscape created entirely on your device. It plays for hours with zero bandwidth and works offline.',
+    intro: 'Generate binaural and isochronic tones with a soft noise bed — an ambient soundscape created entirely on your device. It plays for hours with zero bandwidth.',
     band: 'Frequency band', carrier: 'Carrier tone', beat: 'Beat / pulse', layers: 'Layers',
     binaural: 'Binaural beat', isochronic: 'Isochronic pulse', noise: 'Noise bed', master: 'Master volume', sleep: 'Sleep timer', off: 'Off', min: 'min',
     play: 'Play', stop: 'Stop', headphone: 'Binaural beats need headphones; the isochronic pulse and noise work on speakers.',
     disclaimer: 'This is a sound generator, not a medical device. Evidence for health effects of binaural/isochronic tones is limited and mixed. Start at a low volume and don’t use while driving.',
   },
   id: {
-    intro: 'Buat nada binaural dan isochronic dengan lapisan noise lembut — lanskap suara ambient yang dibuat sepenuhnya di perangkat Anda. Berjalan berjam-jam tanpa bandwidth dan bekerja offline.',
+    intro: 'Buat nada binaural dan isochronic dengan lapisan noise lembut — lanskap suara ambient yang dibuat sepenuhnya di perangkat Anda. Berjalan berjam-jam tanpa bandwidth.',
     band: 'Band frekuensi', carrier: 'Nada carrier', beat: 'Beat / pulsa', layers: 'Lapisan',
     binaural: 'Binaural beat', isochronic: 'Pulsa isochronic', noise: 'Lapisan noise', master: 'Volume master', sleep: 'Timer tidur', off: 'Mati', min: 'mnt',
     play: 'Putar', stop: 'Berhenti', headphone: 'Binaural beat butuh headphone; pulsa isochronic dan noise bekerja di speaker.',
