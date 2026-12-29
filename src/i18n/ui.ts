@@ -9,7 +9,7 @@ type Dict = Record<string, string>;
 
 const en: Dict = {
   'home.title': 'GoodWebTools — Free Privacy-First Browser Tools',
-  'home.metaDescription': '{n} free online tools that run entirely in your browser — PDF, image, file, developer, and media utilities. No uploads, no sign-up, works offline. Your files never leave your device.',
+  'home.metaDescription': '{n} free online tools that run entirely in your browser — PDF, image, file, developer, and media utilities. No uploads, no sign-up. Your files never leave your device.',
   'home.lead': 'Privacy-first client-side utilities. {n} tools — everything runs in your browser.',
   'home.searchHint': 'Press {kbd} to search tools',
   'home.question': 'What do you want to work on?',
@@ -47,7 +47,7 @@ const en: Dict = {
 
 const id: Dict = {
   'home.title': 'GoodWebTools — Tool Browser Gratis yang Mengutamakan Privasi',
-  'home.metaDescription': '{n} tool online gratis yang berjalan sepenuhnya di browser Anda — utilitas PDF, gambar, berkas, pengembang, dan media. Tanpa unggahan, tanpa pendaftaran, bekerja offline. Berkas Anda tidak pernah meninggalkan perangkat.',
+  'home.metaDescription': '{n} tool online gratis yang berjalan sepenuhnya di browser Anda — utilitas PDF, gambar, berkas, pengembang, dan media. Tanpa unggahan, tanpa pendaftaran. Berkas Anda tidak pernah meninggalkan perangkat.',
   'home.lead': 'Perkakas sisi-klien yang mengutamakan privasi. {n} tool — semuanya berjalan di browser Anda.',
   'home.searchHint': 'Tekan {kbd} untuk mencari tool',
   'home.question': 'Mau mengerjakan apa?',
