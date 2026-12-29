@@ -1222,7 +1222,7 @@ const en: Record<string, ToolSeoContent> = {
   'translator': {
     title: "English to Indonesian Translator — Private & On-Device, Free",
     description: "Free English ⇄ Indonesian translator that runs on your device: your text never leaves the browser, and the model downloads only once.",
-    intro: "The Offline Translator translates between English and Indonesian with an AI translation model that runs entirely on your device. Your text is never sent to a server, which makes it suitable for private messages, documents and work text. The first time you translate in a direction, the model (about 120 MB) is downloaded once and cached; after that it is not downloaded again. Paste up to 20,000 characters, swap direction with one tap, and copy the result.",
+    intro: "The Private Translator translates between English and Indonesian with an AI translation model that runs entirely on your device. Your text is never sent to a server, which makes it suitable for private messages, documents and work text. The first time you translate in a direction, the model (about 120 MB) is downloaded once and cached; after that it is not downloaded again. Paste up to 20,000 characters, swap direction with one tap, and copy the result.",
     howTo: [
       "Type or paste your text into the left box.",
       "Check the direction (English → Indonesian or Indonesian → English); tap the swap button to change it.",
@@ -7029,7 +7029,7 @@ const id: Record<string, ToolSeoContent> = {
   'translator': {
     title: "Terjemahan Inggris ke Indonesia — Privat di Perangkat, Gratis",
     description: "Penerjemah Inggris ⇄ Indonesia gratis yang berjalan di perangkat Anda: teks tidak pernah keluar dari browser, dan modelnya hanya diunduh sekali.",
-    intro: "Penerjemah Offline menerjemahkan antara bahasa Inggris dan Indonesia dengan model terjemahan AI yang berjalan sepenuhnya di perangkat Anda. Teks Anda tidak pernah dikirim ke server, jadi cocok untuk pesan pribadi, dokumen, dan teks pekerjaan. Pertama kali menerjemahkan ke suatu arah, model (sekitar 120 MB) diunduh sekali lalu disimpan; setelah itu tidak perlu diunduh lagi. Tempel hingga 20.000 karakter, tukar arah dengan sekali ketuk, lalu salin hasilnya.",
+    intro: "Penerjemah Privat menerjemahkan antara bahasa Inggris dan Indonesia dengan model terjemahan AI yang berjalan sepenuhnya di perangkat Anda. Teks Anda tidak pernah dikirim ke server, jadi cocok untuk pesan pribadi, dokumen, dan teks pekerjaan. Pertama kali menerjemahkan ke suatu arah, model (sekitar 120 MB) diunduh sekali lalu disimpan; setelah itu tidak perlu diunduh lagi. Tempel hingga 20.000 karakter, tukar arah dengan sekali ketuk, lalu salin hasilnya.",
     howTo: [
       "Ketik atau tempel teks di kotak kiri.",
       "Periksa arahnya (Inggris → Indonesia atau Indonesia → Inggris); ketuk tombol tukar untuk mengubahnya.",

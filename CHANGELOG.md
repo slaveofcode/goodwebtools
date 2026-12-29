@@ -42,6 +42,7 @@ All notable changes to GoodWebTools are documented here.
 - **Zip: .7z (beta) and Archive Extractor: encrypted archives:** with the Linux engine switch on, Zip can create password-protected .7z archives (file names encrypted too) with 7-Zip, and Archive Extractor retries with 7-Zip when it cannot open an archive, asking for the password of encrypted ones. Everything stays on your device.
 
 ### Fixed
+- **Offline Translator is now called Private Translator.** Translation runs on your device, but the page itself needs internet to open.
 - **Honest answers about working offline.** Tool pages, category pages and the privacy page no longer say the site works offline: an open page keeps working if your connection drops, but you need internet to open or refresh it.
 - **Pages repair themselves after an update.** If part of a page can't load because the site was just updated, you see a short notice with a Reload button. The page reloads by itself only if you haven't entered anything yet.
 - **Nine tools that show the time, your language or random words** (such as Clock, Prayer Times and Net Salary) no longer rebuild themselves with errors when they open.

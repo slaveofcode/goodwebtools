@@ -82,7 +82,7 @@ const ID_LABELS: Record<string, { name: string; summary: string }> = {
   "ssh-keygen": { name: "Pembuat Kunci SSH", summary: "Buat pasangan kunci SSH Ed25519, RSA 4096, atau ECDSA dengan OpenSSH" },
   "dockerfile-build": { name: "Build Dockerfile", summary: "Bangun image Docker dari Dockerfile di browser Anda lalu unduh hasilnya" },
   "font-convert": { name: "Konverter Font", summary: "Konversi font antara TTF, OTF, WOFF, dan WOFF2, dengan opsi subset karakter" },
-  "translator": { name: "Penerjemah Offline (Inggris \u21c4 Indonesia)", summary: "Terjemahkan Inggris \u21c4 Indonesia di perangkat Anda \u2014 privat, tanpa unggahan" },
+  "translator": { name: "Penerjemah Privat (Inggris \u21c4 Indonesia)", summary: "Terjemahkan Inggris \u21c4 Indonesia di perangkat Anda \u2014 privat, tanpa unggahan" },
   "word-counter": { name: "Penghitung Kata", summary: "Hitung kata, karakter, kalimat & waktu baca" },
   "case-converter": { name: "Konverter Case", summary: "Konversi teks antara UPPER, lower, Title, camel, snake & kebab case" },
   "text-cleanup": { name: "Pembersih Teks", summary: "Bersihkan teks — pangkas, hapus HTML, hapus baris baru, hilangkan duplikat & urutkan" },
