@@ -15,18 +15,18 @@ const TR: Record<Lang, {
   download: string; firstUse: string; looksLike: (l: string) => string; switchTo: string; tooLong: (n: number) => string; failed: string; copy: string;
 }> = {
   en: {
-    intro: 'Translate between English and Indonesian on your device — the text never leaves your browser. The first time, the translation model (about 120 MB per direction) is downloaded once; after that it works offline.',
+    intro: 'Translate between English and Indonesian on your device — the text never leaves your browser. The first time, the translation model (about 120 MB per direction) is downloaded once and saved by your browser.',
     source: 'Text', result: 'Translation', placeholder: 'Type or paste text to translate…', translate: 'Translate', swap: 'Swap languages',
     translating: 'Translating…', download: 'Downloading the translation model (first time only)…',
-    firstUse: 'First use downloads about 120 MB for this direction; it’s then cached for offline use.',
+    firstUse: 'First use downloads about 120 MB for this direction; it’s then saved, so you download it only once.',
     looksLike: l => `This looks like ${l}.`, switchTo: 'Switch direction', tooLong: n => `Up to ${n.toLocaleString('en')} characters at a time.`,
     failed: 'Translation failed. Check your connection for the first download, then try again.', copy: 'Copy translation',
   },
   id: {
-    intro: 'Terjemahkan antara bahasa Inggris dan Indonesia di perangkat Anda — teksnya tidak pernah keluar dari browser. Pertama kali, model terjemahan (sekitar 120 MB per arah) diunduh sekali; setelah itu bisa dipakai offline.',
+    intro: 'Terjemahkan antara bahasa Inggris dan Indonesia di perangkat Anda — teksnya tidak pernah keluar dari browser. Pertama kali, model terjemahan (sekitar 120 MB per arah) diunduh sekali dan disimpan oleh browser Anda.',
     source: 'Teks', result: 'Terjemahan', placeholder: 'Ketik atau tempel teks yang ingin diterjemahkan…', translate: 'Terjemahkan', swap: 'Tukar bahasa',
     translating: 'Menerjemahkan…', download: 'Mengunduh model terjemahan (hanya pertama kali)…',
-    firstUse: 'Pemakaian pertama mengunduh sekitar 120 MB untuk arah ini; setelah itu disimpan untuk dipakai offline.',
+    firstUse: 'Pemakaian pertama mengunduh sekitar 120 MB untuk arah ini; setelah itu disimpan, jadi cukup diunduh sekali.',
     looksLike: l => `Teks ini sepertinya bahasa ${l}.`, switchTo: 'Ganti arah', tooLong: n => `Maksimal ${n.toLocaleString('id')} karakter sekali terjemah.`,
     failed: 'Terjemahan gagal. Periksa koneksi untuk unduhan pertama, lalu coba lagi.', copy: 'Salin terjemahan',
   },

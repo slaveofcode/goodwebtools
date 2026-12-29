@@ -8,12 +8,12 @@ const TR: Record<Lang, {
   intro: string; type: string; rain: string; volume: string; sleep: string; off: string; min: string; play: string; stop: string; hint: string;
 }> = {
   en: {
-    intro: 'Generate white, pink or brown noise — or a soft rain bed — to focus, relax or sleep. The sound is created in your browser, so it plays for hours with zero bandwidth and works offline.',
+    intro: 'Generate white, pink or brown noise — or a soft rain bed — to focus, relax or sleep. The sound is created in your browser, so it plays for hours with zero bandwidth.',
     type: 'Noise', rain: 'Rain mode', volume: 'Volume', sleep: 'Sleep timer', off: 'Off', min: 'min', play: 'Play', stop: 'Stop',
     hint: 'Nothing streams or uploads — an all-night session transfers zero bytes after load.',
   },
   id: {
-    intro: 'Buat white, pink, atau brown noise — atau suara hujan lembut — untuk fokus, relaksasi, atau tidur. Suara dibuat di browser Anda, jadi berjalan berjam-jam tanpa bandwidth dan bekerja offline.',
+    intro: 'Buat white, pink, atau brown noise — atau suara hujan lembut — untuk fokus, relaksasi, atau tidur. Suara dibuat di browser Anda, jadi berjalan berjam-jam tanpa bandwidth.',
     type: 'Noise', rain: 'Mode hujan', volume: 'Volume', sleep: 'Timer tidur', off: 'Mati', min: 'mnt', play: 'Putar', stop: 'Berhenti',
     hint: 'Tidak ada yang di-stream atau diunggah — sesi semalaman mentransfer nol byte setelah dimuat.',
   },

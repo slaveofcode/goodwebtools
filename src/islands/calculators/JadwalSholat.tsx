@@ -22,7 +22,7 @@ const TR: Record<Lang, {
   method: string; ramadan: string; ramadanLink: string;
 }> = {
   en: {
-    intro: 'Prayer times for any city in Indonesia (or your current location) and the Qibla direction, calculated on your device with the Kemenag RI method. Works offline; your location never leaves your device.',
+    intro: 'Prayer times for any city in Indonesia (or your current location) and the Qibla direction, calculated on your device with the Kemenag RI method. Your location never leaves your device.',
     city: 'City', myLocation: 'Use my location', locating: 'Finding your location…', locDenied: 'Location access was blocked — pick a city instead.',
     myPlace: 'My location', ihtiyat: 'Kemenag safety margin (ihtiyat, 2 min)', ihtiyatHint: 'Adds 2 minutes to each prayer time (sunrise 2 minutes earlier), as official Kemenag schedules do.',
     today: 'Today', next: (n, t) => `Next: ${n} in ${t}`, tomorrow: 'tomorrow', month: 'Monthly schedule', print: 'Print', csv: 'Download CSV', date: 'Date',
@@ -33,7 +33,7 @@ const TR: Record<Lang, {
     ramadan: 'Fasting?', ramadanLink: 'Ramadan imsak & iftar times with a live countdown',
   },
   id: {
-    intro: 'Jadwal sholat untuk kota mana pun di Indonesia (atau lokasi Anda sekarang) dan arah kiblat, dihitung di perangkat Anda dengan metode Kemenag RI. Bekerja offline; lokasi Anda tidak pernah keluar dari perangkat.',
+    intro: 'Jadwal sholat untuk kota mana pun di Indonesia (atau lokasi Anda sekarang) dan arah kiblat, dihitung di perangkat Anda dengan metode Kemenag RI. Lokasi Anda tidak pernah keluar dari perangkat.',
     city: 'Kota', myLocation: 'Pakai lokasi saya', locating: 'Mencari lokasi Anda…', locDenied: 'Akses lokasi diblokir — pilih kota saja.',
     myPlace: 'Lokasi saya', ihtiyat: 'Ihtiyat Kemenag (2 menit)', ihtiyatHint: 'Menambah 2 menit pada setiap waktu sholat (terbit 2 menit lebih awal), seperti jadwal resmi Kemenag.',
     today: 'Hari ini', next: (n, t) => `Berikutnya: ${n} dalam ${t}`, tomorrow: 'besok', month: 'Jadwal sebulan', print: 'Cetak', csv: 'Unduh CSV', date: 'Tgl',

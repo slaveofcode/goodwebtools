@@ -59,7 +59,7 @@ Bisa. Masukkan PDF, pilih halaman dengan **Sebelumnya** dan **Berikutnya**, lalu
 
 ### Apakah bisa dipakai tanpa internet?
 
-Setelah berhasil dijalankan sekali, model disimpan oleh browser, sehingga penggunaan berikutnya tidak perlu mengunduhnya lagi. Penggunaan pertama tetap butuh koneksi internet untuk mengambil modelnya.
+Setelah berhasil dijalankan sekali, model disimpan oleh browser, sehingga penggunaan berikutnya tidak perlu mengunduhnya lagi. Penggunaan pertama tetap butuh koneksi internet untuk mengambil modelnya, begitu juga saat membuka atau memuat ulang halaman.
 
 ### Kenapa prosesnya lambat di komputer saya?
 
