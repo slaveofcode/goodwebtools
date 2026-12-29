@@ -741,7 +741,7 @@ export const tools: ToolDef[] = [
   },
   {
     id: 'translator',
-    name: "Offline Translator (English \u21c4 Indonesian)",
+    name: "Private Translator (English \u21c4 Indonesian)",
     category: 'Dev',
     route: '/tools/translator',
     keywords: ["translate", "translator", "english to indonesian", "indonesian to english", "terjemahan", "terjemahkan", "translate inggris indonesia", "translate indonesia inggris", "offline translator", "private translation"],
