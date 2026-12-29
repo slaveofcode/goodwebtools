@@ -59,7 +59,7 @@ Foto dan model AI-nya tetap berada di perangkat Anda. Tidak ada yang diunggah, s
 
 ### Kenapa foto pertama lama sekali?
 
-Penggunaan pertama mengunduh model AI sekitar 40 MB. Setelah itu browser menyimpannya di cache, jadi foto berikutnya langsung diproses, bahkan tanpa internet setelah model tersimpan.
+Penggunaan pertama mengunduh model AI sekitar 40 MB. Setelah itu browser menyimpannya di cache, jadi foto berikutnya langsung diproses.
 
 ### Bisakah langsung memilih warna latar?
 

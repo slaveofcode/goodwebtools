@@ -18,7 +18,7 @@ import type { Lang } from '@/i18n/config';
 
 const TR: Record<Lang, Record<string, string>> = {
   en: {
-    intro: 'A new 5-letter word puzzle every day — right in your browser, in English or Bahasa. Six tries, color clues, and a streak to keep alive. Nothing is uploaded and it works offline.',
+    intro: 'A new 5-letter word puzzle every day — right in your browser, in English or Bahasa. Six tries, color clues, and a streak to keep alive. Nothing is uploaded.',
     daily: 'Daily', practice: 'Practice', practiceTitle: 'Practice — random word', streak: 'Streak',
     notEnough: 'Not enough letters', notInList: 'Not in word list', win: 'Splendid!', lose: 'The word was',
     guessed: 'You already finished today — come back tomorrow for a new word.', nextIn: 'Next puzzle in',
@@ -27,7 +27,7 @@ const TR: Record<Lang, Record<string, string>> = {
     howToHint: 'Guess the word in 6 tries. Green = right spot, yellow = wrong spot, gray = not in the word.',
   },
   id: {
-    intro: 'Teka-teki kata 5 huruf baru setiap hari — langsung di browser Anda, dalam bahasa Inggris atau Indonesia. Enam kesempatan, petunjuk warna, dan streak yang harus dijaga. Tidak ada yang diunggah dan bisa dipakai offline.',
+    intro: 'Teka-teki kata 5 huruf baru setiap hari — langsung di browser Anda, dalam bahasa Inggris atau Indonesia. Enam kesempatan, petunjuk warna, dan streak yang harus dijaga. Tidak ada yang diunggah.',
     daily: 'Harian', practice: 'Latihan', practiceTitle: 'Latihan — kata acak', streak: 'Streak',
     notEnough: 'Hurufnya belum cukup', notInList: 'Tidak ada dalam daftar kata', win: 'Luar biasa!', lose: 'Katanya adalah',
     guessed: 'Anda sudah menyelesaikan teka-teki hari ini — kembali besok untuk kata baru.', nextIn: 'Teka-teki berikutnya dalam',

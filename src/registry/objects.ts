@@ -707,8 +707,8 @@ export const tasks: ObjectDef[] = [
     question: { en: 'What do you want to play?', id: 'Mau main apa?' },
     seoTitle: { en: 'Free browser games: 2048, snake, word guess and more', id: 'Game browser gratis: 2048, snake, tebak kata, dan lainnya' },
     seoDescription: {
-      en: 'Quick free games that run in your browser and work offline — 2048, snake, word guess, block puzzle and more. No ads in the game, no sign-up.',
-      id: 'Game gratis singkat yang berjalan di browser dan bisa offline — 2048, snake, tebak kata, block puzzle, dan lainnya. Tanpa daftar.',
+      en: 'Quick free games that run in your browser — 2048, snake, word guess, block puzzle and more. No ads in the game, no sign-up.',
+      id: 'Game gratis singkat yang berjalan di browser — 2048, snake, tebak kata, block puzzle, dan lainnya. Tanpa daftar.',
     },
     groups: [
       g('games', 'Games', 'Game', [
